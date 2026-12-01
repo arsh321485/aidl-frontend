@@ -1,6 +1,6 @@
 // "AI policy, built for you" — the "Build my AI policy" form on the companies
 // page (design v5). Public endpoint, no token needed.
-// NOTE: POST /api/policy-request/ still has to be added on the backend.
+// Backend: api/policy_request_views.py (saved as PolicyRequest, emailed to the team, Reply-To = the person).
 
 const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined) || 'http://localhost:8000'
 
