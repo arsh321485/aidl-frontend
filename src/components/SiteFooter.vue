@@ -22,14 +22,14 @@
     <nav class="sf-col" aria-label="AIDL">
       <h4>AIDL</h4>
       <ul>
-        <li><button type="button" @click="openSignUp">Sign up</button></li>
+        <li><button type="button" @click="openSignUp">Sign up</button></li>
         <li><RouterLink to="/privacy">Privacy</RouterLink></li>
         <li><RouterLink to="/terms">Terms</RouterLink></li>
         <li><RouterLink to="/support">Support</RouterLink></li>
       </ul>
     </nav>
 
-    <div class="sf-cp"><span>© 2026 AI Driving License</span><span>Slack · Microsoft Teams · Google Workspace</span></div>
+    <div class="sf-cp"><span>© 2026 AI Driving License, a product of Secureitabservices Inc, a Delaware corporation.</span><span>Slack · Microsoft Teams · Google Workspace</span></div>
   </div>
 </footer>
 </template>

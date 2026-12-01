@@ -31,7 +31,7 @@
 <span class="pr-eb">▼ {{ sec.eyebrow }}</span>
 <h2 class="pr-h2">{{ sec.title }}</h2>
 <p class="pr-lede">{{ sec.intro }}</p>
-<div class="pr-plans pr-plans4">
+<div class="pr-plans" :class="{ 'pr-plans4': sec.plans.length === 4 }">
 <article v-for="p in sec.plans" :key="p.name" class="pr-plan" :class="{ 'pr-basic': p.flag }">
 <span v-if="p.flag" class="pr-flag">{{ p.flag }}</span>
 <div class="pr-plan-hd"><div><span class="pr-m">{{ p.label }}</span><h3 class="pr-plan-name">{{ p.name }}</h3></div></div>
@@ -297,12 +297,10 @@ const SECTOR_PRICING = {
     plans: [
       { label: 'TRIAL', name: 'Free', from: false, price: '$0', per: 'UP TO 5 USERS · 1 ADMIN', cta: 'Start free', flag: '',
         feats: ['Hospital AI Policy template', 'Onboarding and licence', '12 learning cards a year'] },
-      { label: 'BASIC', name: 'Basic', from: false, price: '$2', per: 'PER USER / MONTH', cta: 'Choose Basic', flag: '',
+      { label: 'BASIC', name: 'Basic', from: false, price: '$5', per: 'PER USER / MONTH', cta: 'Choose Basic', flag: '',
         feats: ['Everything in Trial', 'Clinical and non-clinical lanes', '104 learning cards a year'] },
-      { label: 'ENTERPRISE', name: 'Enterprise', from: false, price: '$8', per: 'PER USER / MONTH', cta: 'Book a pilot', flag: 'MOST HOSPITALS',
+      { label: 'ENTERPRISE', name: 'Enterprise', from: false, price: '$15', per: 'PER USER / MONTH', cta: 'Book a pilot', flag: 'MOST HOSPITALS',
         feats: ['Everything in Basic', '208 learning cards a year'] },
-      { label: 'HEALTH SYSTEM', name: 'System', from: false, price: 'Custom', per: 'MANY HOSPITALS, ONE CONTRACT', cta: 'Talk to us', flag: '',
-        feats: ['Central admin across sites', 'Annual invoicing and purchase orders', 'Procurement and security pack', 'Volume pricing'] },
     ],
     billingTitle: 'Buying the way hospitals buy',
     billing: 'Annual billing by invoice or purchase order · local currency · security questionnaire and data processing agreement ready for procurement · seats follow channel membership, so leavers stop counting automatically',
