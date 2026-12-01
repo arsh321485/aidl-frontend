@@ -174,7 +174,7 @@ const plans = [
   {
     key: 'basic', name: 'Basic', sign: 'diamond', signText: '2×<br>WEEK', flag: 'FOR GROWING TEAMS',
     tag: 'Keep the learning going all year, on the topics you choose.',
-    price: '$2', per: 'USD / user / month', note: 'BILLED PER USER SEAT · ADMINS ARE FREE',
+    price: '$5', per: 'USD / user / month', note: 'BILLED PER USER SEAT · ADMINS ARE FREE',
     dash: [['Any', 'Admins'], ['2', 'Cards a week'], ['Any', 'Number of users'], ['104', 'Cards a year']],
     cta: 'Get Basic', inc: 'EVERYTHING IN TRIAL, PLUS',
     base: ['Onboarding cards, AI policy and licences'],
@@ -191,7 +191,7 @@ const plans = [
   {
     key: 'ent', name: 'Enterprise', sign: 'oct', signText: '4×<br>WEEK', flag: '',
     tag: 'The full library on your schedule, run by as many admins as you need.',
-    price: '$8', per: 'USD / user / month', note: 'BILLED PER USER SEAT · ADMINS ARE FREE',
+    price: '$15', per: 'USD / user / month', note: 'BILLED PER USER SEAT · ADMINS ARE FREE',
     dash: [['Any', 'Admins'], ['4', 'Cards a week'], ['Any', 'Number of users'], ['208', 'Cards a year']],
     cta: 'Get Enterprise', inc: 'EVERYTHING IN TRIAL + BASIC, PLUS',
     base: ['Onboarding cards, AI policy and licences', 'Topic picks, a year of cards, any number of admins and your own uploaded AI policy'],

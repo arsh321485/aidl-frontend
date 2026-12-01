@@ -16,8 +16,7 @@ export type Audience = {
   icon: string // inner markup of a 24×24 stroked SVG
   sections: Spot[] // the coloured sub-menu under the nav
   footer: Spot[] // this audience's column in the footer (only shown on its own pages)
-  pricing: Spot
-  demo?: Spot // "Book a demo" link; none on the companies and hospitals pages
+  pricing: Spot
 }
 
 const spots = (path: string, list: [string, string][]): Spot[] => list.map(([id, label]) => ({ id, label, path }))
@@ -34,22 +33,21 @@ export const AUDIENCES: Audience[] = [
       { id: 'pricing', label: 'Pricing', path: '/home' }, // the pricing section on the companies page
     ],
     // Companies pricing is a section of the companies page (design v5), not /pricing.
-    pricing: { id: 'pricing', label: 'Pricing', path: '/home' },
+    pricing: { id: 'pricing', label: 'Pricing', path: '/home' },
   },
   {
     id: 'schools', label: 'Schools', tag: 'FOR SCHOOLS', path: '/schools', color: '#2ec866',
     icon: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/>',
     sections: spots('/schools', [['top', 'Overview'], ['why', 'Why now'], ['teachers', 'Teachers & staff'], ['students', 'Students'], ['platforms', 'Where it runs'], ['privacy', 'Child privacy'], ['pricing', 'Pricing'], ['pilot', 'Book a pilot']]),
     footer: spots('/schools', [['top', 'Overview'], ['why', 'Why now'], ['teachers', 'Teachers & staff'], ['students', 'Students'], ['platforms', 'Where it runs'], ['privacy', 'Child privacy'], ['pricing', 'Pricing'], ['pilot', 'Book a pilot']]),
-    pricing: { id: 'pricing', label: 'Pricing', path: '/schools' },
-    demo: { id: 'pilot', label: 'Book a demo', path: '/schools' },
+    pricing: { id: 'pricing', label: 'Pricing', path: '/schools' },
   },
   {
     id: 'hospitals', label: 'Hospitals', tag: 'FOR HOSPITALS', path: '/hospitals', color: '#5aa9ff',
     icon: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 7v10M7 12h10"/>',
     sections: spots('/hospitals', [['top', 'Overview'], ['why', 'Why now'], ['clinical', 'Clinical staff'], ['nonclinical', 'Non-clinical staff'], ['guidance', 'Guidance map'], ['platforms', 'Where it runs'], ['privacy', 'Patient data'], ['pricing', 'Pricing'], ['pilot', 'Book a pilot']]),
     footer: spots('/hospitals', [['top', 'Overview'], ['why', 'Why now'], ['clinical', 'Clinical staff'], ['nonclinical', 'Non-clinical staff'], ['guidance', 'Guidance map'], ['privacy', 'Patient data'], ['pricing', 'Pricing'], ['pilot', 'Book a pilot']]),
-    pricing: { id: 'pricing', label: 'Pricing', path: '/hospitals' },
+    pricing: { id: 'pricing', label: 'Pricing', path: '/hospitals' },
   },
 ]
 
