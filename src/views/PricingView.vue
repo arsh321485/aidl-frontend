@@ -191,7 +191,7 @@ const plans = [
   {
     key: 'ent', name: 'Enterprise', sign: 'oct', signText: '4×<br>WEEK', flag: '',
     tag: 'The full library on your schedule, run by as many admins as you need.',
-    price: '$8', per: 'USD / user / month', note: 'BILLED PER USER SEAT · ADMINS ARE FREE',
+    price: '$15', per: 'USD / user / month', note: 'BILLED PER USER SEAT · ADMINS ARE FREE',
     dash: [['Any', 'Admins'], ['4', 'Cards a week'], ['Any', 'Number of users'], ['208', 'Cards a year']],
     cta: 'Get Enterprise', inc: 'EVERYTHING IN TRIAL + BASIC, PLUS',
     base: ['Onboarding cards, AI policy and licences', 'Topic picks, a year of cards, any number of admins and your own uploaded AI policy'],
@@ -297,7 +297,7 @@ const SECTOR_PRICING = {
     plans: [
       { label: 'TRIAL', name: 'Free', from: false, price: '$0', per: 'UP TO 5 USERS · 1 ADMIN', cta: 'Start free', flag: '',
         feats: ['Hospital AI Policy template', 'Onboarding and licence', '12 learning cards a year'] },
-      { label: 'BASIC', name: 'Basic', from: false, price: '$5', per: 'PER USER / MONTH', cta: 'Choose Basic', flag: '',
+      { label: 'BASIC', name: 'Basic', from: false, price: '$2', per: 'PER USER / MONTH', cta: 'Choose Basic', flag: '',
         feats: ['Everything in Trial', 'Clinical and non-clinical lanes', '104 learning cards a year'] },
       { label: 'ENTERPRISE', name: 'Enterprise', from: false, price: '$8', per: 'PER USER / MONTH', cta: 'Book a pilot', flag: 'MOST HOSPITALS',
         feats: ['Everything in Basic', '208 learning cards a year'] },
