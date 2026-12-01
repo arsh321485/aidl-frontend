@@ -4,7 +4,7 @@
 <div class="sp-wrap">
 <span class="sp-eb">Legal</span>
 <h1 class="sp-h1">Terms of Service</h1>
-<p class="sp-lede">The rules for using AIDL (AI Driving Licence) — the Slack app, the Microsoft Teams app and the AIDL website.</p>
+<p class="sp-lede">The rules for using AIDL (AI Driving Licence) — the Slack app, the Microsoft Teams app, the Google Workspace (Gmail) add-on and the AIDL website.</p>
 <p class="tm-updated">Last updated: {{ TERMS_UPDATED }}</p>
 </div>
 </header>
@@ -20,7 +20,7 @@
 <section class="tm-summary sp-card">
 <h2 class="sp-h2">The short version</h2>
 <ul>
-<li>AIDL helps your organization write its AI policy, get every employee to agree to it and issue each one an AI Driving Licence, inside Slack or Microsoft Teams.</li>
+<li>AIDL helps your organization write its AI policy, get every employee to agree to it and issue each one an AI Driving Licence, inside Slack, Microsoft Teams or Google Workspace.</li>
 <li>Your organization owns its policy, its data and the decisions its admins make. We run the service and keep it secure.</li>
 <li>AIDL is a training and record-keeping tool. It is <strong>not legal advice</strong>, and an AIDL licence is not a government or professional certification.</li>
 <li>Paid plans are billed per user through Stripe; admins are free. You can cancel or remove AIDL at any time.</li>
@@ -29,7 +29,7 @@
 
 <section id="acceptance">
 <h2 class="sp-h2">1. Agreeing to these terms</h2>
-<p>AIDL is provided by {{ COMPANY_NAME }}, {{ COMPANY_ADDRESS }} ("AIDL", "we", "us"). By installing AIDL in a Slack workspace or Microsoft Teams tenant, signing in to the AIDL website, or using any part of the service, you agree to these terms.</p>
+<p>AIDL is provided by {{ COMPANY_NAME }}, {{ COMPANY_ADDRESS }} ("AIDL", "we", "us"). By installing AIDL in a Slack workspace, Microsoft Teams tenant or Google Workspace domain, signing in to the AIDL website, or using any part of the service, you agree to these terms.</p>
 <p>If you install or use AIDL for an organization, you confirm you are allowed to accept these terms for it, and "you" means that organization ("Customer"). People in the organization who take part as admins or learners ("Users") use AIDL under the Customer's account.</p>
 </section>
 
@@ -44,8 +44,8 @@
 <ul>
 <li>The person who installs AIDL becomes the <strong>Master admin</strong>. Admins can add other admins and give them only the rights they hold themselves.</li>
 <li>The Customer decides who takes part. Adding someone to the AIDL channel or team adds them to the programme; removing them pauses their licence and cards.</li>
-<li>The Customer is responsible for its admins' actions and for keeping access to its Slack or Teams workspace secure.</li>
-<li>Sign-in to the AIDL website uses Slack, Microsoft or a one-time email code. Do not share sign-in codes.</li>
+<li>The Customer is responsible for its admins' actions and for keeping access to its Slack, Microsoft Teams or Google Workspace account secure.</li>
+<li>Sign-in to the AIDL website uses Slack, Microsoft, Google or a one-time email code. Do not share sign-in codes.</li>
 </ul>
 </section>
 
@@ -64,11 +64,11 @@
 <ul>
 <li>use AIDL to break the law, or to harass, discriminate against or monitor people beyond what AIDL is designed to do;</li>
 <li>upload content you have no right to use, or that contains malware, or highly sensitive personal data that AIDL does not need;</li>
-<li>try to break, probe, overload or get around the security or limits of AIDL, Slack or Microsoft Teams (responsible security reports are welcome — see section 15);</li>
+<li>try to break, probe, overload or get around the security or limits of AIDL, Slack, Microsoft Teams or Google Workspace (responsible security reports are welcome — see section 15);</li>
 <li>copy, resell, rent or reverse-engineer the service, or use it to build a competing product;</li>
 <li>create, alter or misrepresent AIDL licences, or present someone as licensed when they are not.</li>
 </ul>
-<p>You must also follow the Slack and Microsoft terms that apply to your workspace.</p>
+<p>You must also follow the Slack, Microsoft and Google terms that apply to your organization.</p>
 </section>
 
 <section id="ai">
@@ -85,7 +85,7 @@
 <li><strong>Payments</strong> are handled by Stripe. Plans renew automatically until cancelled. Prices exclude taxes, which are added where required.</li>
 <li><strong>Changes:</strong> upgrades take effect straight away. If we change prices, we will tell your admins at least 30 days before the change applies to you.</li>
 <li><strong>Cancellation:</strong> you can cancel at any time; the plan stays active until the end of the period already paid. Fees already paid are not refunded unless the law requires it or we say otherwise in writing.</li>
-<li><strong>Unpaid fees:</strong> if payment fails and is not fixed after we let you know, we may move the workspace back to the Trial plan or pause the service.</li>
+<li><strong>Unpaid fees:</strong> if payment fails and is not fixed after we let you know, we may move the organization back to the Trial plan or pause the service.</li>
 </ul>
 <p>Billing questions: <a :href="'mailto:' + BILLING_EMAIL">{{ BILLING_EMAIL }}</a>.</p>
 </section>
@@ -99,7 +99,7 @@
 <section id="data">
 <h2 class="sp-h2">9. Your data and privacy</h2>
 <p>The Customer owns its data: its policy, app lists, its Users' agreements and records, and anything it uploads ("Customer Data"). You give us permission to host, process and display Customer Data only to run, secure and support AIDL for you.</p>
-<p>How we collect, store, keep and delete information — including Slack permissions, sub-processors and deletion requests — is set out in our <RouterLink to="/privacy">Privacy Policy</RouterLink>, which forms part of these terms.</p>
+<p>How we collect, store, keep and delete information — including what we store from Slack, Microsoft Teams and Google Workspace, sub-processors and deletion requests — is set out in our <RouterLink to="/privacy">Privacy Policy</RouterLink>, which forms part of these terms.</p>
 </section>
 
 <section id="ip">
@@ -109,14 +109,14 @@
 </section>
 
 <section id="third-party">
-<h2 class="sp-h2">11. Slack, Microsoft and other services</h2>
-<p>AIDL runs inside Slack and Microsoft Teams and relies on providers listed in the Privacy Policy. Those services are provided by their own companies under their own terms, and we are not responsible for them. If Slack or Microsoft changes or stops a feature AIDL depends on, we may have to change AIDL to match.</p>
+<h2 class="sp-h2">11. Slack, Microsoft, Google and other services</h2>
+<p>AIDL runs inside Slack, Microsoft Teams and Google Workspace and relies on providers listed in the Privacy Policy. Those services are provided by their own companies under their own terms, and we are not responsible for them. If Slack, Microsoft or Google changes or stops a feature AIDL depends on, we may have to change AIDL to match.</p>
 </section>
 
 <section id="termination">
 <h2 class="sp-h2">12. Ending the service</h2>
 <ul>
-<li><strong>You</strong> can stop at any time by removing AIDL from your workspace (Slack → Settings → Manage apps → AIDL → Remove app) and cancelling any paid plan.</li>
+<li><strong>You</strong> can stop at any time by removing AIDL (in Slack: Settings → Manage apps → AIDL → Remove app; in Microsoft Teams: Manage team → Apps, or the Teams admin center; in Google Workspace: Google Workspace Marketplace → Manage apps, or the Google Admin console) and cancelling any paid plan.</li>
 <li><strong>We</strong> may suspend or end access if these terms are seriously broken, if needed to protect the service or other customers, or if the law requires it. Where we reasonably can, we will warn your admins first.</li>
 <li><strong>After it ends</strong>, you can ask us to delete your data as described in the Privacy Policy. Sections that by their nature should continue (such as 9, 10, 13, 14 and 16) still apply.</li>
 </ul>
@@ -136,7 +136,7 @@
 <section id="changes">
 <h2 class="sp-h2">15. Changes, security reports and general terms</h2>
 <ul>
-<li><strong>Changes to these terms:</strong> if we make important changes, we update the date at the top and tell workspace admins. Continuing to use AIDL after the change means you accept it.</li>
+<li><strong>Changes to these terms:</strong> if we make important changes, we update the date at the top and tell your organization's AIDL admins. Continuing to use AIDL after the change means you accept it.</li>
 <li><strong>Security reports:</strong> if you find a security problem in AIDL, email <a :href="'mailto:' + SUPPORT_EMAIL">{{ SUPPORT_EMAIL }}</a>. Please give us a reasonable time to fix it before sharing it publicly.</li>
 <li><strong>Governing law:</strong> these terms are governed by the laws of the State of Delaware, USA, and disputes go to the courts there, unless the law where you are based requires otherwise.</li>
 <li><strong>Other:</strong> you may not transfer these terms without our consent; we may transfer them as part of a merger or sale of the business. If part of these terms cannot be enforced, the rest still applies. These terms, the Privacy Policy and any order you accept are the whole agreement about AIDL.</li>
@@ -169,7 +169,7 @@ const sections = [
   { id: 'licences', label: 'AIDL licences' },
   { id: 'data', label: 'Your data and privacy' },
   { id: 'ip', label: 'Our intellectual property' },
-  { id: 'third-party', label: 'Slack, Microsoft, others' },
+  { id: 'third-party', label: 'Slack, Microsoft, Google, others' },
   { id: 'termination', label: 'Ending the service' },
   { id: 'disclaimers', label: 'Disclaimers' },
   { id: 'liability', label: 'Limitation of liability' },

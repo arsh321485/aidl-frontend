@@ -4,7 +4,7 @@
 <div class="sp-wrap">
 <span class="sp-eb">Help center</span>
 <h1 class="sp-h1">How can we help?</h1>
-<p class="sp-lede">Find quick answers about AIDL for Slack, or get in touch with our team.</p>
+<p class="sp-lede">Find quick answers about AIDL for Slack, Microsoft Teams and Google Workspace, or get in touch with our team.</p>
 <form class="su-search" role="search" @submit.prevent="goTo('faq')">
 <label class="su-sr" for="su-q">Search the FAQs</label>
 <input id="su-q" v-model="query" type="search" placeholder="Search questions…" autocomplete="off" />
@@ -26,7 +26,7 @@
 <span class="su-mail"><span>{{ c.email.split('@')[0] }}</span><wbr /><span>@{{ c.email.split('@')[1] }}</span></span>
 </a>
 </div>
-<p class="su-note">We reply within 1 business day. When you write, include your Slack workspace name and a screenshot if you can — never send passwords or card details.</p>
+<p class="su-note">We reply within 1 business day. When you write, include your Slack workspace, Microsoft Teams team or Google domain name and a screenshot if you can — never send passwords or card details.</p>
 </section>
 
 <section id="faq" class="su-faq" aria-labelledby="su-faq-h">
@@ -56,34 +56,34 @@ import SitePageShell from '../components/SitePageShell.vue'
 import { BILLING_EMAIL, PRIVACY_EMAIL, SUPPORT_EMAIL } from '../lib/siteContact'
 
 const channels = [
-  { icon: '🛠️', title: 'Setup & admin help', desc: 'Adding AIDL to Slack, the Admin Center, your AI policy, co-admins and approving cards.', email: SUPPORT_EMAIL },
+  { icon: '🛠️', title: 'Setup & admin help', desc: 'Adding AIDL to Slack, Microsoft Teams or Google Workspace, the Admin Center, your AI policy, co-admins and approving cards.', email: SUPPORT_EMAIL },
   { icon: '🚗', title: 'Employees & licences', desc: 'Welcome messages, agreeing to the policy, avatars, and downloading or sharing a licence.', email: SUPPORT_EMAIL },
   { icon: '💳', title: 'Plans & billing', desc: 'Trial, Basic and Enterprise plans, seats, upgrades and invoices.', email: BILLING_EMAIL },
-  { icon: '🛡️', title: 'Privacy & data requests', desc: 'See, export or delete your data, or your workspace’s data in AIDL.', email: PRIVACY_EMAIL },
+  { icon: '🛡️', title: 'Privacy & data requests', desc: 'See, export or delete your data, or your organization’s data in AIDL.', email: PRIVACY_EMAIL },
 ]
 
 // tags: extra words people may search for that the answer doesn't use.
 interface Faq { q: string; a: string; tags?: string; link?: { to: string; label: string } }
 
 const faqs: Faq[] = [
-  { q: 'How do I add AIDL to Slack?', tags: 'install setup get started', a: 'Click “Add to Slack” on the AIDL website. AIDL creates an #aidl channel, makes you the Master admin and posts the Admin Center. Some workspaces need an owner or admin to approve new apps first.', link: { to: '/home', label: 'Go to the website' } },
-  { q: 'What do admins need to do?', a: 'Follow the six steps in the Admin Center: create your AI policy, add co-admins, add your team, approve the cards, then press Start. Everyone in #aidl then gets their Welcome message.' },
+  { q: 'How do I add AIDL to Slack, Microsoft Teams or Google Workspace?', tags: 'install setup get started gmail add-on', a: 'On the AIDL website, choose Slack, Microsoft Teams or Google Workspace and sign up. You become the Master admin. In Slack and Teams, AIDL creates its own AIDL channel and posts the Admin Center there. In Google Workspace you sign in with your work Google account, and the Admin Center opens in the AIDL panel in Gmail. Some organizations need an IT admin to approve new apps first.', link: { to: '/home', label: 'Go to the website' } },
+  { q: 'What do admins need to do?', a: 'Follow the six steps in the Admin Center: create your AI policy, add co-admins, add your team, approve the cards, then press Start. Everyone you have added then gets their Welcome message.' },
   { q: 'Can more than one person be an admin?', tags: 'co-admin permissions rights master admin', a: 'Yes. The Master admin can add co-admins with only the rights they need, and is told about every change another admin makes — policy changes, card approvals and app decisions.' },
-  { q: 'How do I add or remove people?', a: 'Channel membership is the switch. Add someone to #aidl and AIDL sets them up automatically. Remove them and their licence is paused and cards stop. Add them back and everything continues where it stopped.' },
-  { q: 'Why was someone removed from #aidl automatically?', a: 'Your plan has no free seats left. AIDL tells both the person and the Master admin. Upgrade your plan from the Admin Center or free a seat, then add them again.' },
-  { q: 'A team member didn’t get their Welcome message.', a: 'Check they are in #aidl and that Start was pressed in the Admin Center, then ask them to look under Apps → AIDL in Slack. Still missing? Email support with their Slack name.' },
+  { q: 'How do I add or remove people?', a: 'In Slack and Teams, channel membership is the switch. Add someone to the AIDL channel and AIDL sets them up automatically. Remove them and their licence is paused and cards stop. Add them back and everything continues where it stopped. In Google Workspace, admins invite colleagues by email from the AIDL panel in Gmail.' },
+  { q: 'Why was someone removed from the AIDL channel automatically?', a: 'Your plan has no free seats left. AIDL tells both the person and the Master admin. Upgrade your plan from the Admin Center or free a seat, then add them again.' },
+  { q: 'A team member didn’t get their Welcome message.', a: 'Check they have been added and that Start was pressed in the Admin Center. Then ask them to look under Apps → AIDL in Slack, in their chat with AIDL in Microsoft Teams, or in their inbox (and spam folder) and the AIDL panel in Gmail. Still missing? Email support with their name and email address.' },
   { q: 'How long does it take to get a licence?', a: 'About ten minutes. Each person agrees to the 14 policy points, learns the Traffic Light rule and the 5-rule Highway Code, creates an avatar and receives their AI Driving Licence.' },
-  { q: 'How long is a licence valid? How do I share it?', a: 'A licence is valid for as long as your organization’s plan runs: until the end of the 7-day Trial, or one year on Basic and Enterprise. When you upgrade, everyone’s licence is extended. Open the licence message from AIDL in Slack to download or share it — anyone you share it with can verify it.' },
-  { q: 'How do I change our AI policy?', a: 'Open the Admin Center in #aidl and choose the policy step, edit and publish the new version. AIDL keeps a record of which version each person agreed to.' },
+  { q: 'How long is a licence valid? How do I share it?', a: 'A licence is valid for as long as your organization’s plan runs: until the end of the 7-day Trial, or one year on Basic and Enterprise. When you upgrade, everyone’s licence is extended. Open the licence message from AIDL in Slack or Teams, or the AIDL panel and licence email in Gmail, to download or share it — anyone you share it with can verify it.' },
+  { q: 'How do I change our AI policy?', a: 'Open the Admin Center (in the AIDL channel in Slack or Teams, or the AIDL panel in Gmail) and choose the policy step, edit and publish the new version. AIDL keeps a record of which version each person agreed to.' },
   { q: 'Can we choose which learning cards are sent?', a: 'Yes. Nothing is sent until an admin approves it. Preview every card in the Admin Center, then approve, skip or swap it.' },
   { q: 'Will employees get lots of reminders?', tags: 'notifications nudge spam got it acknowledge', a: 'No. Cards arrive on your plan’s schedule in each person’s own time zone. If a card isn’t acknowledged with “Got it”, AIDL sends one reminder after 7 days — never more.' },
   { q: 'How do employees request a new AI app?', a: 'Use “Request an app” in AIDL. If the app is already allowed, AIDL answers straight away; otherwise an admin approves, rejects or asks a question, and the reply comes back by message.' },
   { q: 'Which plans are there?', tags: 'trial free basic enterprise price', a: 'Trial is free for 7 days and covers up to 5 users: the three onboarding cards, a licence for each person and 2 awareness cards a week. Basic adds more seats and 2 cards a week for a year on topics you pick; Enterprise gets 4 cards a week across all 15 topics.', link: { to: '/pricing', label: 'See plans' } },
   { q: 'How do I upgrade, change or cancel my plan?', tags: 'subscription invoice payment refund seats pricing', a: 'Admins can upgrade from the Admin Center (Upgrade plan). To change or cancel a plan, or for invoices, email billing. Payments are processed securely by Stripe.' },
-  { q: 'Does AIDL read our Slack messages?', a: 'No. AIDL only reads its own messages to each person; it never reads channels or other conversations. It only sees those messages and the buttons people press on them.' },
-  { q: 'How is our data stored and protected?', a: 'Data travels over HTTPS and workspace tokens are encrypted. We store only what AIDL needs and never sell data or use it to train AI models.', link: { to: '/privacy', label: 'Read the Privacy Policy' } },
-  { q: 'How do I remove AIDL and delete our data?', a: 'A Slack admin can remove AIDL from Slack → Settings → Manage apps → AIDL → Remove app. To delete your workspace’s data, email privacy from an admin account — we do it within 30 days.', tags: 'uninstall delete erase gdpr', link: { to: '/privacy', label: 'Data removal policy' } },
-  { q: 'Does AIDL work in Microsoft Teams too?', a: 'Yes. The same admin and employee flow runs in Microsoft Teams as Adaptive Cards in an AIDL team channel and bot chats.' },
+  { q: 'Does AIDL read our messages or emails?', tags: 'slack teams gmail inbox', a: 'No. AIDL only reads its own messages to each person; it never reads channels or other conversations. It only sees those messages and the buttons people press on them. In Gmail it never reads your inbox; it opens an email only when an admin chooses to upload a policy file attached to it.' },
+  { q: 'How is our data stored and protected?', a: 'Data travels over HTTPS and access tokens are encrypted. We store only what AIDL needs and never sell data or use it to train AI models.', link: { to: '/privacy', label: 'Read the Privacy Policy' } },
+  { q: 'How do I remove AIDL and delete our data?', a: 'In Slack, an admin removes AIDL from Settings → Manage apps → AIDL → Remove app. In Microsoft Teams, a team owner removes it from Manage team → Apps, or a Microsoft 365 admin blocks it in the Teams admin center. In Google Workspace, uninstall the add-on from Google Workspace Marketplace → Manage apps, or a Google admin removes it in the Admin console. To delete your organization’s data, email privacy from an admin account — we do it within 30 days.', tags: 'uninstall delete erase gdpr', link: { to: '/privacy', label: 'Data removal policy' } },
+  { q: 'Which platforms does AIDL work in?', tags: 'microsoft teams google workspace gmail slack', a: 'Slack, Microsoft Teams and Google Workspace. The same admin and employee flow runs in each: in Slack as messages in the AIDL channel and direct messages, in Teams as Adaptive Cards in an AIDL team channel and bot chats, and in Google Workspace in the AIDL panel in Gmail with each step also sent by email.' },
 ]
 
 const query = ref('')

@@ -4,7 +4,7 @@
 <div class="sp-wrap">
 <span class="sp-eb">Privacy &amp; data governance</span>
 <h1 class="sp-h1">Privacy Policy</h1>
-<p class="sp-lede">How AIDL (AI Driving Licence) collects, stores, keeps and removes information when your organization uses it in Slack.</p>
+<p class="sp-lede">How AIDL (AI Driving Licence) collects, stores, keeps and removes information when your organization uses it in Slack, Microsoft Teams or Google Workspace.</p>
 <p class="pv-updated">Last updated: {{ PRIVACY_UPDATED }}</p>
 </div>
 </header>
@@ -20,7 +20,7 @@
 <section class="pv-summary sp-card">
 <h2 class="sp-h2">The short version</h2>
 <ul>
-<li>We store only the Slack data AIDL needs to run your AI policy, training and licences.</li>
+<li>We store only the Slack, Microsoft Teams or Google Workspace data AIDL needs to run your AI policy, training and licences.</li>
 <li>AIDL <strong>only reads its own messages to each person; it never reads channels or other conversations</strong>. It only sees those messages and the buttons people press on them.</li>
 <li>We <strong>do not sell</strong> your data and <strong>do not use it to train AI models</strong>.</li>
 <li>Workspace admins can ask us to delete their workspace's data at any time; we do it within 30 days.</li>
@@ -29,32 +29,15 @@
 
 <section id="overview">
 <h2 class="sp-h2">1. Who we are</h2>
-<p>AIDL is provided by {{ COMPANY_NAME }}, {{ COMPANY_ADDRESS }} ("AIDL", "we", "us"). This policy covers the AIDL Slack app and the AIDL website. When an organization installs AIDL, we process its employees' information on that organization's behalf, and the organization decides who takes part.</p>
-</section>
-
-<section id="permissions">
-<h2 class="sp-h2">2. Slack permissions we request</h2>
-<p>When a workspace adds AIDL, the app creates its own <strong>#aidl</strong> channel, posts and updates an Admin Center message there, and sends each member private messages. These are the permissions it asks for and why:</p>
-<div class="pv-table"><table>
-<thead><tr><th>Permission</th><th>Why AIDL needs it</th></tr></thead>
-<tbody>
-<tr><td><code>channels:manage</code> <code>channels:join</code> <code>channels:read</code> <code>groups:read</code> <code>groups:write</code></td><td>Create and join the #aidl channel and see who is in it — channel membership decides who gets a licence.</td></tr>
-<tr><td><code>chat:write</code> <code>im:write</code></td><td>Post the Admin Center and send each person their private Welcome, policy and learning-card messages.</td></tr>
-<tr><td><code>im:history</code></td><td>Read AIDL's own direct messages with each person, to find the cards it sent them. It is not used to read channels or any other conversations.</td></tr>
-<tr><td><code>users:read</code> <code>users:read.email</code></td><td>Show people's names, match them to their licence, and use their time zone so cards arrive at a sensible hour.</td></tr>
-<tr><td><code>files:write</code> <code>files:read</code></td><td>Send licence and card images inside Slack.</td></tr>
-<tr><td><code>openid</code> <code>email</code> <code>profile</code></td><td>"Sign in with Slack" on AIDL web pages.</td></tr>
-</tbody>
-</table></div>
-<p>AIDL only reads its own messages to each person; it never reads channels or other conversations.</p>
+<p>AIDL is provided by {{ COMPANY_NAME }}, {{ COMPANY_ADDRESS }} ("AIDL", "we", "us"). This policy covers the AIDL apps for Slack, Microsoft Teams and Google Workspace (Gmail), and the AIDL website. When an organization installs AIDL, we process its employees' information on that organization's behalf, and the organization decides who takes part.</p>
 </section>
 
 <section id="storage">
-<h2 class="sp-h2">3. Data storage policy</h2>
-<p>AIDL stores only the Slack data needed to deliver AI policy agreement, training and licensing:</p>
+<h2 class="sp-h2">2. Data storage policy</h2>
+<p>AIDL stores only the Slack, Microsoft Teams or Google Workspace data needed to deliver AI policy agreement, training and licensing:</p>
 <ul>
-<li><strong>Workspace:</strong> Slack workspace ID and name, the #aidl channel ID, the ID of the Admin Center message, and the workspace's bot access token (stored encrypted).</li>
-<li><strong>People in #aidl:</strong> Slack user ID, display name, email address (where the scope is granted), time zone and profile picture.</li>
+<li><strong>Your organization:</strong> in Slack, the workspace ID and name, the #aidl channel ID, the ID of the Admin Center message and the workspace's bot access token (stored encrypted); in Microsoft Teams, the Microsoft tenant ID, the team ID, the AIDL channel's ID and name, and the ID of AIDL's welcome message; in Google Workspace, your organization's Google domain (for example yourcompany.com).</li>
+<li><strong>People taking part:</strong> Slack, Microsoft or Google user ID, display name, email address (where the scope is granted), time zone and profile picture. In Google Workspace, AIDL also keeps the email addresses admins invite, when they were invited and reminded, and which step each person has reached.</li>
 <li><strong>What admins set up:</strong> answers to the AI policy questions, each published policy version, co-admins and their rights, card approvals, allowed apps and plan choices.</li>
 <li><strong>Uploaded Acceptable Use Policy (optional):</strong> if an admin uploads their own AUP (PDF, Word or text file), AIDL keeps the file name, type and size, the text read from it and the policy cards drafted from it. The text is sent to NVIDIA's AI service only to draft those cards, which admins review before anything is sent. The original file is not kept, and the text is not used to train AI models.</li>
 <li><strong>What employees do in AIDL:</strong> agreement to each policy point (with date and policy version), "Got it" acknowledgements of learning cards, Traffic Light votes and ratings, the avatar they create, and their licence number and validity.</li>
@@ -62,15 +45,16 @@
 <li><strong>Billing:</strong> plan, seat count and payment status. Card payments are handled by Stripe — we never see or store full card numbers.</li>
 <li><strong>Interactions:</strong> the button clicks and form entries people make on AIDL's own messages, used only to carry out that action.</li>
 </ul>
-<p><strong>What we don't store:</strong> AIDL only reads its own messages to each person; it never reads channels or other conversations. It does not index or store messages in your channels or direct messages between people, files people share with each other, or any Slack data outside the permissions listed above.</p>
-<p><strong>Where it is stored:</strong> AIDL's database runs on MongoDB, the application on Render and the website on Vercel. Data travels over HTTPS, and workspace access tokens are encrypted before they are saved.</p>
+<p><strong>What we don't store:</strong> AIDL only reads its own messages to each person; it never reads channels or other conversations. It does not index or store messages in your channels or direct messages between people, files people share with each other, or any Slack, Microsoft Teams or Google Workspace data AIDL does not need.</p>
+<p><strong>In Gmail:</strong> AIDL works in the Gmail side panel and sends its steps by email. It does not read anyone's inbox. It opens an email only when an admin chooses to upload a policy file attached to that email, and then reads just that attachment. When an admin invites colleagues, AIDL looks up names and email addresses in the company's Google directory to show the list; it keeps only the people the admin invites.</p>
+<p><strong>Where it is stored:</strong> AIDL's database runs on MongoDB, and the application on Render. Data travels over HTTPS, and workspace access tokens are encrypted before they are saved.</p>
 </section>
 
 <section id="retention">
-<h2 class="sp-h2">4. Data retention policy</h2>
+<h2 class="sp-h2">3. Data retention policy</h2>
 <ul>
 <li><strong>While AIDL is installed:</strong> workspace and member data is kept for as long as the workspace uses AIDL, so the Admin Center, licences and compliance records keep working.</li>
-<li><strong>When someone leaves #aidl:</strong> their licence is paused and cards stop. Their agreement and learning history is kept so the organization keeps its compliance record, until the workspace's data is deleted or the person asks us to delete it.</li>
+<li><strong>When someone leaves the AIDL channel:</strong> their licence is paused and cards stop. Their agreement and learning history is kept so the organization keeps its compliance record, until the workspace's data is deleted or the person asks us to delete it.</li>
 <li><strong>Licences</strong> are valid for as long as the organization's plan entitles them to: until the end of the 7-day Trial, or one year on a paid plan. They are extended when the plan is upgraded.</li>
 <li><strong>Sign-in codes and sign-in state</strong> are short-lived and expire shortly after they are issued.</li>
 <li><strong>Server logs</strong> are kept by our hosting provider for a limited period and used only to run and fix the service.</li>
@@ -79,9 +63,11 @@
 </section>
 
 <section id="removal">
-<h2 class="sp-h2">5. Data archival / removal policy</h2>
+<h2 class="sp-h2">4. Data archival / removal policy</h2>
 <ul>
-<li><strong>Uninstalling AIDL:</strong> a Slack admin can remove AIDL at any time from <em>Slack → Settings → Manage apps → AIDL → Remove app</em>. Slack revokes AIDL's access token immediately, so AIDL can no longer read from or post to the workspace.</li>
+<li><strong>Removing AIDL from Slack:</strong> a Slack admin can remove AIDL at any time from <em>Slack → Settings → Manage apps → AIDL → Remove app</em>. Slack revokes AIDL's access token immediately, so AIDL can no longer read from or post to the workspace.</li>
+<li><strong>Removing AIDL from Microsoft Teams:</strong> a team owner can remove AIDL from the team (<em>Team → Manage team → Apps → AIDL → Remove</em>), and a Microsoft 365 admin can block it for the whole organization from <em>Teams admin center → Manage apps → AIDL → Block</em>. AIDL can then no longer post to the team or message its members.</li>
+<li><strong>Removing AIDL from Google Workspace:</strong> each person can uninstall the AIDL add-on from the <em>Google Workspace Marketplace → Manage apps</em>, and a Google Workspace admin can remove it for everyone from the <em>Google Admin console → Apps → Google Workspace Marketplace apps</em>. People can also remove AIDL's access to their Google account at <em>myaccount.google.com → Security → Third-party connections</em>.</li>
 <li><strong>Deleting a workspace's data:</strong> workspace admins or account owners can email <a :href="'mailto:' + PRIVACY_EMAIL">{{ PRIVACY_EMAIL }}</a>. We delete the workspace's tokens, member data, policies, acknowledgements and app requests within 30 days and confirm by email. Billing records we must keep by law are retained only for that purpose.</li>
 <li><strong>Deleting one person's data:</strong> employees can ask their organization's AIDL admin, or email us directly. We delete it within 30 days. Their licence then stops verifying.</li>
 <li><strong>Archiving:</strong> AIDL does not archive workspace data after deletion. Copies held in our providers' backups are removed as those backups expire on their normal schedule.</li>
@@ -89,7 +75,7 @@
 </section>
 
 <section id="use">
-<h2 class="sp-h2">6. How we use information</h2>
+<h2 class="sp-h2">5. How we use information</h2>
 <ul>
 <li>To run AIDL: build and publish your AI policy, deliver Welcome and learning-card messages, issue and renew licences and keep the Admin Center up to date.</li>
 <li>To give admins oversight of their own organization: progress, acknowledgements, app requests and coverage exports.</li>
@@ -100,7 +86,7 @@
 </section>
 
 <section id="sharing">
-<h2 class="sp-h2">7. Who can see it</h2>
+<h2 class="sp-h2">6. Who can see it</h2>
 <ul>
 <li><strong>Your organization's AIDL admins</strong> see their team's agreements, licence status, card acknowledgements and app requests.</li>
 <li><strong>Licence holders choose who sees their licence.</strong> A licence shows the holder's name, avatar, licence number and validity; anyone it is shared with can view and verify it.</li>
@@ -111,8 +97,8 @@
 <tbody>
 <tr><td>Slack</td><td>Where the app runs; Sign in with Slack</td></tr>
 <tr><td>Microsoft</td><td>Microsoft Teams version and Microsoft sign-in</td></tr>
+<tr><td>Google</td><td>Google Workspace (Gmail) version and Sign in with Google</td></tr>
 <tr><td>Render</td><td>Application hosting</td></tr>
-<tr><td>Vercel</td><td>Website hosting</td></tr>
 <tr><td>MongoDB</td><td>Database</td></tr>
 <tr><td>SendGrid</td><td>Sign-in code and service emails</td></tr>
 <tr><td>Stripe</td><td>Payments</td></tr>
@@ -123,26 +109,26 @@
 </section>
 
 <section id="security">
-<h2 class="sp-h2">8. Security</h2>
+<h2 class="sp-h2">7. Security</h2>
 <p>Data is sent over HTTPS, workspace tokens are encrypted, and access to production systems is limited to the people who need it. No system is perfectly secure; if a breach affects your data, we will tell your workspace admins promptly. If something in AIDL looks wrong, email <a :href="'mailto:' + SUPPORT_EMAIL">{{ SUPPORT_EMAIL }}</a>.</p>
 </section>
 
 <section id="rights">
-<h2 class="sp-h2">9. Your rights</h2>
+<h2 class="sp-h2">8. Your rights</h2>
 <p>Depending on where you live (for example under the GDPR in the EU and UK), you can ask to access, correct, export or delete your personal data, or object to how it is used. Email <a :href="'mailto:' + PRIVACY_EMAIL">{{ PRIVACY_EMAIL }}</a> or ask your organization's AIDL admin. We reply within 5 business days.</p>
 </section>
 
 <section id="other">
-<h2 class="sp-h2">10. Transfers, children and changes</h2>
+<h2 class="sp-h2">9. Transfers, children and changes</h2>
 <ul>
 <li><strong>International transfers:</strong> our providers may process data in the United States and other countries. Where required, we rely on safeguards such as Standard Contractual Clauses.</li>
-<li><strong>Children:</strong> the AIDL Slack app is built for workplaces and is not intended for children.</li>
+<li><strong>Children:</strong> AIDL is built for workplaces and is not intended for children.</li>
 <li><strong>Changes:</strong> if we make important changes, we update the date at the top and let workspace admins know.</li>
 </ul>
 </section>
 
 <section id="contact">
-<h2 class="sp-h2">11. Contact</h2>
+<h2 class="sp-h2">10. Contact</h2>
 <p>Privacy questions or requests: <a :href="'mailto:' + PRIVACY_EMAIL">{{ PRIVACY_EMAIL }}</a><br />{{ COMPANY_NAME }}, {{ COMPANY_ADDRESS }}<br />Need help using AIDL? Visit <RouterLink to="/support">Support</RouterLink>.</p>
 </section>
 </article>
@@ -158,7 +144,6 @@ import { COMPANY_ADDRESS, COMPANY_NAME, PRIVACY_EMAIL, PRIVACY_UPDATED, SUPPORT_
 
 const sections = [
   { id: 'overview', label: 'Who we are' },
-  { id: 'permissions', label: 'Slack permissions' },
   { id: 'storage', label: 'Data storage policy' },
   { id: 'retention', label: 'Data retention policy' },
   { id: 'removal', label: 'Data archival / removal' },
