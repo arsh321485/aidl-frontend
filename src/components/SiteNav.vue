@@ -1,6 +1,6 @@
 <template>
 <!-- Site header (design: AIDL-new-content/"aidl – AI Driving License v4 (3-in-1).html").
-     Row 1: brand · Companies / Hospitals · Pricing, Book a demo, Sign up ▾  (Schools tab hidden for now)
+     Row 1: brand · Companies / Hospitals · Pricing, Sign up ▾  (Schools tab hidden for now)
      Row 2: the open audience's sections, in its colour, with the one in view underlined.
      Used by HomeView, SchoolsView, HospitalsView and SitePageShell. -->
 <header ref="headerEl" class="sn-top" :style="{ '--sn-ac': current.color }">
@@ -19,8 +19,7 @@
     </nav>
 
     <div class="sn-common">
-      <a class="sn-lnk" :href="href(current.pricing)" @click="go($event, current.pricing)">Pricing</a>
-      <a class="sn-lnk sn-hide-s" :href="href(current.demo)" @click="go($event, current.demo)">Book a demo</a>
+      <a class="sn-lnk" :href="href(current.pricing)" @click="go($event, current.pricing)">Pricing</a>
       <SignUpMenu align="right" @pick="pick" />
     </div>
   </div>
