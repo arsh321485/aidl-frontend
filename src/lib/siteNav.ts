@@ -17,7 +17,7 @@ export type Audience = {
   sections: Spot[] // the coloured sub-menu under the nav
   footer: Spot[] // this audience's column in the footer (only shown on its own pages)
   pricing: Spot
-  demo: Spot
+  demo?: Spot // "Book a demo" link; none on the companies and hospitals pages
 }
 
 const spots = (path: string, list: [string, string][]): Spot[] => list.map(([id, label]) => ({ id, label, path }))
@@ -35,7 +35,6 @@ export const AUDIENCES: Audience[] = [
     ],
     // Companies pricing is a section of the companies page (design v5), not /pricing.
     pricing: { id: 'pricing', label: 'Pricing', path: '/home' },
-    demo: { id: 'start', label: 'Book a demo', path: '/home' },
   },
   {
     id: 'schools', label: 'Schools', tag: 'FOR SCHOOLS', path: '/schools', color: '#2ec866',
@@ -51,7 +50,6 @@ export const AUDIENCES: Audience[] = [
     sections: spots('/hospitals', [['top', 'Overview'], ['why', 'Why now'], ['clinical', 'Clinical staff'], ['nonclinical', 'Non-clinical staff'], ['guidance', 'Guidance map'], ['platforms', 'Where it runs'], ['privacy', 'Patient data'], ['pricing', 'Pricing'], ['pilot', 'Book a pilot']]),
     footer: spots('/hospitals', [['top', 'Overview'], ['why', 'Why now'], ['clinical', 'Clinical staff'], ['nonclinical', 'Non-clinical staff'], ['guidance', 'Guidance map'], ['privacy', 'Patient data'], ['pricing', 'Pricing'], ['pilot', 'Book a pilot']]),
     pricing: { id: 'pricing', label: 'Pricing', path: '/hospitals' },
-    demo: { id: 'pilot', label: 'Book a demo', path: '/hospitals' },
   },
 ]
 

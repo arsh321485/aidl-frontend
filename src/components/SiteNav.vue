@@ -20,7 +20,7 @@
 
     <div class="sn-common">
       <a class="sn-lnk" :href="href(current.pricing)" @click="go($event, current.pricing)">Pricing</a>
-      <a class="sn-lnk sn-hide-s" :href="href(current.demo)" @click="go($event, current.demo)">Book a demo</a>
+      <a v-if="current.demo" class="sn-lnk sn-hide-s" :href="href(current.demo)" @click="go($event, current.demo!)">Book a demo</a>
       <SignUpMenu align="right" @pick="pick" />
     </div>
   </div>

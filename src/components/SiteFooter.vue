@@ -23,7 +23,7 @@
       <h4>AIDL</h4>
       <ul>
         <li><button type="button" @click="openSignUp">Sign up</button></li>
-        <li><a :href="href(current.demo)" @click="go($event, current.demo)">Book a demo</a></li>
+        <li v-if="current.demo"><a :href="href(current.demo)" @click="go($event, current.demo!)">Book a demo</a></li>
         <li><RouterLink to="/privacy">Privacy</RouterLink></li>
         <li><RouterLink to="/terms">Terms</RouterLink></li>
         <li><RouterLink to="/support">Support</RouterLink></li>
