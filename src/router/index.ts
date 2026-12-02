@@ -14,7 +14,6 @@ const FleetOfficeView = () => import('../views/FleetOfficeView.vue')
 const TeamsCallbackView = () => import('../views/TeamsCallbackView.vue')
 const AvatarView = () => import('../views/AvatarView.vue')
 const PlansView = () => import('../views/PlansView.vue')
-const PricingView = () => import('../views/PricingView.vue')
 const PrivacyView = () => import('../views/PrivacyView.vue')
 const TermsView = () => import('../views/TermsView.vue')
 const AiRequirementsView = () => import('../views/AiRequirementsView.vue')
@@ -25,13 +24,13 @@ const HospitalsView = () => import('../views/HospitalsView.vue')
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   // Section links like /home#how (from the Privacy / Support nav) jump to that
-  // section; Privacy, Support and Pricing always open at the top. Other routes keep
+  // section; Privacy, Support and the other site pages always open at the top. Other routes keep
   // the old behaviour (no scrolling).
   scrollBehavior(to, _from, savedPosition) {
     if (savedPosition) return savedPosition
     // Land just below the sticky SiteNav (its height changes with screen width).
     if (to.hash) return { el: to.hash, top: (document.querySelector<HTMLElement>('.sn-top')?.offsetHeight ?? 80) + 6 }
-    if (to.name === 'privacy' || to.name === 'terms' || to.name === 'support' || to.name === 'pricing' || to.name === 'ai-requirements' || to.name === 'schools' || to.name === 'hospitals') return { top: 0 }
+    if (to.name === 'privacy' || to.name === 'terms' || to.name === 'support' ||to.name === 'ai-requirements' || to.name === 'schools' || to.name === 'hospitals') return { top: 0 }
     return false
   },
   routes: [
@@ -150,11 +149,9 @@ const router = createRouter({
       meta: { public: true },
     },
     {
-      // Public pricing page — linked as "Pricing" in the website nav.
+      // The old /pricing page is gone: pricing lives on each audience page. Old links land on Companies pricing.
       path: '/pricing',
-      name: 'pricing',
-      component: PricingView,
-      meta: { public: true },
+      redirect: { path: '/home', hash: '#pricing' },
     },
     {
       // Privacy policy + Support pages — also the URLs given to the Slack Marketplace.

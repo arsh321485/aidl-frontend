@@ -206,19 +206,13 @@
 </div>
 </section>
 
-<!-- Companies pricing (design: AIDL-new-content/"aidl – AI Driving License v5 (Companies & Hospitals).html", #pricing) -->
+<!-- Companies pricing (design: "AIDL Pricing — Organizations & Hospitals.html", volume bands) -->
 <section class="lp-band" id="pricing">
 <div class="lp-wrap">
 <span class="lp-eb">▼ PRICING FOR COMPANIES</span>
-<h2 class="lp-h2">Simple per-user pricing.</h2>
-<p class="lp-lede">Try AIDL with your team for free, then choose Basic or Advanced for everyone. Admins are always free.</p>
-<div class="lp-ppx">
-<div class="lp-ppc"><span class="lp-pptag">TRIAL</span><h3>Trial</h3><div class="lp-ppamt">Free</div><span class="lp-ppper">TRY BEFORE YOU BUY</span><ul><li>Up to 5 users and 1 admin</li><li>Company AI Policy template</li><li>Onboarding and licence</li><li>12 learning cards</li></ul><a class="lp-btn lp-ghost" href="#start">Start a trial</a></div>
-<div class="lp-ppc"><span class="lp-pptag">BASIC</span><h3>Basic</h3><div class="lp-ppamt">$5</div><span class="lp-ppper">PER USER / MONTH</span><ul><li>Everything in Trial, for every employee</li><li>Point-by-point policy agreement and licence for each user</li><li>Runs in Slack, Microsoft Teams or Google Workspace</li><li>104 learning cards a year</li><li>Completion dashboard</li></ul><a class="lp-btn lp-ghost" href="#start">Choose Basic</a></div>
-<div class="lp-ppc lp-hl"><span class="lp-pptag">MOST POPULAR</span><h3>Advanced</h3><div class="lp-ppamt">$15</div><span class="lp-ppper">PER USER / MONTH</span><ul><li>Everything in Basic</li><li>208 learning cards a year</li><li>Oversight dashboards and audit-ready compliance export</li><li>Single sign-on and directory sync</li><li>Custom policy rules by team or role</li><li>Priority support</li></ul><a class="lp-btn" href="#start">Choose Advanced →</a></div>
-</div>
-<div class="lp-ppbill"><div><b>Buying the way companies buy</b><span>Billed monthly per active user · invoice or card · local currency · security questionnaire and data processing agreement ready for procurement · seats follow channel membership, so leavers stop counting automatically</span></div><a class="lp-btn lp-y" href="#policy">Need a policy first? →</a></div>
-<p class="lp-ppnote">PRICES IN US DOLLARS, BEFORE LOCAL TAXES.</p>
+<h2 class="lp-h2">The more people you license, the less each one costs.</h2>
+<p class="lp-lede">One rate for everyone in your organization, set by how many people use AIDL. From 10 to 10,000 users, the price per person drops at every step. Admins are always free.</p>
+<VolumePricing audience="companies" plan-href="#start" policy-href="#policy" />
 </div>
 </section>
 
@@ -286,6 +280,7 @@ import { RouterLink } from 'vue-router'
 import SignUpMenu from '../components/SignUpMenu.vue'
 import SiteNav from '../components/SiteNav.vue'
 import SiteFooter from '../components/SiteFooter.vue'
+import VolumePricing from '../components/VolumePricing.vue'
 import {
   addToPlatform, isChatPlatform, loadSavedPlatform, savePlatform,
   type ChatPlatformId, type PlatformId,
@@ -834,24 +829,6 @@ const userCur = computed(() => USER[userStep.value]!)
 .lp-outs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
 .lp-outs div{border:2px solid var(--cream);padding:8px;font-size:12.5px;line-height:1.35;color:#efe7cc}
 .lp-outs b{display:block;font-family:"Bungee",sans-serif;font-weight:400;font-size:12px;color:var(--yellow);margin-bottom:3px}
-/* Companies pricing section (#pricing) */
-.lp-ppx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px;align-items:stretch}
-.lp-ppc{display:flex;flex-direction:column;border:3px solid var(--ink);background:var(--cream);padding:26px;box-shadow:6px 6px 0 var(--ink)}
-.lp-ppc.lp-hl{background:var(--yellow);transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
-.lp-ppc .lp-pptag{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--muted)}
-.lp-ppc.lp-hl .lp-pptag,.lp-ppc.lp-hl .lp-ppper{color:var(--ink)}
-.lp-ppc h3{font:400 24px "Bungee",sans-serif;margin:8px 0 4px}
-.lp-ppc .lp-ppamt{font:400 46px/1 "Bungee",sans-serif;margin:10px 0 6px}
-.lp-ppc .lp-ppper{font:500 11px "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--muted)}
-.lp-ppc ul{margin:18px 0 22px;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;line-height:1.45}
-.lp-ppc li::before{content:"\203A  ";font-family:"Bungee",sans-serif;color:var(--red)}
-.lp-ppc .lp-btn{margin-top:auto;justify-content:center}
-.lp-ppbill{margin-top:28px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--cream);padding:22px 26px}
-.lp-ppbill b{display:block;color:var(--yellow);font:400 16px "Bungee",sans-serif;margin-bottom:6px}
-.lp-ppbill span{font-size:15px;line-height:1.5}
-.lp-ppnote{margin-top:16px;font:500 12px "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--muted)}
-@media(max-width:1000px){.lp-ppx{grid-template-columns:1fr}.lp-ppc.lp-hl{transform:none}}
-@media(max-width:640px){.lp-ppc{padding:22px}.lp-ppbill{padding:18px}}
 /* "AI policy, built for you" (#policy) */
 .lp-pol{background:var(--cream-2);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);padding:96px 0}
 .lp-pol-in{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}

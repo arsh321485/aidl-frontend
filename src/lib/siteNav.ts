@@ -32,7 +32,7 @@ export const AUDIENCES: Audience[] = [
       ...spots('/home', [['top', 'Overview'], ['how', 'How it works'], ['admins', 'For admins'], ['drivers', 'For your team'], ['cards', 'The cards'], ['control', 'Oversight'], ['compliance', 'Compliance'], ['licences', 'Sample licences']]),
       { id: 'pricing', label: 'Pricing', path: '/home' }, // the pricing section on the companies page
     ],
-    // Companies pricing is a section of the companies page (design v5), not /pricing.
+    // Companies pricing is a section of the companies page (design v5).
     pricing: { id: 'pricing', label: 'Pricing', path: '/home' },
   },
   {
@@ -45,8 +45,8 @@ export const AUDIENCES: Audience[] = [
   {
     id: 'hospitals', label: 'Hospitals', tag: 'FOR HOSPITALS', path: '/hospitals', color: '#5aa9ff',
     icon: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 7v10M7 12h10"/>',
-    sections: spots('/hospitals', [['top', 'Overview'], ['why', 'Why now'], ['clinical', 'Clinical staff'], ['nonclinical', 'Non-clinical staff'], ['guidance', 'Guidance map'], ['platforms', 'Where it runs'], ['privacy', 'Patient data'], ['pricing', 'Pricing']]),
-    footer: spots('/hospitals', [['top', 'Overview'], ['why', 'Why now'], ['clinical', 'Clinical staff'], ['nonclinical', 'Non-clinical staff'], ['guidance', 'Guidance map'], ['privacy', 'Patient data'], ['pricing', 'Pricing']]),
+    sections: spots('/hospitals', [['top', 'Overview'], ['why', 'Why now'], ['clinical', 'Clinical staff'], ['nonclinical', 'Non-clinical staff'], ['guidance', 'Guidance map'], ['platforms', 'Where it runs'], ['privacy', 'Patient data'], ['pricing', 'Pricing'], ['policy', 'AI policy']]),
+    footer: spots('/hospitals', [['top', 'Overview'], ['why', 'Why now'], ['clinical', 'Clinical staff'], ['nonclinical', 'Non-clinical staff'], ['guidance', 'Guidance map'], ['privacy', 'Patient data'], ['pricing', 'Pricing'], ['policy', 'AI policy']]),
     pricing: { id: 'pricing', label: 'Pricing', path: '/hospitals' },
   },
 ]
@@ -74,8 +74,7 @@ export function useSpotLinks() {
   const router = useRouter()
   const hashOf = (s: Spot) => (s.id === 'top' ? '' : '#' + s.id)
 
-  // "Same page" means the same path with no ?query: /pricing?for=schools is a
-  // different page from /pricing (the companies pricing).
+  // "Same page" means the same path with no ?query (a ?query makes it a different page).
   const onPage = (s: Spot) => route.path === s.path && !Object.keys(route.query).length
 
   function href(s: Spot) {

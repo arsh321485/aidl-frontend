@@ -246,14 +246,39 @@
 <section class="ln-band" id="pricing">
 <div class="ln-wrap">
 <span class="ln-eb">▼ PRICING FOR HOSPITALS</span>
-<h2 class="ln-h2">Start with one ward.</h2>
-<p class="ln-lede">Try it with a single department for free, then license the whole hospital. Admins are always free.</p>
-<div class="ln-price ln-price3">
-<div class="ln-pr"><span class="ln-tag">TRIAL</span><h3>Free</h3><div class="ln-amt">$0</div><span class="ln-per">UP TO 5 USERS · 1 ADMIN</span><ul><li>Hospital AI Policy template</li><li>Onboarding and licence</li><li>12 learning cards a year</li></ul><RouterLink class="ln-btn ln-ghost" to="/pricing">Start free</RouterLink></div>
-<div class="ln-pr"><span class="ln-tag">BASIC</span><h3>Basic</h3><div class="ln-amt">$5</div><span class="ln-per">PER USER / MONTH</span><ul><li>Everything in Trial</li><li>Clinical and non-clinical lanes</li><li>104 learning cards a year</li></ul><RouterLink class="ln-btn ln-ghost" to="/pricing">Choose Basic</RouterLink></div>
-<div class="ln-pr ln-hl"><span class="ln-tag" style="color:var(--ink)">MOST HOSPITALS</span><h3>Enterprise</h3><div class="ln-amt">$15</div><span class="ln-per">PER USER / MONTH</span><ul><li>Everything in Basic</li><li>208 learning cards a year</li></ul><RouterLink class="ln-btn" to="/pricing">Choose Enterprise →</RouterLink></div>
+<h2 class="ln-h2">The more people you license, the less each one costs.</h2>
+<p class="ln-lede">One rate for everyone in your hospital, set by how many people use AIDL. From 10 to 10,000 users, the price per person drops at every step. Admins are always free.</p>
+<VolumePricing audience="hospitals" plan-href="/home#start" policy-href="#policy" />
 </div>
-<div class="ln-billing"><div><b>Buying the way hospitals buy</b><span>Annual billing by invoice or purchase order · local currency · security questionnaire and data processing agreement ready for procurement · seats follow channel membership, so leavers stop counting automatically</span></div><RouterLink class="ln-btn ln-y" to="/pricing">Request a quote →</RouterLink></div>
+</section>
+
+<!-- ============ AI POLICY, BUILT FOR YOU ============ -->
+<!-- Same service as the Companies page (#policy), worded for hospitals; sends to /api/policy-request/. -->
+<section class="ln-pilot" id="policy">
+<div class="ln-wrap ln-pilot-in">
+<div>
+<span class="ln-eb">▼ AI POLICY, BUILT FOR YOU</span>
+<h2 class="ln-h2">Don’t have a policy? We build it for you.</h2>
+<p class="ln-lede">No AI policy yet? Our team writes your Hospital AI Policy: which AI tools are approved, what patient information never goes in, and who approves new tools. Then AIDL turns it into point-by-point agreements and a licence for every member of staff.</p>
+<ul>
+<li><b>Tell us about your hospital.</b> A short questionnaire or a 30-minute call about how clinical and non-clinical staff use AI today.</li>
+<li><b>We draft your policy.</b> Tailored to healthcare, the patient-privacy rules where you operate and the AI tools your staff already use.</li>
+<li><b>Your governance group signs off.</b> Your AI governance group comments and we revise until it’s approved.</li>
+<li><b>It goes live in AIDL.</b> Every member of staff agrees to it point by point and earns a verifiable licence.</li>
+</ul>
+</div>
+<form class="ln-pf" novalidate @submit.prevent="submitPolicy">
+<div class="ln-f"><label for="hpName">YOUR NAME</label><input id="hpName" v-model.trim="pol.name" autocomplete="name" required :disabled="polLocked"></div>
+<div class="ln-f"><label for="hpEmail">WORK EMAIL</label><input id="hpEmail" v-model.trim="pol.email" type="email" autocomplete="email" required :disabled="polLocked"></div>
+<div class="ln-f"><label for="hpRole">YOUR ROLE</label><select id="hpRole" v-model="pol.role" :disabled="polLocked"><option v-for="r in POL_ROLES" :key="r">{{ r }}</option></select></div>
+<div class="ln-f"><label for="hpOrg">HOSPITAL OR HEALTH SYSTEM</label><input id="hpOrg" v-model.trim="pol.company" autocomplete="organization" required :disabled="polLocked"></div>
+<div class="ln-f"><label for="hpCountry">COUNTRY</label><input id="hpCountry" v-model.trim="pol.country" autocomplete="country-name" :disabled="polLocked"></div>
+<div class="ln-f"><label for="hpSize">NUMBER OF STAFF</label><select id="hpSize" v-model="pol.employees" :disabled="polLocked"><option v-for="n in POL_SIZES" :key="n">{{ n }}</option></select></div>
+<fieldset class="ln-f ln-full"><legend>WHAT DO YOU NEED?</legend><div class="ln-ck"><label v-for="n in POL_NEEDS" :key="n"><input v-model="pol.needs" type="checkbox" :value="n" :disabled="polLocked"> {{ n }}</label></div></fieldset>
+<button class="ln-btn" type="submit" :disabled="polLocked">{{ polState === 'sending' ? 'Sending…' : 'Build my policy →' }}</button>
+<div class="ln-thanks" :class="{ 'ln-on': polState === 'done' }" role="status">Thanks — we’ve got your request. We’ll be in touch within two working days to start your Hospital AI Policy.</div>
+<div v-if="polState === 'error'" class="ln-formerr" role="alert">{{ polMsg }}</div>
+</form>
 </div>
 </section>
 
@@ -264,10 +289,12 @@
 <script setup lang="ts">
 // /hospitals — AIDL for Hospitals: the clinical lane and the non-clinical role tracks.
 // Built from AIDL-new-content; styles live in assets/landing.css (all ln- prefixed).
-import { computed } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import '../assets/landing.css'
 import SiteNav from '../components/SiteNav.vue'
 import SiteFooter from '../components/SiteFooter.vue'
+import VolumePricing from '../components/VolumePricing.vue'
+import { sendPolicyRequest } from '../lib/policyRequestApi'
 import aidlLogo from '../assets/images/aidl-logo-licence.png'
 import { useLandingPage, useTabs } from '../lib/landingPage'
 
@@ -326,4 +353,34 @@ const { current: step, listEl: stepList, onKey: onStepKey } = useTabs(T.length)
 const tracks = G
 const { current, listEl: trackList, onKey: onTrackKey } = useTabs(G.length)
 const track = computed(() => G[current.value])
+
+// "Build my AI policy" form (#policy): same request as the Companies page, marked as from Hospitals.
+const POL_ROLES = ['Chief medical or nursing information officer', 'Chief nursing or medical officer', 'AI governance lead', 'Privacy or compliance officer', 'CISO or IT lead', 'Education or training lead', 'Other']
+const POL_SIZES = ['Under 500', '500–1,999', '2,000–9,999', '10,000+', 'Several hospitals']
+const POL_NEEDS = ['A new Hospital AI Policy', 'A review of our current policy', 'AIDL licences for our staff']
+const pol = reactive({ name: '', email: '', role: POL_ROLES[0]!, company: '', country: '', employees: POL_SIZES[0]!, needs: [POL_NEEDS[0]!] })
+const polState = ref<'idle' | 'sending' | 'done' | 'error'>('idle')
+const polMsg = ref('')
+const polLocked = computed(() => polState.value === 'sending' || polState.value === 'done')
+
+async function submitPolicy() {
+  if (!pol.name || !pol.company) {
+    polState.value = 'error'
+    polMsg.value = 'Please fill in your name and hospital.'
+    return
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pol.email)) {
+    polState.value = 'error'
+    polMsg.value = 'Please enter a valid work email.'
+    return
+  }
+  polState.value = 'sending'
+  try {
+    await sendPolicyRequest({ ...pol, needs: [...pol.needs] }, 'hospitals-page')
+    polState.value = 'done'
+  } catch (e) {
+    polState.value = 'error'
+    polMsg.value = e instanceof Error ? e.message : 'Could not send your request. Please try again later.'
+  }
+}
 </script>

@@ -86,7 +86,7 @@ function spy() {
   cancelAnimationFrame(raf)
   raf = requestAnimationFrame(() => {
     const here = current.value.sections.filter((s) => s.path === route.path)
-    if (here.length <= 1) { // e.g. /pricing: just its own link; /privacy: none
+    if (here.length <= 1) { // e.g. /privacy: none
       active.value = here[0] ? here[0].path + '#' + here[0].id : ''
       return
     }

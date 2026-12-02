@@ -7,6 +7,7 @@ type TawkApi = {
   onLoad?: () => void
   showWidget?: () => void
   hideWidget?: () => void
+  maximize?: () => void
 }
 
 declare global {
@@ -45,6 +46,15 @@ function load() {
   s.charset = 'UTF-8'
   s.setAttribute('crossorigin', '*')
   document.head.appendChild(s)
+}
+
+/** Opens the chat window. Returns false when the chat isn't loaded (no IDs, blocked), so the caller can fall back. */
+export function openTawkChat(): boolean {
+  const api = window.Tawk_API
+  if (!loaded || !api?.maximize) return false
+  api.showWidget?.()
+  api.maximize()
+  return true
 }
 
 export function setTawkVisible(visible: boolean) {
