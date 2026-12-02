@@ -26,6 +26,7 @@
         <li><RouterLink to="/privacy">Privacy</RouterLink></li>
         <li><RouterLink to="/terms">Terms</RouterLink></li>
         <li><RouterLink to="/support">Support</RouterLink></li>
+        <li><RouterLink to="/brand-kit">Brand kit</RouterLink></li>
       </ul>
     </nav>
 

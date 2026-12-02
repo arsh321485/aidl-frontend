@@ -1,7 +1,9 @@
 <template>
 <!-- Site header (design: AIDL-new-content/"aidl – AI Driving License v4 (3-in-1).html").
-     Row 1: brand · Companies / Hospitals · Pricing, Sign up ▾  (Schools tab hidden for now)
+     Row 1: brand · Companies / Hospitals · Brandkit, Sign up ▾  (Schools tab hidden for now;
+            Pricing moved to row 2 of each audience, Sir 2026-12-02)
      Row 2: the open audience's sections, in its colour, with the one in view underlined.
+            A page can pass its own sections instead (`page`, e.g. the Brand kit page).
      Used by HomeView, SchoolsView, HospitalsView and SitePageShell. -->
 <header ref="headerEl" class="sn-top" :style="{ '--sn-ac': current.color }">
   <div class="sn-row1">
@@ -12,23 +14,23 @@
         v-for="a in TABS"
         :key="a.id"
         :to="a.path"
-        :aria-current="a.id === audience ? 'page' : undefined"
-        :class="{ 'sn-on': a.id === audience }"
+        :aria-current="!page && a.id === audience ? 'page' : undefined"
+        :class="{ 'sn-on': !page && a.id === audience }"
         :style="{ '--sn-tc': a.color }"
       ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true" v-html="a.icon"></svg>{{ a.label }}</RouterLink>
     </nav>
 
     <div class="sn-common">
-      <a class="sn-lnk" :href="href(current.pricing)" @click="go($event, current.pricing)">Pricing</a>
+      <RouterLink class="sn-lnk" :class="{ 'sn-on': route.path === '/brand-kit' }" to="/brand-kit" :aria-current="route.path === '/brand-kit' ? 'page' : undefined">Brandkit</RouterLink>
       <SignUpMenu align="right" @pick="pick" />
     </div>
   </div>
 
   <div class="sn-row2">
-    <nav ref="subEl" class="sn-sub" :aria-label="current.label + ' sections'">
-      <span class="sn-tag">{{ current.tag }}</span>
+    <nav ref="subEl" class="sn-sub" :aria-label="bar.label + ' sections'">
+      <span class="sn-tag">{{ bar.tag }}</span>
       <a
-        v-for="s in current.sections"
+        v-for="s in bar.sections"
         :key="s.path + s.id"
         :href="href(s)"
         :class="{ 'sn-on': active === s.path + '#' + s.id }"
@@ -46,13 +48,15 @@ import { RouterLink, useRoute } from 'vue-router'
 import aidlLogo from '../assets/images/aidl-logo-licence.png'
 import SignUpMenu from './SignUpMenu.vue'
 import { addToPlatform, savePlatform, type PlatformId } from '../lib/platforms'
-import { AUDIENCES, getAudience, scrollToSpot, useSpotLinks, type AudienceId } from '../lib/siteNav'
+import { AUDIENCES, getAudience, scrollToSpot, useSpotLinks, type AudienceId, type Spot } from '../lib/siteNav'
 
 const props = withDefaults(defineProps<{
   audience?: AudienceId
   // Sign-up handler of the page (HomeView / SitePageShell remember the platform).
   // Without one the nav starts that platform's sign-up itself.
   onSignup?: (id: PlatformId) => unknown
+  // A page's own row-2 sections (e.g. Brand kit). No audience tab is highlighted then.
+  page?: { label: string; tag: string; sections: Spot[] }
 }>(), { audience: 'companies' })
 
 // Sir (2026-11-25, design v5 "Companies & Hospitals"): no Schools tab in the navbar for now.
@@ -61,6 +65,8 @@ const TABS = AUDIENCES.filter((a) => a.id !== 'schools')
 const route = useRoute()
 const { href, go, onPage } = useSpotLinks()
 const current = computed(() => getAudience(props.audience))
+// Row 2: the page's own sections if it has them, otherwise the audience's.
+const bar = computed(() => props.page ?? current.value)
 
 const headerEl = ref<HTMLElement | null>(null)
 const subEl = ref<HTMLElement | null>(null)
@@ -85,7 +91,7 @@ let raf = 0
 function spy() {
   cancelAnimationFrame(raf)
   raf = requestAnimationFrame(() => {
-    const here = current.value.sections.filter((s) => s.path === route.path)
+    const here = bar.value.sections.filter((s) => s.path === route.path)
     if (here.length <= 1) { // e.g. /privacy: none
       active.value = here[0] ? here[0].path + '#' + here[0].id : ''
       return
@@ -157,6 +163,7 @@ onBeforeUnmount(() => {
 .sn-top .sn-common{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .sn-top .sn-lnk{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;letter-spacing:.06em;padding:9px 12px;color:var(--sn-cream);text-transform:uppercase;text-decoration:none;border:2px solid transparent;white-space:nowrap}
 .sn-top .sn-lnk:hover,.sn-top .sn-lnk:focus-visible{border-color:var(--sn-yellow);color:var(--sn-cream);outline:none}
+.sn-top .sn-lnk.sn-on{border-color:var(--sn-yellow);color:var(--sn-yellow)}
 
 /* Sign up ▾ (SignUpMenu) restyled for the dark bar */
 .sn-top .su .su-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;background:var(--sn-yellow);color:var(--sn-ink);border:3px solid var(--sn-cream);font-family:"Bungee",sans-serif;font-size:14px;white-space:nowrap;box-shadow:3px 3px 0 var(--sn-cream)}

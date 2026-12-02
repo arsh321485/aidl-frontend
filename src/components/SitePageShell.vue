@@ -1,7 +1,7 @@
 <template>
 <!-- Same nav (SiteNav) and footer (SiteFooter) as the landing pages. -->
 <div class="lp-root sp-root" :class="{ 'lp-pf-teams': platform === 'teams', 'lp-pf-gchat': platform === 'gchat' }">
-<SiteNav audience="companies" :on-signup="signUp" />
+<SiteNav audience="companies" :on-signup="signUp" :page="page" />
 
 <slot />
 
@@ -13,10 +13,14 @@
 import { ref, watch } from 'vue'
 import SiteNav from './SiteNav.vue'
 import SiteFooter from './SiteFooter.vue'
+import type { Spot } from '../lib/siteNav'
 import {
   addToPlatform, isChatPlatform, loadSavedPlatform, savePlatform,
   type ChatPlatformId, type PlatformId,
 } from '../lib/platforms'
+
+// Optional: this page's own row-2 sections in the nav (Brand kit). Privacy etc. leave it out.
+defineProps<{ page?: { label: string; tag: string; sections: Spot[] } }>()
 
 // Navbar platform picker — shares its saved choice with the landing page.
 // `platform` (chat apps only) drives the .lp-pf-* theme classes.
