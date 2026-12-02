@@ -249,34 +249,11 @@
 <h2 class="ln-h2">Start with one ward.</h2>
 <p class="ln-lede">Try it with a single department for free, then license the whole hospital. Admins are always free.</p>
 <div class="ln-price ln-price3">
-<div class="ln-pr"><span class="ln-tag">TRIAL</span><h3>Free</h3><div class="ln-amt">$0</div><span class="ln-per">UP TO 5 USERS · 1 ADMIN</span><ul><li>Hospital AI Policy template</li><li>Onboarding and licence</li><li>12 learning cards a year</li></ul><a class="ln-btn ln-ghost" href="#pilot">Start free</a></div>
-<div class="ln-pr"><span class="ln-tag">BASIC</span><h3>Basic</h3><div class="ln-amt">$5</div><span class="ln-per">PER USER / MONTH</span><ul><li>Everything in Trial</li><li>Clinical and non-clinical lanes</li><li>104 learning cards a year</li></ul><a class="ln-btn ln-ghost" href="#pilot">Choose Basic</a></div>
-<div class="ln-pr ln-hl"><span class="ln-tag" style="color:var(--ink)">MOST HOSPITALS</span><h3>Enterprise</h3><div class="ln-amt">$15</div><span class="ln-per">PER USER / MONTH</span><ul><li>Everything in Basic</li><li>208 learning cards a year</li></ul><a class="ln-btn" href="#pilot">Book a pilot →</a></div>
+<div class="ln-pr"><span class="ln-tag">TRIAL</span><h3>Free</h3><div class="ln-amt">$0</div><span class="ln-per">UP TO 5 USERS · 1 ADMIN</span><ul><li>Hospital AI Policy template</li><li>Onboarding and licence</li><li>12 learning cards a year</li></ul><RouterLink class="ln-btn ln-ghost" to="/pricing">Start free</RouterLink></div>
+<div class="ln-pr"><span class="ln-tag">BASIC</span><h3>Basic</h3><div class="ln-amt">$5</div><span class="ln-per">PER USER / MONTH</span><ul><li>Everything in Trial</li><li>Clinical and non-clinical lanes</li><li>104 learning cards a year</li></ul><RouterLink class="ln-btn ln-ghost" to="/pricing">Choose Basic</RouterLink></div>
+<div class="ln-pr ln-hl"><span class="ln-tag" style="color:var(--ink)">MOST HOSPITALS</span><h3>Enterprise</h3><div class="ln-amt">$15</div><span class="ln-per">PER USER / MONTH</span><ul><li>Everything in Basic</li><li>208 learning cards a year</li></ul><RouterLink class="ln-btn" to="/pricing">Choose Enterprise →</RouterLink></div>
 </div>
-<div class="ln-billing"><div><b>Buying the way hospitals buy</b><span>Annual billing by invoice or purchase order · local currency · security questionnaire and data processing agreement ready for procurement · seats follow channel membership, so leavers stop counting automatically</span></div><a class="ln-btn ln-y" href="#pilot">Request a quote →</a></div>
-</div>
-</section>
-
-<!-- ============ PILOT ============ -->
-<section class="ln-pilot" id="pilot">
-<div class="ln-wrap ln-pilot-in">
-<div>
-<span class="ln-eb">▼ PILOT PROGRAMME</span>
-<h2 class="ln-h2">Put one department on the road first.</h2>
-<p class="ln-lede">Run AIDL with one ward or department for a month. We help you fill in the Hospital AI Policy, launch to every shift, and report results to your AI governance group.</p>
-<ul><li>Hospital AI Policy filled in with you</li><li>Staff licensed within four weeks</li><li>Department report for the board</li><li>Your clinicians’ feedback shapes the cards</li></ul>
-</div>
-<form class="ln-pf" id="pilotForm" novalidate @submit.prevent="submitPilot">
-<div class="ln-f"><label for="pfName">YOUR NAME</label><input id="pfName" name="name" autocomplete="name" required></div>
-<div class="ln-f"><label for="pfEmail">WORK EMAIL</label><input id="pfEmail" name="email" type="email" autocomplete="email" required></div>
-<div class="ln-f"><label for="pfRole">YOUR ROLE</label><select id="pfRole" name="role"><option>Chief medical or nursing information officer</option><option>Chief nursing or medical officer</option><option>AI governance lead</option><option>Privacy or compliance officer</option><option>CISO or IT lead</option><option>Education or training lead</option><option>Other</option></select></div>
-<div class="ln-f"><label for="pfOrg">HOSPITAL OR HEALTH SYSTEM</label><input id="pfOrg" name="org" autocomplete="organization" required></div>
-<div class="ln-f"><label for="pfCountry">COUNTRY</label><input id="pfCountry" name="country" autocomplete="country-name"></div>
-<div class="ln-f"><label for="pfSize">NUMBER OF STAFF</label><select id="pfSize" name="size"><option>Under 500</option><option>500–1,999</option><option>2,000–9,999</option><option>10,000+</option><option>Several hospitals</option></select></div>
-<fieldset class="ln-f ln-full"><legend>INTERESTED IN</legend><div class="ln-ck"><label><input type="checkbox" name="lane" value="clinical" checked> Clinical staff</label><label><input type="checkbox" name="lane" value="nonclinical"> Non-clinical staff</label></div></fieldset>
-<button class="ln-btn" type="submit">Apply for a pilot →</button>
-<div class="ln-thanks" :class="{ 'ln-on': pilotSent }" id="pfThanks" role="status">Thanks — your application is in. We’ll reply within two working days.</div>
-</form>
+<div class="ln-billing"><div><b>Buying the way hospitals buy</b><span>Annual billing by invoice or purchase order · local currency · security questionnaire and data processing agreement ready for procurement · seats follow channel membership, so leavers stop counting automatically</span></div><RouterLink class="ln-btn ln-y" to="/pricing">Request a quote →</RouterLink></div>
 </div>
 </section>
 
@@ -292,7 +269,7 @@ import '../assets/landing.css'
 import SiteNav from '../components/SiteNav.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import aidlLogo from '../assets/images/aidl-logo-licence.png'
-import { useLandingPage, useTabs, usePilotForm } from '../lib/landingPage'
+import { useLandingPage, useTabs } from '../lib/landingPage'
 
 const { onAnchorClick } = useLandingPage('AIDL for Hospitals — AI Driving License for clinical and non-clinical staff')
 
@@ -349,8 +326,4 @@ const { current: step, listEl: stepList, onKey: onStepKey } = useTabs(T.length)
 const tracks = G
 const { current, listEl: trackList, onKey: onTrackKey } = useTabs(G.length)
 const track = computed(() => G[current.value])
-
-// Pilot form: checks the required fields and shows the thank-you note.
-// Design prototype, like the original page: nothing is sent yet.
-const { sent: pilotSent, submit: submitPilot } = usePilotForm(['pfName', 'pfEmail', 'pfOrg'])
 </script>
