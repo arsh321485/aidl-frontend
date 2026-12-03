@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  BANDS, LIST_ADVANCED, LIST_BASIC, bandIndex, billedUsers, cleanUsers, quote, sliderPos, usersFromSlider,
+  BANDS, LIST_ADVANCED, LIST_BASIC, SCHOOL_MODEL, bandIndex, billedUsers, cleanUsers, quote, sliderPos, usersFromSlider,
 } from './volumePricing'
 
 describe('volume pricing', () => {
@@ -55,5 +55,28 @@ describe('volume pricing', () => {
     expect(usersFromSlider(0)).toBe(10)
     expect(usersFromSlider(1000)).toBe(10000)
     for (const n of [10, 50, 250, 1000, 5000]) expect(usersFromSlider(sliderPos(n))).toBe(n)
+  })
+})
+
+describe('school pricing (per student per year)', () => {
+  const m = SCHOOL_MODEL
+  it('matches the proposal: 800 students on Basic is $2.70 each, $2,160 a year', () => {
+    expect(m.bands[bandIndex(800, m)]!.name).toBe('Large school')
+    expect(quote(m.listBasic, 800, false, m, m.minYearBasic)).toEqual({ rate: 2.7, total: 2160 })
+    expect(quote(m.listAdvanced, 800, false, m, m.minYearAdvanced).rate).toBe(4.5)
+  })
+  it('applies the yearly minimum to small schools', () => {
+    expect(quote(m.listBasic, 150, false, m, m.minYearBasic).total).toBe(1000)
+    expect(quote(m.listAdvanced, 150, false, m, m.minYearAdvanced).total).toBe(1500)
+    expect(quote(m.listBasic, 40, false, m, m.minYearBasic).total).toBe(1000) // billed as 100
+  })
+  it('never charges more than the next band minimum', () => {
+    expect(quote(m.listBasic, 490, false, m, m.minYearBasic).total).toBe(1350) // 500 x $2.70
+  })
+  it('caps at 50,000 students and maps the slider', () => {
+    expect(quote(m.listBasic, 80000, false, m).rate).toBe(1.5)
+    expect(sliderPos(100, m)).toBe(0)
+    expect(sliderPos(50000, m)).toBe(1000)
+    expect(usersFromSlider(1000, m)).toBe(50000)
   })
 })

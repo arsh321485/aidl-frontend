@@ -3,14 +3,14 @@
     <!-- Price calculator -->
     <section class="vp-calc" aria-label="Price calculator">
       <div class="vp-calc-in">
-        <label :for="inputId" class="vp-k">HOW MANY PEOPLE WILL USE AIDL?</label>
+        <label :for="inputId" class="vp-k">{{ c.askLabel }}</label>
         <div class="vp-count">
-          <input :id="inputId" v-model="users" type="number" min="1" max="50000" inputmode="numeric" class="vp-num" @blur="users = n" />
-          <span>{{ hosp ? 'clinical and non-clinical staff' : 'employees' }}</span>
+          <input :id="inputId" v-model="users" type="number" min="1" :max="m.max * 5" inputmode="numeric" class="vp-num" @blur="users = n" />
+          <span>{{ c.people }}</span>
         </div>
-        <input type="range" min="0" max="1000" :value="slider" aria-label="Number of people" class="vp-range" @input="onSlide" />
+        <input type="range" min="0" max="1000" :value="slider" :aria-label="'Number of ' + c.unitPlural" class="vp-range" @input="onSlide" />
         <div class="vp-presets">
-          <button v-for="v in PRESETS" :key="v" type="button" :class="{ 'vp-on': v === n }" :aria-pressed="v === n" @click="users = v">{{ v.toLocaleString('en-US') }}</button>
+          <button v-for="v in m.presets" :key="v" type="button" :class="{ 'vp-on': v === n }" :aria-pressed="v === n" @click="users = v">{{ fmt(v) }}</button>
         </div>
         <p class="vp-note">{{ edgeNote }}</p>
       </div>
@@ -18,25 +18,25 @@
         <div class="vp-band">
           <span class="vp-k">YOUR BAND</span>
           <b>{{ over ? 'Custom' : band.name }}</b>
-          <span>{{ over ? '10,000+ users · contract' : `${fmt(band.from)}–${fmt(band.to)} users · ${band.discount ? Math.round(band.discount * 100) + '% off list' : 'list price'}` }}</span>
+          <span>{{ over ? `${fmt(m.max)}+ ${c.unitPlural} · contract` : `${fmt(band.from)}–${fmt(band.to)} ${c.unitPlural} · ${band.discount ? Math.round(band.discount * 100) + '% off list' : 'list price'}` }}</span>
         </div>
         <div class="vp-quotes">
           <div class="vp-q">
             <span class="vp-k">BASIC</span>
             <strong>{{ usd(qBasic.rate) }}</strong>
-            <span>per user / month</span>
-            <b>{{ totals(qBasic)[0] }}</b>
-            <span>{{ totals(qBasic)[1] }}</span>
+            <span>{{ c.per }}</span>
+            <b>{{ totals(qBasic, m.minYearBasic)[0] }}</b>
+            <span>{{ totals(qBasic, m.minYearBasic)[1] }}</span>
           </div>
           <div class="vp-q vp-q-top">
             <span class="vp-k">ADVANCED</span>
             <strong>{{ usd(qAdv.rate) }}</strong>
-            <span>per user / month</span>
-            <b>{{ totals(qAdv)[0] }}</b>
-            <span>{{ totals(qAdv)[1] }}</span>
+            <span>{{ c.per }}</span>
+            <b>{{ totals(qAdv, m.minYearAdvanced)[0] }}</b>
+            <span>{{ totals(qAdv, m.minYearAdvanced)[1] }}</span>
           </div>
         </div>
-        <div class="vp-bill">
+        <div v-if="!yearly" class="vp-bill">
           <span>Billing:</span>
           <div role="group" aria-label="Billing">
             <button type="button" :class="{ 'vp-on': !annual }" :aria-pressed="!annual" @click="annual = false">Monthly</button>
@@ -67,22 +67,22 @@
     <section class="vp-bands" aria-label="Volume bands">
       <span class="vp-k">▼ VOLUME BANDS</span>
       <h3 class="vp-h">Every rate, in one table.</h3>
-      <p>Your total number of users picks the band. That band’s rate applies to every user, not just the extra ones.</p>
+      <p>{{ c.bandsIntro }}</p>
       <div class="vp-table">
         <table>
           <thead>
-            <tr><th scope="col">BAND</th><th scope="col">USERS</th><th scope="col">DISCOUNT</th><th scope="col" class="vp-r">BASIC / USER / MO</th><th scope="col" class="vp-r">ADVANCED / USER / MO</th></tr>
+            <tr><th scope="col">BAND</th><th scope="col">{{ c.unitPlural.toUpperCase() }}</th><th scope="col">DISCOUNT</th><th scope="col" class="vp-r">BASIC / {{ c.perShort }}</th><th scope="col" class="vp-r">ADVANCED / {{ c.perShort }}</th></tr>
           </thead>
           <tbody>
-            <tr v-for="(b, i) in BANDS" :key="b.name" :class="{ 'vp-on': i === idx && !over }">
+            <tr v-for="(b, i) in m.bands" :key="b.name" :class="{ 'vp-on': i === idx && !over }">
               <td><b>{{ b.name }}</b></td>
               <td>{{ fmt(b.from) }} – {{ fmt(b.to) }}</td>
               <td>{{ b.discount ? Math.round(b.discount * 100) + '%' : '—' }}</td>
-              <td class="vp-r vp-m">{{ usd(bandRate(LIST_BASIC, i, false)) }}</td>
-              <td class="vp-r vp-m">{{ usd(bandRate(LIST_ADVANCED, i, false)) }}</td>
+              <td class="vp-r vp-m">{{ usd(bandRate(m.listBasic, i, false, m)) }}</td>
+              <td class="vp-r vp-m">{{ usd(bandRate(m.listAdvanced, i, false, m)) }}</td>
             </tr>
             <tr class="vp-custom" :class="{ 'vp-on': over }">
-              <td><b>Custom</b></td><td>10,000+</td><td colspan="3">Custom contract, priced at or below the Strategic rate</td>
+              <td><b>Custom</b></td><td>{{ fmt(m.max) }}+</td><td colspan="3">{{ c.customRow }}, priced at or below the {{ lastBand.name }} rate</td>
             </tr>
           </tbody>
         </table>
@@ -91,83 +91,144 @@
 
     <!-- How billing works -->
     <section class="vp-facts" aria-label="How billing works">
-      <div><h4>Adding people never costs more</h4><p>You never pay more than the next band’s minimum. 249 people on Basic cost the same as 250, so growing never puts your bill up unexpectedly.</p></div>
-      <div><h4>You pay for active users</h4><p>Seats follow channel membership, so leavers stop counting automatically. Your band moves with your active user count each billing period.</p></div>
-      <div><h4>Admins are always free</h4><p>Admins never count towards your users or your band. Start with the free Trial for up to 5 users and 1 admin.</p></div>
+      <div v-for="f in c.facts" :key="f[0]"><h4>{{ f[0] }}</h4><p>{{ f[1] }}</p></div>
     </section>
 
     <!-- Buying -->
     <section class="vp-buy" aria-label="Buying">
       <div>
-        <h4>{{ hosp ? 'Buying the way hospitals buy' : 'Buying the way companies buy' }}</h4>
-        <p>Billed monthly per active user, or annually up front for 10% off · invoice or card · local currency · security questionnaire and data processing agreement ready for procurement · seats follow channel membership, so leavers stop counting automatically.</p>
+        <h4>{{ c.buyTitle }}</h4>
+        <p>{{ c.buyTerms }}</p>
         <p class="vp-k">PRICES IN US DOLLARS, BEFORE LOCAL TAXES.</p>
       </div>
       <div class="vp-buy-cta">
-        <a v-if="policyHref.startsWith('#')" :href="policyHref" class="vp-btn vp-y">No AI policy? We build it for you →</a>
-        <RouterLink v-else :to="policyHref" class="vp-btn vp-y">No AI policy? We build it for you →</RouterLink>
-        <a :href="'mailto:' + BILLING_EMAIL" class="vp-btn" @click="onTalk">Over 10,000 people? Talk to us →</a>
+        <template v-if="policyHref">
+          <a v-if="policyHref.startsWith('#')" :href="policyHref" class="vp-btn vp-y">No AI policy? We build it for you →</a>
+          <RouterLink v-else :to="policyHref" class="vp-btn vp-y">No AI policy? We build it for you →</RouterLink>
+        </template>
+        <a :href="'mailto:' + BILLING_EMAIL" class="vp-btn" @click="onTalk">{{ c.talk }}</a>
       </div>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
-// Volume-band pricing (calculator, plans, band table) for the Companies and Hospitals
+// Volume-band pricing (calculator, plans, band table) for the Companies, Hospitals and Schools
 // pages. Design: "AIDL Pricing — Organizations & Hospitals.html"; maths in lib/volumePricing.
+// Companies/Hospitals: per user per month. Schools: per student per year, annual only.
 import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
-  BANDS, LIST_ADVANCED, LIST_BASIC, MAX_USERS, MIN_USERS, PRESETS,
+  ORG_MODEL, SCHOOL_MODEL,
   bandIndex, bandRate, billedUsers, cleanUsers, quote, sliderPos, usd, usd0, usersFromSlider,
 } from '../lib/volumePricing'
 import { BILLING_EMAIL } from '../lib/siteContact'
 import { openTawkChat } from '../lib/tawk'
 
+type Audience = 'companies' | 'hospitals' | 'schools'
+
 const props = defineProps<{
-  audience: 'companies' | 'hospitals'
+  audience: Audience
   /** Where the plan buttons go: a '#section' on this page, or a route like '/home#start'. */
   planHref: string
-  /** Where "No AI policy? We build it for you" goes. */
-  policyHref: string
+  /** Where "No AI policy? We build it for you" goes. Leave out to hide that button. */
+  policyHref?: string
 }>()
 
-const hosp = computed(() => props.audience === 'hospitals')
+// Wording per audience. Companies and Hospitals share most of it.
+const ORG_FACTS: [string, string][] = [
+  ['Adding people never costs more', 'You never pay more than the next band’s minimum. 249 people on Basic cost the same as 250, so growing never puts your bill up unexpectedly.'],
+  ['You pay for active users', 'Seats follow channel membership, so leavers stop counting automatically. Your band moves with your active user count each billing period.'],
+  ['Admins are always free', 'Admins never count towards your users or your band. Start with the free Trial for up to 5 users and 1 admin.'],
+]
+const ORG_BUY = 'Billed monthly per active user, or annually up front for 10% off · invoice or card · local currency · security questionnaire and data processing agreement ready for procurement · seats follow channel membership, so leavers stop counting automatically.'
+
+const COPY = {
+  companies: {
+    askLabel: 'HOW MANY PEOPLE WILL USE AIDL?', people: 'employees', unit: 'user', unitPlural: 'users',
+    per: 'per user / month', perShort: 'USER / MO', planUnit: 'PER USER / MONTH',
+    bandsIntro: 'Your total number of users picks the band. That band’s rate applies to every user, not just the extra ones.',
+    customRow: 'Custom contract', facts: ORG_FACTS, buyTitle: 'Buying the way companies buy', buyTerms: ORG_BUY,
+    talk: 'Over 10,000 people? Talk to us →',
+  },
+  hospitals: {
+    askLabel: 'HOW MANY PEOPLE WILL USE AIDL?', people: 'clinical and non-clinical staff', unit: 'user', unitPlural: 'users',
+    per: 'per user / month', perShort: 'USER / MO', planUnit: 'PER USER / MONTH',
+    bandsIntro: 'Your total number of users picks the band. That band’s rate applies to every user, not just the extra ones.',
+    customRow: 'Custom contract', facts: ORG_FACTS, buyTitle: 'Buying the way hospitals buy', buyTerms: ORG_BUY,
+    talk: 'Over 10,000 people? Talk to us →',
+  },
+  schools: {
+    askLabel: 'HOW MANY STUDENTS WILL USE AIDL?', people: 'students (staff are free)', unit: 'student', unitPlural: 'students',
+    per: 'per student / year', perShort: 'STUDENT / YR', planUnit: 'PER STUDENT / YEAR',
+    bandsIntro: 'Your total number of students picks the band. That band’s rate applies to every student, not just the extra ones.',
+    customRow: 'Custom national contract',
+    facts: [
+      ['Adding students never costs more', 'You never pay more than the next band’s minimum, so a growing roll never puts your bill up unexpectedly.'],
+      ['Staff are always free', 'Teachers, staff and admins never count. You only pay for students, once a year.'],
+      ['Start free with your staff', 'The free Trial covers up to 25 staff and 1 admin, so teachers can try AIDL before you license students.'],
+    ] as [string, string][],
+    buyTitle: 'Buying the way schools buy',
+    buyTerms: 'Billed once a year · invoice, purchase order or bank transfer · local currency · VAT/GST invoices · tender pack with security and accessibility answers · 50% equity discount for low-income public schools.',
+    talk: 'Over 50,000 students? Talk to us →',
+  },
+}
+
+const c = computed(() => COPY[props.audience])
+const m = computed(() => (props.audience === 'schools' ? SCHOOL_MODEL : ORG_MODEL))
+const yearly = computed(() => props.audience === 'schools') // schools: per year, no monthly/annual switch
 const inputId = computed(() => 'vp-users-' + props.audience)
 
-const users = ref<number | string>(250)
+const users = ref<number | string>(props.audience === 'schools' ? 800 : 250)
 const annual = ref(false)
 
 const n = computed(() => cleanUsers(users.value))
-const billed = computed(() => billedUsers(n.value))
-const idx = computed(() => bandIndex(n.value))
-const band = computed(() => BANDS[idx.value]!)
-const over = computed(() => n.value > MAX_USERS)
-const under = computed(() => n.value < MIN_USERS)
-const slider = computed(() => sliderPos(n.value))
-const qBasic = computed(() => quote(LIST_BASIC, n.value, annual.value))
-const qAdv = computed(() => quote(LIST_ADVANCED, n.value, annual.value))
+const billed = computed(() => billedUsers(n.value, m.value))
+const idx = computed(() => bandIndex(n.value, m.value))
+const band = computed(() => m.value.bands[idx.value]!)
+const lastBand = computed(() => m.value.bands[m.value.bands.length - 1]!)
+const over = computed(() => n.value > m.value.max)
+const under = computed(() => n.value < m.value.min)
+const slider = computed(() => sliderPos(n.value, m.value))
+const qBasic = computed(() => quote(m.value.listBasic, n.value, annual.value, m.value, m.value.minYearBasic))
+const qAdv = computed(() => quote(m.value.listAdvanced, n.value, annual.value, m.value, m.value.minYearAdvanced))
 
 const fmt = (x: number) => x.toLocaleString('en-US')
 
 function onSlide(e: Event) {
-  users.value = usersFromSlider(Number((e.target as HTMLInputElement).value))
+  users.value = usersFromSlider(Number((e.target as HTMLInputElement).value), m.value)
 }
 
-function totals(q: { total: number }): [string, string] {
+/** The two lines under a quote: the main total and a second line. */
+function totals(q: { rate: number; total: number }, minYear: number): [string, string] {
   if (over.value) return ['Custom contract', 'Rate shown is the most you would pay']
+  if (yearly.value) {
+    const atMin = minYear > 0 && q.total <= minYear && q.rate * billed.value < minYear
+    return [usd0(q.total) + ' per year', atMin ? `Yearly minimum ${usd0(minYear)}` : 'Staff included free']
+  }
   return [usd0(q.total) + ' per month', usd0(q.total * 12) + ' per year' + (annual.value ? ', paid up front' : '')]
 }
 
 const edgeNote = computed(() => {
+  if (yearly.value) {
+    if (under.value) return `Under ${fmt(m.value.min)} students? The yearly minimum applies: ${usd0(m.value.minYearBasic)} on Basic, ${usd0(m.value.minYearAdvanced)} on Advanced.`
+    if (over.value) return `Over ${fmt(m.value.max)} students? We write a custom national contract. The ${lastBand.value.name} rate below is the most you would pay.`
+    return 'Drag, type or pick a size. Prices update for both plans.'
+  }
   if (under.value) return 'Under 10 people? Use the free Trial for up to 5 users, or license 10. Prices below are for 10 users.'
   if (over.value) return 'Over 10,000 people? We write a custom contract. The Strategic rate below is the most you would pay.'
   return 'Drag, type or pick a size. Prices update for both plans.'
 })
 
 const saveLine = computed(() => {
-  if (over.value) return 'Admins are free and never count towards your users.'
-  const saved = (LIST_BASIC * billed.value - qBasic.value.total) * 12
+  if (over.value) return yearly.value ? 'Staff and admins are free and never count.' : 'Admins are free and never count towards your users.'
+  if (yearly.value) {
+    const saved = m.value.listBasic * billed.value - qBasic.value.total
+    return saved > 0.5
+      ? `On Basic you save ${usd0(saved)} a year against list price. Staff and admins are always free.`
+      : `You are on list price. The rate drops from ${fmt(m.value.bands[1]!.from)} students. Staff and admins are always free.`
+  }
+  const saved = (m.value.listBasic * billed.value - qBasic.value.total) * 12
   return saved > 0.5
     ? `On Basic you save ${usd0(saved)} a year against list price. Admins are free and never count.`
     : 'You are on list price. The rate drops from 50 users. Admins are free and never count.'
@@ -175,24 +236,33 @@ const saveLine = computed(() => {
 
 function noteFor(list: number, q: { rate: number }) {
   return band.value.discount > 0 && !over.value
-    ? `List ${usd(list)} · you save ${Math.round((1 - q.rate / list) * 100)}% at ${fmt(billed.value)} users`
-    : `From ${usd(list * 0.4)} at 5,000+ users`
+    ? `List ${usd(list)} · you save ${Math.round((1 - q.rate / list) * 100)}% at ${fmt(billed.value)} ${c.value.unitPlural}`
+    : `From ${usd(list * (1 - lastBand.value.discount))} at ${fmt(lastBand.value.from)}+ ${c.value.unitPlural}`
 }
 
-const plans = computed(() => [
-  {
-    tag: 'TRY BEFORE YOU BUY', name: 'Trial', price: 'Free', unit: 'UP TO 5 USERS · 1 ADMIN', note: '', cls: 'vp-trial', dark: false, cta: 'Start a trial',
-    features: [hosp.value ? 'Hospital AI Policy template' : 'Company AI Policy template', 'Onboarding and licence', '12 learning cards'],
-  },
-  {
-    tag: 'BASIC', name: 'Basic', price: usd(qBasic.value.rate), unit: 'PER USER / MONTH', note: noteFor(LIST_BASIC, qBasic.value), cls: 'vp-basic', dark: false, cta: 'Choose Basic',
-    features: [hosp.value ? 'Everything in Trial, for every member of staff' : 'Everything in Trial, for every employee', 'Point-by-point policy agreement and licence for each user', 'Runs in Slack, Microsoft Teams or Google Workspace', '104 learning cards a year', 'Completion dashboard'],
-  },
-  {
-    tag: 'MOST POPULAR', name: 'Advanced', price: usd(qAdv.value.rate), unit: 'PER USER / MONTH', note: noteFor(LIST_ADVANCED, qAdv.value), cls: 'vp-top', dark: true, cta: 'Choose Advanced →',
-    features: ['Everything in Basic', '208 learning cards a year', 'Oversight dashboards and audit-ready compliance export', 'Single sign-on and directory sync', hosp.value ? 'Custom policy rules by department or role' : 'Custom policy rules by team or role', 'Priority support'],
-  },
-])
+const plans = computed(() => {
+  const a = props.audience
+  const trial = {
+    companies: ['Company AI Policy template', 'Onboarding and licence', '12 learning cards'],
+    hospitals: ['Hospital AI Policy template', 'Onboarding and licence', '12 learning cards'],
+    schools: ['School AI Policy template', 'Educator onboarding and licence', '12 learning cards'],
+  }[a]
+  const basic = {
+    companies: ['Everything in Trial, for every employee', 'Point-by-point policy agreement and licence for each user', 'Runs in Slack, Microsoft Teams or Google Workspace', '104 learning cards a year', 'Completion dashboard'],
+    hospitals: ['Everything in Trial, for every member of staff', 'Point-by-point policy agreement and licence for each user', 'Runs in Slack, Microsoft Teams or Google Workspace', '104 learning cards a year', 'Completion dashboard'],
+    schools: ['All staff and all students, staff free', 'Both student bands: Grades 6–8 Learner’s Permit, Grades 9–12 full licence', 'Point-by-point policy agreement and licence for each person', 'Runs in Google Classroom, Moodle, Slack, Teams or Google Workspace', '104 learning cards a year (teacher and student sets)', 'Completion dashboard'],
+  }[a]
+  const adv = {
+    companies: ['Everything in Basic', '208 learning cards a year', 'Oversight dashboards and audit-ready compliance export', 'Single sign-on and directory sync', 'Custom policy rules by team or role', 'Priority support'],
+    hospitals: ['Everything in Basic', '208 learning cards a year', 'Oversight dashboards and audit-ready compliance export', 'Single sign-on and directory sync', 'Custom policy rules by department or role', 'Priority support'],
+    schools: ['Everything in Basic', '208 learning cards a year', 'Custom policy rules by grade, department or role', 'Parent and guardian notice pack', 'Oversight dashboards and coverage export for the board', 'Single sign-on and roster sync', 'Priority support'],
+  }[a]
+  return [
+    { tag: 'TRY BEFORE YOU BUY', name: 'Trial', price: 'Free', unit: a === 'schools' ? 'UP TO 25 STAFF · 1 ADMIN' : 'UP TO 5 USERS · 1 ADMIN', note: '', cls: 'vp-trial', dark: false, cta: 'Start a trial', features: trial },
+    { tag: 'BASIC', name: 'Basic', price: usd(qBasic.value.rate), unit: c.value.planUnit, note: noteFor(m.value.listBasic, qBasic.value), cls: 'vp-basic', dark: false, cta: 'Choose Basic', features: basic },
+    { tag: 'MOST POPULAR', name: 'Advanced', price: usd(qAdv.value.rate), unit: c.value.planUnit, note: noteFor(m.value.listAdvanced, qAdv.value), cls: 'vp-top', dark: true, cta: 'Choose Advanced →', features: adv },
+  ]
+})
 
 // "Talk to us" opens the live chat; if the chat isn't loaded, the mailto link does its normal thing.
 function onTalk(e: MouseEvent) {
