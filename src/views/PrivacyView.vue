@@ -83,6 +83,7 @@
 <li>To send sign-in codes and service emails, answer support requests, prevent abuse and fix problems.</li>
 </ul>
 <p>We do not sell personal information, use it for advertising, or use it to train AI models.</p>
+<p><strong>Google user data:</strong> AIDL's use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 </section>
 
 <section id="sharing">
