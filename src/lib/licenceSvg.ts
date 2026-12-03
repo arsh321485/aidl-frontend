@@ -61,7 +61,7 @@ export function licenceSvg(o: LicenceData): string {
     : '<rect x="40" y="148" width="150" height="188" fill="#E9E2C6" clip-path="url(#lpl-ph)"/><circle cx="115" cy="222" r="38" fill="#8a8468"/>' +
       '<path d="M50 336 C 54 280, 84 268, 115 268 C 146 268, 176 280, 180 336 Z" fill="#8a8468"/>'
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${LICENCE_WIDTH} ${LICENCE_HEIGHT}" role="img" aria-label="AI Driving Licence for ${esc(o.name)}, ${esc(o.number)}">` +
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${LICENCE_WIDTH} ${LICENCE_HEIGHT}" direction="ltr" style="direction:ltr" role="img" aria-label="AI Driving Licence for ${esc(o.name)}, ${esc(o.number)}">` +
     '<defs>' +
       `<clipPath id="lpl-card"><rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="24"/></clipPath>` +
       '<clipPath id="lpl-ph"><rect x="40" y="148" width="150" height="188" rx="10"/></clipPath>' +
