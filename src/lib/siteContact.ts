@@ -1,7 +1,7 @@
 // Contact details shown on the Privacy (/privacy), Terms (/terms) and Support (/support) pages.
 
 export const COMPANY_NAME = 'Secureitlabservices Inc'
-export const COMPANY_ADDRESS = '131 Continental Dr, Suite 305, City of Newark, County of New Castle, Delaware 1971, USA'
+export const COMPANY_ADDRESS = '131 Continental Dr, Suite 305, City of Newark, County of New Castle, Delaware 19711, USA'
 
 export const SUPPORT_EMAIL = 'support@aidrivinglicence.ai'
 export const PRIVACY_EMAIL = 'privacy@aidrivinglicence.ai'

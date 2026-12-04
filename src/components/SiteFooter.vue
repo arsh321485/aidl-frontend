@@ -30,7 +30,7 @@
       </ul>
     </nav>
 
-    <div class="sf-cp"><span>© 2026 AI Driving License, a product of Secureitabservices Inc, a Delaware corporation.</span><span>Slack · Microsoft Teams · Google Workspace</span></div>
+    <div class="sf-cp"><span>© 2026 AI Driving License, a product of Secureitlabservices Inc, a Delaware corporation.</span><span>Slack · Microsoft Teams · Google Workspace</span></div>
   </div>
 </footer>
 </template>

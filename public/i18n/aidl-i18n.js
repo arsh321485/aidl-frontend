@@ -713,7 +713,7 @@
 "per user / month": "لكل مستخدم / شهريًا",
 "per year": "سنويًا",
 "users": "مستخدمين",
-"© 2026 AI Driving License, a product of Secureitabservices Inc, a Delaware corporation.": "© 2026 AI Driving License، أحد منتجات Secureitabservices Inc، وهي شركة مسجلة في ولاية ديلاوير.",
+"© 2026 AI Driving License, a product of Secureitlabservices Inc, a Delaware corporation.": "© 2026 AI Driving License، أحد منتجات Secureitlabservices Inc، وهي شركة مسجلة في ولاية ديلاوير.",
 "· 14 members": "· 14 عضوًا",
 "· 2 of 14 policy cards approved": "· اعتُمدت 2 من 14 بطاقة سياسة",
 "· UPDATES IN PLACE": "· تتحدّث في مكانها",
