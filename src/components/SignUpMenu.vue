@@ -43,7 +43,8 @@ const emit = defineEmits<{ pick: [id: PlatformId] }>()
 const NOTES: Partial<Record<PlatformId, string>> = {
   slack: 'Add AIDL to your workspace',
   teams: 'Add AIDL to your organisation',
-  gworkspace: 'Add AIDL to your Google Workspace',
+  // Google's sign-in branding: next to the Google "G", say "Sign up with Google".
+  gworkspace: 'Sign up with Google',
 }
 const groups = PLATFORM_GROUPS
   .map((g) => ({ ...g, items: SITE_PLATFORMS.filter((p) => p.group === g.id) }))
