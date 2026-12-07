@@ -29,6 +29,7 @@
           <p>{{ message }}</p>
           <a v-if="info.return_url" class="av-btn av-back" :href="info.return_url" @click="goBack">{{ backLabel }}</a>
           <p v-else class="av-hint">You can close this page and go back to Slack.</p>
+          <p v-if="backToGmail" class="av-hint">Opens Gmail: AIDL is in the side panel on the right.</p>
           <p v-if="!info.locked" class="av-hint">You can change your avatar once.</p>
           <button v-if="!info.locked" type="button" class="av-btn av-ghost" @click="picking = true">Change it</button>
         </div>
@@ -76,7 +77,7 @@ const saved = ref<AvatarConfig | null>(null)
 // Google Workspace: this page opened in a new tab from the AIDL panel in Gmail, and Gmail is
 // still open in the tab before it, so "Back" just closes this tab.
 const backToGmail = computed(() => (info.value?.return_url || '').startsWith('https://mail.google.com/'))
-const backLabel = computed(() => (backToGmail.value ? '← Back' : 'Back to AIDL →'))
+const backLabel = computed(() => (backToGmail.value ? 'Continue →' : 'Back to AIDL →'))
 
 function goBack(e: MouseEvent) {
   if (!backToGmail.value) return // Teams: follow the link
