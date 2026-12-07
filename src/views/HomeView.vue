@@ -365,7 +365,7 @@ const licenceSamples = [
   { bg: '#12613c', ink: '#f2f7f2', accent: '#f5ecd2', numColor: '#f5ecd2', number: 'AIDL-7391-3306', avatar: licenceAvatar3 },
 ].map(t => licenceSvg({ name: 'Your Name', org: 'YOUR ORG NAME', issued: '22/10/2026', expires: '22/10/2027', logo: aidlLogo, ...t }))
 
-// "See the cards" — a plan switch (Trial / Basic / Enterprise), the 15 real
+// "See the cards" — a plan switch (Trial / Basic / Advanced), the 15 real
 // topics and blurred previews of real card titles, like /plans in the product.
 const plan = ref<PlanKey>('basic')
 const pickedTopics = ref<string[]>(['Data Protection & Confidentiality', 'Output Verification & Model Limits', 'AI-Enabled Security Threats'])
@@ -377,7 +377,7 @@ const STARTER_TOPICS = [...new Set(TRIAL_CARDS.map(c => c.topic))]
 
 interface ShownCard { no: string; title: string; type: string; topic: string }
 
-// Trial is the fixed starter set; Basic uses the picked topics; Enterprise all of them.
+// Trial is the fixed starter set; Basic uses the picked topics; Advanced all of them.
 function topicOn(topic: string) {
   if (plan.value === 'trial') return STARTER_TOPICS.includes(topic)
   if (plan.value === 'enterprise') return true

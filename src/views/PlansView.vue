@@ -209,7 +209,7 @@ const targetPlan = computed(() => data.value?.plans.find((p) => p.key === target
 const returned = ref<'success' | 'cancelled' | ''>('')
 const needsTopics = computed(() => !!targetPlan.value?.picks_topics && !topics.value.length)
 
-// Section numbers: topics, then the schedule (Enterprise), then the cards.
+// Section numbers: topics, then the schedule (Advanced), then the cards.
 function step(name: 'topics' | 'schedule' | 'cards') {
   const order = ['topics', ...(targetPlan.value?.custom_schedule ? ['schedule'] : []), 'cards']
   return order.indexOf(name) + 1
@@ -218,7 +218,7 @@ const paymentReady = computed(() => !!(target.value && data.value?.payment_ready
 const buttonLabel = computed(() => paymentReady.value ? 'Continue to payment →'
   : data.value?.test_mode ? 'Activate (test mode — no payment) →' : 'Request upgrade →')
 
-// A higher plan, or Enterprise again to change its topics / schedule.
+// A higher plan, or Advanced again to change its topics / schedule.
 function selectable(p: PlanInfo) {
   return p.available && (!p.current || p.key === 'enterprise')
 }

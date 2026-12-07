@@ -39,7 +39,7 @@ function plansData(extra: Record<string, unknown> = {}, current = 'trial') {
     organization: 'Secureitlab', current,
     usage: { used: 1, limit: 5, label: 'Trial', cards: 3, cadence: '2 cards a week (Mon, Thu)',
       trial: { days: 7, started: true, days_left: 5, expired: false, ends_at: '2026-11-25T10:00:00Z' } },
-    plans: [plan('trial', 'Trial', current === 'trial'), plan('basic', 'Basic'), plan('enterprise', 'Enterprise', current === 'enterprise')],
+    plans: [plan('trial', 'Trial', current === 'trial'), plan('basic', 'Basic'), plan('enterprise', 'Advanced', current === 'enterprise')],
     categories: [], topics: {}, schedule: { days: [0, 1, 3, 4], hour: 10 }, pending: null, test_mode: false, provider: '',
     payment_ready: {}, sales_email: '', preview_cards: 12, weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     can_upgrade: true, ...extra,
@@ -109,7 +109,7 @@ describe('PlansView promo code box', () => {
     api.getPlans
       .mockResolvedValueOnce(plansData({ promo_available: true }))
       .mockResolvedValueOnce(plansData({}, 'enterprise'))
-    api.applyPromoCode.mockResolvedValue({ status: 'activated', message: 'Enterprise is on for internal testing.' })
+    api.applyPromoCode.mockResolvedValue({ status: 'activated', message: 'Advanced is on for internal testing.' })
     await open()
     const apply = el.querySelector('button.pl-apply') as HTMLButtonElement
     expect(apply.disabled).toBe(true) // nothing typed yet
@@ -119,8 +119,8 @@ describe('PlansView promo code box', () => {
     expect(api.applyPromoCode).toHaveBeenCalledTimes(1)
     expect(api.applyPromoCode).toHaveBeenCalledWith('TESTING_QA')
     expect(api.getPlans).toHaveBeenCalledTimes(2)
-    expect(el.textContent).toContain('Enterprise is on for internal testing.')
-    expect(el.textContent).toContain('current plan: Enterprise')
+    expect(el.textContent).toContain('Advanced is on for internal testing.')
+    expect(el.textContent).toContain('current plan: Advanced')
     expect(el.textContent).not.toContain('Have a promo code?')
   })
 

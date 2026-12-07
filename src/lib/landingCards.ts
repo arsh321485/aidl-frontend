@@ -15,7 +15,7 @@ export const LIBRARY_SIZE = 655
 export const PLANS: PlanInfo[] = [
   { key: 'trial', label: 'Trial', cards: 3, cadence: '2 cards a week', topics: 'Starter set' },
   { key: 'basic', label: 'Basic', cards: 104, cadence: '2 cards a week', topics: 'You pick the topics' },
-  { key: 'enterprise', label: 'Enterprise', cards: 208, cadence: '4 cards a week', topics: 'All 15 topics' },
+  { key: 'enterprise', label: 'Advanced', cards: 208, cadence: '4 cards a week', topics: 'All 15 topics' },
 ]
 
 // The Default package: the 12 cards every plan starts with (Trial sends the first 3 of them in its 7 days).
