@@ -897,6 +897,7 @@ import { notifyError, notifyLoading, notifyClose } from '../lib/notify.js'
 import { downloadLicenseCertificate } from '../lib/downloadLicense.js'
 import { startTeamsLogin, consumeTeamsAuthCallback } from '../lib/msTeamsAuth'
 import { startSlackLogin } from '../lib/slackAuth'
+import { isOnHold, notifyComingSoon } from '../lib/platforms'
 import { startGoogleChatLogin } from '../lib/googleChatAuth'
 import { startMoodleLogin } from '../lib/moodleAuth'
 import {
@@ -1500,6 +1501,7 @@ function startSession(licenseId: string, entry: RegistryEntry) {
 // /api/auth/slack/login/, then redirect to Slack. Slack's redirect back goes
 // through the backend to /auth/callback (TeamsCallbackView, mode=slack).
 async function signInWithSlack() {
+  if (isOnHold('slack')) return notifyComingSoon('slack')
   notifyLoading('Opening Slack…', 'One moment')
   try {
     await startSlackLogin('organization')
@@ -1518,6 +1520,7 @@ async function signInWithSlack() {
 // browser to the returned auth_url. The Microsoft redirect back to this page
 // is picked up by consumeTeamsAuthCallback() in onMounted below.
 async function signInWithTeams() {
+  if (isOnHold('teams')) return notifyComingSoon('teams')
   notifyLoading('Opening Microsoft Teams…', 'One moment')
   try {
     await startTeamsLogin('organization')
