@@ -32,3 +32,14 @@ export async function startGoogleWorkspaceLogin(_enrollAs: EnrollAs): Promise<vo
   }
   window.location.href = data.auth_url
 }
+
+// Has this browser already signed in to AIDL for Google Workspace? (The backend's sign-in cookie, sent
+// along because the website and the API are the same site.) Asked once per page; any problem = no.
+let signedIn: Promise<boolean> | null = null
+export function googleWorkspaceSignedIn(): Promise<boolean> {
+  signedIn ??= fetch(`${API_BASE}/api/google-workspace/status/`, { credentials: 'include', headers: { Accept: 'application/json' } })
+    .then(r => (r.ok ? r.json() : {}))
+    .then((d: { signed_in?: boolean }) => d.signed_in === true)
+    .catch(() => false)
+  return signedIn
+}

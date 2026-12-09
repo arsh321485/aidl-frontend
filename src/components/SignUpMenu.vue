@@ -23,7 +23,7 @@
         <li v-for="p in g.items" :key="p.id">
           <button type="button" class="su-item" :disabled="p.soon" @click="choose(p.id)">
             <span class="su-ic" v-html="p.icon"></span>
-            <span><b>{{ p.name }}</b><small>{{ p.soon ? 'Coming soon' : NOTES[p.id] || `Sign up with ${p.short}` }}</small></span>
+            <span><b>{{ p.name }}</b><small>{{ p.soon ? 'Coming soon' : note(p.id) || `Sign up with ${p.short}` }}</small></span>
           </button>
         </li>
       </ul>
@@ -36,6 +36,7 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { PLATFORM_GROUPS, SITE_PLATFORMS, type PlatformId } from '../lib/platforms'
+import { googleWorkspaceSignedIn } from '../lib/googleWorkspaceAuth'
 
 withDefaults(defineProps<{ align?: 'left' | 'right' | 'center'; up?: boolean }>(), { align: 'left', up: false })
 const emit = defineEmits<{ pick: [id: PlatformId] }>()
@@ -46,6 +47,9 @@ const NOTES: Partial<Record<PlatformId, string>> = {
   // Google's sign-in branding: next to the Google "G", say "Sign up with Google".
   gworkspace: 'Sign up with Google',
 }
+// Someone who already has an AIDL account for Google Workspace signs in (same button, same Google step).
+const gwSignedIn = ref(false)
+const note = (id: PlatformId) => (id === 'gworkspace' && gwSignedIn.value ? 'Sign in with Google' : NOTES[id])
 const groups = PLATFORM_GROUPS
   .map((g) => ({ ...g, items: SITE_PLATFORMS.filter((p) => p.group === g.id) }))
   .filter((g) => g.items.length)
@@ -83,6 +87,7 @@ function onOtherOpen(e: Event) {
   if ((e as CustomEvent).detail !== panelId) close()
 }
 onMounted(() => {
+  if (SITE_PLATFORMS.some(p => p.id === 'gworkspace')) googleWorkspaceSignedIn().then(v => { gwSignedIn.value = v })
   document.addEventListener('click', onDocClick)
   document.addEventListener('su-open', onOtherOpen)
 })
