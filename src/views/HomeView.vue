@@ -275,7 +275,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, reactive, watch } from 'vue'
+import { ref, computed, reactive, watch, onMounted, onBeforeUnmount } from 'vue'
 import { RouterLink } from 'vue-router'
 import SignUpMenu from '../components/SignUpMenu.vue'
 import SiteNav from '../components/SiteNav.vue'
@@ -358,12 +358,27 @@ const svgNode = (n: ShapeNode): string =>
 const owen = PRESETS.find(p => p.name === 'Owen')!
 const owenAvatar = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220">${buildAvatarLayers(owen).map(svgNode).join('')}</svg>`)
-const licenceSamples = [
+const licenceStyles = [
   { bg: '#16233a', ink: '#e8eef7', accent: '#ffcc00', numColor: '#ffcc00', number: 'AIDL-4417-0932', avatar: owenAvatar },
   { bg: ['#f7f6f2', '#d9d7cd', '#f2f0e9'], ink: '#14140f', accent: '#e23a2e', numColor: '#c62f24', number: 'AIDL-5120-1187', avatar: licenceAvatar },
   { bg: ['#ff9d00', '#e23a2e', '#7a1f2b'], ink: '#fff4dd', accent: '#ff9d00', numColor: '#fff4dd', number: 'AIDL-6083-2245', avatar: licenceAvatar2 },
   { bg: '#12613c', ink: '#f2f7f2', accent: '#f5ecd2', numColor: '#f5ecd2', number: 'AIDL-7391-3306', avatar: licenceAvatar3 },
-].map(t => licenceSvg({ name: 'Your Name', org: 'YOUR ORG NAME', issued: '22/10/2026', expires: '22/10/2027', logo: aidlLogo, ...t }))
+]
+// The home page's Arabic switch (public/i18n/aidl-i18n.js) marks <html data-aidl-lang="ar">. It skips
+// SVG, so the sample licences are redrawn in Arabic here when the page switches.
+const pageArabic = ref(false)
+const readLang = () => { pageArabic.value = document.documentElement.getAttribute('data-aidl-lang') === 'ar' }
+let langWatch: MutationObserver | null = null
+onMounted(() => {
+  readLang()
+  langWatch = new MutationObserver(readLang)
+  langWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-aidl-lang'] })
+})
+onBeforeUnmount(() => langWatch?.disconnect())
+const licenceSamples = computed(() => licenceStyles.map(t => licenceSvg({
+  ...(pageArabic.value ? { name: 'اسمك', org: 'اسم مؤسستك', lang: 'ar' as const } : { name: 'Your Name', org: 'YOUR ORG NAME' }),
+  issued: '22/10/2026', expires: '22/10/2027', logo: aidlLogo, ...t,
+})))
 
 // "See the cards" — a plan switch (Trial / Basic / Advanced), the 15 real
 // topics and blurred previews of real card titles, like /plans in the product.
@@ -651,7 +666,7 @@ const userCur = computed(() => USER[userStep.value]!)
 .lp-wheel-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:116px;height:116px;border-radius:50%;background:var(--ink);border:3px solid var(--cream);display:grid;place-items:center;box-shadow:0 0 0 3px var(--ink),0 6px 14px rgba(0,0,0,.5);z-index:2}
 .lp-wheel-hub-inner{width:94px;height:94px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center;overflow:hidden}
 .lp-wheel-hub-inner img{width:100%;height:100%;object-fit:contain;display:block;transform:scale(1.12)}
-.lp-infotainment{background:#0a0a07;border:3px solid #3a3528;border-radius:10px;padding:16px 18px;color:var(--green);font-family:"JetBrains Mono",monospace;width:290px;margin-left:auto;box-shadow:inset 0 0 20px rgba(0,0,0,.8)}
+.lp-infotainment{background:#0a0a07;border:3px solid #3a3528;border-radius:10px;padding:16px 18px;color:var(--green);font-family:"JetBrains Mono",monospace;width:290px;margin-inline-start:auto;box-shadow:inset 0 0 20px rgba(0,0,0,.8)}
 .lp-infotainment .lp-row{display:flex;justify-content:space-between;font-size:11px;color:var(--cream-2)}
 .lp-infotainment .lp-big{font-family:"Bungee",sans-serif;color:var(--yellow);font-size:20px;margin:6px 0 8px}
 .lp-infotainment .lp-bar{height:8px;background:#2a2820;border-radius:4px;overflow:hidden;margin-top:10px}

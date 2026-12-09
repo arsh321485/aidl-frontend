@@ -33,4 +33,15 @@ describe('licenceSvg', () => {
     expect(licenceSvg({ ...base, name: long })).not.toMatch(/font-size="38"[^>]*>MAXIMILIANA/)
     expect(licenceSvg({ ...base, org: 'O'.repeat(80) })).toContain('…')
   })
+
+  it('draws an Arabic card: Arabic labels, right-to-left, no letter-spacing on Arabic words', () => {
+    const svg = licenceSvg({ ...base, name: 'اسمك', org: 'اسم مؤسستك', lang: 'ar' })
+    for (const text of ['رخصة قيادة الذكاء الاصطناعي', 'صادرة إلى اسم مؤسستك', '1. الاسم', '4. رقم الرخصة', 'AIDL-4417-0932']) {
+      expect(svg).toContain(text)
+    }
+    expect(svg).not.toContain('AI DRIVING LICENCE')
+    expect(svg).toMatch(/direction="rtl" text-anchor="start">رخصة/)
+    expect(svg).not.toMatch(/letter-spacing="[^"]*"[^>]*>[^<]*[؀-ۿ]/)
+    expect(licenceSvg(base)).not.toContain('direction="rtl"')  // English unchanged
+  })
 })

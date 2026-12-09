@@ -91,7 +91,6 @@
 "AGREED POINT BY POINT": "موافقة بندًا بندًا",
 "AGREED · 8/12": "وافقوا · 8/12",
 "AHEAD": "أمامك",
-"AI": "ذكاء اصطناعي",
 "AI Acceptable Use Policy": "سياسة الاستخدام المقبول للذكاء الاصطناعي",
 "AI Claims in Proposals": "ادعاءات الذكاء الاصطناعي في العروض",
 "AI Clauses Clients Ask For": "بنود الذكاء الاصطناعي التي يطلبها العملاء",

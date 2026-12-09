@@ -97,9 +97,9 @@ onBeforeUnmount(() => {
 .su-btn{cursor:pointer}
 .su-car{display:inline-block;margin-left:2px;transition:transform .15s}
 .su-btn[aria-expanded="true"] .su-car{transform:rotate(180deg)}
-.su-panel{position:absolute;top:calc(100% + 12px);left:0;z-index:80;width:380px;max-width:calc(100vw - 32px);background:var(--asphalt,#14140f);color:var(--cream,#f5ecd2);border:3px solid var(--ink,#14140f);box-shadow:8px 8px 0 var(--yellow,#ffcc00);padding:18px 18px 14px;text-align:left}
-.su-right .su-panel{left:auto;right:0}
-.su-center .su-panel{left:50%;transform:translateX(-50%)}
+.su-panel{position:absolute;top:calc(100% + 12px);inset-inline-start:0;z-index:80;width:380px;max-width:calc(100vw - 32px);background:var(--asphalt,#14140f);color:var(--cream,#f5ecd2);border:3px solid var(--ink,#14140f);box-shadow:8px 8px 0 var(--yellow,#ffcc00);padding:18px 18px 14px;text-align:left}
+.su-right .su-panel{inset-inline-start:auto;inset-inline-end:0}
+.su-center .su-panel{left:50%;right:auto;transform:translateX(-50%)}
 .su-up .su-panel{top:auto;bottom:calc(100% + 12px)}
 .su-hd{font-family:"Bungee",sans-serif;font-size:18px;color:var(--yellow,#ffcc00);margin:0 0 4px}
 .su-sub{font-size:13px;color:#cfc49c;margin:0 0 12px;line-height:1.4}

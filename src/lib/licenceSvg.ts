@@ -19,6 +19,19 @@ export interface LicenceData {
   ink?: string
   accent?: string
   numColor?: string
+  // 'ar': Arabic labels, mirrored right-to-left layout (the home page in Arabic).
+  lang?: 'en' | 'ar'
+}
+
+// Card wording per language. Arabic fonts: the home page's Arabic layer
+// (public/i18n/aidl-i18n.js) serves Arabic glyphs under "Bungee" and "Space Grotesk".
+const WORDS = {
+  en: { title: 'AI DRIVING LICENCE', issuedFor: 'ISSUED FOR ', registry: 'ISSUED UNDER THE AIDL PUBLIC REGISTRY',
+        name: '1. NAME', issued: '2. ISSUED', valid: '3. VALID UNTIL', number: '4. LICENCE NO.',
+        aria: (n: string, no: string) => `AI Driving Licence for ${n}, ${no}` },
+  ar: { title: 'رخصة قيادة الذكاء الاصطناعي', issuedFor: 'صادرة إلى ', registry: 'صادرة ضمن سجل AIDL العام',
+        name: '1. الاسم', issued: '2. تاريخ الإصدار', valid: '3. تاريخ الانتهاء', number: '4. رقم الرخصة',
+        aria: (n: string, no: string) => `رخصة قيادة الذكاء الاصطناعي لـ ${n}، ${no}` },
 }
 
 const CARD_W = 800, CARD_H = 470, SHADOW = 13
@@ -43,16 +56,24 @@ export function licenceSvg(o: LicenceData): string {
     ? `<linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">` +
       o.bg.map((c, i, a) => `<stop offset="${i / (a.length - 1)}" stop-color="${c}"/>`).join('') + '</linearGradient>'
     : ''
-  const sans = 'font-family="Arial, Helvetica, sans-serif"'
-  const heavy = 'font-family="Arial Black, Arial, sans-serif" font-weight="900"'
+  const ar = o.lang === 'ar', w = WORDS[ar ? 'ar' : 'en']
+  const sans = ar ? 'font-family="Space Grotesk, Tahoma, Arial, sans-serif"' : 'font-family="Arial, Helvetica, sans-serif"'
+  const heavy = ar ? 'font-family="Bungee, Tahoma, Arial, sans-serif" font-weight="400"'
+    : 'font-family="Arial Black, Arial, sans-serif" font-weight="900"'
   const mono = 'font-family="Courier New, monospace" font-weight="700"'
+  // Arabic: mirrored x, right-aligned. Words run right-to-left; numbers and dates stay left-to-right.
+  // No letter-spacing in Arabic: it breaks the joined letters apart.
+  const X = (px: number) => (ar ? W - px : px)
+  const words = ar ? ' direction="rtl" text-anchor="start"' : ''
+  const digits = ar ? ' text-anchor="end"' : ''
+  const spaced = (v: string) => (ar ? '' : ` letter-spacing="${v}"`)
   const text = (px: number, py: number, size: number, font: string, fill: string, content: string, extra = '') =>
-    `<text x="${px}" y="${py}" ${font} font-size="${size}" fill="${fill}"${extra ? ' ' + extra : ''}>${esc(content)}</text>`
+    `<text x="${X(px)}" y="${py}" ${font} font-size="${size}" fill="${fill}"${extra}>${esc(content)}</text>`
   const label = (px: number, py: number, content: string) =>
-    text(px, py, 13, sans + ' font-weight="700"', ink, content, 'fill-opacity=".62" letter-spacing="1.2"')
+    text(px, py, 13, sans + ' font-weight="700"', ink, content, ` fill-opacity=".62"${spaced('1.2')}${words}`)
 
   const name = o.name.toUpperCase()
-  let who = o.org ? `ISSUED FOR ${o.org.toUpperCase()}` : 'ISSUED UNDER THE AIDL PUBLIC REGISTRY'
+  let who = o.org ? w.issuedFor + o.org.toUpperCase() : w.registry
   if (who.length > 44) who = who.slice(0, 43).trimEnd() + '…'
 
   // Holder photo: the avatar, otherwise a passport-style silhouette.
@@ -60,8 +81,11 @@ export function licenceSvg(o: LicenceData): string {
     ? `<image href="${esc(o.avatar)}" x="40" y="148" width="150" height="188" clip-path="url(#lpl-ph)"/>`
     : '<rect x="40" y="148" width="150" height="188" fill="#E9E2C6" clip-path="url(#lpl-ph)"/><circle cx="115" cy="222" r="38" fill="#8a8468"/>' +
       '<path d="M50 336 C 54 280, 84 268, 115 268 C 146 268, 176 280, 180 336 Z" fill="#8a8468"/>'
+  // Arabic: the photo and the logo move to the right edge (same drawing, shifted; the face isn't flipped).
+  const photoShift = ar ? ` transform="translate(${W - 230} 0)"` : ''
+  const logoShift = ar ? ` transform="translate(${W - 128} 0)"` : ''
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${LICENCE_WIDTH} ${LICENCE_HEIGHT}" direction="ltr" style="direction:ltr" role="img" aria-label="AI Driving Licence for ${esc(o.name)}, ${esc(o.number)}">` +
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${LICENCE_WIDTH} ${LICENCE_HEIGHT}" direction="ltr" style="direction:ltr" role="img" aria-label="${esc(w.aria(o.name, o.number))}">` +
     '<defs>' +
       `<clipPath id="lpl-card"><rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="24"/></clipPath>` +
       '<clipPath id="lpl-ph"><rect x="40" y="148" width="150" height="188" rx="10"/></clipPath>' +
@@ -77,22 +101,26 @@ export function licenceSvg(o: LicenceData): string {
       // header band
       `<rect width="${W}" height="112" fill="${dark}"/>` +
       `<rect y="112" width="${W}" height="12" fill="url(#lpl-hz)"/>` +
-      `<circle cx="64" cy="56" r="40" fill="${accent}"/>` +
-      `<image href="${esc(o.logo || aidlLogoUrl)}" x="28" y="20" width="72" height="72" clip-path="url(#lpl-lg)"/>` +
-      text(122, 54, 32, heavy, accent, 'AI DRIVING LICENCE', 'letter-spacing="1"') +
-      text(124, 84, 15, sans + ' font-weight="700"', '#F5ECD2', who, 'letter-spacing="2"') +
+      `<g${logoShift}>` +
+        `<circle cx="64" cy="56" r="40" fill="${accent}"/>` +
+        `<image href="${esc(o.logo || aidlLogoUrl)}" x="28" y="20" width="72" height="72" clip-path="url(#lpl-lg)"/>` +
+      '</g>' +
+      text(122, 54, ar ? 34 : 32, heavy, accent, w.title, spaced('1') + words) +
+      text(124, 84, 15, sans + ' font-weight="700"', '#F5ECD2', who, spaced('2') + words) +
       // photo
-      photo +
-      `<rect x="40" y="148" width="150" height="188" rx="10" fill="none" stroke="${ink}" stroke-width="4"/>` +
+      `<g${photoShift}>` +
+        photo +
+        `<rect x="40" y="148" width="150" height="188" rx="10" fill="none" stroke="${ink}" stroke-width="4"/>` +
+      '</g>' +
       // holder details
-      label(220, 168, '1. NAME') +
-      text(220, 208, fitted(name, 38, 0.8, 556), heavy, ink, name) +
-      label(220, 252, '2. ISSUED') +
-      text(220, 280, fitted(o.issued, 22, 0.58, 150), sans + ' font-weight="700"', ink, o.issued) +
-      label(380, 252, '3. VALID UNTIL') +
-      text(380, 280, fitted(o.expires, 22, 0.58, 390), sans + ' font-weight="700"', ink, o.expires) +
-      label(220, 326, '4. LICENCE NO.') +
-      text(220, 356, 26, mono, numColor, o.number, 'letter-spacing="1"') +
+      label(220, 168, w.name) +
+      text(220, 208, fitted(name, 38, 0.8, 556), heavy, ink, name, words) +
+      label(220, 252, w.issued) +
+      text(220, 280, fitted(o.issued, 22, 0.58, 150), sans + ' font-weight="700"', ink, o.issued, digits) +
+      label(380, 252, w.valid) +
+      text(380, 280, fitted(o.expires, 22, 0.58, 390), sans + ' font-weight="700"', ink, o.expires, digits) +
+      label(220, 326, w.number) +
+      text(220, 356, 26, mono, numColor, o.number, ' letter-spacing="1"' + digits) +
       // road footer: centre line
       `<rect y="410" width="${W}" height="${H - 410}" fill="${dark}"/>` +
       `<line x1="0" y1="440" x2="${W}" y2="440" stroke="${accent}" stroke-width="3" stroke-dasharray="26 16"/>` +
