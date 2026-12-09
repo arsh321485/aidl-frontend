@@ -32,8 +32,28 @@
 <p>AIDL is provided by {{ COMPANY_NAME }}, {{ COMPANY_ADDRESS }} ("AIDL", "we", "us"). This policy covers the AIDL apps for Slack, Microsoft Teams and Google Workspace (Gmail), and the AIDL website. When an organization installs AIDL, we process its employees' information on that organization's behalf, and the organization decides who takes part.</p>
 </section>
 
+<section id="install">
+<h2 class="sp-h2">2. How AIDL is installed</h2>
+<p>An organization installs AIDL itself, from the AIDL website, in a few steps. Nothing is installed or read before an administrator chooses to do this.</p>
+<h3 class="pv-h3">Slack</h3>
+<ol class="pv-steps">
+<li><strong>Sign up as an Organization.</strong> On the AIDL website choose <em>Sign up</em>, then <em>Slack</em>.</li>
+<li><strong>Select your workspace.</strong> Slack shows its own "Add to Slack" screen. Choose the workspace you want AIDL in, and review the permissions AIDL asks for.</li>
+<li><strong>Click Allow.</strong> AIDL creates an <code>#aidl</code> channel, adds you to it, and posts the Admin Center there.</li>
+<li><strong>Add your team.</strong> In the Admin Center you choose who takes part. Each person you add gets a private welcome message from AIDL and starts from there.</li>
+</ol>
+<h3 class="pv-h3">Microsoft Teams</h3>
+<ol class="pv-steps">
+<li><strong>Sign up as an Organization.</strong> On the AIDL website choose <em>Sign up</em>, then <em>Microsoft Teams</em>, and sign in with your work or school Microsoft account (personal accounts are not supported).</li>
+<li><strong>Approve AIDL's permissions.</strong> The first time a company uses AIDL, a Microsoft administrator of that company approves the permissions AIDL asks for. This is done once for the whole company.</li>
+<li><strong>AIDL sets up your space.</strong> AIDL creates a Team called "AIDL" with an "aidl dashboard" channel and posts its first message there.</li>
+<li><strong>Add your team.</strong> In the Admin Center you choose who takes part. Each person you add gets a welcome message and starts from there.</li>
+</ol>
+<p>In both, AIDL does not read your channels or other conversations. You can see exactly what is stored in section 3, and ask us to remove it in section 5.</p>
+</section>
+
 <section id="storage">
-<h2 class="sp-h2">2. Data storage policy</h2>
+<h2 class="sp-h2">3. Data storage policy</h2>
 <p>AIDL stores only the Slack, Microsoft Teams or Google Workspace data needed to deliver AI policy agreement, training and licensing:</p>
 <ul>
 <li><strong>Your organization:</strong> in Slack, the workspace ID and name, the #aidl channel ID, the ID of the Admin Center message and the workspace's bot access token (stored encrypted); in Microsoft Teams, the Microsoft tenant ID, the team ID, the AIDL channel's ID and name, and the ID of AIDL's welcome message; in Google Workspace, your organization's Google domain (for example yourcompany.com).</li>
@@ -51,7 +71,7 @@
 </section>
 
 <section id="retention">
-<h2 class="sp-h2">3. Data retention policy</h2>
+<h2 class="sp-h2">4. Data retention policy</h2>
 <ul>
 <li><strong>While AIDL is installed:</strong> workspace and member data is kept for as long as the workspace uses AIDL, so the Admin Center, licences and compliance records keep working.</li>
 <li><strong>When someone leaves the AIDL channel:</strong> their licence is paused and cards stop. Their agreement and learning history is kept so the organization keeps its compliance record, until the workspace's data is deleted or the person asks us to delete it.</li>
@@ -63,7 +83,7 @@
 </section>
 
 <section id="removal">
-<h2 class="sp-h2">4. Data archival / removal policy</h2>
+<h2 class="sp-h2">5. Data archival / removal policy</h2>
 <ul>
 <li><strong>Removing AIDL from Slack:</strong> a Slack admin can remove AIDL at any time from <em>Slack → Settings → Manage apps → AIDL → Remove app</em>. Slack revokes AIDL's access token immediately, so AIDL can no longer read from or post to the workspace.</li>
 <li><strong>Removing AIDL from Microsoft Teams:</strong> a team owner can remove AIDL from the team (<em>Team → Manage team → Apps → AIDL → Remove</em>), and a Microsoft 365 admin can block it for the whole organization from <em>Teams admin center → Manage apps → AIDL → Block</em>. AIDL can then no longer post to the team or message its members.</li>
@@ -75,7 +95,7 @@
 </section>
 
 <section id="use">
-<h2 class="sp-h2">5. How we use information</h2>
+<h2 class="sp-h2">6. How we use information</h2>
 <ul>
 <li>To run AIDL: build and publish your AI policy, deliver Welcome and learning-card messages, issue and renew licences and keep the Admin Center up to date.</li>
 <li>To give admins oversight of their own organization: progress, acknowledgements, app requests and coverage exports.</li>
@@ -87,7 +107,7 @@
 </section>
 
 <section id="sharing">
-<h2 class="sp-h2">6. Who can see it</h2>
+<h2 class="sp-h2">7. Who can see it</h2>
 <ul>
 <li><strong>Your organization's AIDL admins</strong> see their team's agreements, licence status, card acknowledgements and app requests.</li>
 <li><strong>Licence holders choose who sees their licence.</strong> A licence shows the holder's name, avatar, licence number and validity; anyone it is shared with can view and verify it.</li>
@@ -110,17 +130,17 @@
 </section>
 
 <section id="security">
-<h2 class="sp-h2">7. Security</h2>
+<h2 class="sp-h2">8. Security</h2>
 <p>Data is sent over HTTPS, workspace tokens are encrypted, and access to production systems is limited to the people who need it. No system is perfectly secure; if a breach affects your data, we will tell your workspace admins promptly. If something in AIDL looks wrong, email <a :href="'mailto:' + SUPPORT_EMAIL">{{ SUPPORT_EMAIL }}</a>.</p>
 </section>
 
 <section id="rights">
-<h2 class="sp-h2">8. Your rights</h2>
+<h2 class="sp-h2">9. Your rights</h2>
 <p>Depending on where you live (for example under the GDPR in the EU and UK), you can ask to access, correct, export or delete your personal data, or object to how it is used. Email <a :href="'mailto:' + PRIVACY_EMAIL">{{ PRIVACY_EMAIL }}</a> or ask your organization's AIDL admin. We reply within 5 business days.</p>
 </section>
 
 <section id="other">
-<h2 class="sp-h2">9. Transfers, children and changes</h2>
+<h2 class="sp-h2">10. Transfers, children and changes</h2>
 <ul>
 <li><strong>International transfers:</strong> our providers may process data in the United States and other countries. Where required, we rely on safeguards such as Standard Contractual Clauses.</li>
 <li><strong>Children:</strong> AIDL is built for workplaces and is not intended for children.</li>
@@ -129,7 +149,7 @@
 </section>
 
 <section id="contact">
-<h2 class="sp-h2">10. Contact</h2>
+<h2 class="sp-h2">11. Contact</h2>
 <p>Privacy questions or requests: <a :href="'mailto:' + PRIVACY_EMAIL">{{ PRIVACY_EMAIL }}</a><br />{{ COMPANY_NAME }}, {{ COMPANY_ADDRESS }}<br />Need help using AIDL? Visit <RouterLink to="/support">Support</RouterLink>.</p>
 </section>
 </article>
@@ -145,6 +165,7 @@ import { COMPANY_ADDRESS, COMPANY_NAME, PRIVACY_EMAIL, PRIVACY_UPDATED, SUPPORT_
 
 const sections = [
   { id: 'overview', label: 'Who we are' },
+  { id: 'install', label: 'How AIDL is installed' },
   { id: 'storage', label: 'Data storage policy' },
   { id: 'retention', label: 'Data retention policy' },
   { id: 'removal', label: 'Data archival / removal' },
@@ -174,6 +195,8 @@ function goTo(id: string) {
 .pv-body p{margin:0 0 12px}
 .pv-body ul{margin:0 0 12px;padding-left:22px}
 .pv-body li{margin:7px 0}
+.pv-h3{font-family:"Bungee",sans-serif;font-weight:400;font-size:15px;margin:18px 0 8px}
+.pv-steps{margin:0 0 12px;padding-left:22px}
 .pv-summary{padding:24px 28px}
 .pv-summary ul{margin:0}
 .pv-table{overflow-x:auto;margin:6px 0 14px}

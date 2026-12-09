@@ -8,7 +8,7 @@ export const PRIVACY_EMAIL = 'privacy@aidrivinglicence.ai'
 export const BILLING_EMAIL = 'billing@aidrivinglicence.ai'
 
 // Date shown as "Last updated" on the Privacy page.
-export const PRIVACY_UPDATED = '4 November 2026'
+export const PRIVACY_UPDATED = '9 December 2026'
 
 // Date shown as "Last updated" on the Terms of Service page (/terms).
 export const TERMS_UPDATED = '3 November 2026'
