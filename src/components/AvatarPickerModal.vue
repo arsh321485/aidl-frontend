@@ -11,7 +11,7 @@
           <p class="ap-sub">Choose a ready-made face for your licence, or build your own.</p>
           <div class="ap-grid">
             <button
-              v-for="preset in PRESETS"
+              v-for="preset in presets"
               :key="preset.name"
               type="button"
               class="ap-option"
@@ -76,7 +76,7 @@
             </section>
 
             <section class="ap-section">
-              <h4>{{ config.hairStyle === 'hijab' ? 'Hijab Colour' : 'Hair Colour' }}</h4>
+              <h4>{{ COVERINGS.includes(config.hairStyle) ? 'Hijab Colour' : 'Hair Colour' }}</h4>
               <div class="ap-swatch-row">
                 <button
                   v-for="c in HAIR_COLORS" :key="c.key" type="button" class="ap-swatch"
@@ -188,7 +188,7 @@ import AvatarBuilder from './AvatarBuilder.vue'
 import {
   SKIN_TONES, HAIR_COLORS, EYE_COLORS, OUTFIT_COLORS, BG_COLORS, FACE_SHAPES,
   HAIRSTYLES, EYE_STYLES, EYEWEAR_STYLES, OUTFIT_STYLES, FACIAL_HAIR_STYLES,
-  DEFAULT_AVATAR, PRESETS, type AvatarConfig
+  DEFAULT_AVATAR, PRESETS, ARABIC_PRESETS, COVERINGS, type AvatarConfig
 } from '../lib/avatar-parts'
 
 defineProps<{ confirmLabel?: string }>()
@@ -198,6 +198,10 @@ const emit = defineEmits<{
 }>()
 
 const mode = ref<'presets' | 'custom'>('presets')
+// Someone who chose Arabic on the home page (public/i18n/aidl-i18n.js keeps it as aidl-lang) sees the
+// Arabic-world presets first; everyone else finds them after the others.
+const arabicFirst = (() => { try { return localStorage.getItem('aidl-lang') === 'ar' } catch { return false } })()
+const presets = arabicFirst ? [...ARABIC_PRESETS, ...PRESETS] : [...PRESETS, ...ARABIC_PRESETS]
 const selected = ref<(AvatarConfig & { name: string }) | null>(null)
 const config = reactive<AvatarConfig>({ ...DEFAULT_AVATAR })
 
