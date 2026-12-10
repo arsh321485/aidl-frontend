@@ -358,8 +358,8 @@ const svgNode = (n: ShapeNode): string =>
 const presetAvatar = (p: AvatarConfig) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220">${buildAvatarLayers(p).map(svgNode).join('')}</svg>`)
 const owenAvatar = presetAvatar(PRESETS.find(p => p.name === 'Owen')!)
-// On the Arabic page the samples wear the Arabic-world avatar presets instead.
-const arabicAvatars = ['Omar', 'Fatima', 'Khalid', 'Mariam']
+// On the Arabic page the samples wear Arabic-world avatar presets instead: the Gulf, the Levant and North Africa.
+const arabicAvatars = ['Omar', 'Rana', 'Amine', 'Tilelli']
   .map(n => ARABIC_PRESETS.find(p => p.name === n))
   .filter((p): p is AvatarConfig & { name: string } => !!p)
   .map(presetAvatar)

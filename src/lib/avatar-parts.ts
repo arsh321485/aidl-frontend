@@ -118,11 +118,18 @@ export const HAIRSTYLES: { key: string; label: string; gender: 'boy' | 'girl' | 
   { key: 'niqab', label: 'Niqab', gender: 'girl' },
   { key: 'ghutra', label: 'Ghutra', gender: 'boy' },
   { key: 'shemagh', label: 'Shemagh', gender: 'boy' },
-  { key: 'kufi', label: 'Kufi', gender: 'boy' }
+  { key: 'kufi', label: 'Kufi', gender: 'boy' },
+  // Levant and North Africa
+  { key: 'hijab-levant', label: 'Levant Hijab', gender: 'girl' },
+  { key: 'headscarf-tied', label: 'Tied Headscarf', gender: 'girl' },
+  { key: 'keffiyeh', label: 'Keffiyeh', gender: 'boy' },
+  { key: 'tarboush', label: 'Tarboush', gender: 'boy' },
+  { key: 'chechia', label: 'Chechia', gender: 'boy' },
+  { key: 'tagelmust', label: 'Tagelmust', gender: 'boy' }
 ]
 
 // Head coverings whose colour picker is the covering's colour, not hair.
-export const COVERINGS = ['hijab', 'hijab-wrap', 'niqab']
+export const COVERINGS = ['hijab', 'hijab-wrap', 'niqab', 'hijab-levant', 'headscarf-tied']
 
 export const EYE_STYLES = [
   { key: 'round', label: 'Round' },
@@ -149,7 +156,13 @@ export const OUTFIT_STYLES: { key: string; label: string; gender: 'boy' | 'girl'
   { key: 'dress', label: 'Dress', gender: 'girl' },
   { key: 'abaya', label: 'Abaya', gender: 'girl' },
   { key: 'thobe', label: 'Thobe', gender: 'boy' },
-  { key: 'bisht', label: 'Bisht', gender: 'boy' }
+  { key: 'bisht', label: 'Bisht', gender: 'boy' },
+  // Levant and North Africa
+  { key: 'keffiyeh-scarf', label: 'Keffiyeh Scarf', gender: 'unisex' },
+  { key: 'djellaba', label: 'Djellaba', gender: 'unisex' },
+  { key: 'galabeya', label: 'Galabeya', gender: 'boy' },
+  { key: 'kaftan', label: 'Kaftan', gender: 'girl' },
+  { key: 'amazigh-dress', label: 'Amazigh Dress', gender: 'girl' }
 ]
 
 export const FACIAL_HAIR_STYLES = [
@@ -193,10 +206,38 @@ export const PRESETS: (AvatarConfig & { name: string })[] = [
   { name: 'Arjun', gender: 'boy', faceShape: 'oval', skin: SKIN_TONES[3].value, hairStyle: 'crew-cut', hairColor: HAIR_COLORS[0].value, eyes: 'almond', eyeColor: EYE_COLORS[0].value, eyewear: 'none', outfit: 'shirt-tie', outfitColor: OUTFIT_COLORS[9].value, facialHair: 'full-beard', bg: BG_COLORS[1].value }
 ]
 
-// Gulf / Arabic-world looks. Shown first in the picker when the person chose Arabic on the home page.
+// Arabic-world looks: the Gulf, the Levant and North Africa. Shown first in the picker when the person
+// chose Arabic on the home page.
 const OC = (key: string): string => OUTFIT_COLORS.find(c => c.key === key)!.value
 const HC = (key: string): string => HAIR_COLORS.find(c => c.key === key)!.value
-export const ARABIC_PRESETS: (AvatarConfig & { name: string })[] = [
+const SK = (key: string): string => SKIN_TONES.find(c => c.key === key)!.value
+const BG = (key: string): string => BG_COLORS.find(c => c.key === key)!.value
+const EC = (key: string): string => EYE_COLORS.find(c => c.key === key)!.value
+type Preset = AvatarConfig & { name: string }
+
+// Lebanon, Syria, Jordan, Palestine, Iraq: mostly office wear, hair uncovered or a Levantine hijab, the keffiyeh.
+export const LEVANT_PRESETS: Preset[] = [
+  { name: 'Karim', gender: 'boy', faceShape: 'oval', skin: SK('fair'), hairStyle: 'curly', hairColor: HC('darkbrown'), eyes: 'almond', eyeColor: EC('hazel'), eyewear: 'round', outfit: 'blazer', outfitColor: OC('navy'), facialHair: 'short-beard', bg: BG('sky') },
+  { name: 'Lina', gender: 'girl', faceShape: 'heart', skin: SK('tan'), hairStyle: 'long-wavy', hairColor: HC('darkbrown'), eyes: 'almond', eyeColor: EC('green'), eyewear: 'none', outfit: 'blazer', outfitColor: OC('gray'), facialHair: 'none', bg: BG('blush') },
+  { name: 'Rami', gender: 'boy', faceShape: 'square', skin: SK('olive'), hairStyle: 'keffiyeh', hairColor: HC('black'), eyes: 'round', eyeColor: EC('brown'), eyewear: 'none', outfit: 'jacket', outfitColor: OC('brown'), facialHair: 'full-beard', bg: BG('sand') },
+  { name: 'Rana', gender: 'girl', faceShape: 'oval', skin: SK('fair'), hairStyle: 'hijab-levant', hairColor: OC('purple'), eyes: 'happy', eyeColor: EC('brown'), eyewear: 'none', outfit: 'turtleneck', outfitColor: OC('navy'), facialHair: 'none', bg: BG('lavender') },
+  { name: 'Ziad', gender: 'boy', faceShape: 'round', skin: SK('tan'), hairStyle: 'side-part', hairColor: HC('black'), eyes: 'almond', eyeColor: EC('brown'), eyewear: 'square', outfit: 'keffiyeh-scarf', outfitColor: OC('gray'), facialHair: 'mustache', bg: BG('mint') }
+]
+
+// Egypt, Libya, Tunisia, Algeria, Morocco and the Sahara: galabeya, djellaba, kaftan, Amazigh dress,
+// tarboush, chechia, the Tuareg tagelmust, and a wide range of skin tones.
+export const NORTH_AFRICA_PRESETS: Preset[] = [
+  { name: 'Hassan', gender: 'boy', faceShape: 'oval', skin: SK('brown'), hairStyle: 'crew-cut', hairColor: HC('black'), eyes: 'happy', eyeColor: EC('brown'), eyewear: 'none', outfit: 'galabeya', outfitColor: OC('sand'), facialHair: 'mustache', bg: BG('butter') },
+  { name: 'Dina', gender: 'girl', faceShape: 'round', skin: SK('olive'), hairStyle: 'hijab', hairColor: OC('pink'), eyes: 'almond', eyeColor: EC('brown'), eyewear: 'round', outfit: 'blazer', outfitColor: OC('black'), facialHair: 'none', bg: BG('peach') },
+  { name: 'Amine', gender: 'boy', faceShape: 'square', skin: SK('tan'), hairStyle: 'crew-cut', hairColor: HC('darkbrown'), eyes: 'almond', eyeColor: EC('hazel'), eyewear: 'none', outfit: 'djellaba', outfitColor: OC('brown'), facialHair: 'short-beard', bg: BG('sand') },
+  { name: 'Salma', gender: 'girl', faceShape: 'oval', skin: SK('olive'), hairStyle: 'curly-long', hairColor: HC('black'), eyes: 'happy', eyeColor: EC('brown'), eyewear: 'none', outfit: 'kaftan', outfitColor: OC('teal'), facialHair: 'none', bg: BG('peach') },
+  { name: 'Tilelli', gender: 'girl', faceShape: 'heart', skin: SK('tan'), hairStyle: 'headscarf-tied', hairColor: OC('yellow'), eyes: 'almond', eyeColor: EC('green'), eyewear: 'none', outfit: 'amazigh-dress', outfitColor: OC('red'), facialHair: 'none', bg: BG('mint') },
+  { name: 'Moussa', gender: 'boy', faceShape: 'oval', skin: SK('deep'), hairStyle: 'tagelmust', hairColor: HC('black'), eyes: 'almond', eyeColor: EC('brown'), eyewear: 'none', outfit: 'galabeya', outfitColor: OC('white'), facialHair: 'none', bg: BG('butter') },
+  { name: 'Nabil', gender: 'boy', faceShape: 'round', skin: SK('fair'), hairStyle: 'chechia', hairColor: HC('gray'), eyes: 'round', eyeColor: EC('brown'), eyewear: 'none', outfit: 'shirt', outfitColor: OC('blue'), facialHair: 'mustache', bg: BG('slate') },
+  { name: 'Mahmoud', gender: 'boy', faceShape: 'square', skin: SK('olive'), hairStyle: 'tarboush', hairColor: HC('black'), eyes: 'round', eyeColor: EC('brown'), eyewear: 'none', outfit: 'shirt-tie', outfitColor: OC('white'), facialHair: 'mustache', bg: BG('blush') }
+]
+
+const GULF_PRESETS: Preset[] = [
   { name: 'Omar', gender: 'boy', faceShape: 'oval', skin: SKIN_TONES[3].value, hairStyle: 'ghutra', hairColor: HC('black'), eyes: 'almond', eyeColor: EYE_COLORS[0].value, eyewear: 'none', outfit: 'thobe', outfitColor: OC('white'), facialHair: 'short-beard', bg: BG_COLORS[6].value },
   { name: 'Khalid', gender: 'boy', faceShape: 'square', skin: SKIN_TONES[2].value, hairStyle: 'shemagh', hairColor: HC('black'), eyes: 'round', eyeColor: EYE_COLORS[0].value, eyewear: 'none', outfit: 'shirt-tie', outfitColor: OC('black'), facialHair: 'full-beard', bg: BG_COLORS[0].value },
   { name: 'Faisal', gender: 'boy', faceShape: 'oval', skin: SKIN_TONES[4].value, hairStyle: 'ghutra', hairColor: HC('darkbrown'), eyes: 'happy', eyeColor: EYE_COLORS[0].value, eyewear: 'none', outfit: 'bisht', outfitColor: OC('black'), facialHair: 'full-beard', bg: BG_COLORS[4].value },
@@ -206,6 +247,11 @@ export const ARABIC_PRESETS: (AvatarConfig & { name: string })[] = [
   { name: 'Noor', gender: 'girl', faceShape: 'oval', skin: SKIN_TONES[3].value, hairStyle: 'niqab', hairColor: HC('black'), eyes: 'almond', eyeColor: EYE_COLORS[0].value, eyewear: 'none', outfit: 'abaya', outfitColor: OC('black'), facialHair: 'none', bg: BG_COLORS[6].value },
   { name: 'Layla', gender: 'girl', faceShape: 'round', skin: SKIN_TONES[1].value, hairStyle: 'hijab-wrap', hairColor: HC('pink'), eyes: 'round', eyeColor: EYE_COLORS[0].value, eyewear: 'round', outfit: 'blazer', outfitColor: OC('gray'), facialHair: 'none', bg: BG_COLORS[3].value }
 ]
+
+// Mixed so the first row of the picker already shows all three regions.
+export const ARABIC_PRESETS: Preset[] = GULF_PRESETS.flatMap((p, i) =>
+  [p, LEVANT_PRESETS[i], NORTH_AFRICA_PRESETS[i]].filter((x): x is Preset => !!x))
+  .concat(LEVANT_PRESETS.slice(GULF_PRESETS.length), NORTH_AFRICA_PRESETS.slice(GULF_PRESETS.length))
 
 const DARK = '#1b1410'
 let clipCounter = 0
@@ -231,14 +277,39 @@ function shemaghPattern(): { id: string; def: ShapeNode } {
   }
 }
 
+// The Levantine keffiyeh: black fishnet weave on white.
+function keffiyehPattern(): { id: string; def: ShapeNode } {
+  const id = `avatar-keffiyeh-${patternCounter++}`
+  return {
+    id,
+    def: n('pattern', { id, width: 10, height: 10, patternUnits: 'userSpaceOnUse' }, [
+      n('rect', { width: 10, height: 10, fill: '#f6f4ef' }),
+      n('path', { d: 'M0,5 L5,0 L10,5 L5,10 Z', fill: 'none', stroke: '#1b1a17', 'stroke-width': 0.9 }),
+      n('circle', { cx: 5, cy: 5, r: 0.9, fill: '#1b1a17' })
+    ])
+  }
+}
+
+const TARBOUSH = '#b3202a'
+const CHECHIA = '#9c1c2b'
+const INDIGO = '#26357a'
+const UNDERSCARF = '#efe6d8'
+
 function coveringBack(style: string, color: string, fill: string): ShapeNode[] {
   switch (style) {
     case 'ghutra':
     case 'shemagh':
+    case 'keffiyeh':
       return [n('path', { d: 'M44,74 Q40,128 40,160 L160,160 Q160,128 156,74 Q150,26 100,22 Q50,26 44,74 Z', fill })]
     case 'hijab-wrap':
     case 'niqab':
+    case 'hijab-levant':
       return [n('path', { d: 'M42,104 Q38,40 100,30 Q162,40 158,104 L160,170 L40,170 Z', fill: color })]
+    case 'tagelmust':
+      return [n('path', { d: 'M42,100 Q36,16 100,10 Q164,16 158,100 L160,168 L40,168 Z', fill: INDIGO })]
+    case 'headscarf-tied':
+      // hair gathered low at the back of the neck, under the scarf
+      return [n('ellipse', { cx: 100, cy: 70, rx: 50, ry: 40, fill: '#241812' })]
     default:
       return []
   }
@@ -248,6 +319,7 @@ function coveringFront(style: string, color: string, fill: string): ShapeNode[] 
   switch (style) {
     case 'ghutra':
     case 'shemagh':
+    case 'keffiyeh':
       return [
         // cloth over the head and down both sides of the face (covers the ears)
         n('path', { d: 'M42,112 Q38,26 100,22 Q162,26 158,112 L158,156 L144,156 L142,98 Q140,62 100,60 Q60,62 58,98 L56,156 L42,156 Z', fill }),
@@ -286,6 +358,63 @@ function coveringFront(style: string, color: string, fill: string): ShapeNode[] 
       }
       return shapes
     }
+    case 'hijab-levant':
+      // a soft wrap with a light underscarf band at the forehead, pinned at the side
+      return [
+        n('path', {
+          d: 'M40,110 Q38,34 100,30 Q162,34 160,110 L160,172 L40,172 Z ' +
+             'M100,52 C128,52 142,72 142,100 C142,128 128,148 100,152 C72,148 58,128 58,100 C58,72 72,52 100,52 Z',
+          fill: color, 'fill-rule': 'evenodd'
+        }),
+        n('path', { d: 'M58,96 Q58,56 100,52 Q142,56 142,96 L137,96 Q136,63 100,60 Q64,63 63,96 Z', fill: UNDERSCARF }),
+        n('path', { d: 'M60,104 C60,74 74,52 100,50 C126,52 140,74 140,104', fill: 'none', stroke: 'rgba(0,0,0,0.16)', 'stroke-width': 2.4 }),
+        n('path', { d: 'M48,70 Q60,40 96,34', fill: 'none', stroke: 'rgba(255,255,255,0.2)', 'stroke-width': 3, 'stroke-linecap': 'round' }),
+        n('path', { d: 'M152,60 Q160,90 154,128', fill: 'none', stroke: 'rgba(0,0,0,0.14)', 'stroke-width': 2.4, 'stroke-linecap': 'round' }),
+        n('circle', { cx: 146, cy: 116, r: 2.6, fill: '#e9d9a6' })
+      ]
+    case 'headscarf-tied':
+      // scarf over the top of the head, dark hair showing at the front, knot behind the right ear
+      return [
+        n('path', { d: 'M56,80 Q54,58 70,52 Q100,44 130,52 Q146,58 144,80 Q132,62 100,60 Q68,62 56,80 Z', fill: '#241812' }),
+        n('path', { d: 'M48,74 Q44,22 100,18 Q156,22 152,74 Q144,54 100,48 Q56,54 48,74 Z', fill: color }),
+        n('path', { d: 'M52,66 Q62,46 100,42 Q138,46 148,66', fill: 'none', stroke: 'rgba(0,0,0,0.25)', 'stroke-width': 2.2, 'stroke-dasharray': '4 3' }),
+        n('path', { d: 'M70,34 Q100,22 130,34', fill: 'none', stroke: 'rgba(255,255,255,0.28)', 'stroke-width': 2.4, 'stroke-linecap': 'round' }),
+        n('circle', { cx: 152, cy: 70, r: 8, fill: color, stroke: 'rgba(0,0,0,0.18)', 'stroke-width': 1.5 }),
+        n('path', { d: 'M152,74 Q166,90 170,108 L160,106 Q156,90 148,78 Z', fill: color, stroke: 'rgba(0,0,0,0.15)', 'stroke-width': 1.2 }),
+        n('path', { d: 'M156,72 Q172,80 182,92 L172,96 Q164,84 152,78 Z', fill: color, stroke: 'rgba(0,0,0,0.15)', 'stroke-width': 1.2 })
+      ]
+    case 'tarboush':
+      // the red felt fez with its black tassel
+      return [
+        n('path', { d: 'M60,60 L68,18 Q100,12 132,18 L140,60 Q100,50 60,60 Z', fill: TARBOUSH }),
+        n('ellipse', { cx: 100, cy: 17, rx: 32, ry: 5, fill: '#8f1820' }),
+        n('path', { d: 'M60,60 Q100,50 140,60 L139,54 Q100,44 61,54 Z', fill: 'rgba(0,0,0,0.18)' }),
+        n('path', { d: 'M76,24 L72,52', stroke: 'rgba(255,255,255,0.18)', 'stroke-width': 3, 'stroke-linecap': 'round' }),
+        n('path', { d: 'M100,15 Q122,16 130,30', fill: 'none', stroke: '#14140f', 'stroke-width': 2.4 }),
+        n('path', { d: 'M126,28 L136,50 L128,50 Z', fill: '#14140f' })
+      ]
+    case 'chechia':
+      // the soft round Tunisian cap
+      return [
+        n('path', { d: 'M54,64 Q50,20 100,18 Q150,20 146,64 Q100,52 54,64 Z', fill: CHECHIA }),
+        n('path', { d: 'M54,64 Q100,52 146,64', fill: 'none', stroke: 'rgba(0,0,0,0.22)', 'stroke-width': 3 }),
+        n('path', { d: 'M70,34 Q100,22 130,34', fill: 'none', stroke: 'rgba(255,255,255,0.16)', 'stroke-width': 3, 'stroke-linecap': 'round' }),
+        n('path', { d: 'M100,18 Q104,8 112,10', fill: 'none', stroke: '#14140f', 'stroke-width': 3, 'stroke-linecap': 'round' })
+      ]
+    case 'tagelmust':
+      // the Tuareg indigo turban and veil: only the eyes and brows show
+      return [
+        n('path', {
+          d: 'M42,104 Q36,16 100,10 Q164,16 158,104 L158,166 L42,166 Z ' +
+             'M62,74 Q100,64 138,74 L138,104 Q100,110 62,104 Z',
+          fill: INDIGO, 'fill-rule': 'evenodd'
+        }),
+        n('path', { d: 'M46,40 Q100,16 154,40', fill: 'none', stroke: 'rgba(255,255,255,0.14)', 'stroke-width': 3 }),
+        n('path', { d: 'M44,56 Q100,32 156,56', fill: 'none', stroke: 'rgba(0,0,0,0.2)', 'stroke-width': 3 }),
+        n('path', { d: 'M62,104 Q100,110 138,104', fill: 'none', stroke: 'rgba(0,0,0,0.25)', 'stroke-width': 2 }),
+        n('path', { d: 'M58,124 Q100,134 142,124', fill: 'none', stroke: 'rgba(255,255,255,0.12)', 'stroke-width': 2.4 }),
+        n('path', { d: 'M56,144 Q100,154 144,144', fill: 'none', stroke: 'rgba(0,0,0,0.18)', 'stroke-width': 2.4 })
+      ]
     default:
       return []
   }
@@ -295,6 +424,7 @@ function coveringOver(style: string, color: string, fill: string): ShapeNode[] {
   switch (style) {
     case 'ghutra':
     case 'shemagh':
+    case 'keffiyeh':
       return [
         n('path', { d: 'M42,150 L56,150 Q62,186 70,220 L34,220 Q38,186 42,150 Z', fill }),
         n('path', { d: 'M158,150 L144,150 Q138,186 130,220 L166,220 Q162,186 158,150 Z', fill }),
@@ -306,6 +436,19 @@ function coveringOver(style: string, color: string, fill: string): ShapeNode[] {
       return [
         n('path', { d: 'M40,160 Q100,182 160,160 L168,200 Q100,226 32,200 Z', fill: color }),
         n('path', { d: 'M44,178 Q100,200 156,178', fill: 'none', stroke: 'rgba(0,0,0,0.12)', 'stroke-width': 2 })
+      ]
+    case 'hijab-levant':
+      // wrapped round the neck, one end falling over the left shoulder
+      return [
+        n('path', { d: 'M40,160 Q100,182 160,160 L164,182 Q100,204 36,182 Z', fill: color }),
+        n('path', { d: 'M44,172 Q100,192 156,172', fill: 'none', stroke: 'rgba(0,0,0,0.12)', 'stroke-width': 2 }),
+        n('path', { d: 'M126,170 Q150,176 156,220 L124,220 Q124,194 118,178 Z', fill: color, stroke: 'rgba(0,0,0,0.14)', 'stroke-width': 1.6 })
+      ]
+    case 'tagelmust':
+      // the end of the cloth across the chest
+      return [
+        n('path', { d: 'M42,150 Q100,168 158,150 L160,176 Q100,194 40,176 Z', fill: INDIGO }),
+        n('path', { d: 'M120,174 Q140,180 144,220 L118,220 Q120,196 112,180 Z', fill: INDIGO, stroke: 'rgba(0,0,0,0.2)', 'stroke-width': 1.4 })
       ]
     default:
       return []
@@ -485,6 +628,10 @@ function hairFront(style: string, color: string): ShapeNode[] {
       ]
     case 'man-bun':
       return [n('path', { d: 'M54,80 Q50,38 100,34 Q150,38 146,80 L146,64 Q100,40 54,64 Z', fill: color })]
+    case 'tarboush':
+    case 'chechia':
+      // short hair showing under the cap, above the ears
+      return [n('path', { d: 'M53,84 Q50,50 100,46 Q150,50 147,84 L143,84 Q140,62 100,58 Q60,62 57,84 Z', fill: color })]
     default:
       return []
   }
@@ -584,7 +731,7 @@ function eyewear(style: string): ShapeNode[] {
 }
 
 /* ---------------------------------------------------------- outfit (torso) */
-function outfit(style: string, color: string): ShapeNode[] {
+function outfit(style: string, color: string, scarf = '#f6f4ef'): ShapeNode[] {
   const shade = 'rgba(0,0,0,0.18)'
   const sheen = 'rgba(255,255,255,0.22)'
   const trim = '#2a2a26'
@@ -684,6 +831,62 @@ function outfit(style: string, color: string): ShapeNode[] {
         n('path', { d: 'M48,206 Q52,214 54,220', fill: 'none', stroke: 'rgba(212,165,42,0.6)', 'stroke-width': 1.6 }),
         n('path', { d: 'M152,206 Q148,214 146,220', fill: 'none', stroke: 'rgba(212,165,42,0.6)', 'stroke-width': 1.6 })
       ]
+    case 'keffiyeh-scarf':
+      // an open-neck shirt with a keffiyeh worn round the neck
+      return [
+        base, ...shoulders, ...collar,
+        n('path', { d: 'M64,156 Q100,176 136,156 Q142,166 132,174 Q100,190 68,174 Q58,166 64,156 Z', fill: scarf, stroke: 'rgba(0,0,0,0.25)', 'stroke-width': 1.4 }),
+        n('path', { d: 'M74,170 L66,220 L88,220 L90,180 Z', fill: scarf, stroke: 'rgba(0,0,0,0.25)', 'stroke-width': 1.4 }),
+        n('path', { d: 'M68,214 L88,214', stroke: '#1b1a17', 'stroke-width': 2, 'stroke-dasharray': '2 2' })
+      ]
+    case 'djellaba':
+      // the hooded robe: the hood lies round the neck, a braided trim runs down the front
+      return [
+        base, ...shoulders,
+        n('path', { d: 'M66,152 Q100,182 134,152 Q140,160 132,168 Q100,194 68,168 Q60,160 66,152 Z', fill: color, stroke: shade, 'stroke-width': 2 }),
+        n('path', { d: 'M72,160 Q100,184 128,160', fill: 'none', stroke: shade, 'stroke-width': 1.4 }),
+        n('path', { d: 'M100,182 L100,220', stroke: 'rgba(212,165,42,0.85)', 'stroke-width': 3, 'stroke-dasharray': '3 2' }),
+        n('circle', { cx: 100, cy: 190, r: 2.2, fill: '#d4a52a' }),
+        n('circle', { cx: 100, cy: 204, r: 2.2, fill: '#d4a52a' }),
+        n('path', { d: 'M56,190 L60,220', fill: 'none', stroke: shade, 'stroke-width': 1.4 }),
+        n('path', { d: 'M144,190 L140,220', fill: 'none', stroke: shade, 'stroke-width': 1.4 })
+      ]
+    case 'galabeya':
+      // round neck with an embroidered slit down the front
+      return [
+        base, ...shoulders,
+        n('path', { d: 'M82,155 Q100,166 118,155', fill: 'none', stroke: shade, 'stroke-width': 2.4 }),
+        n('path', { d: 'M100,162 L100,198', stroke: shade, 'stroke-width': 2 }),
+        n('path', { d: 'M94,164 L94,198', stroke: 'rgba(31,43,71,0.55)', 'stroke-width': 1.6, 'stroke-dasharray': '2 2' }),
+        n('path', { d: 'M106,164 L106,198', stroke: 'rgba(31,43,71,0.55)', 'stroke-width': 1.6, 'stroke-dasharray': '2 2' }),
+        n('path', { d: 'M48,196 Q54,210 56,220', fill: 'none', stroke: shade, 'stroke-width': 1.4 }),
+        n('path', { d: 'M152,196 Q146,210 144,220', fill: 'none', stroke: shade, 'stroke-width': 1.4 })
+      ]
+    case 'kaftan':
+      // V-neck, gold sfifa trim down the front and a wide embroidered belt
+      return [
+        n('path', { d: 'M16,220 Q22,164 100,150 Q178,164 184,220 Z', fill: color }),
+        n('path', { d: 'M82,154 L100,182 L118,154', fill: 'none', stroke: '#d4a52a', 'stroke-width': 3 }),
+        n('path', { d: 'M100,182 L100,206', stroke: '#d4a52a', 'stroke-width': 3 }),
+        n('path', { d: 'M100,184 L100,204', stroke: 'rgba(255,255,255,0.7)', 'stroke-width': 1.2, 'stroke-dasharray': '1.5 2.5' }),
+        n('path', { d: 'M36,206 Q100,216 164,206 L168,220 L32,220 Z', fill: '#d4a52a' }),
+        n('path', { d: 'M40,212 Q100,221 160,212', fill: 'none', stroke: 'rgba(0,0,0,0.25)', 'stroke-width': 1.4, 'stroke-dasharray': '3 3' })
+      ]
+    case 'amazigh-dress': {
+      // a band of Amazigh triangles and diamonds embroidered across the chest
+      const band: ShapeNode[] = []
+      for (let i = 0; i < 9; i++) {
+        const x = 46 + i * 12
+        band.push(n('path', { d: `M${x},190 L${x + 6},180 L${x + 12},190 Z`, fill: i % 2 ? '#ffcc00' : '#14140f' }))
+        band.push(n('path', { d: `M${x + 6},193 l3,3 l-3,3 l-3,-3 Z`, fill: '#2ec866' }))
+      }
+      return [
+        n('path', { d: 'M16,220 Q22,164 100,150 Q178,164 184,220 Z', fill: color }),
+        n('path', { d: 'M84,154 Q100,168 116,154', fill: 'none', stroke: '#ffcc00', 'stroke-width': 2.4 }),
+        n('path', { d: 'M38,178 L162,178 L164,202 L36,202 Z', fill: 'rgba(0,0,0,0.12)' }),
+        ...band
+      ]
+    }
     case 'dress':
       return [
         n('path', { d: 'M16,220 Q22,164 100,150 Q178,164 184,220 Z', fill: color }),
@@ -707,10 +910,12 @@ export function buildAvatarLayers(cfg: AvatarConfig): ShapeNode[] {
   const isGirl = cfg.gender === 'girl'
   const layers: ShapeNode[] = []
   const beard = facialHairBig(cfg.facialHair, cfg.hairColor, cfg.faceShape)
-  // Ghutra is plain white cloth, shemagh red-and-white checks; hijab / niqab take the chosen colour.
-  const pattern = cfg.hairStyle === 'shemagh' ? shemaghPattern() : null
+  // Ghutra is plain white cloth, shemagh red-and-white checks, keffiyeh black-and-white; hijab / niqab take
+  // the chosen colour. The keffiyeh scarf (an outfit) uses the keffiyeh weave too.
+  const pattern = cfg.hairStyle === 'shemagh' ? shemaghPattern() : cfg.hairStyle === 'keffiyeh' ? keffiyehPattern() : null
   const cloth = pattern ? `url(#${pattern.id})` : CLOTH
-  const defs = [...beard.defs, ...(pattern ? [pattern.def] : [])]
+  const scarfPattern = cfg.outfit === 'keffiyeh-scarf' ? keffiyehPattern() : null
+  const defs = [...beard.defs, ...(pattern ? [pattern.def] : []), ...(scarfPattern ? [scarfPattern.def] : [])]
 
   layers.push(n('rect', { x: 0, y: 0, width: 200, height: 220, fill: cfg.bg }))
   if (defs.length) layers.push(n('defs', {}, defs))
@@ -734,7 +939,7 @@ export function buildAvatarLayers(cfg: AvatarConfig): ShapeNode[] {
   layers.push(...hairFront(cfg.hairStyle, cfg.hairColor))
   layers.push(...coveringFront(cfg.hairStyle, cfg.hairColor, cloth))
   layers.push(...eyewear(cfg.eyewear))
-  layers.push(...outfit(cfg.outfit, cfg.outfitColor))
+  layers.push(...outfit(cfg.outfit, cfg.outfitColor, scarfPattern ? `url(#${scarfPattern.id})` : undefined))
   layers.push(...coveringOver(cfg.hairStyle, cfg.hairColor, cloth))
 
   return layers
