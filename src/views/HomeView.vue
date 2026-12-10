@@ -289,7 +289,7 @@ import aidlLogo from '../assets/images/aidl-logo-licence.png'
 import licenceAvatar from '../assets/images/licence-avatar.svg'
 import licenceAvatar2 from '../assets/images/licence-avatar-2.svg'
 import licenceAvatar3 from '../assets/images/licence-avatar-3.svg'
-import { PRESETS, buildAvatarLayers, type ShapeNode } from '../lib/avatar-parts'
+import { PRESETS, ARABIC_PRESETS, buildAvatarLayers, type AvatarConfig, type ShapeNode } from '../lib/avatar-parts'
 import { licenceSvg } from '../lib/licenceSvg'
 import { CARD_TOPICS, LIBRARY_SIZE, PLANS, STARTER_CARDS, type PlanKey } from '../lib/landingCards'
 import { joinWaitlist } from '../lib/waitlistApi'
@@ -355,9 +355,14 @@ async function submitWaitlist() {
 // Road Sign, each with a different avatar (above the footer).
 const svgNode = (n: ShapeNode): string =>
   `<${n.tag}${Object.entries(n.attrs ?? {}).map(([k, v]) => ` ${k}="${v}"`).join('')}>${(n.children ?? []).map(svgNode).join('')}</${n.tag}>`
-const owen = PRESETS.find(p => p.name === 'Owen')!
-const owenAvatar = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220">${buildAvatarLayers(owen).map(svgNode).join('')}</svg>`)
+const presetAvatar = (p: AvatarConfig) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220">${buildAvatarLayers(p).map(svgNode).join('')}</svg>`)
+const owenAvatar = presetAvatar(PRESETS.find(p => p.name === 'Owen')!)
+// On the Arabic page the samples wear the Arabic-world avatar presets instead.
+const arabicAvatars = ['Omar', 'Fatima', 'Khalid', 'Mariam']
+  .map(n => ARABIC_PRESETS.find(p => p.name === n))
+  .filter((p): p is AvatarConfig & { name: string } => !!p)
+  .map(presetAvatar)
 const licenceStyles = [
   { bg: '#16233a', ink: '#e8eef7', accent: '#ffcc00', numColor: '#ffcc00', number: 'AIDL-4417-0932', avatar: owenAvatar },
   { bg: ['#f7f6f2', '#d9d7cd', '#f2f0e9'], ink: '#14140f', accent: '#e23a2e', numColor: '#c62f24', number: 'AIDL-5120-1187', avatar: licenceAvatar },
@@ -375,9 +380,10 @@ onMounted(() => {
   langWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-aidl-lang'] })
 })
 onBeforeUnmount(() => langWatch?.disconnect())
-const licenceSamples = computed(() => licenceStyles.map(t => licenceSvg({
+const licenceSamples = computed(() => licenceStyles.map((t, i) => licenceSvg({
   ...(pageArabic.value ? { name: 'اسمك', org: 'اسم مؤسستك', lang: 'ar' as const } : { name: 'Your Name', org: 'YOUR ORG NAME' }),
   issued: '22/10/2026', expires: '22/10/2027', logo: aidlLogo, ...t,
+  ...(pageArabic.value && arabicAvatars[i] ? { avatar: arabicAvatars[i] } : {}),
 })))
 
 // "See the cards" — a plan switch (Trial / Basic / Advanced), the 15 real
