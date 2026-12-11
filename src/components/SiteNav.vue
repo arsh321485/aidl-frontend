@@ -1,6 +1,6 @@
 <template>
 <!-- Site header (design: AIDL-new-content/"aidl – AI Driving License v4 (3-in-1).html").
-     Row 1: brand · Companies / Hospitals · Brandkit, Book a meet, Sign up ▾  (Schools tab hidden for now;
+     Row 1: brand · Companies / Hospitals · Brandkit, Connect with our team, Sign up ▾  (Schools tab hidden for now;
             Pricing moved to row 2 of each audience, Sir 2026-12-02)
      Row 2: the open audience's sections, in its colour, with the one in view underlined.
             A page can pass its own sections instead (`page`, e.g. the Brand kit page).
@@ -21,7 +21,7 @@
     </nav>
 
     <div ref="commonEl" class="sn-common">
-      <!-- Phones: Brandkit and Book a meet fold into the ☰ menu (sn-more); wider screens show them inline. -->
+      <!-- Phones: Brandkit and Connect with our team fold into the ☰ menu (sn-more); wider screens show them inline. -->
       <button
         type="button"
         class="sn-more"
@@ -32,7 +32,7 @@
       ><span aria-hidden="true">{{ moreOpen ? '✕' : '☰' }}</span></button>
       <div id="sn-extra" class="sn-extra" :class="{ 'sn-open': moreOpen }" @click="moreOpen = false">
         <RouterLink class="sn-lnk" :class="{ 'sn-on': route.path === '/brand-kit' }" to="/brand-kit" :aria-current="route.path === '/brand-kit' ? 'page' : undefined">Brandkit</RouterLink>
-        <a class="sn-lnk" :href="BOOK_MEETING_URL" target="_blank" rel="noopener noreferrer">Book a meet</a>
+        <a class="sn-lnk" :href="BOOK_MEETING_URL" target="_blank" rel="noopener noreferrer">Connect with our team</a>
       </div>
       <SignUpMenu align="right" @pick="pick" />
     </div>
@@ -62,10 +62,10 @@ import SignUpMenu from './SignUpMenu.vue'
 import { addToPlatform, savePlatform, type PlatformId } from '../lib/platforms'
 import { AUDIENCES, getAudience, scrollToSpot, useSpotLinks, type AudienceId, type Spot } from '../lib/siteNav'
 
-// "Book a meet" in the top bar: a meeting with the AIDL team (Microsoft Bookings).
+// "Connect with our team" in the top bar: a meeting with the AIDL team (Microsoft Bookings).
 const BOOK_MEETING_URL = 'https://bookings.cloud.microsoft/book/ClientMeeting@secureitlabservices.com/?ismsaljsauthenabled'
 
-// Phones: the ☰ menu with Brandkit and Book a meet. Closes on a click outside, Esc, or when Sign up opens.
+// Phones: the ☰ menu with Brandkit and Connect with our team. Closes on a click outside, Esc, or when Sign up opens.
 const commonEl = ref<HTMLElement | null>(null)
 const moreOpen = ref(false)
 function toggleMore() {
@@ -231,7 +231,7 @@ html .lp-root [id],html .ln [id]{scroll-margin-top:calc(var(--sn-h, 130px) + 6px
   .sn-top .sn-lnk{padding:8px}
 }
 /* ---- tablet: tabs drop to their own full-width row ---- */
-@media(max-width:900px){
+@media(max-width:960px){ /* the tabs get their own row (960: room for "Connect with our team") */
   .sn-top .sn-row1{flex-wrap:wrap;gap:10px;padding:8px 16px}
   .sn-top .sn-aud{order:3;width:100%;margin:0;justify-content:space-between}
   .sn-top .sn-aud a{flex:1;justify-content:center;font-size:12.5px;padding:8px 6px}
@@ -244,7 +244,7 @@ html .lp-root [id],html .ln [id]{scroll-margin-top:calc(var(--sn-h, 130px) + 6px
 @media(max-width:640px){
   .sn-top .su .su-panel{top:calc(var(--sn-h, 150px) + 8px);max-height:calc(100vh - var(--sn-h, 150px) - 20px)}
 }
-/* Phones: one clean row (logo · language · Sign up · ☰); Brandkit and Book a meet in the ☰ panel. */
+/* Phones: one clean row (logo · language · Sign up · ☰); Brandkit and Connect with our team in the ☰ panel. */
 @media(max-width:640px){
   .sn-top .sn-row1{flex-wrap:wrap}
   .sn-top .sn-common{margin-left:auto;gap:6px}
