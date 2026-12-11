@@ -13,6 +13,7 @@ const SignUpView = () => import('../views/SignUpView.vue')
 const FleetOfficeView = () => import('../views/FleetOfficeView.vue')
 const TeamsCallbackView = () => import('../views/TeamsCallbackView.vue')
 const AvatarView = () => import('../views/AvatarView.vue')
+const RewardsView = () => import('../views/RewardsView.vue')
 const PlansView = () => import('../views/PlansView.vue')
 const BrandKitView = () => import('../views/BrandKitView.vue')
 const PrivacyView = () => import('../views/PrivacyView.vue')
@@ -140,6 +141,13 @@ const router = createRouter({
       path: '/avatar',
       name: 'avatar',
       component: AvatarView,
+      meta: { public: true },
+    },
+    {
+      // Rewards for licence holders — opened from the licence message ("🎁 See your rewards") with ?token=
+      path: '/rewards',
+      name: 'rewards',
+      component: RewardsView,
       meta: { public: true },
     },
     {
