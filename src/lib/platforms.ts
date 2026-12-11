@@ -117,13 +117,13 @@ export const PLATFORMS: PlatformInfo[] = [
   },
 ]
 
-// What the website offers (Sign up ▾ and the "Add to …" buttons): Slack, Teams
-// and Google Workspace. The learning platforms stay registered for their
-// sign-in callbacks but aren't shown for now.
+// What the website offers (Sign up ▾ and the "Add to …" buttons): Slack, Teams,
+// Google Workspace and Google Classroom (schools). The other learning platforms
+// stay registered for their sign-in callbacks but aren't shown for now.
 // The real Google Workspace sign-up ('gworkspace') replaces the old placeholder
 // ('gchat') everywhere on the website.
 export const SITE_PLATFORMS: PlatformInfo[] = PLATFORMS.filter(
-  (p) => (p.group === 'chat' && p.id !== 'gchat') || p.id === 'gworkspace')
+  (p) => (p.group === 'chat' && p.id !== 'gchat') || p.id === 'gworkspace' || p.id === 'gclassroom')
 
 const BY_ID = new Map(PLATFORMS.map((p) => [p.id, p]))
 

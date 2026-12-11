@@ -1,6 +1,6 @@
 <template>
 <!-- Site header (design: AIDL-new-content/"aidl – AI Driving License v4 (3-in-1).html").
-     Row 1: brand · Companies / Hospitals · Brandkit, Sign up ▾  (Schools tab hidden for now;
+     Row 1: brand · Companies / Hospitals · Brandkit, Book a meet, Sign up ▾  (Schools tab hidden for now;
             Pricing moved to row 2 of each audience, Sir 2026-12-02)
      Row 2: the open audience's sections, in its colour, with the one in view underlined.
             A page can pass its own sections instead (`page`, e.g. the Brand kit page).
@@ -20,8 +20,20 @@
       ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true" v-html="a.icon"></svg>{{ a.label }}</RouterLink>
     </nav>
 
-    <div class="sn-common">
-      <RouterLink class="sn-lnk" :class="{ 'sn-on': route.path === '/brand-kit' }" to="/brand-kit" :aria-current="route.path === '/brand-kit' ? 'page' : undefined">Brandkit</RouterLink>
+    <div ref="commonEl" class="sn-common">
+      <!-- Phones: Brandkit and Book a meet fold into the ☰ menu (sn-more); wider screens show them inline. -->
+      <button
+        type="button"
+        class="sn-more"
+        :aria-expanded="moreOpen"
+        aria-controls="sn-extra"
+        aria-label="More links"
+        @click.stop="toggleMore"
+      ><span aria-hidden="true">{{ moreOpen ? '✕' : '☰' }}</span></button>
+      <div id="sn-extra" class="sn-extra" :class="{ 'sn-open': moreOpen }" @click="moreOpen = false">
+        <RouterLink class="sn-lnk" :class="{ 'sn-on': route.path === '/brand-kit' }" to="/brand-kit" :aria-current="route.path === '/brand-kit' ? 'page' : undefined">Brandkit</RouterLink>
+        <a class="sn-lnk" :href="BOOK_MEETING_URL" target="_blank" rel="noopener noreferrer">Book a meet</a>
+      </div>
       <SignUpMenu align="right" @pick="pick" />
     </div>
   </div>
@@ -49,6 +61,25 @@ import aidlLogo from '../assets/images/aidl-logo-licence.png'
 import SignUpMenu from './SignUpMenu.vue'
 import { addToPlatform, savePlatform, type PlatformId } from '../lib/platforms'
 import { AUDIENCES, getAudience, scrollToSpot, useSpotLinks, type AudienceId, type Spot } from '../lib/siteNav'
+
+// "Book a meet" in the top bar: a meeting with the AIDL team (Microsoft Bookings).
+const BOOK_MEETING_URL = 'https://bookings.cloud.microsoft/book/ClientMeeting@secureitlabservices.com/?ismsaljsauthenabled'
+
+// Phones: the ☰ menu with Brandkit and Book a meet. Closes on a click outside, Esc, or when Sign up opens.
+const commonEl = ref<HTMLElement | null>(null)
+const moreOpen = ref(false)
+function toggleMore() {
+  moreOpen.value = !moreOpen.value
+}
+function closeMoreOutside(e: Event) {
+  if (moreOpen.value && commonEl.value && !commonEl.value.contains(e.target as Node)) moreOpen.value = false
+}
+function closeMoreOnEsc(e: KeyboardEvent) {
+  if (e.key === 'Escape') moreOpen.value = false
+}
+function closeMore() {
+  moreOpen.value = false
+}
 
 const props = withDefaults(defineProps<{
   audience?: AudienceId
@@ -134,6 +165,9 @@ onMounted(() => {
   }
   window.addEventListener('scroll', spy, { passive: true })
   window.addEventListener('resize', spy)
+  document.addEventListener('click', closeMoreOutside)
+  document.addEventListener('keydown', closeMoreOnEsc)
+  document.addEventListener('su-open', closeMore) // Sign up ▾ opened
   spy()
 })
 onBeforeUnmount(() => {
@@ -141,7 +175,11 @@ onBeforeUnmount(() => {
   ro?.disconnect()
   window.removeEventListener('scroll', spy)
   window.removeEventListener('resize', spy)
+  document.removeEventListener('click', closeMoreOutside)
+  document.removeEventListener('keydown', closeMoreOnEsc)
+  document.removeEventListener('su-open', closeMore)
 })
+watch(() => route.fullPath, closeMore)
 </script>
 
 <style>
@@ -160,7 +198,9 @@ onBeforeUnmount(() => {
 .sn-top .sn-aud a.sn-on{background:var(--sn-tc);color:var(--sn-ink);box-shadow:0 3px 0 rgba(0,0,0,.4)}
 .sn-top .sn-aud a:focus-visible{outline:3px solid var(--sn-cream);outline-offset:2px}
 
-.sn-top .sn-common{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.sn-top .sn-common{display:flex;align-items:center;gap:6px;flex:0 0 auto;position:relative}
+.sn-top .sn-extra{display:contents}
+.sn-top .sn-more{display:none}
 .sn-top .sn-lnk{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;letter-spacing:.06em;padding:9px 12px;color:var(--sn-cream);text-transform:uppercase;text-decoration:none;border:2px solid transparent;white-space:nowrap}
 .sn-top .sn-lnk:hover,.sn-top .sn-lnk:focus-visible{border-color:var(--sn-yellow);color:var(--sn-cream);outline:none}
 .sn-top .sn-lnk.sn-on{border-color:var(--sn-yellow);color:var(--sn-yellow)}
@@ -203,6 +243,18 @@ html .lp-root [id],html .ln [id]{scroll-margin-top:calc(var(--sn-h, 130px) + 6px
 /* ---- phones ---- */
 @media(max-width:640px){
   .sn-top .su .su-panel{top:calc(var(--sn-h, 150px) + 8px);max-height:calc(100vh - var(--sn-h, 150px) - 20px)}
+}
+/* Phones: one clean row (logo · language · Sign up · ☰); Brandkit and Book a meet in the ☰ panel. */
+@media(max-width:640px){
+  .sn-top .sn-row1{flex-wrap:wrap}
+  .sn-top .sn-common{margin-left:auto;gap:6px}
+  .sn-top .sn-common > .su{order:1} /* Sign up before ☰, so ☰ sits at the far right */
+  .sn-top .sn-more{order:2;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;background:transparent;color:var(--sn-cream);border:2px solid #3a382c;font-size:18px;line-height:1;cursor:pointer}
+  .sn-top .sn-more:hover,.sn-top .sn-more[aria-expanded="true"]{border-color:var(--sn-yellow);color:var(--sn-yellow)}
+  .sn-top .sn-more:focus-visible{outline:3px solid var(--sn-yellow);outline-offset:2px}
+  .sn-top .sn-extra{display:none;position:absolute;top:calc(100% + 10px);right:0;z-index:121;min-width:210px;flex-direction:column;gap:4px;padding:8px;background:var(--sn-ink);border:3px solid var(--sn-cream);box-shadow:4px 4px 0 var(--sn-yellow)}
+  .sn-top .sn-extra.sn-open{display:flex}
+  .sn-top .sn-extra .sn-lnk{display:block;padding:12px 14px;font-size:13px;text-align:left}
 }
 @media(max-width:480px){
   .sn-top .sn-row1{padding:8px 12px;gap:8px}

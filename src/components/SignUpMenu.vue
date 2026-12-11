@@ -46,6 +46,7 @@ const NOTES: Partial<Record<PlatformId, string>> = {
   teams: 'Add AIDL to your organisation',
   // Google's sign-in branding: next to the Google "G", say "Sign up with Google".
   gworkspace: 'Sign up with Google',
+  gclassroom: 'Add AIDL to your school’s Classroom',
 }
 // Someone who already has an AIDL account for Google Workspace signs in (same button, same Google step).
 const gwSignedIn = ref(false)
