@@ -21,9 +21,9 @@
         <p>Nothing was charged. You can pick your plan again below.</p>
       </div>
       <div v-if="result" class="pl-result" :class="result.status">
-        <h2>{{ result.status === 'activated' ? '✅ Plan upgraded' : '📨 Request received' }}</h2>
+        <h2>{{ result.status === 'activated' ? '✅ Plan upgraded' : result.status === 'redirect' ? '💳 Payment in progress' : '📨 Request received' }}</h2>
         <p>{{ result.message }}</p>
-        <p class="pl-hint">You can close this page and go back to Slack — the Admin Center shows your new plan.</p>
+        <p v-if="result.status !== 'redirect'" class="pl-hint">You can close this page and go back to Slack — the Admin Center shows your new plan.</p>
       </div>
 
       <section class="pl-plans">
@@ -296,6 +296,20 @@ async function submit() {
         window.open(r.url, '_blank')
         result.value = { status: 'redirect', message: 'A payment page has opened in your browser. Complete the payment there, then come back here.' }
         window.scrollTo({ top: 0, behavior: 'smooth' })
+        const originalPlan = data.value?.current
+        const poll = setInterval(async () => {
+          try {
+            const fresh = await getPlans()
+            if (fresh.current !== originalPlan) {
+              clearInterval(poll)
+              data.value = fresh
+              result.value = null
+              returned.value = 'success'
+              window.scrollTo({ top: 0, behavior: 'smooth' })
+            }
+          } catch { /* keep polling */ }
+        }, 5000)
+        setTimeout(() => clearInterval(poll), 300000)
       } else {
         window.location.href = r.url
       }
