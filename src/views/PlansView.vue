@@ -23,8 +23,7 @@
       <div v-if="result" class="pl-result" :class="result.status">
         <h2>{{ result.status === 'activated' ? '✅ Plan upgraded' : result.status === 'redirect' ? '💳 Payment in progress' : '📨 Request received' }}</h2>
         <p>{{ result.message }}</p>
-        <p v-if="result.status === 'redirect' && stripeUrl"><a :href="stripeUrl" target="_blank" rel="noopener" class="pl-stripe-btn">Open payment page →</a></p>
-        <p v-else-if="result.status !== 'redirect'" class="pl-hint">You can close this page and go back to Slack — the Admin Center shows your new plan.</p>
+        <p v-if="result.status !== 'redirect'" class="pl-hint">You can close this page and go back to Slack — the Admin Center shows your new plan.</p>
       </div>
 
       <section class="pl-plans">
@@ -152,7 +151,16 @@
           </div>
           <p v-if="error" class="pl-field-err">{{ error }}</p>
           <p v-if="!data.can_upgrade" class="pl-hint">Only the master admin, or admins allowed to manage the plan, can upgrade.</p>
+          <a
+            v-if="stripeUrl"
+            :href="stripeUrl"
+            target="_blank"
+            rel="noopener"
+            class="pl-go"
+            @click="onStripeClick"
+          >Open payment page →</a>
           <button
+            v-else
             type="button"
             class="pl-go"
             :disabled="busy || !data.can_upgrade || needsTopics"
@@ -281,6 +289,26 @@ async function applyPromo() {
   }
 }
 
+function onStripeClick() {
+  result.value = { status: 'redirect', message: 'Complete the payment in your browser. This page will update automatically.' }
+  stripeUrl.value = ''
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+  const originalPlan = data.value?.current
+  const poll = setInterval(async () => {
+    try {
+      const fresh = await getPlans()
+      if (fresh.current !== originalPlan) {
+        clearInterval(poll)
+        data.value = fresh
+        result.value = null
+        returned.value = 'success'
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+    } catch { /* keep polling */ }
+  }, 5000)
+  setTimeout(() => clearInterval(poll), 300000)
+}
+
 async function submit() {
   if (!targetPlan.value) return
   busy.value = true
@@ -296,21 +324,7 @@ async function submit() {
     if (r.status === 'redirect' && r.url) {
       if (window.self !== window.top) {
         stripeUrl.value = r.url
-        result.value = { status: 'redirect', message: 'Click the button below to open the payment page in your browser.' }
-        const originalPlan = data.value?.current
-        const poll = setInterval(async () => {
-          try {
-            const fresh = await getPlans()
-            if (fresh.current !== originalPlan) {
-              clearInterval(poll)
-              data.value = fresh
-              result.value = null
-              returned.value = 'success'
-              window.scrollTo({ top: 0, behavior: 'smooth' })
-            }
-          } catch { /* keep polling */ }
-        }, 5000)
-        setTimeout(() => clearInterval(poll), 300000)
+        return
       } else {
         window.location.href = r.url
       }
@@ -375,8 +389,6 @@ onMounted(async () => {
 .pl-hint { font-size: 13px; color: #5a5440; margin: 4px 0 12px; }
 .pl-result { max-width: 1080px; margin: 0 auto 20px; border: 3px solid var(--ink, #14140f); padding: 16px 20px; background: #fff8de; }
 .pl-result.activated { background: #e6f7ec; }
-.pl-stripe-btn { display: inline-block; margin-top: 0.5rem; padding: 0.75rem 1.5rem; background: #635bff; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold; }
-.pl-stripe-btn:hover { background: #4b45c6; }
 .pl-result h2 { margin: 0 0 6px; font-family: "Bungee", sans-serif; font-size: 18px; }
 .pl-plans { max-width: 1080px; margin: 0 auto 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .pl-plan { position: relative; text-align: left; border: 3px solid var(--ink, #14140f); background: #fff; padding: 18px; cursor: pointer;
@@ -413,8 +425,8 @@ onMounted(async () => {
 .pl-seats { display: grid; gap: 6px; font-size: 13px; max-width: 220px; }
 .pl-seats input { border: 2px solid var(--ink, #14140f); padding: 8px; font: inherit; }
 .pl-total { display: flex; justify-content: space-between; font-size: 16px; border-top: 2px dashed var(--ink, #14140f); padding-top: 10px; }
-.pl-go { justify-self: start; border: 3px solid var(--ink, #14140f); background: #e3342f; color: #fff; padding: 12px 22px; cursor: pointer;
-  font-family: "Bungee", sans-serif; font-size: 14px; box-shadow: 4px 4px 0 var(--ink, #14140f); }
+.pl-go { display: inline-block; justify-self: start; border: 3px solid var(--ink, #14140f); background: #e3342f; color: #fff; padding: 12px 22px; cursor: pointer;
+  font-family: "Bungee", sans-serif; font-size: 14px; box-shadow: 4px 4px 0 var(--ink, #14140f); text-decoration: none; text-align: center; }
 .pl-go:disabled { opacity: .5; cursor: default; }
 .pl-promo-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .pl-promo-row input { flex: 1 1 220px; max-width: 340px; border: 2px solid var(--ink, #14140f); padding: 10px; font: inherit; background: #fff; }
