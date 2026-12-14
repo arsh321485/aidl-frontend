@@ -18,7 +18,7 @@
           <h2>Your avatar is set</h2>
           <p>You've already changed your avatar once, so it can't be changed again.</p>
           <a v-if="info.return_url" class="av-btn av-back" :href="info.return_url" @click="goBack">{{ backLabel }}</a>
-          <p v-else class="av-hint">You can close this page and go back to Slack.</p>
+          <p v-else class="av-hint">You can close this page now.</p>
         </div>
       </section>
 
@@ -28,8 +28,9 @@
           <h2>✅ Avatar saved</h2>
           <p>{{ message }}</p>
           <a v-if="info.return_url" class="av-btn av-back" :href="info.return_url" @click="goBack">{{ backLabel }}</a>
-          <p v-else class="av-hint">You can close this page and go back to Slack.</p>
+          <p v-else class="av-hint">You can close this page now.</p>
           <p v-if="backToGmail" class="av-hint">Opens Gmail: AIDL is in the side panel on the right.</p>
+          <p v-if="backToClassroom" class="av-hint">Opens Google Classroom: your licence is in Classwork, under “🎓 Your AI Driving Licence”.</p>
           <p v-if="!info.locked" class="av-hint">You can change your avatar once.</p>
           <button v-if="!info.locked" type="button" class="av-btn av-ghost" @click="picking = true">Change it</button>
         </div>
@@ -77,13 +78,16 @@ const saved = ref<AvatarConfig | null>(null)
 // Google Workspace: this page opened in a new tab from the AIDL panel in Gmail, and Gmail is
 // still open in the tab before it, so "Back" just closes this tab.
 const backToGmail = computed(() => (info.value?.return_url || '').startsWith('https://mail.google.com/'))
-const backLabel = computed(() => (backToGmail.value ? 'Continue →' : 'Back to AIDL →'))
+// Google Classroom: opened in a new tab from the "Create your licence avatar" item, so the same: close it, or go there.
+const backToClassroom = computed(() => (info.value?.return_url || '').startsWith('https://classroom.google.com/'))
+const backLabel = computed(() => (backToGmail.value ? 'Continue →'
+  : backToClassroom.value ? 'Back to Google Classroom →' : 'Back to AIDL →'))
 
 function goBack(e: MouseEvent) {
-  if (!backToGmail.value) return // Teams: follow the link
+  if (!backToGmail.value && !backToClassroom.value) return // Teams: follow the link
   e.preventDefault()
   window.close()
-  // A browser only lets a page close a tab that was opened for it; otherwise open Gmail here.
+  // A browser only lets a page close a tab that was opened for it; otherwise open Gmail / Classroom here.
   setTimeout(() => { if (!window.closed && info.value?.return_url) window.location.href = info.value.return_url }, 300)
 }
 
