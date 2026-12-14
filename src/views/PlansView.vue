@@ -293,9 +293,10 @@ async function submit() {
     })
     if (r.status === 'redirect' && r.url) {
       if (window.self !== window.top) {
-        window.open(r.url, '_blank')
         result.value = { status: 'redirect', message: 'A payment page has opened in your browser. Complete the payment there, then come back here.' }
         window.scrollTo({ top: 0, behavior: 'smooth' })
+        await new Promise(resolve => setTimeout(resolve, 100))
+        window.open(r.url, '_blank')
         const originalPlan = data.value?.current
         const poll = setInterval(async () => {
           try {
