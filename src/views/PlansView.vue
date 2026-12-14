@@ -23,7 +23,8 @@
       <div v-if="result" class="pl-result" :class="result.status">
         <h2>{{ result.status === 'activated' ? '✅ Plan upgraded' : result.status === 'redirect' ? '💳 Payment in progress' : '📨 Request received' }}</h2>
         <p>{{ result.message }}</p>
-        <p v-if="result.status !== 'redirect'" class="pl-hint">You can close this page and go back to Slack — the Admin Center shows your new plan.</p>
+        <p v-if="result.status === 'redirect' && stripeUrl" class="pl-hint"><a :href="stripeUrl" target="_blank" rel="noopener">Open payment page →</a></p>
+        <p v-else-if="result.status !== 'redirect'" class="pl-hint">You can close this page and go back to Slack — the Admin Center shows your new plan.</p>
       </div>
 
       <section class="pl-plans">
@@ -184,6 +185,7 @@ const busy = ref(false)
 const error = ref('')
 const fieldErrors = ref<Record<string, string>>({})
 const result = ref<CheckoutResult | null>(null)
+const stripeUrl = ref('')
 const promoCode = ref('')
 const promoBusy = ref(false)
 const promoError = ref('')
@@ -293,10 +295,17 @@ async function submit() {
     })
     if (r.status === 'redirect' && r.url) {
       if (window.self !== window.top) {
-        result.value = { status: 'redirect', message: 'A payment page has opened in your browser. Complete the payment there, then come back here.' }
+        stripeUrl.value = r.url
+        result.value = { status: 'redirect', message: 'A payment page should have opened in your browser. If it didn\'t, click the link below.' }
         window.scrollTo({ top: 0, behavior: 'smooth' })
-        await new Promise(resolve => setTimeout(resolve, 100))
-        window.open(r.url, '_blank')
+        await new Promise(resolve => setTimeout(resolve, 50))
+        const a = document.createElement('a')
+        a.href = r.url
+        a.target = '_blank'
+        a.rel = 'noopener'
+        document.body.appendChild(a)
+        a.click()
+        document.body.removeChild(a)
         const originalPlan = data.value?.current
         const poll = setInterval(async () => {
           try {
