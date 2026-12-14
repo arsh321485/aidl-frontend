@@ -15,6 +15,15 @@
       <div v-if="returned === 'success'" ref="topEl" class="pl-result activated" data-test="paid">
         <h2>✅ Payment received</h2>
         <p>Thank you — your new plan is active. It shows here and in your AIDL Admin Center.</p>
+        <template v-if="backUrl">
+          <p class="pl-hint">Taking you back to the Admin Center…</p>
+          <a :href="backUrl" class="pl-go" data-test="back">Back to the Admin Center →</a>
+        </template>
+      </div>
+      <div v-else-if="paying" class="pl-paying" data-test="paying">
+        <h3>💳 Payment in progress</h3>
+        <p>Stripe's payment page has opened in your browser. Finish paying there — this page updates by itself when the payment is complete.</p>
+        <p class="pl-hint">Didn't open? <a :href="stripeUrl" target="_blank" rel="noopener">Open the payment page</a></p>
       </div>
       <div v-else-if="returned === 'cancelled'" class="pl-result">
         <h2>Payment cancelled</h2>
@@ -26,6 +35,7 @@
         <p class="pl-hint">You can close this page and go back to Slack — the Admin Center shows your new plan.</p>
       </div>
 
+      <template v-if="!paying && returned !== 'success'">
       <section class="pl-plans">
         <button
           v-for="p in data.plans"
@@ -151,13 +161,7 @@
           </div>
           <p v-if="error" class="pl-field-err">{{ error }}</p>
           <p v-if="!data.can_upgrade" class="pl-hint">Only the master admin, or admins allowed to manage the plan, can upgrade.</p>
-          <div v-if="paying" class="pl-paying" data-test="paying">
-            <h3>💳 Payment in progress</h3>
-            <p>Stripe's payment page has opened in your browser. Finish paying there — this page updates by itself when the payment is complete.</p>
-            <p class="pl-hint">Didn't open? <a :href="stripeUrl" target="_blank" rel="noopener">Open the payment page</a></p>
-          </div>
           <button
-            v-else
             type="button"
             class="pl-go"
             :disabled="busy || !data.can_upgrade || needsTopics"
@@ -168,6 +172,7 @@
           <p v-if="data.sales_email" class="pl-hint">Questions about plans? Email
             <a :href="`mailto:${data.sales_email}`">{{ data.sales_email }}</a>.</p>
         </section>
+      </template>
       </template>
     </template>
   </div>
@@ -192,6 +197,17 @@ const fieldErrors = ref<Record<string, string>>({})
 const result = ref<CheckoutResult | null>(null)
 const stripeUrl = ref('')
 const paying = ref(false)
+const backUrl = ref('')
+
+// Only our own backend's pages (the Teams Admin Center) are allowed as "back".
+function safeBack(raw: unknown): string {
+  if (typeof raw !== 'string' || !raw) return ''
+  try {
+    const api = new URL(import.meta.env.VITE_API_BASE || 'http://localhost:8000')
+    const u = new URL(raw)
+    return u.origin === api.origin ? u.href : ''
+  } catch { return '' }
+}
 const topEl = ref<HTMLElement | null>(null)
 const promoCode = ref('')
 const promoBusy = ref(false)
@@ -304,6 +320,7 @@ async function checkPaid() {
       paying.value = false
       returned.value = 'success'
       topEl.value?.scrollIntoView({ behavior: 'smooth' })
+      if (backUrl.value) setTimeout(() => { window.location.href = backUrl.value }, 2500)
     }
   } catch { /* try again on the next tick */ }
 }
@@ -346,6 +363,7 @@ async function submit() {
       if (window.self !== window.top) {
         stripeUrl.value = r.url
         paying.value = true
+        window.scrollTo(0, 0)
         window.open(r.url, '_blank', 'noopener')
         startPolling()
       } else {
@@ -370,6 +388,7 @@ async function submit() {
 
 onMounted(async () => {
   const token = typeof route.query.token === 'string' ? route.query.token : ''
+  backUrl.value = safeBack(route.query.back)
   const back = route.query.checkout
   if (back === 'success' || back === 'cancelled') {
     returned.value = back
