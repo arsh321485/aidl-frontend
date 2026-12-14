@@ -292,7 +292,11 @@ async function submit() {
       seats: seats.value || undefined,
     })
     if (r.status === 'redirect' && r.url) {
-      window.location.href = r.url
+      if (window.self !== window.top) {
+        window.open(r.url, '_blank')
+      } else {
+        window.location.href = r.url
+      }
       return
     }
     result.value = r
