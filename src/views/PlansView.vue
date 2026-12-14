@@ -12,18 +12,18 @@
     <div v-else-if="error && !data" class="pl-msg pl-err">{{ error }}</div>
 
     <template v-else-if="data">
-      <div v-if="returned === 'success'" class="pl-result activated">
+      <div v-if="returned === 'success'" ref="topEl" class="pl-result activated" data-test="paid">
         <h2>✅ Payment received</h2>
-        <p>Thank you — your new plan is being activated. It shows here and in the Slack Admin Center within a minute.</p>
+        <p>Thank you — your new plan is active. It shows here and in your AIDL Admin Center.</p>
       </div>
       <div v-else-if="returned === 'cancelled'" class="pl-result">
         <h2>Payment cancelled</h2>
         <p>Nothing was charged. You can pick your plan again below.</p>
       </div>
       <div v-if="result" class="pl-result" :class="result.status">
-        <h2>{{ result.status === 'activated' ? '✅ Plan upgraded' : result.status === 'redirect' ? '💳 Payment in progress' : '📨 Request received' }}</h2>
+        <h2>{{ result.status === 'activated' ? '✅ Plan upgraded' : '📨 Request received' }}</h2>
         <p>{{ result.message }}</p>
-        <p v-if="result.status !== 'redirect'" class="pl-hint">You can close this page and go back to Slack — the Admin Center shows your new plan.</p>
+        <p class="pl-hint">You can close this page and go back to Slack — the Admin Center shows your new plan.</p>
       </div>
 
       <section class="pl-plans">
@@ -151,14 +151,11 @@
           </div>
           <p v-if="error" class="pl-field-err">{{ error }}</p>
           <p v-if="!data.can_upgrade" class="pl-hint">Only the master admin, or admins allowed to manage the plan, can upgrade.</p>
-          <a
-            v-if="stripeUrl"
-            :href="stripeUrl"
-            target="_blank"
-            rel="noopener"
-            class="pl-go"
-            @click="onStripeClick"
-          >Open payment page →</a>
+          <div v-if="paying" class="pl-paying" data-test="paying">
+            <h3>💳 Payment in progress</h3>
+            <p>Stripe's payment page has opened in your browser. Finish paying there — this page updates by itself when the payment is complete.</p>
+            <p class="pl-hint">Didn't open? <a :href="stripeUrl" target="_blank" rel="noopener">Open the payment page</a></p>
+          </div>
           <button
             v-else
             type="button"
@@ -177,7 +174,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import aidlLogo from '../assets/images/aidl-logo-licence.png'
 import {
@@ -194,6 +191,8 @@ const error = ref('')
 const fieldErrors = ref<Record<string, string>>({})
 const result = ref<CheckoutResult | null>(null)
 const stripeUrl = ref('')
+const paying = ref(false)
+const topEl = ref<HTMLElement | null>(null)
 const promoCode = ref('')
 const promoBusy = ref(false)
 const promoError = ref('')
@@ -289,25 +288,47 @@ async function applyPromo() {
   }
 }
 
-function onStripeClick() {
-  result.value = { status: 'redirect', message: 'Complete the payment in your browser. This page will update automatically.' }
-  stripeUrl.value = ''
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-  const originalPlan = data.value?.current
-  const poll = setInterval(async () => {
-    try {
-      const fresh = await getPlans()
-      if (fresh.current !== originalPlan) {
-        clearInterval(poll)
-        data.value = fresh
-        result.value = null
-        returned.value = 'success'
-        window.scrollTo({ top: 0, behavior: 'smooth' })
-      }
-    } catch { /* keep polling */ }
-  }, 5000)
-  setTimeout(() => clearInterval(poll), 300000)
+// Inside the Teams tab Stripe can't load in the frame: it opens in the browser
+// and this page waits here until the webhook has switched the plan.
+let pollTimer: ReturnType<typeof setInterval> | undefined
+let pollUntil = 0
+let planBefore = ''
+
+async function checkPaid() {
+  if (Date.now() > pollUntil) return stopPolling()
+  try {
+    const fresh = await getPlans()
+    if (fresh.current !== planBefore) {
+      stopPolling()
+      data.value = fresh
+      paying.value = false
+      returned.value = 'success'
+      topEl.value?.scrollIntoView({ behavior: 'smooth' })
+    }
+  } catch { /* try again on the next tick */ }
 }
+
+function onVisible() {
+  if (document.visibilityState === 'visible') checkPaid()
+}
+
+function startPolling() {
+  stopPolling()
+  planBefore = data.value?.current || ''
+  pollUntil = Date.now() + 30 * 60 * 1000
+  pollTimer = setInterval(checkPaid, 4000)
+  document.addEventListener('visibilitychange', onVisible)
+  window.addEventListener('focus', checkPaid)
+}
+
+function stopPolling() {
+  if (pollTimer) clearInterval(pollTimer)
+  pollTimer = undefined
+  document.removeEventListener('visibilitychange', onVisible)
+  window.removeEventListener('focus', checkPaid)
+}
+
+onBeforeUnmount(stopPolling)
 
 async function submit() {
   if (!targetPlan.value) return
@@ -324,7 +345,9 @@ async function submit() {
     if (r.status === 'redirect' && r.url) {
       if (window.self !== window.top) {
         stripeUrl.value = r.url
-        return
+        paying.value = true
+        window.open(r.url, '_blank', 'noopener')
+        startPolling()
       } else {
         window.location.href = r.url
       }
@@ -428,6 +451,9 @@ onMounted(async () => {
 .pl-go { display: inline-block; justify-self: start; border: 3px solid var(--ink, #14140f); background: #e3342f; color: #fff; padding: 12px 22px; cursor: pointer;
   font-family: "Bungee", sans-serif; font-size: 14px; box-shadow: 4px 4px 0 var(--ink, #14140f); text-decoration: none; text-align: center; }
 .pl-go:disabled { opacity: .5; cursor: default; }
+.pl-paying { border: 3px solid var(--ink, #14140f); background: #fff6d6; padding: 14px 18px; box-shadow: 4px 4px 0 var(--ink, #14140f); }
+.pl-paying h3 { margin: 0 0 6px; }
+.pl-paying p { margin: 4px 0; }
 .pl-promo-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .pl-promo-row input { flex: 1 1 220px; max-width: 340px; border: 2px solid var(--ink, #14140f); padding: 10px; font: inherit; background: #fff; }
 .pl-apply { padding: 10px 22px; font-size: 13px; }
