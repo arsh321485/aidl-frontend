@@ -2,36 +2,14 @@
 <div class="lp-root" :class="{ 'lp-pf-teams': platform === 'teams', 'lp-pf-gchat': platform === 'gchat' }">
 <SiteNav audience="companies" :on-signup="signUp" />
 
-<section class="lp-hero">
-<div class="lp-sun"></div><div class="lp-cloud lp-c1"></div><div class="lp-cloud lp-c2"></div><div class="lp-cloud lp-c3"></div>
-<div class="lp-mtn lp-m1"></div><div class="lp-mtn lp-m2"></div><div class="lp-mtn lp-m3"></div>
-<div class="lp-road"></div>
-<div class="lp-road-dash"><svg viewBox="0 0 1440 484" preserveAspectRatio="none"><path class="lp-dash-stroke" d="M 720 0 L 720 484"></path><path class="lp-dash-stroke" d="M 720 0 L 200 484" style="animation-duration:1.4s"></path><path class="lp-dash-stroke" d="M 720 0 L 1240 484" style="animation-duration:1.4s"></path></svg></div>
-<div class="lp-road-sign lp-rs-1"><div class="lp-plate lp-diamond"><span>NEXT EXIT<br>AI POLICY</span></div><div class="lp-post"></div></div>
-<div class="lp-road-sign lp-rs-2"><div class="lp-plate lp-round lp-green">START</div><div class="lp-post"></div></div>
-<div class="lp-road-sign lp-rs-3"><div class="lp-plate lp-white">AGREE<br>LEARN<br>LICENCE</div><div class="lp-post"></div></div>
-<div class="lp-road-sign lp-rs-4"><div class="lp-plate lp-red">10 MIN<br>AHEAD</div><div class="lp-post"></div></div>
-<div class="lp-hero-headline">
-<div class="lp-hero-eyebrow"><span class="lp-blink"></span>NOW LIVE IN SLACK · MICROSOFT TEAMS · GOOGLE WORKSPACE</div>
-<h1 class="lp-hero-title">LICENCE TO<span class="lp-l2">DRIVE&nbsp;AI</span></h1>
-<p class="lp-hero-sub">Write your AI policy, get every employee to agree to it, and issue each one a verifiable AI Driving Licence in about ten minutes — inside Slack, Microsoft Teams or Google Workspace.</p>
-</div>
-<div class="lp-dashboard"><div class="lp-dash-bg"></div>
-<div class="lp-dash-inner">
-<div class="lp-gauge-cluster">
-<div class="lp-gauge lp-kmh"><div class="lp-tick" style="transform:rotate(0deg)"></div><div class="lp-tick" style="transform:rotate(30deg)"></div><div class="lp-tick" style="transform:rotate(60deg)"></div><div class="lp-tick" style="transform:rotate(90deg)"></div><div class="lp-tick" style="transform:rotate(-30deg)"></div><div class="lp-tick" style="transform:rotate(-60deg)"></div><div class="lp-tick" style="transform:rotate(-90deg)"></div><div class="lp-needle"></div><div class="lp-center"></div><div class="lp-label">AGREED · 8/12</div></div>
-<div class="lp-gauge lp-lvl"><div class="lp-tick" style="transform:rotate(-60deg)"></div><div class="lp-tick" style="transform:rotate(-30deg)"></div><div class="lp-tick" style="transform:rotate(0deg)"></div><div class="lp-tick" style="transform:rotate(30deg)"></div><div class="lp-tick" style="transform:rotate(60deg)"></div><div class="lp-needle"></div><div class="lp-center"></div><div class="lp-label">ACK · 81%</div></div>
-</div>
-<div class="lp-wheel"><div class="lp-wheel-stitch"></div><div class="lp-wheel-hub"><div class="lp-wheel-hub-inner"><img :src="aidlLogo" alt="AIDL logo" /></div></div></div>
-<div class="lp-infotainment">
-<div class="lp-row"><span>ADMIN CENTER</span><span>● LIVE</span></div>
-<div class="lp-big">STEP 3 OF 6</div>
-<div class="lp-row"><span>Add team</span><span>3 seats free</span></div>
-<div class="lp-bar"><i></i></div>
-<div class="lp-row" style="margin-top:14px"><span>NEXT</span><span>APPROVE CARDS</span></div>
-</div>
-</div></div>
-</section>
+<DriveHero
+  tag="Now live in Slack · Microsoft Teams · Google Workspace"
+  tag-short="Live in Slack · Teams · Google Workspace"
+  title="Licence to drive AI"
+  sub="Write your AI policy, get every employee to agree to it, and issue each one a verifiable AI Driving Licence in about ten minutes."
+  primary-label="Get your team licensed" primary-href="#start"
+  secondary-label="See plans" secondary-href="#pricing"
+/>
 
 <section class="lp-band" style="background:var(--cream-2)">
 <div class="lp-wrap lp-acp">
@@ -278,6 +256,7 @@
 import { ref, computed, reactive, watch, onMounted, onBeforeUnmount } from 'vue'
 import { RouterLink } from 'vue-router'
 import SignUpMenu from '../components/SignUpMenu.vue'
+import DriveHero from '../components/DriveHero.vue'
 import SiteNav from '../components/SiteNav.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import VolumePricing from '../components/VolumePricing.vue'
