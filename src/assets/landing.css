@@ -503,3 +503,20 @@
 .ln .ln-hdash .ln-screen .ln-sbar>i{animation:ln-fill 6s ease-in-out infinite alternate!important}
 .ln.ln-hosp .ln-road-lines path{animation:ln-lanes 1.8s linear infinite!important}
 .ln.ln-hosp .ln-road-lines path[style]{animation-duration:1.4s!important}}
+
+/* Hospitals page hover effects (only with a mouse): cards lift, section headings get a yellow underline */
+.ln-hosp .ln-whc,.ln-hosp .ln-role,.ln-hosp .ln-pl,.ln-hosp .ln-box{transition:transform .18s ease,box-shadow .18s ease}
+.ln-hosp .ln-pl-ic svg{transition:transform .18s ease}
+.ln-hosp .ln-h2{position:relative}
+.ln-hosp .ln-h2::after{content:"";position:absolute;left:0;bottom:-10px;width:0;height:6px;background:var(--yellow);transition:width .3s ease}
+.ln-hosp .ln-pilot .ln-h2::after{background:var(--ink)} /* on the yellow section */
+@media (hover:hover){
+  .ln-hosp .ln-whc:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
+  .ln-hosp .ln-role:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--ink)}
+  .ln-hosp .ln-pl:hover,.ln-hosp .ln-box:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+  .ln-hosp .ln-pl:hover .ln-pl-ic svg{transform:scale(1.12)}
+  .ln-hosp .ln-h2:hover::after{width:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ln-hosp .ln-whc:hover,.ln-hosp .ln-role:hover,.ln-hosp .ln-pl:hover,.ln-hosp .ln-box:hover,.ln-hosp .ln-pl:hover .ln-pl-ic svg{transform:none}
+}

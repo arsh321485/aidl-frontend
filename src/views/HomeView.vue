@@ -1203,4 +1203,23 @@ const userCur = computed(() => USER[userStep.value]!)
 .lp-plat-cta{margin-top:30px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 @media(max-width:1000px){.lp-plat.lp-three{grid-template-columns:1fr}}
 @media(max-width:640px){.lp-plat-cta>*{flex:1 1 100%}.lp-plat-cta .lp-btn{justify-content:center}.lp-plat-cta .su{display:block}.lp-plat-cta .su-btn{width:100%;justify-content:center}}
+/* Hover effects (only with a mouse): cards lift, section headings get a yellow underline */
+.lp-tile,.lp-side,.lp-rcc,.lp-pl{transition:transform .18s ease,box-shadow .18s ease}
+.lp-pl-ic svg{transition:transform .18s ease}
+.lp-h2{position:relative}
+.lp-h2::after{content:"";position:absolute;left:0;bottom:-10px;width:0;height:6px;background:var(--yellow);transition:width .3s ease}
+.lp-cta .lp-h2::after{display:none} /* centred, on yellow */
+@media (hover:hover){
+  .lp-tile:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+  .lp-side:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--ink)}
+  .lp-side.lp-k:hover{box-shadow:10px 10px 0 var(--yellow)}
+  .lp-rcc:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
+  .lp-pl:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--ink)}
+  .lp-pl:hover .lp-pl-ic svg{transform:scale(1.12)}
+  .lp-h2:hover::after{width:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lp-tile,.lp-side,.lp-rcc,.lp-pl,.lp-pl-ic svg,.lp-h2::after{transition:none}
+  .lp-tile:hover,.lp-side:hover,.lp-rcc:hover,.lp-pl:hover,.lp-pl:hover .lp-pl-ic svg{transform:none}
+}
 </style>
