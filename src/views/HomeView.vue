@@ -198,9 +198,9 @@
 <span class="lp-eb">▼ WHERE IT RUNS</span>
 <h2 class="lp-h2">Wherever your team already talks.</h2>
 <div class="lp-plat lp-three">
-<div class="lp-pl"><span class="lp-s lp-live">LIVE</span><h3>Slack</h3><p>Block Kit messages in a dedicated #aidl channel and private DMs from the AIDL app. Admin Center pinned and updated in place.</p></div>
-<div class="lp-pl"><span class="lp-s lp-live">LIVE</span><h3>Microsoft Teams</h3><p>The same admin and employee flow as Adaptive Cards in an AIDL team channel and bot chats. Follows light, dark and high-contrast themes; signs in with Microsoft Entra.</p></div>
-<div class="lp-pl"><span class="lp-s lp-soon">NEW</span><h3>Google Workspace</h3><p>The same admin and employee flow for teams that work in Google Workspace: sign in with your work Google account, and every step arrives in Gmail.</p></div>
+<div class="lp-pl"><span class="lp-s lp-live">LIVE</span><h3 class="lp-pl-h"><span class="lp-pl-ic" aria-hidden="true" v-html="getPlatform('slack').icon"></span>Slack</h3><p>Block Kit messages in a dedicated #aidl channel and private DMs from the AIDL app. Admin Center pinned and updated in place.</p></div>
+<div class="lp-pl"><span class="lp-s lp-live">LIVE</span><h3 class="lp-pl-h"><span class="lp-pl-ic" aria-hidden="true" v-html="getPlatform('teams').icon"></span>Microsoft Teams</h3><p>The same admin and employee flow as Adaptive Cards in an AIDL team channel and bot chats. Follows light, dark and high-contrast themes; signs in with Microsoft Entra.</p></div>
+<div class="lp-pl"><span class="lp-s lp-soon">NEW</span><h3 class="lp-pl-h"><span class="lp-pl-ic" aria-hidden="true" v-html="getPlatform('gworkspace').icon"></span>Google Workspace</h3><p>The same admin and employee flow for teams that work in Google Workspace: sign in with your work Google account, and every step arrives in Gmail.</p></div>
 </div>
 <div class="lp-plat-cta"><SignUpMenu @pick="signUp" /><a class="lp-btn lp-ghost" href="#pricing">See plans</a></div>
 </div>
@@ -282,7 +282,7 @@ import SiteNav from '../components/SiteNav.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import VolumePricing from '../components/VolumePricing.vue'
 import {
-  addToPlatform, isChatPlatform, loadSavedPlatform, savePlatform,
+  addToPlatform, getPlatform, isChatPlatform, loadSavedPlatform, savePlatform,
   type ChatPlatformId, type PlatformId,
 } from '../lib/platforms'
 import aidlLogo from '../assets/images/aidl-logo-licence.png'
@@ -885,6 +885,9 @@ const userCur = computed(() => USER[userStep.value]!)
 .lp-pl .lp-s.lp-live{background:var(--green);}
 .lp-pl .lp-s.lp-soon{background:var(--yellow)}
 .lp-pl h3{font-family:"Bungee",sans-serif;font-weight:400;font-size:28px;margin:0 0 10px}
+.lp-pl-h{display:flex;align-items:center;gap:12px}
+.lp-pl-ic{flex:none;display:inline-flex;width:34px;height:34px}
+.lp-pl-ic svg{width:100%;height:100%}
 .lp-pl p{font-size:16px;line-height:1.55;margin:0;text-wrap:pretty}
 /* THE CARDS — plan switch, topic picker, blurred card previews */
 .lp-pp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}

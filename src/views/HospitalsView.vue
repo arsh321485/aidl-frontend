@@ -120,14 +120,14 @@
 <div class="ln-types"><span>REFERENCE</span><span>CHECKLIST</span><span>CASE EXAMPLES</span><span>DRILL</span></div>
 </div>
 <div class="ln-box">
-<span class="ln-tag">LAUNCH KIT · 4-WEEK ROLLOUT</span>
+<span class="ln-tag">LAUNCH KIT</span>
 <h3>From policy to 80% licensed.</h3>
 <p>Ready-made messages from the chief medical and nursing officers, a Welcome card, one reminder and a 10-minute huddle plan for every ward.</p>
-<ol class="ln-wk">
-<li><b>WEEK 1</b><span><strong>Prepare.</strong> Fill in the 14 policy cards with your AI governance group and approve onboarding.</span></li>
-<li><b>WEEK 2</b><span><strong>Launch.</strong> Press Start, run ward huddles, Welcome cards go out to every shift.</span></li>
-<li><b>WEEK 3</b><span><strong>Complete.</strong> One day-7 reminder, ward managers nudge their teams, licences are issued.<span class="ln-gate">GATE · 80% OF STAFF LICENSED (SUGGESTED)</span></span></li>
-<li><b>WEEK 4</b><span><strong>Embed.</strong> First learning cards, coverage export by department, report to the board.</span></li>
+<ol class="ln-wk ln-wk-plain">
+<li><span><strong>Prepare.</strong> Fill in the 14 policy cards with your AI governance group and approve onboarding.</span></li>
+<li><span><strong>Launch.</strong> Press Start, run ward huddles, Welcome cards go out to every shift.</span></li>
+<li><span><strong>Complete.</strong> One day-7 reminder, ward managers nudge their teams, licences are issued.<span class="ln-gate">GATE · 80% OF STAFF LICENSED (SUGGESTED)</span></span></li>
+<li><span><strong>Embed.</strong> First learning cards, coverage export by department, report to the board.</span></li>
 </ol>
 </div>
 </div>
@@ -202,9 +202,9 @@
 <h2 class="ln-h2">Built for shifts, not desks.</h2>
 <p class="ln-lede">No new portal and no classroom time. AIDL runs in the tools your hospital already uses, on a phone or a ward computer, at any hour.</p>
 <div class="ln-plat">
-<div class="ln-pl"><span class="ln-s ln-live">LIVE</span><h3>Microsoft Teams</h3><p>The full Admin Center and staff flow as Adaptive Cards, with Microsoft Entra sign-in. Works on Teams mobile for staff away from a desk.</p><span class="ln-for">ALL STAFF</span></div>
-<div class="ln-pl"><span class="ln-s ln-live">LIVE</span><h3>Slack</h3><p>The same flow in a dedicated AIDL channel and private messages, for hospitals and research teams that use Slack.</p><span class="ln-for">ALL STAFF</span></div>
-<div class="ln-pl"><span class="ln-s ln-soon">NEW</span><h3>Google Workspace</h3><p>The same flow for hospitals that work in Google Workspace: staff sign in with their Google account, and every step arrives in Gmail.</p><span class="ln-for">ALL STAFF</span></div>
+<div class="ln-pl"><span class="ln-s ln-live">LIVE</span><h3 class="ln-pl-h"><span class="ln-pl-ic" aria-hidden="true" v-html="getPlatform('teams').icon"></span>Microsoft Teams</h3><p>The full Admin Center and staff flow as Adaptive Cards, with Microsoft Entra sign-in. Works on Teams mobile for staff away from a desk.</p><span class="ln-for">ALL STAFF</span></div>
+<div class="ln-pl"><span class="ln-s ln-live">LIVE</span><h3 class="ln-pl-h"><span class="ln-pl-ic" aria-hidden="true" v-html="getPlatform('slack').icon"></span>Slack</h3><p>The same flow in a dedicated AIDL channel and private messages, for hospitals and research teams that use Slack.</p><span class="ln-for">ALL STAFF</span></div>
+<div class="ln-pl"><span class="ln-s ln-soon">NEW</span><h3 class="ln-pl-h"><span class="ln-pl-ic" aria-hidden="true" v-html="getPlatform('gworkspace').icon"></span>Google Workspace</h3><p>The same flow for hospitals that work in Google Workspace: staff sign in with their Google account, and every step arrives in Gmail.</p><span class="ln-for">ALL STAFF</span></div>
 </div>
 </div>
 </section>
@@ -295,6 +295,7 @@ import SiteNav from '../components/SiteNav.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import VolumePricing from '../components/VolumePricing.vue'
 import { sendPolicyRequest } from '../lib/policyRequestApi'
+import { getPlatform } from '../lib/platforms'
 import aidlLogo from '../assets/images/aidl-logo-licence.png'
 import { useLandingPage, useTabs } from '../lib/landingPage'
 

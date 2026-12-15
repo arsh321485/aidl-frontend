@@ -1,7 +1,13 @@
 <template>
   <div class="vp">
+    <!-- Calculator and band table share one space: tabs switch between them -->
+    <div class="vp-switch">
+      <div class="vp-tabs" role="tablist" aria-label="Pricing view">
+        <button type="button" role="tab" :aria-selected="view === 'calc'" :aria-controls="`vp-panel-calc-${audience}`" :class="{ 'vp-on': view === 'calc' }" @click="view = 'calc'">Price calculator</button>
+        <button type="button" role="tab" :aria-selected="view === 'table'" :aria-controls="`vp-panel-table-${audience}`" :class="{ 'vp-on': view === 'table' }" @click="view = 'table'">All rates</button>
+      </div>
     <!-- Price calculator -->
-    <section class="vp-calc" aria-label="Price calculator">
+    <section v-show="view === 'calc'" :id="`vp-panel-calc-${audience}`" class="vp-calc" role="tabpanel" aria-label="Price calculator">
       <div class="vp-calc-in">
         <label :for="inputId" class="vp-k">{{ c.askLabel }}</label>
         <div class="vp-count">
@@ -47,6 +53,33 @@
       </div>
     </section>
 
+      <!-- Volume bands -->
+      <section v-show="view === 'table'" :id="`vp-panel-table-${audience}`" class="vp-bands" role="tabpanel" aria-label="Volume bands">
+        <span class="vp-k">▼ VOLUME BANDS</span>
+        <h3 class="vp-h">Every rate, in one table.</h3>
+        <p>{{ c.bandsIntro }}</p>
+        <div class="vp-table">
+          <table>
+            <thead>
+              <tr><th scope="col">BAND</th><th scope="col">{{ c.unitPlural.toUpperCase() }}</th><th scope="col">DISCOUNT</th><th scope="col" class="vp-r">BASIC / {{ c.perShort }}</th><th scope="col" class="vp-r">ADVANCED / {{ c.perShort }}</th></tr>
+            </thead>
+            <tbody>
+              <tr v-for="(b, i) in m.bands" :key="b.name" :class="{ 'vp-on': i === idx && !over }">
+                <td><b>{{ b.name }}</b></td>
+                <td>{{ fmt(b.from) }} – {{ fmt(b.to) }}</td>
+                <td>{{ b.discount ? Math.round(b.discount * 100) + '%' : '—' }}</td>
+                <td class="vp-r vp-m">{{ usd(bandRate(m.listBasic, i, false, m)) }}</td>
+                <td class="vp-r vp-m">{{ usd(bandRate(m.listAdvanced, i, false, m)) }}</td>
+              </tr>
+              <tr class="vp-custom" :class="{ 'vp-on': over }">
+                <td><b>Custom</b></td><td>{{ fmt(m.max) }}+</td><td colspan="3">{{ c.customRow }}, priced at or below the {{ lastBand.name }} rate</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
     <!-- Plans -->
     <section class="vp-plans" aria-label="Plans">
       <article v-for="p in plans" :key="p.name" class="vp-plan" :class="p.cls">
@@ -63,31 +96,6 @@
       </article>
     </section>
 
-    <!-- Volume bands -->
-    <section class="vp-bands" aria-label="Volume bands">
-      <span class="vp-k">▼ VOLUME BANDS</span>
-      <h3 class="vp-h">Every rate, in one table.</h3>
-      <p>{{ c.bandsIntro }}</p>
-      <div class="vp-table">
-        <table>
-          <thead>
-            <tr><th scope="col">BAND</th><th scope="col">{{ c.unitPlural.toUpperCase() }}</th><th scope="col">DISCOUNT</th><th scope="col" class="vp-r">BASIC / {{ c.perShort }}</th><th scope="col" class="vp-r">ADVANCED / {{ c.perShort }}</th></tr>
-          </thead>
-          <tbody>
-            <tr v-for="(b, i) in m.bands" :key="b.name" :class="{ 'vp-on': i === idx && !over }">
-              <td><b>{{ b.name }}</b></td>
-              <td>{{ fmt(b.from) }} – {{ fmt(b.to) }}</td>
-              <td>{{ b.discount ? Math.round(b.discount * 100) + '%' : '—' }}</td>
-              <td class="vp-r vp-m">{{ usd(bandRate(m.listBasic, i, false, m)) }}</td>
-              <td class="vp-r vp-m">{{ usd(bandRate(m.listAdvanced, i, false, m)) }}</td>
-            </tr>
-            <tr class="vp-custom" :class="{ 'vp-on': over }">
-              <td><b>Custom</b></td><td>{{ fmt(m.max) }}+</td><td colspan="3">{{ c.customRow }}, priced at or below the {{ lastBand.name }} rate</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
 
     <!-- How billing works -->
     <section class="vp-facts" aria-label="How billing works">
@@ -181,6 +189,7 @@ const inputId = computed(() => 'vp-users-' + props.audience)
 
 const users = ref<number | string>(props.audience === 'schools' ? 800 : 250)
 const annual = ref(false)
+const view = ref<'calc' | 'table'>('calc') // the calculator or the full band table, in the same space
 
 const n = computed(() => cleanUsers(users.value))
 const billed = computed(() => billedUsers(n.value, m.value))
@@ -317,6 +326,14 @@ function onTalk(e: MouseEvent) {
 .vp-btn.vp-y{background:var(--vp-yellow)}
 .vp-btn.vp-y:hover{background:#ffd633;color:var(--vp-ink)}
 .vp-btn:focus-visible,.vp button:focus-visible,.vp input:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+
+/* Calculator / band table tabs */
+.vp-switch{display:flex;flex-direction:column;gap:16px}
+.vp-tabs{display:flex;flex-wrap:wrap;gap:0;align-self:flex-start;border:3px solid var(--vp-ink)}
+.vp-tabs button{min-height:44px;padding:0 20px;font:700 13px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:0;background:var(--vp-cream);color:var(--vp-ink)}
+.vp-tabs button+button{border-left:3px solid var(--vp-ink)}
+.vp-tabs button.vp-on{background:var(--vp-ink);color:var(--vp-yellow)}
+.vp-tabs button:focus-visible{outline:3px solid var(--vp-yellow);outline-offset:2px}
 
 /* Band table */
 .vp-bands{display:flex;flex-direction:column;gap:8px}
