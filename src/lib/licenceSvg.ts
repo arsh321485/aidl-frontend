@@ -11,6 +11,7 @@ export interface LicenceData {
   number: string
   issued: string
   expires: string
+  renewed?: string
   logo?: string
   avatar?: string | null
   // Panel colour (default navy; several colours = a gradient), text colour,
@@ -27,10 +28,12 @@ export interface LicenceData {
 // (public/i18n/aidl-i18n.js) serves Arabic glyphs under "Bungee" and "Space Grotesk".
 const WORDS = {
   en: { title: 'AI DRIVING LICENCE', issuedFor: 'ISSUED FOR ', registry: 'ISSUED UNDER THE AIDL PUBLIC REGISTRY',
-        name: '1. NAME', issued: '2. ISSUED', valid: '3. VALID UNTIL', number: '4. LICENCE NO.',
+        name: '1. NAME', issued: '2. ISSUED', renewed: '3. RENEWED', valid: '3. VALID UNTIL', validR: '4. VALID UNTIL',
+        number: '4. LICENCE NO.', numberR: '5. LICENCE NO.',
         aria: (n: string, no: string) => `AI Driving Licence for ${n}, ${no}` },
   ar: { title: 'رخصة قيادة الذكاء الاصطناعي', issuedFor: 'صادرة إلى ', registry: 'صادرة ضمن سجل AIDL العام',
-        name: '1. الاسم', issued: '2. تاريخ الإصدار', valid: '3. تاريخ الانتهاء', number: '4. رقم الرخصة',
+        name: '1. الاسم', issued: '2. تاريخ الإصدار', renewed: '3. التجديد', valid: '3. تاريخ الانتهاء', validR: '4. تاريخ الانتهاء',
+        number: '4. رقم الرخصة', numberR: '5. رقم الرخصة',
         aria: (n: string, no: string) => `رخصة قيادة الذكاء الاصطناعي لـ ${n}، ${no}` },
 }
 
@@ -115,12 +118,22 @@ export function licenceSvg(o: LicenceData): string {
       // holder details
       label(220, 168, w.name) +
       text(220, 208, fitted(name, 38, 0.8, 556), heavy, ink, name, words) +
-      label(220, 252, w.issued) +
-      text(220, 280, fitted(o.issued, 22, 0.58, 150), sans + ' font-weight="700"', ink, o.issued, digits) +
-      label(380, 252, w.valid) +
-      text(380, 280, fitted(o.expires, 22, 0.58, 390), sans + ' font-weight="700"', ink, o.expires, digits) +
-      label(220, 326, w.number) +
-      text(220, 356, 26, mono, numColor, o.number, ' letter-spacing="1"' + digits) +
+      (o.renewed
+        ? label(220, 252, w.issued) +
+          text(220, 275, fitted(o.issued, 18, 0.5, 120), sans + ' font-weight="700"', ink, o.issued, digits) +
+          label(350, 252, w.renewed) +
+          text(350, 275, fitted(o.renewed, 18, 0.5, 140), sans + ' font-weight="700"', ink, o.renewed, digits) +
+          label(500, 252, w.validR) +
+          text(500, 275, fitted(o.expires, 18, 0.5, 280), sans + ' font-weight="700"', ink, o.expires, digits) +
+          label(220, 316, w.numberR) +
+          text(220, 346, 26, mono, numColor, o.number, ' letter-spacing="1"' + digits)
+        : label(220, 252, w.issued) +
+          text(220, 280, fitted(o.issued, 22, 0.58, 150), sans + ' font-weight="700"', ink, o.issued, digits) +
+          label(380, 252, w.valid) +
+          text(380, 280, fitted(o.expires, 22, 0.58, 390), sans + ' font-weight="700"', ink, o.expires, digits) +
+          label(220, 326, w.number) +
+          text(220, 356, 26, mono, numColor, o.number, ' letter-spacing="1"' + digits)
+      ) +
       // road footer: centre line
       `<rect y="410" width="${W}" height="${H - 410}" fill="${dark}"/>` +
       `<line x1="0" y1="440" x2="${W}" y2="440" stroke="${accent}" stroke-width="3" stroke-dasharray="26 16"/>` +
