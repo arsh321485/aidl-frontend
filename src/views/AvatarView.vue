@@ -27,10 +27,16 @@
         <div>
           <h2>✅ Avatar saved</h2>
           <p>{{ message }}</p>
+          <p v-if="preparing" class="av-prep" role="status">
+            <span class="av-spin" aria-hidden="true"></span>
+            <span><b>Preparing your licence…</b> It usually appears in your AIDL class within a minute.</span>
+          </p>
+          <p v-else-if="licenceReady" class="av-ready" role="status">🪪 <b>Your licence is ready in Google Classroom.</b></p>
+          <p v-else-if="slow" class="av-hint">It's taking a little longer than usual. Your licence will appear in your AIDL class shortly.</p>
           <a v-if="info.return_url" class="av-btn av-back" :href="info.return_url" @click="goBack">{{ backLabel }}</a>
           <p v-else class="av-hint">You can close this page now.</p>
           <p v-if="backToGmail" class="av-hint">Opens Gmail: AIDL is in the side panel on the right.</p>
-          <p v-if="backToClassroom" class="av-hint">Opens Google Classroom: your licence is in Classwork, under “🎓 Your AI Driving Licence”.</p>
+          <p v-if="backToClassroom && !preparing" class="av-hint">Opens Google Classroom: your licence is in Classwork, under “🎓 Your AI Driving Licence”.</p>
           <p v-if="!info.locked" class="av-hint">You can change your avatar once.</p>
           <button v-if="!info.locked" type="button" class="av-btn av-ghost" @click="picking = true">Change it</button>
         </div>
@@ -57,7 +63,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import aidlLogo from '../assets/images/aidl-logo-licence.png'
 import AvatarBuilder from '../components/AvatarBuilder.vue'
@@ -91,6 +97,33 @@ function goBack(e: MouseEvent) {
   setTimeout(() => { if (!window.closed && info.value?.return_url) window.location.href = info.value.return_url }, 300)
 }
 
+// Google Classroom: after the save, the licence is posted to the AIDL class (the server starts that
+// at once). Ask every few seconds until it's there, for about 3 minutes.
+const preparing = ref(false)
+const licenceReady = ref(false)
+const slow = ref(false)
+let prepTimer: ReturnType<typeof setTimeout> | undefined
+function waitForLicence(tries = 0) {
+  preparing.value = true
+  prepTimer = setTimeout(async () => {
+    try {
+      const step = (await getAvatar()).classroom_step
+      if (step !== 'licence') {
+        preparing.value = false
+        licenceReady.value = true
+        return
+      }
+    } catch { /* try again */ }
+    if (tries >= 45) {
+      preparing.value = false
+      slow.value = true
+      return
+    }
+    waitForLicence(tries + 1)
+  }, 4000)
+}
+onBeforeUnmount(() => clearTimeout(prepTimer))
+
 async function onPicked(avatar: AvatarConfig & { name?: string }) {
   picking.value = false
   busy.value = true
@@ -101,6 +134,9 @@ async function onPicked(avatar: AvatarConfig & { name?: string }) {
     saved.value = cfg
     message.value = r.message
     if (info.value) info.value.locked = !!r.locked
+    clearTimeout(prepTimer)
+    licenceReady.value = slow.value = false
+    if (r.classroom_step === 'licence') waitForLicence()
   } catch (e) {
     error.value = e instanceof AvatarError ? e.message : 'Something went wrong. Please try again.'
   } finally {
@@ -141,6 +177,11 @@ onMounted(async () => {
 .av-box { max-width: 720px; margin: 0 auto; border: 3px solid var(--ink, #14140f); background: #fff; padding: 20px; }
 .av-box h2 { margin: 0 0 6px; font-family: "Bungee", sans-serif; font-size: 18px; }
 .av-hint { font-size: 13px; color: #5a5440; margin: 4px 0 14px; }
+.av-prep { display: flex; gap: 10px; align-items: center; margin: 6px 0 14px; padding: 10px 12px; background: #fff8d6; border: 2px dashed #d9b400; font-size: 14px; }
+.av-spin { flex: none; width: 18px; height: 18px; border: 3px solid #d9c27a; border-top-color: var(--ink, #14140f); border-radius: 50%; animation: av-spin .8s linear infinite; }
+@keyframes av-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .av-spin { animation: none; } }
+.av-ready { margin: 6px 0 14px; padding: 10px 12px; background: #d6f5e0; border: 2px solid #2ec866; font-size: 14px; }
 .av-err-line { color: #c62f24; font-size: 14px; }
 .av-done { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; background: #e6f7ec; }
 .av-preview { width: 150px; height: 165px; border: 3px solid var(--ink, #14140f); border-radius: 10px; overflow: hidden; flex: none; }

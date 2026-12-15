@@ -13,6 +13,8 @@ export interface AvatarInfo {
   licensed: boolean
   return_url?: string
   locked?: boolean
+  // Google Classroom students: what their AIDL class is still preparing ('' = nothing waiting).
+  classroom_step?: '' | 'avatar' | 'licence'
 }
 
 export class AvatarError extends Error {}
@@ -45,7 +47,7 @@ async function call<T>(init?: RequestInit, query = ''): Promise<T> {
 export const getAvatar = () => call<AvatarInfo>(undefined, `?token=${encodeURIComponent(token())}`)
 
 export const saveAvatar = (png: string, config: AvatarConfig) =>
-  call<{ ok: boolean; licensed: boolean; message: string; locked?: boolean }>({
+  call<{ ok: boolean; licensed: boolean; message: string; locked?: boolean; classroom_step?: AvatarInfo['classroom_step'] }>({
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ token: token(), png, config }),
