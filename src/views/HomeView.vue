@@ -484,6 +484,8 @@ interface Step { t: string; s: string; h: string; w: string; m: string; f?: stri
 function B(t: string, p?: number) {
   return '<span class="lp-sb' + (p ? ' lp-pri' : '') + '">' + t + '</span>'
 }
+// LinkedIn's official "in" logo (blue square, white "in"), for the Share on LinkedIn button
+const LI = '<svg class="lp-li" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>'
 // One row of the "Add a policy card" picker: emoji, topic, point no., status, Choose/Edit
 function PC(e: string, t: string, n: number, sub: string, sent?: number) {
   return '<div class="lp-pc"><span><b>' + e + ' ' + t + '</b> <i>&middot; point ' + n + '</i><small>' + sub + '</small></span>' + B(sent ? 'Edit' : 'Choose', sent ? 0 : 1) + '</div>'
@@ -521,7 +523,7 @@ const USER: Step[] = [
 {t:'Avatar',s:'One quick step',h:'Create your avatar',w:'It goes on your licence. Make it from the Welcome message or after the cards &mdash; your licence arrives as soon as it&rsquo;s saved.',
  m:'<div class="lp-card" style="display:flex;gap:14px;align-items:center"><img class="lp-lic-av" style="flex:none" src="'+licenceAvatar+'" alt="" /><div><p class="lp-ct">Create my avatar</p><p class="lp-cs">Shown on your licence</p><div class="lp-btns">'+B('Create my avatar',1)+'</div></div></div><div class="lp-card"><p class="lp-ct">Almost there</p><p class="lp-cs" style="margin:0">No free seat? The licence is issued as soon as one opens.</p></div>'},
 {t:'Licence',s:'Valid for your plan: 7 days on Trial, 1 year paid',h:'&ldquo;You&rsquo;re road-ready!&rdquo;',w:'Name, avatar, licence number, company and logo &mdash; ready to download or post. The same message says when your next card arrives.',
- m:'<div class="lp-card"><p class="lp-ct">&#127881; You&rsquo;re road-ready, Your Name!</p><p class="lp-cs">All three cards done and the policy agreed &middot; <b style="color:#1a7f37">ISSUED</b> &middot; valid till <b>22 October 2027</b></p><div class="lp-lic-img">'+licenceSvg({name:'Your Name',org:'YOUR ORG NAME',number:'AIDL-4417-0932',issued:'22/10/2026',expires:'22/10/2027',logo:aidlLogo,avatar:licenceAvatar})+'</div><div class="lp-row" style="margin-top:10px">&#9989; Northwind AUP agreed &middot; &#9989; Traffic Light Check &middot; &#9989; The Highway Code</div><p class="lp-cs" style="margin:6px 0 0">&#128467;&#65039; Your next card arrives <b>Tuesday, 27 October</b>.</p><div class="lp-btns" style="margin-top:12px">'+B('Download licence',1)+B('Share')+B('Share on LinkedIn')+B('☰ Menu')+'</div></div>'}
+ m:'<div class="lp-card"><p class="lp-ct">&#127881; You&rsquo;re road-ready, Your Name!</p><p class="lp-cs">All three cards done and the policy agreed &middot; <b style="color:#1a7f37">ISSUED</b> &middot; valid till <b>22 October 2027</b></p><div class="lp-lic-img">'+licenceSvg({name:'Your Name',org:'YOUR ORG NAME',number:'AIDL-4417-0932',issued:'22/10/2026',expires:'22/10/2027',logo:aidlLogo,avatar:licenceAvatar})+'</div><div class="lp-row" style="margin-top:10px">&#9989; Northwind AUP agreed &middot; &#9989; Traffic Light Check &middot; &#9989; The Highway Code</div><p class="lp-cs" style="margin:6px 0 0">&#128467;&#65039; Your next card arrives <b>Tuesday, 27 October</b>.</p><div class="lp-btns" style="margin-top:12px">'+B('Download licence',1)+B(LI+'Share on LinkedIn')+B('☰ Menu')+'</div></div>'}
 ];
 
 const adminStep = ref(0)
@@ -704,6 +706,7 @@ const userCur = computed(() => USER[userStep.value]!)
 .lp-st .lp-tx small{display:block;font-size:11.5px;color:#616061}
 .lp-sb{font-size:12px;font-weight:700;padding:5px 10px;border-radius:4px;border:1px solid rgba(29,28,29,.3);background:#fff;color:#1d1c1d;white-space:nowrap}
 .lp-sb.lp-pri{background:#007a5a;border-color:#007a5a;color:#fff}
+.lp-sb .lp-li{width:14px;height:14px;vertical-align:-2px;margin-inline-end:6px}
 /* MARQUEE */
 .lp-mq{background:var(--yellow);border-bottom:4px solid var(--ink);overflow:hidden;white-space:nowrap}
 .lp-mq-t{display:inline-flex;gap:36px;padding:15px 0;animation:lp-mq 38s linear infinite;font-family:"Bungee",sans-serif;font-size:17px}
