@@ -1,7 +1,8 @@
 <template>
-<!-- The hero (design: aidl-hero-panel.html): the view from the driver's seat. Desktop and mobile
+<!-- The hero (design: AIDL-hero-panel-handoff-v3/aidl-hero-panel.html): the view from the driver's seat. Desktop and mobile
      have their own scene; CSS shows one of them (mobile up to 760px). The scenes are trusted SVG
-     files from src/assets/hero, shown with v-html. The Companies and Hospitals pages pass their text. -->
+     files from src/assets/hero, shown with v-html. The Companies and Hospitals pages pass their text.
+     Desktop fills the first screen below the sticky site nav (--sn-h, set by SiteNav). -->
 <section ref="root" class="aidl-hero" :aria-label="title">
 <div class="aidl-hero__cab">
 <div class="aidl-hero__scenebox" aria-hidden="true" v-html="desktopScene"></div>
@@ -99,24 +100,24 @@ onBeforeUnmount(() => cleanups.forEach((f) => f()))
 </script>
 
 <style>
-.aidl-hero{--ink:#14140F;--cream:#F5ECD2;--yellow:#FFCC00;--red:#E23A2E;--green:#2EC866;background:var(--ink);color:var(--ink);font-family:"Space Grotesk",Arial,sans-serif;margin:0}
+.aidl-hero{--aidl-hero-top:var(--sn-h,136px);--ink:#14140F;--cream:#F5ECD2;--yellow:#FFCC00;--red:#E23A2E;--green:#2EC866;background:var(--ink);color:var(--ink);font-family:"Space Grotesk",Arial,sans-serif;margin:0}
 .aidl-hero *{box-sizing:border-box}
-.aidl-hero__cab{position:relative;width:100%;max-width:1600px;margin:0 auto;aspect-ratio:1440/900;overflow:hidden;container-type:inline-size}
+.aidl-hero__cab{position:relative;width:100%;height:min(max(560px,calc(100svh - var(--aidl-hero-top,136px))),calc(100vw * 856 / 1440));overflow:hidden;container-type:size}
 .aidl-hero__scenebox{position:absolute;inset:0}
 .aidl-hero__scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .aidl-hero__lab{font:700 13px/1.3 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
-.aidl-hero__copy{position:absolute;left:18%;right:18%;top:14.67%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.1cqw}
-.aidl-hero__tag{background:var(--ink);color:var(--yellow);padding:.45cqw .9cqw;border-radius:.4cqw;font-size:.92cqw}
-.aidl-hero h1{margin:0;font:400 4.3cqw/1 Bungee,"Arial Black",sans-serif;color:var(--red);text-shadow:.3cqw .3cqw 0 var(--ink)}
-.aidl-hero__sub{margin:0;font-size:1.25cqw;line-height:1.4;max-width:56cqw}
-.aidl-hero__ctas{display:flex;gap:1cqw;margin-top:.3cqw}
-.aidl-hero__btn{display:inline-flex;align-items:center;padding:.75cqw 1.4cqw;border:.2cqw solid var(--ink);border-radius:.7cqw;background:var(--yellow);color:var(--ink);font:400 1.05cqw Bungee,"Arial Black",sans-serif;text-decoration:none;box-shadow:.28cqw .28cqw 0 var(--ink)}
-.aidl-hero__btn--dark{background:var(--ink);color:var(--yellow);box-shadow:.28cqw .28cqw 0 var(--yellow)}
+.aidl-hero__copy{position:absolute;left:50%;transform:translateX(-50%);width:min(100%,108cqh);top:10.3%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.85cqh}
+.aidl-hero__tag{background:var(--ink);color:var(--yellow);padding:.76cqh 1.51cqh;border-radius:.67cqh;font-size:max(11px,1.55cqh)}
+.aidl-hero h1{margin:0;font:400 7.23cqh/1 Bungee,"Arial Black",sans-serif;color:var(--red);text-shadow:.5cqh .5cqh 0 var(--ink)}
+.aidl-hero__sub{margin:0;font-size:max(14px,2.1cqh);line-height:1.4;max-width:97.6cqh}
+.aidl-hero__ctas{display:flex;gap:1.68cqh;margin-top:.5cqh}
+.aidl-hero__btn{display:inline-flex;align-items:center;padding:1.26cqh 2.35cqh;border:.34cqh solid var(--ink);border-radius:1.18cqh;background:var(--yellow);color:var(--ink);font:400 max(13px,1.77cqh) Bungee,"Arial Black",sans-serif;text-decoration:none;box-shadow:.47cqh .47cqh 0 var(--ink)}
+.aidl-hero__btn--dark{background:var(--ink);color:var(--yellow);box-shadow:.47cqh .47cqh 0 var(--yellow)}
 .aidl-hero__btn:hover{transform:translate(-1px,-1px)}
 .aidl-hero__btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .aidl-hero__m{display:none;background:#1d1d16}
-.aidl-hero__mcab{position:relative;width:100%;aspect-ratio:540/820;overflow:hidden;container-type:inline-size}
-.aidl-hero__mcopy{position:absolute;left:5%;right:5%;top:15.5%;display:flex;flex-direction:column;align-items:center;gap:2.6cqw;text-align:center}
+.aidl-hero__mcab{position:relative;width:100%;aspect-ratio:540/776;overflow:hidden;container-type:inline-size}
+.aidl-hero__mcopy{position:absolute;left:5%;right:5%;top:10.6%;display:flex;flex-direction:column;align-items:center;gap:2.6cqw;text-align:center}
 .aidl-hero__mcopy .aidl-hero__tag{font-size:2.7cqw;padding:1.2cqw 2.2cqw;border-radius:1cqw}
 .aidl-hero__mcopy h1{font-size:9.4cqw;line-height:1.02;text-shadow:.8cqw .8cqw 0 var(--ink)}
 .aidl-hero__mbody{padding:4px 18px 28px;color:var(--cream)}
@@ -143,15 +144,6 @@ onBeforeUnmount(() => cleanups.forEach((f) => f()))
 /* Added for the site: the pages' own link colours (e.g. ".ln a") must not recolour the buttons */
 .aidl-hero a.aidl-hero__btn,.aidl-hero a.aidl-hero__btn:hover{color:var(--ink)}
 .aidl-hero a.aidl-hero__btn--dark,.aidl-hero a.aidl-hero__btn--dark:hover{color:var(--yellow)}
-/* Tablets and small laptops (761-1100px): the scene scales down, so keep the text readable */
-@media (max-width:1100px){
-  .aidl-hero__copy{left:10%;right:10%;top:13.5%}
-  .aidl-hero__tag{font-size:max(10px,.92cqw)}
-  .aidl-hero h1{font-size:max(34px,4.3cqw)}
-  .aidl-hero__sub{font-size:max(14px,1.25cqw);max-width:70cqw}
-  .aidl-hero__btn{font-size:max(12px,1.05cqw);padding:max(8px,.75cqw) max(14px,1.4cqw);border-width:2px;border-radius:8px;box-shadow:3px 3px 0 var(--ink)}
-  .aidl-hero__btn--dark{box-shadow:3px 3px 0 var(--yellow)}
-}
 /* Very narrow phones */
 @media (max-width:360px){
   .aidl-hero__mctas .aidl-hero__btn{width:100%;justify-content:center}
