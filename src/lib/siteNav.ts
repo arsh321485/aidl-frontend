@@ -3,7 +3,7 @@
 // Design: AIDL-new-content/"aidl – AI Driving License v4 (3-in-1).html".
 import { useRoute, useRouter } from 'vue-router'
 
-export type AudienceId = 'companies' | 'schools' | 'hospitals'
+export type AudienceId = 'companies' | 'schools' | 'hospitals' | 'partners'
 // A place a link can send you: a section `id` on `path` ('top' = page top).
 export type Spot = { id: string; label: string; path: string }
 
@@ -43,6 +43,12 @@ export const AUDIENCES: Audience[] = [
     icon: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 7v10M7 12h10"/>',
     sections: spots('/hospitals', [['top', 'Overview'], ['why', 'Why now'], ['clinical', 'Clinical staff'], ['nonclinical', 'Non-clinical staff'], ['guidance', 'Guidance map'], ['platforms', 'Where it runs'], ['privacy', 'Patient data'], ['pricing', 'Pricing'], ['policy', 'AI policy']]),
     footer: spots('/hospitals', [['top', 'Overview'], ['why', 'Why now'], ['clinical', 'Clinical staff'], ['nonclinical', 'Non-clinical staff'], ['guidance', 'Guidance map'], ['privacy', 'Patient data'], ['pricing', 'Pricing'], ['policy', 'AI policy']]),
+  },
+  {
+    id: 'partners', label: 'Partners', tag: 'FOR PARTNERS', path: '/partners', color: '#f5ecd2',
+    icon: '<circle cx="8" cy="8" r="4"/><circle cx="16" cy="8" r="4"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M10 20c0-4 3-6 6-6s6 2 6 6"/>',
+    sections: spots('/partners', [['overview', 'Overview'], ['sell', 'What you sell'], ['earn', 'Earnings'], ['how', 'How it works'], ['get', 'What you get'], ['who', 'Who it\'s for'], ['apply', 'Apply'], ['faq', 'FAQ']]),
+    footer: spots('/partners', [['overview', 'Overview'], ['sell', 'What you sell'], ['earn', 'Earnings'], ['how', 'How it works'], ['get', 'What you get'], ['apply', 'Apply'], ['faq', 'FAQ']]),
   },
 ]
 

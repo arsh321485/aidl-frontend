@@ -23,6 +23,7 @@ const AiRequirementsView = () => import('../views/AiRequirementsView.vue')
 const SupportView = () => import('../views/SupportView.vue')
 const SchoolsView = () => import('../views/SchoolsView.vue')
 const HospitalsView = () => import('../views/HospitalsView.vue')
+const PartnersView = () => import('../views/PartnersView.vue')
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -33,7 +34,7 @@ const router = createRouter({
     if (savedPosition) return savedPosition
     // Land just below the sticky SiteNav (its height changes with screen width).
     if (to.hash) return { el: to.hash, top: (document.querySelector<HTMLElement>('.sn-top')?.offsetHeight ?? 80) + 6 }
-    if (to.name === 'privacy' || to.name === 'terms' || to.name === 'support' || to.name === 'brand-kit' || to.name === 'team' || to.name === 'ai-requirements' || to.name === 'schools' || to.name === 'hospitals') return { top: 0 }
+    if (to.name === 'privacy' || to.name === 'terms' || to.name === 'support' || to.name === 'brand-kit' || to.name === 'team' || to.name === 'ai-requirements' || to.name === 'schools' || to.name === 'hospitals' || to.name === 'partners') return { top: 0 }
     return false
   },
   routes: [
@@ -209,6 +210,12 @@ const router = createRouter({
       path: '/hospitals',
       name: 'hospitals',
       component: HospitalsView,
+      meta: { public: true },
+    },
+    {
+      path: '/partners',
+      name: 'partners',
+      component: PartnersView,
       meta: { public: true },
     },
     {
