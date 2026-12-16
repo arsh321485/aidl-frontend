@@ -359,10 +359,10 @@ const est = reactive({ coN: 4, coU: 150, coP: 'basic', coB: 'monthly', hoN: 2, h
 function monthly(users: number, adv: boolean) {
   if (users <= 0) return { cost: 0, band: '' }
   let i = BANDS.length - 1
-  while (i > 0 && users < BANDS[i][0]) i--
-  const b = BANDS[i], k = adv ? 3 : 2
+  while (i > 0 && users < BANDS[i]![0]) i--
+  const b = BANDS[i]!, k = adv ? 3 : 2
   let cost = users * b[k]
-  if (i < BANDS.length - 1) { const n = BANDS[i + 1]; cost = Math.min(cost, n[0] * n[k]) }
+  if (i < BANDS.length - 1) { const n = BANDS[i + 1]!; cost = Math.min(cost, n[0] * n[k]) }
   const band = users > CUSTOM_ABOVE ? 'Custom contract' : `${b[1]} band`
   return { cost, band }
 }
