@@ -1,6 +1,6 @@
 <template>
 <!-- Site header (design: AIDL-new-content/"aidl – AI Driving License v4 (3-in-1).html").
-     Row 1: brand · Companies / Hospitals · Brandkit, Connect with our team, Sign up ▾  (Schools tab hidden for now;
+     Row 1: brand · Companies / Hospitals · Brandkit, Team, Connect with our team, Sign up ▾  (Schools tab hidden for now;
             Pricing moved to row 2 of each audience, Sir 2026-12-02)
      Row 2: the open audience's sections, in its colour, with the one in view underlined.
             A page can pass its own sections instead (`page`, e.g. the Brand kit page).
@@ -21,7 +21,7 @@
     </nav>
 
     <div ref="commonEl" class="sn-common">
-      <!-- Phones: Brandkit and Connect with our team fold into the ☰ menu (sn-more); wider screens show them inline. -->
+      <!-- Phones: Brandkit, Team and Connect with our team fold into the ☰ menu (sn-more); wider screens show them inline. -->
       <button
         type="button"
         class="sn-more"
@@ -32,6 +32,7 @@
       ><span aria-hidden="true">{{ moreOpen ? '✕' : '☰' }}</span></button>
       <div id="sn-extra" class="sn-extra" :class="{ 'sn-open': moreOpen }" @click="moreOpen = false">
         <RouterLink class="sn-lnk" :class="{ 'sn-on': route.path === '/brand-kit' }" to="/brand-kit" :aria-current="route.path === '/brand-kit' ? 'page' : undefined">Brandkit</RouterLink>
+        <RouterLink class="sn-lnk" :class="{ 'sn-on': route.path === '/team' }" to="/team" :aria-current="route.path === '/team' ? 'page' : undefined">Team</RouterLink>
         <a class="sn-lnk" :href="BOOK_MEETING_URL" target="_blank" rel="noopener noreferrer">Connect with our team</a>
       </div>
       <SignUpMenu align="right" @pick="pick" />

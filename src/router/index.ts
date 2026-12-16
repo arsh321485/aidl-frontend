@@ -16,6 +16,7 @@ const AvatarView = () => import('../views/AvatarView.vue')
 const RewardsView = () => import('../views/RewardsView.vue')
 const PlansView = () => import('../views/PlansView.vue')
 const BrandKitView = () => import('../views/BrandKitView.vue')
+const TeamView = () => import('../views/TeamView.vue')
 const PrivacyView = () => import('../views/PrivacyView.vue')
 const TermsView = () => import('../views/TermsView.vue')
 const AiRequirementsView = () => import('../views/AiRequirementsView.vue')
@@ -32,7 +33,7 @@ const router = createRouter({
     if (savedPosition) return savedPosition
     // Land just below the sticky SiteNav (its height changes with screen width).
     if (to.hash) return { el: to.hash, top: (document.querySelector<HTMLElement>('.sn-top')?.offsetHeight ?? 80) + 6 }
-    if (to.name === 'privacy' || to.name === 'terms' || to.name === 'support' || to.name === 'brand-kit' || to.name === 'ai-requirements' || to.name === 'schools' || to.name === 'hospitals') return { top: 0 }
+    if (to.name === 'privacy' || to.name === 'terms' || to.name === 'support' || to.name === 'brand-kit' || to.name === 'team' || to.name === 'ai-requirements' || to.name === 'schools' || to.name === 'hospitals') return { top: 0 }
     return false
   },
   routes: [
@@ -162,6 +163,13 @@ const router = createRouter({
       path: '/brand-kit',
       name: 'brand-kit',
       component: BrandKitView,
+      meta: { public: true },
+    },
+    {
+      // "Meet the crew": the AIDL team ("Team" in the top nav).
+      path: '/team',
+      name: 'team',
+      component: TeamView,
       meta: { public: true },
     },
     {
