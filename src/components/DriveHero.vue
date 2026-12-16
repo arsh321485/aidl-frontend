@@ -30,7 +30,7 @@
 <HeroLink class="aidl-hero__btn" :to="primaryHref">{{ primaryLabel }}</HeroLink>
 <HeroLink class="aidl-hero__btn aidl-hero__btn--dark" :to="secondaryHref">{{ secondaryLabel }}</HeroLink>
 </div>
-<div aria-hidden="true">
+<div class="aidl-hero__mock" aria-hidden="true">
 <div class="aidl-hero__route">
 <div class="aidl-hero__route-top"><span class="aidl-hero__lab">AIDL Drive · Route</span><span class="aidl-hero__lab aidl-hero__chip">AI Skills</span></div>
 <div class="aidl-hero__route-title">Stop 1/7 · Know your vehicle</div>
@@ -104,6 +104,9 @@ onBeforeUnmount(() => cleanups.forEach((f) => f()))
 .aidl-hero *{box-sizing:border-box}
 .aidl-hero__cab{position:relative;width:100%;height:min(max(560px,calc(100svh - var(--aidl-hero-top,136px))),calc(100vw * 856 / 1440));overflow:hidden;container-type:size}
 .aidl-hero__scenebox{position:absolute;inset:0}
+/* The scene and the mobile dashboard mock are pictures with English labels: keep them left-to-right in Arabic.
+   SVG text inherits the page direction, and in RTL "start"/"end" anchors flip, so the labels slide off their panels. */
+.aidl-hero__scenebox,.aidl-hero__mock{direction:ltr;unicode-bidi:isolate}
 .aidl-hero__scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .aidl-hero__lab{font:700 13px/1.3 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
 .aidl-hero__copy{position:absolute;left:50%;transform:translateX(-50%);width:min(100%,108cqh);top:10.3%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.85cqh}
