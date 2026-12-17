@@ -36,7 +36,7 @@ const TEAM = [
   { name: 'Ashish Sharma', role: 'Founder', photo: 'ashish' },
   { name: 'Subeer Mishra', role: 'Head Compliance', photo: 'subeer' },
   { name: 'Abdu Nafih', role: 'Consultant', photo: 'abdu' },
-  { name: 'Rohit Sehrawat', role: 'Lead assurance services', photo: 'rohit' },
+  { name: 'Rohit Sehrawat', role: 'Assurance Service Lead', photo: 'rohit' },
   { name: 'Arsh Mittal', role: 'AI Engineer Lead', photo: 'arsh' },
   { name: 'Yash Rohatgi', role: 'CX Products Lead', photo: 'yash' },
   { name: 'Asha Singh', role: 'GTM Lead', photo: 'asha' },
