@@ -28,8 +28,8 @@ export interface RewardsInfo {
   licence_number: string
   expires_at?: string | null
   offers: RewardOffer[]
-  country?: string // the country the codes are for ('' = none picked: only codes for every country)
-  countries?: { code: string; name: string }[]
+  country?: string // the country the codes are for ('' = unknown: only codes for every country)
+  country_name?: string
   deal_sites?: DealSite[]
   message: string // why there are no offers (licence not valid); '' when active
 }
@@ -48,8 +48,8 @@ function token(): string {
 
 export const hasToken = () => !!token()
 
-// The country the codes are for: what the person picked before, else a guess from the browser.
-const COUNTRY_KEY = 'aidl_rewards_country'
+// People don't pick a country: the backend uses the one from their sign-up, else their company's.
+// This guess from the browser is only used when neither is known.
 
 // Time zones of the countries the rewards page knows (backend api/deal_sites.py COUNTRIES).
 const ZONES: Record<string, string> = {
@@ -81,15 +81,7 @@ function guessCountry(): string {
   return ''
 }
 
-export function savedCountry(): string {
-  try { return localStorage.getItem(COUNTRY_KEY) || guessCountry() } catch (e) { return guessCountry() }
-}
-
-export function saveCountry(code: string) {
-  try { localStorage.setItem(COUNTRY_KEY, code) } catch (e) {}
-}
-
-export async function getRewards(country = savedCountry()): Promise<RewardsInfo> {
+export async function getRewards(country = guessCountry()): Promise<RewardsInfo> {
   let res: Response
   try {
     res = await fetch(`${API_BASE}/api/rewards/?token=${encodeURIComponent(token())}&country=${encodeURIComponent(country)}`)
