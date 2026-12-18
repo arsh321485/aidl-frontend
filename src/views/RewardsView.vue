@@ -17,6 +17,12 @@
     <main class="rw-main">
       <div v-if="loading" class="rw-state">Loading your rewards…</div>
 
+      <section v-else-if="lockedLink" class="rw-gate">
+        <div class="rw-gate-head"><span>🔒 REWARDS ARE LOCKED</span></div>
+        <b>Rewards are only for a valid licence</b>
+        <p>Your AI Driving Licence isn't valid right now, so rewards are paused. Renew it to unlock them again.</p>
+      </section>
+
       <section v-else-if="error" class="rw-gate">
         <div class="rw-gate-head"><span>REWARDS</span></div>
         <b>We couldn't open your rewards</b>
@@ -59,8 +65,7 @@
 
         <div v-if="!info.offers.length" class="rw-empty">
           <b>No codes for {{ info.country_name || 'your country' }} yet</b>
-          <p>New codes are added from time to time. Check back soon<template v-if="info.deal_sites?.length">, and find
-            more deals on the sites below</template>.</p>
+          <p>New codes are added from time to time. Check back soon.</p>
         </div>
         <div v-else-if="!list.length" class="rw-empty">
           <b>No codes match</b>
@@ -98,24 +103,9 @@
           <button type="button" class="rw-btn" @click="shown += PAGE">Show more</button>
         </div>
 
-        <section v-if="info.deal_sites?.length" class="rw-deals">
-          <h2>More ways to save<template v-if="info.country_name"> in {{ info.country_name }}</template></h2>
-          <p>Free coupon and deal websites<template v-if="info.country_name"> for {{ info.country_name }}, then sites
-            that work everywhere</template>.</p>
-          <div class="rw-grid">
-            <article v-for="d in info.deal_sites" :key="d.name" class="rw-card rw-deal">
-              <div class="rw-card-top">
-                <div class="rw-shop">{{ d.name }}</div>
-                <span class="rw-b rw-b-type">{{ d.type }}</span>
-              </div>
-              <p class="rw-desc">{{ d.note }}</p>
-              <a class="rw-btn rw-btn-go" :href="d.link" target="_blank" rel="noopener noreferrer">Visit {{ d.name }} →</a>
-            </article>
-          </div>
-        </section>
       </template>
     </main>
-    <footer class="rw-foot">Codes and deals come from AIDL's partners and other websites and can change or end without
+    <footer class="rw-foot">Codes come from AIDL's partners and can change or end without
       notice. Each shop's own terms apply: always check them at checkout.</footer>
   </div>
 </template>
@@ -136,6 +126,7 @@ const copied = ref('')
 const query = ref('')
 const sort = ref<'soon' | 'shop'>('soon')
 const shown = ref(PAGE)
+const lockedLink = ref(false) // an old link after the licence stopped being valid (backend ?error=licence)
 
 const active = computed(() => info.value?.licence_status === 'ACTIVE')
 const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
@@ -171,6 +162,11 @@ onMounted(async () => {
   if (token) {
     saveToken(token)
     router.replace({ path: '/rewards', query: {} }) // keep the token out of the address bar
+  }
+  if (route.query.error === 'licence') {
+    lockedLink.value = true
+    loading.value = false
+    return
   }
   if (route.query.error || !hasToken()) {
     error.value = EXPIRED_LINK
@@ -265,16 +261,9 @@ onMounted(async () => {
   transition: transform .08s, box-shadow .08s; }
 .rw-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
 .rw-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
-.rw-btn-go { margin-top: auto; text-align: center; padding: 8px 12px; font-size: 14px; }
 .rw-more { display: flex; justify-content: center; margin-top: 22px; }
 .rw-empty { text-align: center; padding: 36px 10px; border: 3px dashed var(--line); border-radius: 14px; }
 .rw-empty p { margin: 6px 0 0; color: var(--muted); }
-
-/* deal sites */
-.rw-deals { margin-top: 36px; }
-.rw-deals h2 { font-family: "Bungee", sans-serif; font-size: 22px; margin: 0; }
-.rw-deals > p { margin: 4px 0 14px; color: var(--muted); }
-.rw-deal { box-shadow: 3px 3px 0 var(--ink); }
 
 .rw-foot { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; font-size: 12px; color: var(--muted); }
 </style>
