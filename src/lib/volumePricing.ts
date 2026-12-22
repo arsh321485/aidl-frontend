@@ -18,20 +18,14 @@ export type PriceModel = {
 }
 
 export const BANDS: Band[] = [
-  { name: 'Team', from: 10, to: 49, discount: 0 },
-  { name: 'Growth', from: 50, to: 249, discount: 0.1 },
-  { name: 'Business', from: 250, to: 499, discount: 0.2 },
-  { name: 'Scale', from: 500, to: 999, discount: 0.3 },
-  { name: 'Enterprise', from: 1000, to: 2499, discount: 0.4 },
-  { name: 'Enterprise Plus', from: 2500, to: 4999, discount: 0.5 },
-  { name: 'Strategic', from: 5000, to: 10000, discount: 0.6 },
+  { name: 'All sizes', from: 1, to: 10000, discount: 0 },
 ]
 
 export const LIST_BASIC = 6 // $ per user / year
 export const LIST_ADVANCED = 12
-export const MIN_USERS = 10 // fewer people are billed as 10
-export const MAX_USERS = 10000 // more people get a custom contract
-export const PRESETS = [10, 50, 250, 500, 1000, 2500, 5000, 10000]
+export const MIN_USERS = 1
+export const MAX_USERS = 10000
+export const PRESETS = [1, 10, 50, 100, 500, 1000, 5000, 10000]
 
 /** Companies and Hospitals: $ per user per year, annual payment in advance. */
 export const ORG_MODEL: PriceModel = {

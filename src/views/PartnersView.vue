@@ -269,11 +269,11 @@ const COURSE_MARGIN = 0.25
 const PRODUCTS = [
   { key: 'organisations', tag: 'For companies', name: 'AIDL for organisations',
     pts: ['Your AI policy, agreed by every employee point by point', 'A verifiable AI Driving Licence for each person in about 10 minutes', 'Learning cards after the licence: 104 a year on Basic, 208 on Advanced', 'Advanced adds oversight dashboards, audit-ready compliance export, single sign-on and directory sync', 'Runs inside Slack, Microsoft Teams or Google Workspace, for 10 to 10,000+ users'],
-    price: [['Trial', 'Free - up to 5 users and 1 admin'], ['Basic', 'USD 6 list, down to USD 2.40 per user / year'], ['Advanced', 'USD 12 list, down to USD 4.80 per user / year'], ['Billing', 'Annual per active user, paid in advance'], ['Admins', 'Always free']],
+    price: [['Trial', 'Free - up to 5 users and 1 admin'], ['Basic', 'USD 6 per user / year'], ['Advanced', 'USD 12 per user / year'], ['Billing', 'Annual per active user, paid in advance'], ['Admins', 'Always free']],
     earn: 'Recurring margin on every paid seat, for as long as the customer renews.' },
   { key: 'hospitals', tag: 'For hospitals', name: 'AIDL for hospitals',
     pts: ['Two lanes: a Clinical Licence for doctors, nurses and pharmacists, and a Hospital Staff Licence for non-clinical teams', 'One Hospital AI Policy and one clear rule for patient data', 'A dated licence record for every member of staff', 'AIDL never asks for patient data and never sees what anyone types into AI', 'Runs inside Slack, Microsoft Teams or Google Workspace, fitted around shifts'],
-    price: [['Trial', 'Free - up to 5 users and 1 admin'], ['Basic', 'USD 6 list, down to USD 2.40 per user / year'], ['Advanced', 'USD 12 list, down to USD 4.80 per user / year'], ['Billing', 'Annual per active user, paid in advance'], ['Admins', 'Always free']],
+    price: [['Trial', 'Free - up to 5 users and 1 admin'], ['Basic', 'USD 6 per user / year'], ['Advanced', 'USD 12 per user / year'], ['Billing', 'Annual per active user, paid in advance'], ['Admins', 'Always free']],
     earn: 'Recurring margin on every paid seat, for as long as the hospital renews.' },
   { key: 'schools', tag: 'For schools', name: 'AIDL for Schools',
     pts: ['Runs on the AIDL Student & Learner Driver platform', 'Teachers and staff, plus students in grades 6 to 12', 'Students open AIDL from a link in Google Classroom, which signs them in', 'Each school gets its own instance; the portal shows only a student\'s name and class code', 'Learn, test and earn the licence, with individual gamification'],
@@ -331,7 +331,7 @@ const ALL_BUSINESS_TYPES: [string, string][] = [...BUSINESS_TYPES, ['other', 'Ot
 
 const FAQS: [string, string][] = [
   ['How much can I earn?', 'On the AI Driving Licence course you keep a fixed 25% margin: USD 7.50 on every USD 30 licence. Margins on subscriptions for companies, hospitals and schools are agreed in your partner agreement, and you keep earning each time the customer renews. Use the estimator above to size your first year.'],
-  ['What do my customers pay?', 'Companies and hospitals: Basic is USD 6 and Advanced USD 12 per user per year at list price, paid annually in advance. The price per person drops with volume, down to USD 2.40 and USD 4.80 at 5,000 users or more. Admins are always free. Schools pay USD 2 per student or teacher per year. The course is USD 30 per learner. Prices are in US dollars, before local taxes.'],
+  ['What do my customers pay?', 'Companies and hospitals: Basic is USD 6 and Advanced USD 12 per user per year, flat rate at any team size, paid annually in advance. Admins are always free. Schools pay USD 2 per student or teacher per year. The course is USD 30 per learner. Prices are in US dollars, before local taxes.'],
   ['Do I need to sell all four products?', 'No. Choose the products that fit your customers. Many partners start with one audience and add others later.'],
   ['Where does each product run?', 'AIDL for organisations and AIDL for hospitals run inside Slack, Microsoft Teams or Google Workspace, so there is no new app to roll out. AIDL for Schools and the AI Driving Licence course run on the AIDL Student & Learner Driver platform; school students open it from Google Classroom.'],
   ['Can customers try before they buy?', 'Yes. Organisations and hospitals can start on the free Trial for up to 5 users and 1 admin. It includes an AI policy template, onboarding and the licence, and 12 learning cards.'],

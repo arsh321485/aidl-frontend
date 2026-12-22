@@ -4,40 +4,34 @@ import {
 } from './volumePricing'
 
 describe('volume pricing', () => {
-  it('picks the band from the user count', () => {
-    expect(BANDS[bandIndex(5)]!.name).toBe('Team') // under 10 is billed as 10
-    expect(BANDS[bandIndex(49)]!.name).toBe('Team')
-    expect(BANDS[bandIndex(50)]!.name).toBe('Growth')
-    expect(BANDS[bandIndex(110)]!.name).toBe('Growth')
-    expect(BANDS[bandIndex(2500)]!.name).toBe('Enterprise Plus')
-    expect(BANDS[bandIndex(10000)]!.name).toBe('Strategic')
-    expect(BANDS[bandIndex(25000)]!.name).toBe('Strategic')
+  it('flat pricing: same rate regardless of user count', () => {
+    expect(BANDS[bandIndex(1)]!.name).toBe('All sizes')
+    expect(BANDS[bandIndex(100)]!.name).toBe('All sizes')
+    expect(BANDS[bandIndex(10000)]!.name).toBe('All sizes')
   })
 
-  it('matches the reference at 110 users (annual)', () => {
-    const b = quote(LIST_BASIC, 110, true)
-    const a = quote(LIST_ADVANCED, 110, true)
-    expect(b.rate).toBe(5.4) // $6 × 0.9 discount
-    expect(b.total).toBe(594) // 110 × $5.40
-    expect(a.rate).toBe(10.8)
-    expect(a.total).toBe(1188) // 110 × $10.80
+  it('flat $6 Basic and $12 Advanced for any count', () => {
+    expect(quote(LIST_BASIC, 1, true).rate).toBe(6)
+    expect(quote(LIST_BASIC, 100, true).rate).toBe(6)
+    expect(quote(LIST_BASIC, 10000, true).rate).toBe(6)
+    expect(quote(LIST_ADVANCED, 1, true).rate).toBe(12)
+    expect(quote(LIST_ADVANCED, 5000, true).rate).toBe(12)
+  })
+
+  it('total is simply rate × users', () => {
+    expect(quote(LIST_BASIC, 100, true).total).toBe(600)
+    expect(quote(LIST_ADVANCED, 100, true).total).toBe(1200)
+    expect(quote(LIST_BASIC, 1, true).total).toBe(6)
+    expect(quote(LIST_ADVANCED, 10000, true).total).toBe(120000)
   })
 
   it('annual flag is ignored for orgs (always annual)', () => {
-    expect(quote(LIST_BASIC, 110, true).rate).toBe(quote(LIST_BASIC, 110, false).rate)
+    expect(quote(LIST_BASIC, 100, true).rate).toBe(quote(LIST_BASIC, 100, false).rate)
   })
 
-  it('never charges more than the next band minimum', () => {
-    // 249 on Basic at $5.40 would be $1,344.60; 250 at $4.80 is $1,200.
-    expect(quote(LIST_BASIC, 249, true).total).toBe(1200)
-    expect(quote(LIST_BASIC, 250, true).total).toBe(1200)
-  })
-
-  it('bills small and very large teams at the edges', () => {
-    expect(billedUsers(3)).toBe(10)
-    expect(quote(LIST_BASIC, 3, true).total).toBe(60) // 10 × $6
+  it('caps at 10,000 users', () => {
     expect(billedUsers(20000)).toBe(10000)
-    expect(quote(LIST_BASIC, 20000, true).rate).toBe(2.4) // $6 × 0.6
+    expect(quote(LIST_BASIC, 20000, true).total).toBe(60000)
   })
 
   it('cleans typed input', () => {
@@ -48,11 +42,10 @@ describe('volume pricing', () => {
   })
 
   it('maps the slider both ways', () => {
-    expect(sliderPos(10)).toBe(0)
+    expect(sliderPos(1)).toBe(0)
     expect(sliderPos(10000)).toBe(1000)
-    expect(usersFromSlider(0)).toBe(10)
+    expect(usersFromSlider(0)).toBe(1)
     expect(usersFromSlider(1000)).toBe(10000)
-    for (const n of [10, 50, 250, 1000, 5000]) expect(usersFromSlider(sliderPos(n))).toBe(n)
   })
 })
 
@@ -66,10 +59,10 @@ describe('school pricing (per student per year)', () => {
   it('applies the yearly minimum to small schools', () => {
     expect(quote(m.listBasic, 150, false, m, m.minYearBasic).total).toBe(1000)
     expect(quote(m.listAdvanced, 150, false, m, m.minYearAdvanced).total).toBe(1500)
-    expect(quote(m.listBasic, 40, false, m, m.minYearBasic).total).toBe(1000) // billed as 100
+    expect(quote(m.listBasic, 40, false, m, m.minYearBasic).total).toBe(1000)
   })
   it('never charges more than the next band minimum', () => {
-    expect(quote(m.listBasic, 490, false, m, m.minYearBasic).total).toBe(1350) // 500 x $2.70
+    expect(quote(m.listBasic, 490, false, m, m.minYearBasic).total).toBe(1350)
   })
   it('caps at 50,000 students and maps the slider', () => {
     expect(quote(m.listBasic, 80000, false, m).rate).toBe(1.5)

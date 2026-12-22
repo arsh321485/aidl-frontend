@@ -4,7 +4,7 @@
     <div class="vp-switch">
       <div class="vp-tabs" role="tablist" aria-label="Pricing view">
         <button type="button" role="tab" :aria-selected="view === 'calc'" :aria-controls="`vp-panel-calc-${audience}`" :class="{ 'vp-on': view === 'calc' }" @click="view = 'calc'">Price calculator</button>
-        <button type="button" role="tab" :aria-selected="view === 'table'" :aria-controls="`vp-panel-table-${audience}`" :class="{ 'vp-on': view === 'table' }" @click="view = 'table'">All rates</button>
+        <button v-if="yearly" type="button" role="tab" :aria-selected="view === 'table'" :aria-controls="`vp-panel-table-${audience}`" :class="{ 'vp-on': view === 'table' }" @click="view = 'table'">All rates</button>
       </div>
     <!-- Price calculator -->
     <section v-show="view === 'calc'" :id="`vp-panel-calc-${audience}`" class="vp-calc" role="tabpanel" aria-label="Price calculator">
@@ -22,9 +22,9 @@
       </div>
       <div class="vp-calc-in">
         <div class="vp-band">
-          <span class="vp-k">YOUR BAND</span>
-          <b>{{ over ? 'Custom' : band.name }}</b>
-          <span>{{ over ? `${fmt(m.max)}+ ${c.unitPlural} · contract` : `${fmt(band.from)}–${fmt(band.to)} ${c.unitPlural} · ${band.discount ? Math.round(band.discount * 100) + '% off list' : 'list price'}` }}</span>
+          <span class="vp-k">{{ yearly ? 'YOUR BAND' : 'YOUR PRICE' }}</span>
+          <b>{{ over ? 'Custom' : (yearly ? band.name : 'Flat rate') }}</b>
+          <span>{{ over ? `${fmt(m.max)}+ ${c.unitPlural} · contract` : (yearly ? `${fmt(band.from)}–${fmt(band.to)} ${c.unitPlural} · ${band.discount ? Math.round(band.discount * 100) + '% off list' : 'list price'}` : `1–${fmt(m.max)} ${c.unitPlural} · same price`) }}</span>
         </div>
         <div class="vp-quotes">
           <div class="vp-q">
@@ -141,9 +141,9 @@ const props = defineProps<{
 
 // Wording per audience. Companies and Hospitals share most of it.
 const ORG_FACTS: [string, string][] = [
-  ['Adding people never costs more', 'You never pay more than the next band\'s minimum. 249 people on Basic cost the same as 250, so growing never puts your bill up unexpectedly.'],
-  ['You pay for active users', 'Seats follow channel membership, so leavers stop counting automatically. Your band moves with your active user count each billing period.'],
-  ['Admins are always free', 'Admins never count towards your users or your band. Start with the free Trial for up to 5 users and 1 admin.'],
+  ['Flat pricing, any size', 'The same rate whether you have 1 user or 10,000. No bands, no tiers, no surprises.'],
+  ['You pay for active users', 'Seats follow channel membership, so leavers stop counting automatically.'],
+  ['Admins are always free', 'Admins never count towards your users. Start with the free Trial for up to 5 users and 1 admin.'],
 ]
 const ORG_BUY = 'Billed annually per active user, paid in advance · invoice or card · local currency · security questionnaire and data processing agreement ready for procurement · seats follow channel membership, so leavers stop counting automatically.'
 
@@ -151,14 +151,14 @@ const COPY = {
   companies: {
     askLabel: 'HOW MANY PEOPLE WILL USE AIDL?', people: 'employees', unit: 'user', unitPlural: 'users',
     per: 'per user / year', perShort: 'USER / YR', planUnit: 'PER USER / YEAR',
-    bandsIntro: 'Your total number of users picks the band. That band\'s rate applies to every user, not just the extra ones.',
+    bandsIntro: 'Flat rate: the same price per user regardless of team size.',
     customRow: 'Custom contract', facts: ORG_FACTS, buyTitle: 'Buying the way companies buy', buyTerms: ORG_BUY,
     talk: 'Over 10,000 people? Talk to us →',
   },
   hospitals: {
     askLabel: 'HOW MANY PEOPLE WILL USE AIDL?', people: 'clinical and non-clinical staff', unit: 'user', unitPlural: 'users',
     per: 'per user / year', perShort: 'USER / YR', planUnit: 'PER USER / YEAR',
-    bandsIntro: 'Your total number of users picks the band. That band\'s rate applies to every user, not just the extra ones.',
+    bandsIntro: 'Flat rate: the same price per user regardless of team size.',
     customRow: 'Custom contract', facts: ORG_FACTS, buyTitle: 'Buying the way hospitals buy', buyTerms: ORG_BUY,
     talk: 'Over 10,000 people? Talk to us →',
   },
@@ -220,9 +220,8 @@ const edgeNote = computed(() => {
     if (over.value) return `Over ${fmt(m.value.max)} students? We write a custom national contract. The ${lastBand.value.name} rate below is the most you would pay.`
     return 'Drag, type or pick a size. Prices update for both plans.'
   }
-  if (under.value) return 'Under 10 people? Use the free Trial for up to 5 users, or license 10. Prices below are for 10 users.'
-  if (over.value) return 'Over 10,000 people? We write a custom contract. The Strategic rate below is the most you would pay.'
-  return 'Drag, type or pick a size. Prices update for both plans.'
+  if (over.value) return 'Over 10,000 people? We write a custom contract at the same rate or better.'
+  return 'Type or pick any number. The rate is the same at any size.'
 })
 
 const saveLine = computed(() => {
@@ -233,10 +232,7 @@ const saveLine = computed(() => {
       ? `On Basic you save ${usd0(saved)} a year against list price. Staff and admins are always free.`
       : `You are on list price. The rate drops from ${fmt(m.value.bands[1]!.from)} students. Staff and admins are always free.`
   }
-  const saved = m.value.listBasic * billed.value - qBasic.value.total
-  return saved > 0.5
-    ? `On Basic you save ${usd0(saved)} a year against list price. Admins are free and never count.`
-    : 'You are on list price. The rate drops from 50 users. Admins are free and never count.'
+  return 'Flat rate, any team size. Admins are free and never count.'
 })
 
 function noteFor(list: number, q: { rate: number }) {

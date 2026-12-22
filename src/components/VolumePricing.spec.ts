@@ -33,38 +33,40 @@ afterEach(() => {
 })
 
 describe('VolumePricing', () => {
-  it('starts at 250 people in the Business band', async () => {
+  it('shows flat rate at any size', async () => {
     const root = await mount({ audience: 'companies', planHref: '#start', policyHref: '#policy' })
-    expect(text(root.querySelector('.vp-band b'))).toBe('Business')
-    expect(quotes(root)).toEqual(['$4.80', '$9.60']) // $6×0.8, $12×0.8
-    expect(text(root.querySelector('tr.vp-on td'))).toBe('Business')
-    expect(root.querySelectorAll('.vp-table tbody tr')).toHaveLength(8) // 7 bands + Custom
+    expect(text(root.querySelector('.vp-band b'))).toBe('Flat rate')
+    expect(quotes(root)).toEqual(['$6.00', '$12.00'])
   })
 
-  it('updates prices when a size is picked', async () => {
+  it('flat rate stays the same when a different size is picked', async () => {
     const root = await mount({ audience: 'companies', planHref: '#start', policyHref: '#policy' })
-    preset(root, '50').click()
+    preset(root, '10').click()
     await nextTick()
-    expect(text(root.querySelector('.vp-band b'))).toBe('Growth')
-    expect(quotes(root)).toEqual(['$5.40', '$10.80']) // $6×0.9, $12×0.9
-    expect(text(root.querySelector('.vp-q b'))).toBe('$270 per year') // 50 × $5.40
-  })
-
-  it('handles typed sizes under 10 and over 10,000', async () => {
-    const root = await mount({ audience: 'companies', planHref: '#start', policyHref: '#policy' })
-    const input = root.querySelector<HTMLInputElement>('.vp-num')!
-    input.value = '3'
-    input.dispatchEvent(new Event('input'))
-    await nextTick()
-    expect(text(root.querySelector('.vp-calc .vp-note'))).toContain('Under 10 people')
+    expect(quotes(root)).toEqual(['$6.00', '$12.00'])
     expect(text(root.querySelector('.vp-q b'))).toBe('$60 per year') // 10 × $6
 
+    preset(root, '5,000').click()
+    await nextTick()
+    expect(quotes(root)).toEqual(['$6.00', '$12.00'])
+    expect(text(root.querySelector('.vp-q b'))).toBe('$30,000 per year') // 5000 × $6
+  })
+
+  it('handles over 10,000 as custom contract', async () => {
+    const root = await mount({ audience: 'companies', planHref: '#start', policyHref: '#policy' })
+    const input = root.querySelector<HTMLInputElement>('.vp-num')!
     input.value = '20000'
     input.dispatchEvent(new Event('input'))
     await nextTick()
     expect(text(root.querySelector('.vp-band b'))).toBe('Custom')
     expect(text(root.querySelector('.vp-q b'))).toBe('Custom contract')
-    expect(root.querySelector('tr.vp-custom')!.classList.contains('vp-on')).toBe(true)
+  })
+
+  it('no "All rates" tab for companies (flat pricing)', async () => {
+    const root = await mount({ audience: 'companies', planHref: '#start', policyHref: '#policy' })
+    const tabs = [...root.querySelectorAll('.vp-tabs button')]
+    expect(tabs).toHaveLength(1)
+    expect(text(tabs[0])).toBe('Price calculator')
   })
 
   it('moves with the slider', async () => {
@@ -74,7 +76,6 @@ describe('VolumePricing', () => {
     range.dispatchEvent(new Event('input'))
     await nextTick()
     expect(root.querySelector<HTMLInputElement>('.vp-num')!.value).toBe('10000')
-    expect(text(root.querySelector('.vp-band b'))).toBe('Strategic')
   })
 
   it('uses company wording and in-page links on the Companies page', async () => {
@@ -101,7 +102,6 @@ describe('VolumePricing', () => {
     const root = await mount({ audience: 'companies', planHref: '#start', policyHref: '#policy' })
     const talk = [...root.querySelectorAll<HTMLAnchorElement>('.vp-buy .vp-btn')].find((a) => text(a).startsWith('Over 10,000'))!
     expect(talk.getAttribute('href')).toBe('mailto:billing@aidrivinglicence.ai')
-    // Record what the component did, then stop jsdom from following the mailto link.
     let preventedByComponent: boolean | null = null
     const spy = (e: Event) => { preventedByComponent = e.defaultPrevented; e.preventDefault() }
     document.addEventListener('click', spy)
