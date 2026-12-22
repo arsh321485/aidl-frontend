@@ -43,11 +43,7 @@
           </div>
         </div>
         <div v-if="!yearly" class="vp-bill">
-          <span>Billing:</span>
-          <div role="group" aria-label="Billing">
-            <button type="button" :class="{ 'vp-on': !annual }" :aria-pressed="!annual" @click="annual = false">Monthly</button>
-            <button type="button" :class="{ 'vp-on': annual }" :aria-pressed="annual" @click="annual = true">Annual prepay · save 10%</button>
-          </div>
+          <span>Billing: annual, paid in advance</span>
         </div>
         <p class="vp-note">{{ saveLine }}</p>
       </div>
@@ -145,34 +141,34 @@ const props = defineProps<{
 
 // Wording per audience. Companies and Hospitals share most of it.
 const ORG_FACTS: [string, string][] = [
-  ['Adding people never costs more', 'You never pay more than the next band’s minimum. 249 people on Basic cost the same as 250, so growing never puts your bill up unexpectedly.'],
+  ['Adding people never costs more', 'You never pay more than the next band\'s minimum. 249 people on Basic cost the same as 250, so growing never puts your bill up unexpectedly.'],
   ['You pay for active users', 'Seats follow channel membership, so leavers stop counting automatically. Your band moves with your active user count each billing period.'],
   ['Admins are always free', 'Admins never count towards your users or your band. Start with the free Trial for up to 5 users and 1 admin.'],
 ]
-const ORG_BUY = 'Billed monthly per active user, or annually up front for 10% off · invoice or card · local currency · security questionnaire and data processing agreement ready for procurement · seats follow channel membership, so leavers stop counting automatically.'
+const ORG_BUY = 'Billed annually per active user, paid in advance · invoice or card · local currency · security questionnaire and data processing agreement ready for procurement · seats follow channel membership, so leavers stop counting automatically.'
 
 const COPY = {
   companies: {
     askLabel: 'HOW MANY PEOPLE WILL USE AIDL?', people: 'employees', unit: 'user', unitPlural: 'users',
-    per: 'per user / month', perShort: 'USER / MO', planUnit: 'PER USER / MONTH',
-    bandsIntro: 'Your total number of users picks the band. That band’s rate applies to every user, not just the extra ones.',
+    per: 'per user / year', perShort: 'USER / YR', planUnit: 'PER USER / YEAR',
+    bandsIntro: 'Your total number of users picks the band. That band\'s rate applies to every user, not just the extra ones.',
     customRow: 'Custom contract', facts: ORG_FACTS, buyTitle: 'Buying the way companies buy', buyTerms: ORG_BUY,
     talk: 'Over 10,000 people? Talk to us →',
   },
   hospitals: {
     askLabel: 'HOW MANY PEOPLE WILL USE AIDL?', people: 'clinical and non-clinical staff', unit: 'user', unitPlural: 'users',
-    per: 'per user / month', perShort: 'USER / MO', planUnit: 'PER USER / MONTH',
-    bandsIntro: 'Your total number of users picks the band. That band’s rate applies to every user, not just the extra ones.',
+    per: 'per user / year', perShort: 'USER / YR', planUnit: 'PER USER / YEAR',
+    bandsIntro: 'Your total number of users picks the band. That band\'s rate applies to every user, not just the extra ones.',
     customRow: 'Custom contract', facts: ORG_FACTS, buyTitle: 'Buying the way hospitals buy', buyTerms: ORG_BUY,
     talk: 'Over 10,000 people? Talk to us →',
   },
   schools: {
     askLabel: 'HOW MANY STUDENTS WILL USE AIDL?', people: 'students (staff are free)', unit: 'student', unitPlural: 'students',
     per: 'per student / year', perShort: 'STUDENT / YR', planUnit: 'PER STUDENT / YEAR',
-    bandsIntro: 'Your total number of students picks the band. That band’s rate applies to every student, not just the extra ones.',
+    bandsIntro: 'Your total number of students picks the band. That band\'s rate applies to every student, not just the extra ones.',
     customRow: 'Custom national contract',
     facts: [
-      ['Adding students never costs more', 'You never pay more than the next band’s minimum, so a growing roll never puts your bill up unexpectedly.'],
+      ['Adding students never costs more', 'You never pay more than the next band\'s minimum, so a growing roll never puts your bill up unexpectedly.'],
       ['Staff are always free', 'Teachers, staff and admins never count. You only pay for students, once a year.'],
       ['Start free with your staff', 'The free Trial covers up to 25 staff and 1 admin, so teachers can try AIDL before you license students.'],
     ] as [string, string][],
@@ -188,7 +184,7 @@ const yearly = computed(() => props.audience === 'schools') // schools: per year
 const inputId = computed(() => 'vp-users-' + props.audience)
 
 const users = ref<number | string>(props.audience === 'schools' ? 800 : 250)
-const annual = ref(false)
+const annual = ref(true)
 const view = ref<'calc' | 'table'>('calc') // the calculator or the full band table, in the same space
 
 const n = computed(() => cleanUsers(users.value))
@@ -215,7 +211,7 @@ function totals(q: { rate: number; total: number }, minYear: number): [string, s
     const atMin = minYear > 0 && q.total <= minYear && q.rate * billed.value < minYear
     return [usd0(q.total) + ' per year', atMin ? `Yearly minimum ${usd0(minYear)}` : 'Staff included free']
   }
-  return [usd0(q.total) + ' per month', usd0(q.total * 12) + ' per year' + (annual.value ? ', paid up front' : '')]
+  return [usd0(q.total) + ' per year', 'Paid annually in advance']
 }
 
 const edgeNote = computed(() => {
@@ -237,7 +233,7 @@ const saveLine = computed(() => {
       ? `On Basic you save ${usd0(saved)} a year against list price. Staff and admins are always free.`
       : `You are on list price. The rate drops from ${fmt(m.value.bands[1]!.from)} students. Staff and admins are always free.`
   }
-  const saved = (m.value.listBasic * billed.value - qBasic.value.total) * 12
+  const saved = m.value.listBasic * billed.value - qBasic.value.total
   return saved > 0.5
     ? `On Basic you save ${usd0(saved)} a year against list price. Admins are free and never count.`
     : 'You are on list price. The rate drops from 50 users. Admins are free and never count.'
@@ -259,7 +255,7 @@ const plans = computed(() => {
   const basic = {
     companies: ['Everything in Trial, for every employee', 'Point-by-point policy agreement and licence for each user', 'Runs in Slack, Microsoft Teams or Google Workspace', '104 learning cards a year', 'Completion dashboard'],
     hospitals: ['Everything in Trial, for every member of staff', 'Point-by-point policy agreement and licence for each user', 'Runs in Slack, Microsoft Teams or Google Workspace', '104 learning cards a year', 'Completion dashboard'],
-    schools: ['All staff and all students, staff free', 'Both student bands: Grades 6–8 Learner’s Permit, Grades 9–12 full licence', 'Point-by-point policy agreement and licence for each person', 'Runs in Google Classroom, Moodle, Slack, Teams or Google Workspace', '104 learning cards a year (teacher and student sets)', 'Completion dashboard'],
+    schools: ['All staff and all students, staff free', 'Both student bands: Grades 6–8 Learner\'s Permit, Grades 9–12 full licence', 'Point-by-point policy agreement and licence for each person', 'Runs in Google Classroom, Moodle, Slack, Teams or Google Workspace', '104 learning cards a year (teacher and student sets)', 'Completion dashboard'],
   }[a]
   const adv = {
     companies: ['Everything in Basic', '208 learning cards a year', 'Oversight dashboards and audit-ready compliance export', 'Single sign-on and directory sync', 'Custom policy rules by team or role', 'Priority support'],

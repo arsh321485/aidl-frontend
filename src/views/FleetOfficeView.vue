@@ -526,7 +526,7 @@
 
           <!-- SEATS -->
           <div class="card tinted span2">
-            <div class="card-head"><h3>Seats &amp; Licenses</h3><span class="tag">PLAN: FLEET · $5 / USER / YEAR</span></div>
+            <div class="card-head"><h3>Seats &amp; Licenses</h3><span class="tag">PLAN: FLEET · $6 / USER / YEAR</span></div>
             <div class="stat-strip" style="margin-bottom:20px">
               <div class="stat"><div class="k">SEATS PURCHASED</div><div class="v">{{ seatTotal }}</div><div class="d">RENEWS 04/29/2027</div></div>
               <div class="stat hi"><div class="k">ASSIGNED</div><div class="v">{{ activeAssignedSeats }}</div><div class="d">{{ seatTotal - activeAssignedSeats }} AVAILABLE</div></div>
@@ -1035,8 +1035,8 @@ const reqWhen = ref('Next billing cycle')
 const reqWhy = ref('New dispatch team onboarding in September.')
 const pendingRequest = ref<{ n: number; when: string } | null>(null)
 const reqStatusText = computed(() => {
-  if (!pendingRequest.value) return 'No open request. Additional seats are billed pro-rata to your renewal date, at $5 per user per year.'
-  return `Request open: +${pendingRequest.value.n} seats (${pendingRequest.value.when.toLowerCase()}). Estimated $${pendingRequest.value.n * 5} per year, pro-rata to 04/29/2027. Sent to your account manager — you will get a Slack DM when approved.`
+  if (!pendingRequest.value) return 'No open request. Additional seats are billed pro-rata to your renewal date, at $6 per user per year.'
+  return `Request open: +${pendingRequest.value.n} seats (${pendingRequest.value.when.toLowerCase()}). Estimated $${pendingRequest.value.n * 6} per year, pro-rata to 04/29/2027. Sent to your account manager — you will get a Slack DM when approved.`
 })
 function requestSeats() {
   if (!reqSeats.value || reqSeats.value < 1) { toast('ENTER A SEAT COUNT'); return }

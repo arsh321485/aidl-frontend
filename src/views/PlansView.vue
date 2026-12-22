@@ -167,7 +167,7 @@
             :disabled="busy || !data.can_upgrade || needsTopics"
             @click="submit"
           >{{ busy ? 'Please wait…' : buttonLabel }}</button>
-          <p v-if="paymentReady" class="pl-hint">You'll pay securely on Stripe's checkout page. Billed monthly per user.</p>
+          <p v-if="paymentReady" class="pl-hint">You'll pay securely on Stripe's checkout page. Billed annually per user, paid in advance.</p>
           <p v-else-if="data.test_mode" class="pl-hint">Test mode is on: the upgrade is activated without payment.</p>
           <p v-if="data.sales_email" class="pl-hint">Questions about plans? Email
             <a :href="`mailto:${data.sales_email}`">{{ data.sales_email }}</a>.</p>

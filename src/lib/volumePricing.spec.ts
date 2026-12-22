@@ -14,32 +14,30 @@ describe('volume pricing', () => {
     expect(BANDS[bandIndex(25000)]!.name).toBe('Strategic')
   })
 
-  it('matches the reference at 110 users, monthly', () => {
-    const b = quote(LIST_BASIC, 110, false)
-    const a = quote(LIST_ADVANCED, 110, false)
-    expect(b.rate).toBe(4.5)
-    expect(b.total).toBe(495) // $5,940 a year
-    expect(a.rate).toBe(13.5)
-    expect(a.total).toBe(1485) // $17,820 a year
+  it('matches the reference at 110 users (annual)', () => {
+    const b = quote(LIST_BASIC, 110, true)
+    const a = quote(LIST_ADVANCED, 110, true)
+    expect(b.rate).toBe(5.4) // $6 × 0.9 discount
+    expect(b.total).toBe(594) // 110 × $5.40
+    expect(a.rate).toBe(10.8)
+    expect(a.total).toBe(1188) // 110 × $10.80
   })
 
-  it('takes 10% off for annual prepay', () => {
-    expect(quote(LIST_BASIC, 110, true).rate).toBe(4.05)
-    expect(quote(LIST_ADVANCED, 10, true).rate).toBe(13.5)
+  it('annual flag is ignored for orgs (always annual)', () => {
+    expect(quote(LIST_BASIC, 110, true).rate).toBe(quote(LIST_BASIC, 110, false).rate)
   })
 
   it('never charges more than the next band minimum', () => {
-    // 249 on Basic at $4.50 would be $1,120.50; 250 at $4.00 is $1,000.
-    expect(quote(LIST_BASIC, 249, false).total).toBe(1000)
-    expect(quote(LIST_BASIC, 250, false).total).toBe(1000)
-    expect(quote(LIST_BASIC, 200, false).total).toBe(900)
+    // 249 on Basic at $5.40 would be $1,344.60; 250 at $4.80 is $1,200.
+    expect(quote(LIST_BASIC, 249, true).total).toBe(1200)
+    expect(quote(LIST_BASIC, 250, true).total).toBe(1200)
   })
 
   it('bills small and very large teams at the edges', () => {
     expect(billedUsers(3)).toBe(10)
-    expect(quote(LIST_BASIC, 3, false).total).toBe(50)
+    expect(quote(LIST_BASIC, 3, true).total).toBe(60) // 10 × $6
     expect(billedUsers(20000)).toBe(10000)
-    expect(quote(LIST_BASIC, 20000, false).rate).toBe(2)
+    expect(quote(LIST_BASIC, 20000, true).rate).toBe(2.4) // $6 × 0.6
   })
 
   it('cleans typed input', () => {

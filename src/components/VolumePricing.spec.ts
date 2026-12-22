@@ -36,24 +36,18 @@ describe('VolumePricing', () => {
   it('starts at 250 people in the Business band', async () => {
     const root = await mount({ audience: 'companies', planHref: '#start', policyHref: '#policy' })
     expect(text(root.querySelector('.vp-band b'))).toBe('Business')
-    expect(quotes(root)).toEqual(['$4.00', '$12.00'])
+    expect(quotes(root)).toEqual(['$4.80', '$9.60']) // $6×0.8, $12×0.8
     expect(text(root.querySelector('tr.vp-on td'))).toBe('Business')
     expect(root.querySelectorAll('.vp-table tbody tr')).toHaveLength(8) // 7 bands + Custom
   })
 
-  it('updates prices when a size is picked and billing changes', async () => {
+  it('updates prices when a size is picked', async () => {
     const root = await mount({ audience: 'companies', planHref: '#start', policyHref: '#policy' })
     preset(root, '50').click()
     await nextTick()
     expect(text(root.querySelector('.vp-band b'))).toBe('Growth')
-    expect(quotes(root)).toEqual(['$4.50', '$13.50'])
-    expect(text(root.querySelector('.vp-q b'))).toBe('$225 per month')
-
-    const annual = [...root.querySelectorAll<HTMLButtonElement>('.vp-bill button')][1]!
-    annual.click()
-    await nextTick()
-    expect(quotes(root)).toEqual(['$4.05', '$12.15'])
-    expect(text(root.querySelector('.vp-q span:last-child'))).toBe('$2,430 per year, paid up front')
+    expect(quotes(root)).toEqual(['$5.40', '$10.80']) // $6×0.9, $12×0.9
+    expect(text(root.querySelector('.vp-q b'))).toBe('$270 per year') // 50 × $5.40
   })
 
   it('handles typed sizes under 10 and over 10,000', async () => {
@@ -63,7 +57,7 @@ describe('VolumePricing', () => {
     input.dispatchEvent(new Event('input'))
     await nextTick()
     expect(text(root.querySelector('.vp-calc .vp-note'))).toContain('Under 10 people')
-    expect(text(root.querySelector('.vp-q b'))).toBe('$50 per month')
+    expect(text(root.querySelector('.vp-q b'))).toBe('$60 per year') // 10 × $6
 
     input.value = '20000'
     input.dispatchEvent(new Event('input'))

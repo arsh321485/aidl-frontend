@@ -1,6 +1,5 @@
 // Volume-band pricing shared by the Companies (/home), Hospitals and Schools pricing sections.
-// Companies & Hospitals: "AIDL Pricing — Organizations & Hospitals.html" (Sir's reference, Dec 2026):
-//   per user per month, monthly or annual prepay.
+// Companies & Hospitals: per user per year, annual payment in advance.
 // Schools: per student per year, annual only, with a yearly minimum (proposal, Dec 2026 — not live yet).
 // The head count picks one band; that band's rate applies to everyone, not just the extra people.
 
@@ -28,14 +27,13 @@ export const BANDS: Band[] = [
   { name: 'Strategic', from: 5000, to: 10000, discount: 0.6 },
 ]
 
-export const LIST_BASIC = 5 // $ per user / month
-export const LIST_ADVANCED = 15
-export const ANNUAL_FACTOR = 0.9 // annual prepay saves 10%
+export const LIST_BASIC = 6 // $ per user / year
+export const LIST_ADVANCED = 12
 export const MIN_USERS = 10 // fewer people are billed as 10
 export const MAX_USERS = 10000 // more people get a custom contract
 export const PRESETS = [10, 50, 250, 500, 1000, 2500, 5000, 10000]
 
-/** Companies and Hospitals: $ per user per month. */
+/** Companies and Hospitals: $ per user per year, annual payment in advance. */
 export const ORG_MODEL: PriceModel = {
   bands: BANDS, listBasic: LIST_BASIC, listAdvanced: LIST_ADVANCED,
   min: MIN_USERS, max: MAX_USERS, presets: PRESETS, minYearBasic: 0, minYearAdvanced: 0,
@@ -81,13 +79,13 @@ export function bandIndex(n: number, m: PriceModel = ORG_MODEL): number {
   return idx
 }
 
-/** Per-person rate in a band, after the band discount and (orgs only) the annual saving. */
-export function bandRate(list: number, idx: number, annual: boolean, m: PriceModel = ORG_MODEL): number {
-  return round2(round2(list * (1 - m.bands[idx]!.discount)) * (annual ? ANNUAL_FACTOR : 1))
+/** Per-person rate in a band, after the band discount. All org billing is annual. */
+export function bandRate(list: number, idx: number, _annual: boolean, m: PriceModel = ORG_MODEL): number {
+  return round2(list * (1 - m.bands[idx]!.discount))
 }
 
 /**
- * Rate and total for n people (per month for orgs, per year for schools). The total never goes
+ * Rate and total for n people (per year). The total never goes
  * above the next band's minimum ("adding people never costs more": 249 on Basic costs the same as 250),
  * and never below the plan's yearly minimum (schools).
  */
