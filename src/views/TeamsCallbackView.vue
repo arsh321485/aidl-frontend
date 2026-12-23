@@ -42,6 +42,7 @@ import { googleChatErrorMessage } from '../lib/googleChatAuth'
 import { isAdminCenterUrl } from '../lib/googleClassroomAuth'
 import AvatarPickerModal from '../components/AvatarPickerModal.vue'
 import type { AvatarConfig } from '../lib/avatar-parts'
+import { avatarPng, saveAvatar, saveToken } from '../lib/avatarApi'
 
 const router = useRouter()
 // Slack sign-in lands here too (backend adds mode=slack); it carries the
@@ -98,8 +99,45 @@ function onAvatarPicked(avatar: AvatarConfig) {
 
 // Google Classroom admin: go straight on in this tab (a new tab can be popup-blocked,
 // which showed an extra "You're signed in" screen). The AIDL sign-in is already saved.
-function goToGoogleClassroom(url: string) {
+async function goToGoogleClassroom(url: string) {
+  if (classroom.avatarToken) {
+    statusText.value = 'Opening Google Classroom…'
+    // Never keep the admin waiting on a slow save: it's tried again at the next sign-in.
+    await Promise.race([keepClassroomAvatar(), new Promise((done) => setTimeout(done, 8000))])
+  }
   window.location.assign(url)
+}
+
+// Google Classroom admins are asked for an avatar once. It's saved on their AIDL account, not just
+// in this browser: the backend sends has_avatar=1 when there is one, else a token to save it with.
+const classroom = { email: '', avatarToken: '' }
+const AVATAR_SKIPPED = 'aidl-classroom-avatar-skipped'
+
+function skippedAvatar(email: string): boolean {
+  try {
+    return JSON.parse(localStorage.getItem(AVATAR_SKIPPED) || '[]').includes(email.trim().toLowerCase())
+  } catch (e) {
+    return false
+  }
+}
+
+// The avatar just picked (or picked here before avatars were kept on the account) goes to the
+// account. None: they closed the picker, so this browser doesn't ask again.
+async function keepClassroomAvatar() {
+  const email = classroom.email.trim().toLowerCase()
+  try {
+    const picked = JSON.parse(localStorage.getItem('aidl-avatars') || '{}')[email]
+    if (picked) {
+      const { name: _preset, ...cfg } = picked as AvatarConfig & { name?: string }
+      saveToken(classroom.avatarToken)
+      await saveAvatar(await avatarPng(cfg), cfg)
+    } else if (!skippedAvatar(email)) {
+      const all = JSON.parse(localStorage.getItem(AVATAR_SKIPPED) || '[]')
+      localStorage.setItem(AVATAR_SKIPPED, JSON.stringify([...all, email]))
+    }
+  } catch (e) {
+    console.error('[TeamsCallback] the avatar was not saved on the account', e)
+  }
 }
 
 function continueToWorkspace() {
@@ -197,6 +235,14 @@ onMounted(async () => {
     : mode === 'google_classroom' && result.openAdminCenter && isAdminCenterUrl(result.adminCenterUrl)
       ? { kind: 'gclassroom' as const, url: result.adminCenterUrl }
     : result.openTeams && result.teamsUrl ? { kind: 'teams' as const, url: result.teamsUrl } : null
+  if (target?.kind === 'gclassroom') {
+    classroom.email = result.email
+    classroom.avatarToken = params.get('avatar_token') || ''
+    if (params.get('has_avatar') === '1' || skippedAvatar(result.email)) {
+      goToGoogleClassroom(target.url)
+      return
+    }
+  }
   if (target && result.email && !hasAvatar(result.email)) {
     if (target.kind === 'slack' && result.landedOn !== 'channel') {
       notifyError('AIDL could not create the #aidl channel. Ask your Slack admin to allow the AIDL app.', 'Slack Channel')
