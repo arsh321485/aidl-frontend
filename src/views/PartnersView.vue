@@ -233,27 +233,17 @@
   </div>
 </section>
 
-<!-- Footer -->
-<footer class="pp-footer">
-  <div class="pp-wrap">
-    <div class="pp-fg">
-      <div><div class="pp-lg"><span class="pp-bm" aria-hidden="true"></span>AIDL</div><p style="color:#e8e2cf;max-width:42ch">AI policy, training and a verifiable AI Driving Licence for organisations, hospitals, schools and individual learners.</p></div>
-      <div><h4>Partners</h4><a href="#sell">What you sell</a><a href="#earn">Earnings</a><a href="#how">How it works</a><a href="#apply">Apply</a><a href="#faq">FAQ</a></div>
-      <div><h4>AIDL</h4><router-link to="/home">Companies</router-link><router-link to="/hospitals">Hospitals</router-link><router-link to="/brand-kit">Brand kit</router-link></div>
-      <div><h4>Legal</h4><router-link to="/privacy">Privacy</router-link><router-link to="/support">Support</router-link></div>
-    </div>
-    <div class="pp-cp"><span>&copy; 2026 AI Driving Licence, a product of Secureitlabservices Inc, a Delaware corporation.</span><span>Slack &middot; Microsoft Teams &middot; Google Workspace &middot; Student &amp; Learner Driver platform</span></div>
-  </div>
-</footer>
+<!-- Footer (the same one as Companies, Schools and Hospitals) -->
+<SiteFooter audience="partners" />
 </div>
 </template>
 
 <script setup lang="ts">
 import { reactive, computed, ref } from 'vue'
+import SiteFooter from '@/components/SiteFooter.vue'
 import SiteNav from '@/components/SiteNav.vue'
 import { scrollToSpot, siteNavHeight } from '@/lib/siteNav'
 import { submitPartnerApplication } from '@/lib/partnerApi'
-import aidlLogo from '@/assets/aidl-logo.webp'
 
 const BANDS: [number, string, number, number][] = [
   [10, 'Team', 5, 15], [50, 'Growth', 4.5, 13.5], [250, 'Business', 4, 12],
@@ -473,7 +463,6 @@ function onAnchorClick(e: MouseEvent) {
 .pp-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 10px 20px; border-radius: 7px; background: var(--pp-y); color: var(--pp-ink); border: 2px solid var(--pp-ink); box-shadow: 3px 3px 0 var(--pp-ink); font: 15px var(--pp-fh); text-decoration: none; cursor: pointer; }
 .pp-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--pp-ink); }
 .pp-btn.pp-dk { background: var(--pp-ink); color: var(--pp-y); box-shadow: 3px 3px 0 var(--pp-y); }
-.pp-bm { display: inline-block; width: 40px; height: 40px; flex: none; background: url() center/contain no-repeat; }
 
 /* Hero */
 .pp-hero { background: var(--pp-ink); color: var(--pp-cream); overflow: hidden; }
@@ -603,12 +592,6 @@ function onAnchorClick(e: MouseEvent) {
 .pp details[open] summary::after { content: "\2212"; }
 .pp details p { margin: 10px 0 0; }
 
-/* Footer */
-.pp-footer { background: var(--pp-ink); color: var(--pp-cream); padding: 48px 0 28px; font-size: 15px; }
-.pp-fg { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 28px; }
-.pp-footer h4 { font: 700 12px var(--pp-fm); letter-spacing: .12em; text-transform: uppercase; color: var(--pp-y); margin: 0 0 10px; }
-.pp-footer a { display: block; text-decoration: none; opacity: .85; padding: 3px 0; } .pp-footer a:hover { color: var(--pp-y); opacity: 1; }
-.pp-lg { display: flex; align-items: center; gap: 10px; font: 22px Bungee, sans-serif; margin-bottom: 10px; }
-.pp-cp { border-top: 1px solid #3a392e; margin-top: 32px; padding-top: 18px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: #b9b5a3; font-size: 13.5px; }
-@media (max-width: 760px) { .pp-fg { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pp-fg > div:first-child { grid-column: 1/-1; } }
+/* The shared footer keeps its own text size and spacing, not this page's */
+.sf-foot { font-size: 16px; line-height: normal; }
 </style>
