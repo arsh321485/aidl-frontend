@@ -238,9 +238,9 @@ onMounted(async () => {
 .rw-card { background: #fff; border: 3px solid var(--ink); border-radius: 14px; padding: 14px; display: flex; flex-direction: column;
   gap: 8px; box-shadow: 4px 4px 0 var(--ink); }
 .rw-card-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
-.rw-shop { font-weight: 700; font-size: 15px; }
+.rw-shop { font-weight: 600; font-size: 14px; color: var(--muted); }
 .rw-shop a { color: inherit; text-decoration: none; border-bottom: 2px solid var(--yellow); }
-.rw-disc { font-family: "Bungee", sans-serif; font-size: 20px; line-height: 1.1; }
+.rw-disc { font-weight: 700; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
 .rw-desc { margin: 0; font-size: 14px; color: #3d3a2c; white-space: pre-line; }
 .rw-badges { display: flex; gap: 6px; flex-wrap: wrap; }
 .rw-b { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 2px solid var(--ink); white-space: nowrap; }
