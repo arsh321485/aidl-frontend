@@ -76,7 +76,7 @@ function openSignUp() {
 .sf-foot .sf-soc a:hover,.sf-foot .sf-soc a:focus-visible{background:var(--sf-yellow);border-color:var(--sf-yellow);color:var(--sf-ink);transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--sf-cream);outline:none}
 .sf-foot .sf-soc svg{width:20px;height:20px;display:block}
 @media(prefers-reduced-motion:reduce){.sf-foot .sf-soc a{transition:none}.sf-foot .sf-soc a:hover,.sf-foot .sf-soc a:focus-visible{transform:none}}
-.sf-foot h4{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.14em;line-height:1.4;color:var(--sf-yellow);padding:3px 0;margin:0 0 12px}
+.sf-foot h4{display:inline-block;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.06em;line-height:1.4;color:var(--sf-yellow);padding:3px 0;margin:0 0 12px}
 /* the column for the page you are on, in its colour */
 .sf-foot .sf-here h4{color:var(--sf-ink);background:var(--sf-ac);padding:3px 8px}
 /* two columns that read top to bottom */
