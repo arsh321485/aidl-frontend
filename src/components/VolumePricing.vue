@@ -244,9 +244,9 @@ function noteFor(list: number, q: { rate: number }) {
 const plans = computed(() => {
   const a = props.audience
   const trial = {
-    companies: ['Company AI Policy template', 'Onboarding and licence', '12 learning cards'],
-    hospitals: ['Hospital AI Policy template', 'Onboarding and licence', '12 learning cards'],
-    schools: ['School AI Policy template', 'Educator onboarding and licence', '12 learning cards'],
+    companies: ['Company AI Policy template', 'Onboarding and licence', '3 learning cards'],
+    hospitals: ['Hospital AI Policy template', 'Onboarding and licence', '3 learning cards'],
+    schools: ['School AI Policy template', 'Educator onboarding and licence', '3 learning cards'],
   }[a]
   const basic = {
     companies: ['Everything in Trial, for every employee', 'Point-by-point policy agreement and licence for each user', 'Runs in Slack, Microsoft Teams or Google Workspace', '104 learning cards a year', 'Completion dashboard'],

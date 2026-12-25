@@ -300,7 +300,7 @@ const ICONS: Record<string, string> = {
 const GETS: [string, string, string][] = [
   ['kit', 'The AIDL brand kit', 'Logo, colours, type and usage rules, so everything you send looks like AIDL.'],
   ['page', 'Your own AIDL partner page', 'A page for your customers, built to the aidrivinglicence.ai brand guidelines.'],
-  ['demo', 'A free trial to close with', 'Start organisations and hospitals on the free Trial for up to 5 users and 1 admin, with a policy template and 12 learning cards.'],
+  ['demo', 'A free trial to close with', 'Start organisations and hospitals on the free Trial for up to 5 users and 1 admin, with a policy template and 3 learning cards.'],
   ['code', 'Discount codes for your country', 'Partner-sourced promo codes that reward people who hold an AIDL licence.'],
   ['pol', 'The policy-building offer', 'Lead with "we\'ll build your AI policy" for prospects that don\'t have one yet.'],
   ['team', 'A direct line to our team', 'Book calls for deal support, product questions and customer onboarding.'],
@@ -324,7 +324,7 @@ const FAQS: [string, string][] = [
   ['What do my customers pay?', 'Companies and hospitals: Basic is USD 6 and Advanced USD 12 per user per year, flat rate at any team size, paid annually in advance. Admins are always free. Schools pay USD 2 per student or teacher per year. The course is USD 30 per learner. Prices are in US dollars, before local taxes.'],
   ['Do I need to sell all four products?', 'No. Choose the products that fit your customers. Many partners start with one audience and add others later.'],
   ['Where does each product run?', 'AIDL for organisations and AIDL for hospitals run inside Slack, Microsoft Teams or Google Workspace, so there is no new app to roll out. AIDL for Schools and the AI Driving Licence course run on the AIDL Student & Learner Driver platform; school students open it from Google Classroom.'],
-  ['Can customers try before they buy?', 'Yes. Organisations and hospitals can start on the free Trial for up to 5 users and 1 admin. It includes an AI policy template, onboarding and the licence, and 12 learning cards.'],
+  ['Can customers try before they buy?', 'Yes. Organisations and hospitals can start on the free Trial for up to 5 users and 1 admin. It includes an AI policy template, onboarding and the licence, and 3 learning cards.'],
   ['What if a customer has no AI policy?', 'Sell the policy-building service. Our team writes the policy with the customer through a short questionnaire or a 30-minute call, revises it until they approve it, then AIDL turns it into point-by-point agreements and a licence for every person.'],
   ['Can I sell to organisations with more than 10,000 people?', 'Yes. Above 10,000 users AIDL offers a custom contract, priced at or below the lowest volume rate. Bring the opportunity to us and we will quote it with you.'],
   ['Can I put my own brand on it?', 'You sell under the AIDL brand. You build your own AIDL partner page to the aidrivinglicence.ai brand guidelines, using the brand kit we give you.'],
