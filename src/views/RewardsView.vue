@@ -131,7 +131,9 @@ const lockedLink = ref(false) // an old link after the licence stopped being val
 const active = computed(() => info.value?.licence_status === 'ACTIVE')
 const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
 const validUntil = computed(() => (info.value?.expires_at ? day(info.value.expires_at) : ''))
-const daysLeft = (iso: string) => Math.max(0, Math.floor((new Date(iso).getTime() - Date.now()) / 864e5))
+// Calendar days, not 24-hour blocks: a code ending tomorrow morning doesn't "end today".
+const midnight = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()
+const daysLeft = (iso: string) => Math.max(0, Math.round((midnight(new Date(iso)) - midnight(new Date())) / 864e5))
 const shopCount = computed(() => new Set(info.value?.offers.map((o) => o.brand)).size)
 const endingSoon = computed(() => info.value?.offers.filter((o) => o.ends_at && daysLeft(o.ends_at) <= 7).length || 0)
 

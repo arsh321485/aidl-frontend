@@ -282,7 +282,7 @@ const { onAnchorClick } = useLandingPage('AIDL for Hospitals — AI Driving Lice
 const T=[
 {t:'Our Hospital AI Policy',s:'14 cards · agree point by point',tag:'CARD 1 OF 3',h:
 '<h4>Our Hospital AI Policy</h4><p>Your hospital&rsquo;s AI policy, split into 14 short cards. Each has the rule, a clinical example and an &ldquo;I agree&rdquo; sentence. Your AI governance group fills in the placeholders once; every clinician agrees to the same version.</p>'+
-'<div class="ln-pc"><span class="ln-k">POLICY CARD 3 OF 14</span><b>Use only hospital-approved AI tools with patient information.</b><p><strong>Example:</strong> you want help drafting a referral letter. Use the approved tool inside the record system, and never paste notes into a personal chatbot.</p><span class="ln-agree">I agree</span></div>'+
+'<div class="ln-pc"><span class="ln-k">POLICY CARD 3 OF 14</span><b>Use only the approved AI tools on our list. Any tool that isn&#39;t on it is red.</b><p><strong>Example:</strong> you want help drafting a referral letter. Use the approved tool inside the record system, and never paste notes into a personal chatbot.</p><span class="ln-agree">I agree</span></div>'+
 '<p style="font-size:13px;color:#5c5b5c;margin:0">Placeholders to fill in: [Hospital], [AI governance lead], [Privacy officer], [link to approved tools], [incident reporting route].</p>'},
 {t:'The Clinical Traffic Light',s:'What patient information can go where',tag:'CARD 2 OF 3',h:
 '<h4>The Clinical Traffic Light</h4><p>One rule to run before anything goes into an AI tool.</p><ul class="ln-tl">'+

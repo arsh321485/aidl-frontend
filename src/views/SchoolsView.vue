@@ -274,7 +274,7 @@ const { onAnchorClick } = useLandingPage('AIDL for Schools — AI Driving Licens
 const T=[
 {t:'Our School AI Policy',s:'14 cards · agree point by point',tag:'CARD 1 OF 3',h:
 '<h4>Our School AI Policy</h4><p>Your school&rsquo;s AI policy, split into 14 short cards. Each has the rule, a classroom example and an &ldquo;I agree&rdquo; sentence. Fill in the placeholders once; every teacher agrees to the same version.</p>'+
-'<div class="ln-pc"><span class="ln-k">POLICY CARD 4 OF 14</span><b>Keep pupils&rsquo; personal data out of AI tools that aren&rsquo;t approved.</b><p><strong>Example:</strong> you want help writing report comments. Use the approved tool, and remove names and anything that identifies the pupil first.</p><span class="ln-agree">I agree</span></div>'+
+'<div class="ln-pc"><span class="ln-k">POLICY CARD 3 OF 14</span><b>Use only the approved AI tools on our list. Any tool that isn&#39;t on it is red.</b><p><strong>Example:</strong> you want help writing report comments. Use the approved tool, and remove names and anything that identifies the pupil first.</p><span class="ln-agree">I agree</span></div>'+
 '<p style="font-size:13px;color:#5c5b5c;margin:0">Placeholders to fill in: [School], [Safeguarding lead], [DPO / AI lead], [link to pupil AI rules].</p>'},
 {t:'The Traffic Light Check',s:'What pupil data can go where',tag:'CARD 2 OF 3',h:
 '<h4>The Traffic Light Check</h4><p>One rule to run before anything goes into an AI tool.</p><ul class="ln-tl">'+

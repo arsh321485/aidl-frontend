@@ -1,5 +1,5 @@
 // Rewards for licence holders (backend api/rewards.py). People arrive from their licence message
-// ("🎁 See your rewards") with ?token=<rewards-only token, 24h>; the page keeps it in
+// ("🎁 Your rewards") with ?token=<rewards-only token, 24h>; the page keeps it in
 // sessionStorage for this tab only, like the avatar page (avatarApi.ts).
 
 const API_BASE = (import.meta.env.VITE_API_BASE || 'http://localhost:8000').replace(/\/$/, '')
@@ -36,7 +36,7 @@ export interface RewardsInfo {
 
 export class RewardsError extends Error {}
 
-export const EXPIRED_LINK = 'This link has expired. Open “See your rewards” again from your licence message.'
+export const EXPIRED_LINK = 'This link has expired. Open “Your rewards” again from your licence message.'
 
 export function saveToken(token: string) {
   try { sessionStorage.setItem(TOKEN_KEY, token) } catch (e) {}
