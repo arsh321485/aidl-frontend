@@ -238,9 +238,9 @@ const TIERS = {
 
     aup: {
       title: 'MY AI AGREEMENT.',
-      intro: 'Seven things you agree to as a responsible AI driver. Tap each to acknowledge, then sign to activate your Road Crew licence.',
+      intro: 'Seven things you agree to as a responsible AI driver. Tap each to acknowledge, then sign to activate your Road Crew license.',
       sideTitle: 'AGREEMENT',
-      sideNote: 'Acknowledge all 7 and sign to unlock your Class T · Road Crew licence.',
+      sideNote: 'Acknowledge all 7 and sign to unlock your Class T · Road Crew license.',
       sign: 'I have read and agree to follow this AI agreement.',
       rules: [
         { b: 'Honesty over shortcuts', p: 'I use AI to learn and draft — not to cheat. I do my own thinking and make the work truly mine.' },
@@ -335,7 +335,7 @@ function renderDashboard() {
 
     <div class="dash-grid">
       <div class="license-card">
-        <div class="lic-head"><span><b>AIDL JUNIOR LICENCE</b> · ${t.cls}</span><span>${t.label.toUpperCase()}</span></div>
+        <div class="lic-head"><span><b>AIDL JUNIOR LICENSE</b> · ${t.cls}</span><span>${t.label.toUpperCase()}</span></div>
         <div class="lic-body">
           <div class="lic-portrait"><div class="agent"><div class="antenna"></div><div class="head"></div><div class="body"></div><div class="a-badge"></div></div></div>
           <div class="lic-info">
@@ -363,7 +363,7 @@ function renderDashboard() {
         <h3 style="color:var(--cream);">YOUR ROUTE · ${t.label.toUpperCase()} · AGES ${t.age}</h3>
         <span class="tag live">STOP ${t.route.findIndex(r => r.s === 'current') + 1} OF ${t.route.length}</span>
       </div>
-      <p style="color: var(--cream-3); margin: 0; font-size: 13px;">Every stop is a new skill. Finish them all to earn your licence.</p>
+      <p style="color: var(--cream-3); margin: 0; font-size: 13px;">Every stop is a new skill. Finish them all to earn your license.</p>
       <div class="route-bar">${route}</div>
     </div>
 
@@ -558,7 +558,7 @@ function renderAUP() {
   document.getElementById('aupSubmit').addEventListener('click', () => {
     const acked = document.querySelectorAll('#aupList .aup-rule.ack').length;
     if (acked < total) alert('Tick all ' + total + ' rules first! You have ' + acked + ' / ' + total + '.');
-    else alert('Signed! Your ' + t.cls + ' licence is now active. Great job!');
+    else alert('Signed! Your ' + t.cls + ' license is now active. Great job!');
   });
   updateAck();
 }
@@ -654,7 +654,7 @@ function applyTier(key) {
   document.body.className = 'tier-' + key;
   // sidebar tier toggle
   document.querySelectorAll('.tier-toggle button').forEach(b => b.classList.toggle('active', b.dataset.tier === key));
-  // sidebar licence card
+  // sidebar license card
   document.getElementById('sideName').textContent = t.learner.toUpperCase();
   document.getElementById('sideId').textContent = t.licId;
   document.getElementById('sideClass').textContent = t.cls;

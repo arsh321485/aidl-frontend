@@ -1,8 +1,8 @@
 /* ============================================================
    AIDL · DRIVER PORTAL (Seniors)
-   Content + rendering for three licence categories:
-     - learner    : AI Driving Licence  (general public)
-     - operator   : Operator's Licence (Class O · workplace)
+   Content + rendering for three license categories:
+     - learner    : AI Driving License  (general public)
+     - operator   : Operator's License (Class O · workplace)
      - specialist : Specialist Endorsement (Class S · AI champion)
    Mirrors the junior portal's tier architecture.
    ============================================================ */
@@ -12,8 +12,8 @@ const PORTALS = {
   /* ---------------------------------------------------------- LEARNER */
   learner: {
     key: 'learner',
-    label: "AI Driving Licence",
-    cls: 'AI DRIVING LICENCE',
+    label: "AI Driving License",
+    cls: 'AI DRIVING LICENSE',
     audience: 'General public · everyday AI use',
     name: 'Jordan Ellis',
     initials: 'JE',
@@ -30,7 +30,7 @@ const PORTALS = {
     dash: {
       eyebrow: '▼ MILE 34 · PERMIT ACTIVE',
       hello: 'WELCOME ABOARD,<br/>JORDAN.',
-      intro: 'You\'re 40% through your AI Driving Licence. Next stop: <b>M-1-03 — The PREP Prompting Framework</b>. No experience needed — take it at your own pace.',
+      intro: 'You\'re 40% through your AI Driving License. Next stop: <b>M-1-03 — The PREP Prompting Framework</b>. No experience needed — take it at your own pace.',
       issued: 'ISSUED 02/14/2026',
       stamps: ['Meet AI ✓', 'PREP · in progress', 'Safe Use · next', 'Glossary · started', 'Renewal · 7 mo'],
       stats: [
@@ -44,7 +44,7 @@ const PORTALS = {
         { d: '22', m: 'MAY', t: 'Safe-Use Checklist', s: 'What never to paste into AI', cta: 'Open', view: 'aup' },
         { d: '06', m: 'JUN', t: 'Try the Traffic Light', s: 'Practise the 3-second check', cta: 'Start', view: 'traffic' },
       ],
-      routeTitle: 'YOUR ROUTE · AI DRIVING LICENCE',
+      routeTitle: 'YOUR ROUTE · AI DRIVING LICENSE',
       routeSub: 'Seven short modules, one goal: confident, safe everyday AI use.',
       route: [
         { n: 1, lbl: 'Meet AI', s: 'done' },
@@ -105,7 +105,7 @@ const PORTALS = {
       title: 'SAFE-USE PROMISES.',
       intro: 'Six simple promises for using AI safely as a learner. Tap each to acknowledge, then sign at the bottom.',
       sideTitle: 'MY PROMISES',
-      sideNote: 'Acknowledge all 6 and sign to complete your AI Driving Licence safe-use module.',
+      sideNote: 'Acknowledge all 6 and sign to complete your AI Driving License safe-use module.',
       badge: 'FOUNDATIONS',
       sign: 'I have read and agree to follow these AI safe-use promises.',
       rules: [
@@ -136,7 +136,7 @@ const PORTALS = {
 
     qref: {
       title: 'QUICK CARD',
-      meta: 'AI DRIVING LICENCE',
+      meta: 'AI DRIVING LICENSE',
       boxes: [
         { c: 'green', h: '● TRAFFIC LIGHT', type: 'ul', items: ['<b>Green</b> · public → go', '<b>Amber</b> · a bit personal → remove/placeholder', '<b>Red</b> · private → STOP'] },
         { c: 'yellow', h: '● PREP FRAMEWORK', type: 'ul', items: ['<b>Persona</b> · who the AI should be', '<b>Requirement</b> · what you want', '<b>Expectation</b> · format & length', '<b>Parameters</b> · what to leave out'] },
@@ -145,14 +145,14 @@ const PORTALS = {
         { c: 'dark', h: '● IS IT TRUE?', type: 'ol', items: ['Can I check it in a real source?', 'Do the numbers add up?', 'Does it actually make sense?'] },
         { c: 'amber', h: '● WHEN TO PAUSE', type: 'ul', items: ['You\'re about to share personal data', 'The facts really matter', 'You\'re unsure it\'s safe', 'The answer feels too confident'] },
       ],
-      foot: 'AI Driving Licence · Drive safe, ask well, check everything.',
+      foot: 'AI Driving License · Drive safe, ask well, check everything.',
     },
   },
 
   /* ---------------------------------------------------------- OPERATOR */
   operator: {
     key: 'operator',
-    label: "Operator's Licence",
+    label: "Operator's License",
     cls: 'CLASS O · OPERATOR',
     audience: 'Corporate · workplace AI use',
     name: 'Alex Morgan',
@@ -168,7 +168,7 @@ const PORTALS = {
     lessonLabel: 'Resume Lesson M-2-04 →',
 
     dash: {
-      eyebrow: '▼ MILE 142 · LICENCED & ACTIVE',
+      eyebrow: '▼ MILE 142 · LICENSED & ACTIVE',
       hello: 'WELCOME BACK,<br/>ALEX.',
       intro: 'You\'re 78% through your AI driver education. Next stop: <b>Part 7 — Acceptable Use Acknowledgement</b>. Keep both hands on the wheel.',
       issued: 'ISSUED 04/29/2026',
@@ -184,7 +184,7 @@ const PORTALS = {
         { d: '22', m: 'MAY', t: 'Lesson · AUP Module', s: 'M-2-04 · with Sgt. Meridian', cta: 'Resume', href: 'Lesson Player.html?lesson=M-2-04' },
         { d: '06', m: 'JUN', t: 'Road Test · Class O', s: 'Final assessment · 5 scenarios', cta: 'Start', href: 'Road Test.html' },
       ],
-      routeTitle: 'YOUR ROUTE · CORPORATE AI DRIVING LICENCE',
+      routeTitle: 'YOUR ROUTE · CORPORATE AI DRIVING LICENSE',
       routeSub: 'Six handbook parts, three checkpoints, one road test. You\'re in the home stretch.',
       route: [
         { n: 1, lbl: 'Handbook', s: 'done' },
@@ -261,9 +261,9 @@ const PORTALS = {
 
     aup: {
       title: 'ACCEPTABLE USE.',
-      intro: 'Eight binding rules. Tap to acknowledge each. Sign at the bottom. Required for licence activation.',
+      intro: 'Eight binding rules. Tap to acknowledge each. Sign at the bottom. Required for license activation.',
       sideTitle: 'ACKNOWLEDGEMENT',
-      sideNote: 'Sign & submit unlocks Class O · Operator licence and ends this part of your route.',
+      sideNote: 'Sign & submit unlocks Class O · Operator license and ends this part of your route.',
       badge: 'EU AI ACT · ART.4',
       sign: 'I have read, understood, and agree to comply with this Acceptable Use Policy and its data-protection obligations.',
       rules: [
@@ -274,7 +274,7 @@ const PORTALS = {
         { b: 'No Impersonation or Deceptive Use', p: 'Do not use AI to impersonate people, create misleading or defamatory content, or disguise AI involvement where disclosure is required.' },
         { b: 'Intellectual Property Protection', p: 'Do not upload third-party copyrighted material, client documents, or competitive intelligence without Legal authorisation.' },
         { b: 'Reporting Obligations', p: 'AI output that appears biased, toxic, harmful, or factually dangerous must be reported immediately to AI Governance. Do not share, publish, or act on it.' },
-        { b: 'Annual Licence Renewal', p: 'The AI Driving Licence must be renewed every 12 months. Expired licences may not use AI tools for professional tasks until renewal is complete.' },
+        { b: 'Annual License Renewal', p: 'The AI Driving License must be renewed every 12 months. Expired licenses may not use AI tools for professional tasks until renewal is complete.' },
       ],
     },
 
@@ -307,7 +307,7 @@ const PORTALS = {
         { c: 'dark', h: '● HALLUCINATION CHECK', type: 'ol', items: ['Verifiable from a primary source?', 'Are the citations real?', 'Do the numbers add up?', 'Would an expert agree?'] },
         { c: 'amber', h: '● WHEN TO ESCALATE', type: 'ul', items: ['Wrong-tool data entry → IT Security', 'Biased/harmful output → Governance', 'Copyright / IP → Legal', 'Policy questions → Manager / HR'] },
       ],
-      foot: 'Corporate AI Driving Licence · Drive safely. Drive wisely. Drive far.',
+      foot: 'Corporate AI Driving License · Drive safely. Drive wisely. Drive far.',
     },
   },
 
@@ -520,7 +520,7 @@ function renderDashboard() {
     <div class="dash-grid">
       <div class="license-card">
         <div class="lic-head">
-          <span><b>AI DRIVING LICENCE</b> · ${t.cls}</span>
+          <span><b>AI DRIVING LICENSE</b> · ${t.cls}</span>
           <span>${d.issued}</span>
         </div>
         <div class="lic-body">
@@ -731,7 +731,7 @@ function renderAUP() {
       <div class="sig-line"><div class="lbl">Signature</div><div class="sig">${t.name}</div></div>
       <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 14px;">
         <div class="sig-line"><div class="lbl">Date</div><input value="15 May 2026" /></div>
-        <div class="sig-line"><div class="lbl">Licence ID</div><input value="${t.licId}" /></div>
+        <div class="sig-line"><div class="lbl">License ID</div><input value="${t.licId}" /></div>
       </div>
       <button class="btn btn-red" style="margin-top: 16px; width: 100%;" id="aupSubmit">SIGN &amp; SUBMIT</button>
     </div>`;

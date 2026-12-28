@@ -1,4 +1,4 @@
-/* Saves a licence as a PNG in the browser, in the same design as everywhere
+/* Saves a license as a PNG in the browser, in the same design as everywhere
  * else (licenceSvg). Used by the senior and junior portals and the showcase
  * cards, wherever a license/permit is shown. */
 import { licencePng, saveBlob } from './licenceImage'

@@ -6,7 +6,7 @@
   tag="Now for hospitals · Clinical & non-clinical staff"
   tag-short="For hospitals · Clinical & non-clinical"
   title="Hospital zone: drive AI safely"
-  sub="One AI policy for everyone who works in your hospital, one rule for patient data, and a dated licence that proves each person learned it."
+  sub="One AI policy for everyone who works in your hospital, one rule for patient data, and a dated license that proves each person learned it."
   primary-label="Get your staff licensed" primary-href="/home#start"
   secondary-label="See plans" secondary-href="#pricing"
 />
@@ -17,18 +17,18 @@
 <div class="ln-wrap">
 <span class="ln-eb">▼ TWO LANES, ONE HOSPITAL</span>
 <h2 class="ln-h2">Pick your lane.</h2>
-<p class="ln-lede">Clinicians use AI to write notes, letters and summaries. The front desk, finance and HR use it to draft and sort. Each group needs its own rules for patient data, and the hospital needs proof that everyone learned them. AIDL gives each its own route to a licence, run from the same Admin Center.</p>
+<p class="ln-lede">Clinicians use AI to write notes, letters and summaries. The front desk, finance and HR use it to draft and sort. Each group needs its own rules for patient data, and the hospital needs proof that everyone learned them. AIDL gives each its own route to a license, run from the same Admin Center.</p>
 <div class="ln-lanes">
 <a class="ln-lane-card ln-k" href="#clinical">
 <span class="ln-tag">LANE 1 · CLINICAL STAFF</span>
-<h3>The Clinical Licence.</h3>
+<h3>The Clinical License.</h3>
 <p>Doctors, nurses, pharmacists and allied health professionals agree to your Hospital AI Policy point by point, learn what patient information may go where, and how to check AI output before it reaches a patient.</p>
 <div class="ln-lstats"><div><b>10 MIN</b><span>TO LICENSED</span></div><div><b>14</b><span>POLICY CARDS</span></div><div><b>5</b><span>CLINICAL RULES</span></div></div>
 <span class="ln-go">Explore the clinical lane →</span>
 </a>
 <a class="ln-lane-card" href="#nonclinical">
 <span class="ln-tag">LANE 2 · NON-CLINICAL STAFF</span>
-<h3>The Hospital Staff Licence.</h3>
+<h3>The Hospital Staff License.</h3>
 <p>Patient access, finance, HR, operations, IT and leaders learn the same policy with examples from their own jobs, plus how to spot AI-made scams aimed at hospitals.</p>
 <div class="ln-lstats"><div><b>4</b><span>ROLE TRACKS</span></div><div><b>10 MIN</b><span>TO LICENSED</span></div><div><b>1</b><span>SHARED RULEBOOK</span></div></div>
 <span class="ln-go">Explore the non-clinical lane →</span>
@@ -65,7 +65,7 @@
 <div class="ln-wrap">
 <span class="ln-eb">▼ LANE 1 · FOR CLINICAL STAFF</span>
 <h2 class="ln-h2">Ten minutes between patients.</h2>
-<p class="ln-lede">Each clinician gets a private message in Teams or Slack, on any shift and any device. Three short cards, a quick check after each, and the licence arrives. Pick a step to see it.</p>
+<p class="ln-lede">Each clinician gets a private message in Teams or Slack, on any shift and any device. Three short cards, a quick check after each, and the license arrives. Pick a step to see it.</p>
 <div class="ln-stp">
 <div ref="stepList" class="ln-stl" role="tablist" aria-label="Clinical onboarding steps" @keydown="onStepKey">
 <button v-for="(s, i) in steps" :key="s.t" type="button" class="ln-st-b" role="tab" :id="'tt' + i" aria-controls="tPanel" :aria-selected="i === step ? 'true' : 'false'" :tabindex="i === step ? 0 : -1" @click="step = i"><span class="ln-n">{{ i + 1 }}</span><span>{{ s.t }}<small>{{ s.s }}</small></span></button>
@@ -77,9 +77,9 @@
 
 <section class="ln-band">
 <div class="ln-wrap">
-<span class="ln-eb">▼ AFTER THE CLINICAL LICENCE</span>
+<span class="ln-eb">▼ AFTER THE CLINICAL LICENSE</span>
 <h2 class="ln-h2">One short card a week.</h2>
-<p class="ln-lede">The licence is the start. Short learning cards follow, written around the AI that clinicians actually meet: scribes, summaries, decision support and patient-facing messages.</p>
+<p class="ln-lede">The license is the start. Short learning cards follow, written around the AI that clinicians actually meet: scribes, summaries, decision support and patient-facing messages.</p>
 <div class="ln-split">
 <div class="ln-box">
 <span class="ln-tag">CLINICAL LEARNING CARDS · 8 TOPICS</span>
@@ -104,7 +104,7 @@
 <ol class="ln-wk ln-wk-plain">
 <li><span><strong>Prepare.</strong> Fill in the 14 policy cards with your AI governance group and approve onboarding.</span></li>
 <li><span><strong>Launch.</strong> Press Start, run ward huddles, Welcome cards go out to every shift.</span></li>
-<li><span><strong>Complete.</strong> One day-7 reminder, ward managers nudge their teams, licences are issued.<span class="ln-gate">GATE · 80% OF STAFF LICENSED (SUGGESTED)</span></span></li>
+<li><span><strong>Complete.</strong> One day-7 reminder, ward managers nudge their teams, licenses are issued.<span class="ln-gate">GATE · 80% OF STAFF LICENSED (SUGGESTED)</span></span></li>
 <li><span><strong>Embed.</strong> First learning cards, coverage export by department, report to the board.</span></li>
 </ol>
 </div>
@@ -199,7 +199,7 @@
 <ul>
 <li><span><b>No patient data, ever.</b> AIDL never asks for it and has no field to hold it.</span></li>
 <li><span><b>AIDL never sees what anyone types into AI.</b> It records agreements, cards read and quiz results only.</span></li>
-<li><span><b>Staff records stay minimal:</b> name, role, department and licence status.</span></li>
+<li><span><b>Staff records stay minimal:</b> name, role, department and license status.</span></li>
 <li><span><b>One-click export and deletion</b> of your hospital’s data.</span></li>
 <li><span><b>Admins are scoped:</b> each co-admin gets only the rights they need, and the main admin is told about every change.</span></li>
 </ul>
@@ -237,12 +237,12 @@
 <div>
 <span class="ln-eb">▼ AI POLICY, BUILT FOR YOU</span>
 <h2 class="ln-h2">Don’t have a policy? We build it for you.</h2>
-<p class="ln-lede">No AI policy yet? Our team writes your Hospital AI Policy: which AI tools are approved, what patient information never goes in, and who approves new tools. Then AIDL turns it into point-by-point agreements and a licence for every member of staff.</p>
+<p class="ln-lede">No AI policy yet? Our team writes your Hospital AI Policy: which AI tools are approved, what patient information never goes in, and who approves new tools. Then AIDL turns it into point-by-point agreements and a license for every member of staff.</p>
 <ul>
 <li><b>Tell us about your hospital.</b> A short questionnaire or a 30-minute call about how clinical and non-clinical staff use AI today.</li>
 <li><b>We draft your policy.</b> Tailored to healthcare, the patient-privacy rules where you operate and the AI tools your staff already use.</li>
 <li><b>Your governance group signs off.</b> Your AI governance group comments and we revise until it’s approved.</li>
-<li><b>It goes live in AIDL.</b> Every member of staff agrees to it point by point and earns a verifiable licence.</li>
+<li><b>It goes live in AIDL.</b> Every member of staff agrees to it point by point and earns a verifiable license.</li>
 </ul>
 </div>
 <form class="ln-pf" novalidate @submit.prevent="submitPolicy">
@@ -297,17 +297,17 @@ const T=[
 '<li><span><b>Verify before you act</b>Check AI output against the record, guidelines and your own judgement. Watch for errors and bias.</span></li>'+
 '<li><span><b>Tell patients when AI helps</b>Follow your hospital&rsquo;s disclosure rules; in some places the law requires it.</span></li>'+
 '<li><span><b>Report AI problems</b>Wrong output, near misses and data slips go through incident reporting the same day.</span></li></ol>'+
-'<div class="ln-quiz"><b>QUICK CHECK</b>One clinical scenario question to finish, then the licence is issued.</div>'},
-{t:'Your Clinical Licence',s:'Valid for one year',tag:'LICENSED',h:
+'<div class="ln-quiz"><b>QUICK CHECK</b>One clinical scenario question to finish, then the license is issued.</div>'},
+{t:'Your Clinical License',s:'Valid for one year',tag:'LICENSED',h:
 '<h4>Congratulations, [Name].</h4><p>You&rsquo;re licensed to use AI at [Hospital] until [date]. Download it or add it to your professional development record.</p>'+
-'<div class="ln-lic"><div class="ln-lic-hd"><span>AI DRIVING LICENCE &middot; CLINICAL</span><span>[HOSPITAL]</span></div><div class="ln-lic-b"><div class="ln-lic-av" aria-hidden="true"><svg width="44" height="52" viewBox="0 0 44 52"><circle cx="22" cy="17" r="10" fill="#e9b07a" stroke="#14140f" stroke-width="2"/><path d="M4 50c2-12 10-17 18-17s16 5 18 17" fill="#2e8a7a" stroke="#14140f" stroke-width="2"/></svg></div>'+
+'<div class="ln-lic"><div class="ln-lic-hd"><span>AI DRIVING LICENSE &middot; CLINICAL</span><span>[HOSPITAL]</span></div><div class="ln-lic-b"><div class="ln-lic-av" aria-hidden="true"><svg width="44" height="52" viewBox="0 0 44 52"><circle cx="22" cy="17" r="10" fill="#e9b07a" stroke="#14140f" stroke-width="2"/><path d="M4 50c2-12 10-17 18-17s16 5 18 17" fill="#2e8a7a" stroke="#14140f" stroke-width="2"/></svg></div>'+
 '<dl><dt>NAME</dt><dd>[Name]</dd><dt>ROLE</dt><dd>Registered nurse</dd><dt>ISSUED</dt><dd>[Date]</dd><dt>VALID TO</dt><dd>[Date + 1 year]</dd><dt>NO.</dt><dd class="ln-m">AIDL-C-xxxx-xxxx</dd></dl></div>'+
 '<div class="ln-lic-ft">AGREED TO [HOSPITAL] AI POLICY V[X] &middot; CLINICAL TRAFFIC LIGHT &middot; CLINICIAN&rsquo;S HIGHWAY CODE</div></div>'+
 '<p style="font-size:13px;color:#5c5b5c;margin:14px 0 0">Renewal every year: re-agree to changed points only, plus a 3-question refresher. New starters complete it during induction.</p>'}
 ];
 
 function lic(role: string): string {
-  return '<div class="ln-lic"><div class="ln-lic-hd"><span>AI DRIVING LICENCE &middot; HOSPITAL STAFF</span><span>[HOSPITAL]</span></div><div class="ln-lic-b"><div class="ln-lic-av" aria-hidden="true"><svg width="44" height="52" viewBox="0 0 44 52"><circle cx="22" cy="17" r="10" fill="#c98c4a" stroke="#14140f" stroke-width="2"/><path d="M12 13c2-6 18-6 20 0" fill="#14140f"/><path d="M4 50c2-12 10-17 18-17s16 5 18 17" fill="#ffcc00" stroke="#14140f" stroke-width="2"/></svg></div><dl><dt>NAME</dt><dd>[Name]</dd><dt>ROLE</dt><dd>'+role+'</dd><dt>VALID TO</dt><dd>[Date + 1 year]</dd><dt>NO.</dt><dd class="ln-m">AIDL-H-xxxx-xxxx</dd></dl></div><div class="ln-lic-ft">AGREED TO [HOSPITAL] AI POLICY V[X] &middot; TRAFFIC LIGHT &middot; HOSPITAL STAFF HIGHWAY CODE</div></div>'}
+  return '<div class="ln-lic"><div class="ln-lic-hd"><span>AI DRIVING LICENSE &middot; HOSPITAL STAFF</span><span>[HOSPITAL]</span></div><div class="ln-lic-b"><div class="ln-lic-av" aria-hidden="true"><svg width="44" height="52" viewBox="0 0 44 52"><circle cx="22" cy="17" r="10" fill="#c98c4a" stroke="#14140f" stroke-width="2"/><path d="M12 13c2-6 18-6 20 0" fill="#14140f"/><path d="M4 50c2-12 10-17 18-17s16 5 18 17" fill="#ffcc00" stroke="#14140f" stroke-width="2"/></svg></div><dl><dt>NAME</dt><dd>[Name]</dd><dt>ROLE</dt><dd>'+role+'</dd><dt>VALID TO</dt><dd>[Date + 1 year]</dd><dt>NO.</dt><dd class="ln-m">AIDL-H-xxxx-xxxx</dd></dl></div><div class="ln-lic-ft">AGREED TO [HOSPITAL] AI POLICY V[X] &middot; TRAFFIC LIGHT &middot; HOSPITAL STAFF HIGHWAY CODE</div></div>'}
 
 const G=[
 {k:'Patient access',sub:'Front desk, scheduling, call centre',p:'The people patients meet first handle names, dates of birth and insurance details all day. They learn where that information can and can&rsquo;t go, and how to spot a fake caller.',
@@ -336,7 +336,7 @@ const track = computed(() => G[current.value])
 // "Build my AI policy" form (#policy): same request as the Companies page, marked as from Hospitals.
 const POL_ROLES = ['Chief medical or nursing information officer', 'Chief nursing or medical officer', 'AI governance lead', 'Privacy or compliance officer', 'CISO or IT lead', 'Education or training lead', 'Other']
 const POL_SIZES = ['Under 500', '500–1,999', '2,000–9,999', '10,000+', 'Several hospitals']
-const POL_NEEDS = ['A new Hospital AI Policy', 'A review of our current policy', 'AIDL licences for our staff']
+const POL_NEEDS = ['A new Hospital AI Policy', 'A review of our current policy', 'AIDL licenses for our staff']
 const pol = reactive({ name: '', email: '', role: POL_ROLES[0]!, company: '', country: '', employees: POL_SIZES[0]!, needs: [POL_NEEDS[0]!] })
 const polState = ref<'idle' | 'sending' | 'done' | 'error'>('idle')
 const polMsg = ref('')

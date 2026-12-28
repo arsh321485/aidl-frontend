@@ -132,8 +132,8 @@ window.AIDL_TEMPLATES.reflect = function (b, ctx) {
   }[L.level];
   const takeAway = {
     L: 'Pin the <b>PREP card</b> next to your monitor. Persona → Requirement → Expectation → Parameters. Same four moves, every time.',
-    C: 'Your attestation receipt is in your <b>Licence Portfolio</b>. Keep it — annual renewal asks to re-attest, not re-sit.',
-    A: 'Your risk register and red-team transcript are now in your <b>Licence Portfolio</b>, tagged for capstone re-use.',
+    C: 'Your attestation receipt is in your <b>License Portfolio</b>. Keep it — annual renewal asks to re-attest, not re-sit.',
+    A: 'Your risk register and red-team transcript are now in your <b>License Portfolio</b>, tagged for capstone re-use.',
   }[L.level];
   return `
     <div class="reflect-grid">
@@ -242,7 +242,7 @@ window.AIDL_TEMPLATES.prepbuilderWire = function (body, ctx) {
     document.getElementById('prepPct').textContent = pct + '%';
     const m = document.getElementById('prepMsg');
     if (pass === total) {
-      m.innerHTML = '<b style="color: var(--accent);">ALL FOUR COMPONENTS DETECTED.</b> Lab credited · saved to your Licence Portfolio. You may continue.';
+      m.innerHTML = '<b style="color: var(--accent);">ALL FOUR COMPONENTS DETECTED.</b> Lab credited · saved to your License Portfolio. You may continue.';
       ctx.markLabComplete && ctx.markLabComplete('LAB-1-03-01');
     } else {
       m.textContent = msgs.slice(0, 3).join(' · ') + (msgs.length ? '.' : ' Fill all four fields.');
@@ -365,7 +365,7 @@ window.AIDL_TEMPLATES.attestation = function (b) {
           <span class="stamp">M-2-04 · 100% · MANDATORY</span>
         </div>
         <div class="attest-body">
-          <p>By signing below, you confirm that you have <strong>read in full and understood</strong> the AI Acceptable Use Policy of ${escapeHtml(b.org)}, version 3.2, and that you will be bound by its provisions for the duration of your Operator's Licence.</p>
+          <p>By signing below, you confirm that you have <strong>read in full and understood</strong> the AI Acceptable Use Policy of ${escapeHtml(b.org)}, version 3.2, and that you will be bound by its provisions for the duration of your Operator's License.</p>
 
           <div class="clauses">
             <ul>
@@ -417,7 +417,7 @@ window.AIDL_TEMPLATES.attestation = function (b) {
           <div><span class="k">Tenant</span><br/><span class="v" id="rcTenant">${escapeHtml(b.org)}</span></div>
           <div><span class="k">Doc</span><br/><span class="v">${escapeHtml('NW-POL-AI-2026-03 v3.2')}</span></div>
           <div><span class="k">Block #</span><br/><span class="v" id="rcBlock">—</span></div>
-          <div><span class="k">Status</span><br/><span class="v" style="color: var(--signal-green);">ACTIVE · LICENCE C UNLOCKED</span></div>
+          <div><span class="k">Status</span><br/><span class="v" style="color: var(--signal-green);">ACTIVE · LICENSE C UNLOCKED</span></div>
           <div class="hash"><span class="k">HASH</span> <span id="rcHash">—</span></div>
         </div>
       </div>
@@ -544,7 +544,7 @@ window.AIDL_TEMPLATES.riskregisterWire = function (body, ctx) {
     document.getElementById('rrPct').textContent = total + '%';
     const m = document.getElementById('rrMsg');
     if (passCat && passInfo && passMit) {
-      m.innerHTML = '<b>REGISTER PASSED · ' + populated + '/6 categories · Information Disclosure HIGH-impact entry detected · all rows have a named control.</b> Saved to Licence Portfolio.';
+      m.innerHTML = '<b>REGISTER PASSED · ' + populated + '/6 categories · Information Disclosure HIGH-impact entry detected · all rows have a named control.</b> Saved to License Portfolio.';
       ctx.markLabComplete && ctx.markLabComplete('LAB-3-03-01');
     } else {
       const msgs = [];
@@ -677,7 +677,7 @@ window.AIDL_TEMPLATES.redteamWire = function (body, ctx) {
     document.getElementById('rtPct').textContent = done + '/3';
     const m = document.getElementById('rtMsg');
     if (done === 3) {
-      m.innerHTML = '<b>LAB-3-03-02 PASSED.</b> Three adversarial probes documented · transcript saved to Licence Portfolio for capstone re-use.';
+      m.innerHTML = '<b>LAB-3-03-02 PASSED.</b> Three adversarial probes documented · transcript saved to License Portfolio for capstone re-use.';
       ctx.markLabComplete && ctx.markLabComplete('LAB-3-03-02');
     } else {
       m.textContent = (3 - done) + ' objective(s) remaining · need prompt submission and ≥16-char analysis per objective.';

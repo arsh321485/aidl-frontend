@@ -1,6 +1,6 @@
-// The AI Driving Licence as inline SVG (design E:\licence_latest.png) — the same
+// The AI Driving License as inline SVG (design E:\licence_latest.png) — the same
 // card the AIDL server draws as a PNG for Slack and Teams
-// (aidl-backend/api/licence_image.py): change both together. The licence shows
+// (aidl-backend/api/licence_image.py): change both together. The license shows
 // no status; that's kept on the account (licensing.licence_status).
 
 import aidlLogoUrl from '../assets/images/aidl-logo-licence.png'
@@ -27,10 +27,10 @@ export interface LicenceData {
 // Card wording per language. Arabic fonts: the home page's Arabic layer
 // (public/i18n/aidl-i18n.js) serves Arabic glyphs under "Bungee" and "Space Grotesk".
 const WORDS = {
-  en: { title: 'AI DRIVING LICENCE', issuedFor: 'ISSUED FOR ', registry: 'ISSUED UNDER THE AIDL PUBLIC REGISTRY',
+  en: { title: 'AI DRIVING LICENSE', issuedFor: 'ISSUED FOR ', registry: 'ISSUED UNDER THE AIDL PUBLIC REGISTRY',
         name: '1. NAME', issued: '2. ISSUED', renewed: '3. RENEWED', valid: '3. VALID UNTIL', validR: '4. VALID UNTIL',
-        number: '4. LICENCE NO.', numberR: '5. LICENCE NO.',
-        aria: (n: string, no: string) => `AI Driving Licence for ${n}, ${no}` },
+        number: '4. LICENSE NO.', numberR: '5. LICENSE NO.',
+        aria: (n: string, no: string) => `AI Driving License for ${n}, ${no}` },
   ar: { title: 'رخصة قيادة الذكاء الاصطناعي', issuedFor: 'صادرة إلى ', registry: 'صادرة ضمن سجل AIDL العام',
         name: '1. الاسم', issued: '2. تاريخ الإصدار', renewed: '3. التجديد', valid: '3. تاريخ الانتهاء', validR: '4. تاريخ الانتهاء',
         number: '4. رقم الرخصة', numberR: '5. رقم الرخصة',

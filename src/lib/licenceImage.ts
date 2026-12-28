@@ -1,4 +1,4 @@
-// The website's licence as a PNG, for downloading and sharing. licenceSvg is
+// The website's license as a PNG, for downloading and sharing. licenceSvg is
 // plain SVG, so a browser can turn it into a picture without a server — as long
 // as the logo and avatar inside it are data: URLs (images linked from an SVG
 // loaded this way don't load).
@@ -26,7 +26,7 @@ export function avatarDataUrl(config: AvatarConfig | null | undefined): string {
   return config ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(avatarSvg(config)) : ''
 }
 
-// The avatar chosen on the enroll form (the portals show it on the licence).
+// The avatar chosen on the enroll form (the portals show it on the license).
 export function storedAvatarUrl(): string {
   try {
     return avatarDataUrl(JSON.parse(localStorage.getItem('aidl-avatar') || 'null'))
@@ -41,17 +41,17 @@ export async function licencePng(data: LicenceData, scale = 2): Promise<Blob> {
   const img = await new Promise<HTMLImageElement>((resolve, reject) => {
     const image = new Image()
     image.onload = () => resolve(image)
-    image.onerror = () => reject(new Error('The licence could not be drawn.'))
+    image.onerror = () => reject(new Error('The license could not be drawn.'))
     image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
   })
   const canvas = document.createElement('canvas')
   canvas.width = LICENCE_WIDTH * scale
   canvas.height = LICENCE_HEIGHT * scale
   const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('The licence could not be drawn.')
+  if (!ctx) throw new Error('The license could not be drawn.')
   ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
   return new Promise((resolve, reject) => canvas.toBlob(
-    (blob) => (blob ? resolve(blob) : reject(new Error('The licence could not be drawn.'))), 'image/png'))
+    (blob) => (blob ? resolve(blob) : reject(new Error('The license could not be drawn.'))), 'image/png'))
 }
 
 export function saveBlob(blob: Blob, filename: string) {

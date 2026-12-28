@@ -4,7 +4,7 @@
   <section class="tm-hero">
     <span class="tm-eyebrow">Our team</span>
     <h1>Meet the<br><span class="tm-hl">crew</span></h1>
-    <p>The team giving every employee a licence to drive AI.</p>
+    <p>The team giving every employee a license to drive AI.</p>
   </section>
   <ul class="tm-grid" aria-label="Team members">
     <li v-for="m in TEAM" :key="m.photo" class="tm-card">

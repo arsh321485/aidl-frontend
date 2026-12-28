@@ -4,7 +4,7 @@ import { licenceSvg, LICENCE_HEIGHT, LICENCE_WIDTH } from './licenceSvg'
 const base = { name: 'Your Name', org: 'Your Org', number: 'AIDL-4417-0932', issued: '22/10/2026', expires: '22/10/2027' }
 
 describe('licenceSvg', () => {
-  it('shows the holder, licence number and dates, and no status', () => {
+  it('shows the holder, license number and dates, and no status', () => {
     const svg = licenceSvg(base)
     for (const text of ['YOUR NAME', 'ISSUED FOR YOUR ORG', 'AIDL-4417-0932', '22/10/2026', '22/10/2027']) {
       expect(svg).toContain(text)
@@ -39,7 +39,7 @@ describe('licenceSvg', () => {
     for (const text of ['رخصة قيادة الذكاء الاصطناعي', 'صادرة إلى اسم مؤسستك', '1. الاسم', '4. رقم الرخصة', 'AIDL-4417-0932']) {
       expect(svg).toContain(text)
     }
-    expect(svg).not.toContain('AI DRIVING LICENCE')
+    expect(svg).not.toContain('AI DRIVING LICENSE')
     expect(svg).toMatch(/direction="rtl" text-anchor="start">رخصة/)
     expect(svg).not.toMatch(/letter-spacing="[^"]*"[^>]*>[^<]*[؀-ۿ]/)
     expect(licenceSvg(base)).not.toContain('direction="rtl"')  // English unchanged

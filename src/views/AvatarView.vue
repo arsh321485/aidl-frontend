@@ -3,8 +3,8 @@
     <header class="av-top">
       <img :src="aidlLogo" alt="AIDL" class="av-logo" />
       <div>
-        <h1>Your licence avatar</h1>
-        <p v-if="info">{{ info.name }} · it goes on your AI Driving Licence</p>
+        <h1>Your license avatar</h1>
+        <p v-if="info">{{ info.name }} · it goes on your AI Driving License</p>
       </div>
     </header>
 
@@ -29,23 +29,23 @@
           <p>{{ message }}</p>
           <p v-if="preparing" class="av-prep" role="status">
             <span class="av-spin" aria-hidden="true"></span>
-            <span><b>Preparing your licence…</b> It usually appears in your AIDL class within a minute.</span>
+            <span><b>Preparing your license…</b> It usually appears in your AIDL class within a minute.</span>
           </p>
-          <p v-else-if="licenceReady" class="av-ready" role="status">🪪 <b>Your licence is ready in Google Classroom.</b></p>
-          <p v-else-if="slow" class="av-hint">It's taking a little longer than usual. Your licence will appear in your AIDL class shortly.</p>
+          <p v-else-if="licenceReady" class="av-ready" role="status">🪪 <b>Your license is ready in Google Classroom.</b></p>
+          <p v-else-if="slow" class="av-hint">It's taking a little longer than usual. Your license will appear in your AIDL class shortly.</p>
           <a v-if="info.return_url" class="av-btn av-back" :href="info.return_url" @click="goBack">{{ backLabel }}</a>
           <p v-else class="av-hint">You can close this page now.</p>
           <p v-if="backToGmail" class="av-hint">Opens Gmail: AIDL is in the side panel on the right.</p>
-          <p v-if="backToClassroom && !preparing" class="av-hint">Opens Google Classroom: your licence is in Classwork, under “🎓 Your AI Driving Licence”.</p>
+          <p v-if="backToClassroom && !preparing" class="av-hint">Opens Google Classroom: your license is in Classwork, under “🎓 Your AI Driving License”.</p>
           <p v-if="!info.locked" class="av-hint">You can change your avatar once.</p>
           <button v-if="!info.locked" type="button" class="av-btn av-ghost" @click="picking = true">Change it</button>
         </div>
       </section>
 
       <section v-else class="av-box">
-        <h2>Pick the avatar for your licence</h2>
-        <p class="av-hint">Choose a ready-made one or build your own.{{ info.return_url ? '' : " Your licence arrives in Slack as soon as it's saved." }}</p>
-        <p v-if="info.has_avatar" class="av-hint">You can only change your avatar once. After that, it stays on your licence.</p>
+        <h2>Pick the avatar for your license</h2>
+        <p class="av-hint">Choose a ready-made one or build your own.{{ info.return_url ? '' : " Your license arrives in Slack as soon as it's saved." }}</p>
+        <p v-if="info.has_avatar" class="av-hint">You can only change your avatar once. After that, it stays on your license.</p>
         <p v-if="error" class="av-err-line">{{ error }}</p>
         <button type="button" class="av-btn" :disabled="busy" @click="picking = true">
           {{ busy ? 'Saving…' : 'Choose my avatar →' }}
@@ -84,7 +84,7 @@ const saved = ref<AvatarConfig | null>(null)
 // Google Workspace: this page opened in a new tab from the AIDL panel in Gmail, and Gmail is
 // still open in the tab before it, so "Back" just closes this tab.
 const backToGmail = computed(() => (info.value?.return_url || '').startsWith('https://mail.google.com/'))
-// Google Classroom: opened in a new tab from the "Create your licence avatar" item, so the same: close it, or go there.
+// Google Classroom: opened in a new tab from the "Create your license avatar" item, so the same: close it, or go there.
 const backToClassroom = computed(() => (info.value?.return_url || '').startsWith('https://classroom.google.com/'))
 const backLabel = computed(() => (backToGmail.value ? 'Continue →'
   : backToClassroom.value ? 'Back to Google Classroom →' : 'Back to AIDL →'))
@@ -97,7 +97,7 @@ function goBack(e: MouseEvent) {
   setTimeout(() => { if (!window.closed && info.value?.return_url) window.location.href = info.value.return_url }, 300)
 }
 
-// Google Classroom: after the save, the licence is posted to the AIDL class (the server starts that
+// Google Classroom: after the save, the license is posted to the AIDL class (the server starts that
 // at once). Ask every few seconds until it's there, for about 3 minutes.
 const preparing = ref(false)
 const licenceReady = ref(false)

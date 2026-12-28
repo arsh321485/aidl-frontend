@@ -8,7 +8,7 @@
 
       <div class="ap-body">
         <div v-if="mode === 'presets'" class="ap-scroll">
-          <p class="ap-sub">Choose a ready-made face for your licence, or build your own.</p>
+          <p class="ap-sub">Choose a ready-made face for your license, or build your own.</p>
           <div class="ap-grid">
             <button
               v-for="preset in presets"

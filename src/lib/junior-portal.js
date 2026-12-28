@@ -22,17 +22,17 @@ const SPIRAL = [
 ];
 
 const LADDER = [
-  { name: "AI Driving Licence", who: 'Junior Cadet · all', color: 'var(--cream)', unlocks: 'Unplugged activities; teacher-driven demos on a projector.', gate: 'Class safety pledge signed with your guardian.' },
-  { name: 'Green Licence', who: 'Junior Cadet · age 10+', color: 'var(--signal-green)', unlocks: 'Supervised, whole-class use of child-safe sandboxes — block coding and image classifiers on teacher accounts.', gate: 'Pass the "Machine or Human?" and "Private vs. Public info" checks.' },
-  { name: 'Yellow Licence', who: 'Road Crew · entry', color: 'var(--sign-yellow)', unlocks: 'Small-group use of ML tools and school-managed, filtered generative AI with logged sessions.', gate: 'Data-privacy quiz; explain hallucination with a local example.' },
-  { name: 'Blue Licence', who: 'Road Crew · age 14+', color: 'var(--sky)', unlocks: 'Individual project use of approved AI tools (per local law and platform age terms), with citation and disclosure norms.', gate: 'Bias-audit exercise; academic-integrity charter; guardian consent.' },
+  { name: "AI Driving License", who: 'Junior Cadet · all', color: 'var(--cream)', unlocks: 'Unplugged activities; teacher-driven demos on a projector.', gate: 'Class safety pledge signed with your guardian.' },
+  { name: 'Green License', who: 'Junior Cadet · age 10+', color: 'var(--signal-green)', unlocks: 'Supervised, whole-class use of child-safe sandboxes — block coding and image classifiers on teacher accounts.', gate: 'Pass the "Machine or Human?" and "Private vs. Public info" checks.' },
+  { name: 'Yellow License', who: 'Road Crew · entry', color: 'var(--sign-yellow)', unlocks: 'Small-group use of ML tools and school-managed, filtered generative AI with logged sessions.', gate: 'Data-privacy quiz; explain hallucination with a local example.' },
+  { name: 'Blue License', who: 'Road Crew · age 14+', color: 'var(--sky)', unlocks: 'Individual project use of approved AI tools (per local law and platform age terms), with citation and disclosure norms.', gate: 'Bias-audit exercise; academic-integrity charter; guardian consent.' },
   { name: 'Crew Chief', who: 'Road Crew · capstone', color: 'var(--signal-red)', unlocks: 'Lead a team project with a real community client; mentor Junior Cadets.', gate: 'Capstone proposal approved by teacher + community panel.' },
 ];
 
 const TIERS = {
   /* ------------------------------------------------ JUNIOR CADET 8–12 */
   cadet: {
-    key: 'cadet', label: 'Junior Cadet', age: '8–12', cls: 'GREEN LICENCE · CADET', color: 'green',
+    key: 'cadet', label: 'Junior Cadet', age: '8–12', cls: 'GREEN LICENSE · CADET', color: 'green',
     learner: 'Riley Lee', initials: 'RL', grownup: 'Jordan Lee', licId: 'AIDL-J-0042-1180', renewal: 'Term 3',
     nextLessonHref: '/junior-player?lesson=JM-11',
     identity: 'EXPLORER & APPRENTICE', coreQ: '"What is AI, and how does it see my world?"',
@@ -40,9 +40,9 @@ const TIERS = {
     dash: {
       eyebrow: '▼ SEMESTER 2 · MODULE 11 OF 32 · LEARNER ON BOARD',
       hello: 'HI RILEY!<br/>READY TO DRIVE?',
-      intro: 'You\'re in <b>Semester 2 · Teaching Machines</b>. Next stop: <b>My First Real Model</b> — your Green Licence gate. You\'ll train a real image classifier with your class!',
+      intro: 'You\'re in <b>Semester 2 · Teaching Machines</b>. Next stop: <b>My First Real Model</b> — your Green License gate. You\'ll train a real image classifier with your class!',
       ruleOfDay: { tag: 'CADET CODE 04', title: 'Machines make mistakes.', text: 'Always double-check what an AI tells you with a person or a book. That\'s why we keep a Mistake Museum!' },
-      instructor: { name: 'DRIVER ED', role: 'YOUR FRIENDLY INSTRUCTOR', quote: '"Big day coming, Riley — you\'ve earned your shot at the Green Licence gate!"' },
+      instructor: { name: 'DRIVER ED', role: 'YOUR FRIENDLY INSTRUCTOR', quote: '"Big day coming, Riley — you\'ve earned your shot at the Green License gate!"' },
     },
     stats: [
       { k: 'Modules Done', v: '10', d: 'of 32 · semester 2', cls: 'accent' },
@@ -51,7 +51,7 @@ const TIERS = {
       { k: 'AI Notebook Pages', v: '14', d: 'keep drawing!' },
     ],
     upnext: [
-      { d: '18', m: 'MAY', t: 'M11 · My First Real Model', s: 'Green Licence gate — train a classifier', cta: 'Play', href: '/junior-player?lesson=JM-11', btn: 'btn-green' },
+      { d: '18', m: 'MAY', t: 'M11 · My First Real Model', s: 'Green License gate — train a classifier', cta: 'Play', href: '/junior-player?lesson=JM-11', btn: 'btn-green' },
       { d: '22', m: 'MAY', t: 'M12 · Mistake Museum', s: 'Try to confuse your class model', cta: 'Play', href: '/junior-player?lesson=JM-12', btn: 'btn-yellow' },
       { d: '06', m: 'JUN', t: 'Community Showcase 2', s: 'Families play "Real or AI?"', cta: 'View', view: 'route', btn: 'btn-green' },
     ],
@@ -77,10 +77,10 @@ const TIERS = {
         { n: 7, name: 'My Data Shadow', strands: ['S4','S5'], act: 'Trace your day: what info did machines collect? Draw your "data shadow".', hook: '<span class="swap">⟨Local transit cards, shop cameras, phone apps⟩</span>' },
         { n: 8, name: 'Community Showcase 1', strands: ['S1','S2','S3','S4','S5'], act: '"AI Spotters" poster walk for families.', hook: 'Families annotate posters with their own examples' },
       ]},
-      { name: 'Semester 2', theme: 'Teaching Machines', stage: 'Explain & Test', gate: { after: 10, name: 'GREEN LICENCE GATE', text: 'Module 11 unlocks supervised class use of child-safe sandboxes. Gate: pass "Machine or Human?" and "Private vs. Public info" checks.' }, mods: [
+      { name: 'Semester 2', theme: 'Teaching Machines', stage: 'Explain & Test', gate: { after: 10, name: 'GREEN LICENSE GATE', text: 'Module 11 unlocks supervised class use of child-safe sandboxes. Gate: pass "Machine or Human?" and "Private vs. Public info" checks.' }, mods: [
         { n: 9, name: 'Rules vs. Learning', strands: ['S3'], act: 'Two teams guess fruit: one with written rules, one by seeing many examples. Which learns better?', hook: '<span class="swap">⟨Local fruits, vegetables, or fish⟩</span>' },
         { n: 10, name: 'Train Your Human Classifier', strands: ['S3'], act: 'Kids "train" a blindfolded classmate with example cards — then break it with a tricky example.', hook: 'Examples drawn from <span class="swap">⟨local animals &amp; plants⟩</span>' },
-        { n: 11, name: 'My First Real Model', strands: ['S1','S3'], act: 'Green Licence gate. Supervised class use of a child-safe image classifier to recognize local objects.', hook: 'Classify <span class="swap">⟨local leaves, coins, gestures, or craft items⟩</span>' },
+        { n: 11, name: 'My First Real Model', strands: ['S1','S3'], act: 'Green License gate. Supervised class use of a child-safe image classifier to recognize local objects.', hook: 'Classify <span class="swap">⟨local leaves, coins, gestures, or craft items⟩</span>' },
         { n: 12, name: 'When Machines Get It Wrong', strands: ['S3','S5'], act: 'Feed the class model confusing examples; keep a "Mistake Museum".', hook: 'Include items the training set ignored — <span class="swap">⟨local skin tones, garments, foods⟩</span>' },
         { n: 13, name: 'Fair Isn\'t Automatic', strands: ['S5'], act: 'Cookie-sharing simulation: a "rule" that seems fair but isn\'t; connect to a model trained only on some kids\' drawings.', hook: 'Fairness framed via <span class="swap">⟨local sharing customs — harvest, iftar, potluck, ubuntu⟩</span>' },
         { n: 14, name: 'Machines That Talk', strands: ['S4'], act: 'Teacher-mediated chatbot demo on the projector; the class hunts for one made-up "fact" about their own town.', hook: 'The hallucination is about <span class="swap">⟨local history⟩</span> — elders verify' },
@@ -109,7 +109,7 @@ const TIERS = {
     code: {
       title: 'THE CADET CODE.',
       intro: 'Five golden rules, repeated ritually. Tap each one to promise it, then sign with your grown-up. You\'ll recite these at graduation!',
-      sideTitle: 'MY PROMISES', sideNote: 'Promise all 5 and sign with your grown-up. This is your AI Driving Licence pledge — and your graduation speech.',
+      sideTitle: 'MY PROMISES', sideNote: 'Promise all 5 and sign with your grown-up. This is your AI Driving License pledge — and your graduation speech.',
       sign: 'I promise to follow the Cadet Code.',
       rules: [
         { b: 'AI is a tool, not a friend', p: 'It doesn\'t have feelings, even when it sounds like it does. It\'s a machine that finds patterns — it doesn\'t think, feel, or know you.' },
@@ -137,7 +137,7 @@ const TIERS = {
     },
     traffic: {
       title: 'TRAFFIC LIGHT<br/>GAME.',
-      intro: 'Practice for your "Private vs. Public info" check — one of your two Green Licence gates. Green means go, amber means ask a grown-up, red means STOP.',
+      intro: 'Practice for your "Private vs. Public info" check — one of your two Green License gates. Green means go, amber means ask a grown-up, red means STOP.',
       verdicts: {
         idle: { lbl: 'CHECK THE LIGHTS', act: 'Type what you want to ask the AI. The lights will tell you if it\'s OK to share!' },
         green: { lbl: 'GREEN · GO!', act: 'This looks safe and fun. Remember: AI encounters happen with your teacher on the big screen!' },
@@ -174,12 +174,12 @@ const TIERS = {
       ],
     },
     qref: {
-      title: 'MY QUICK CARD', meta: 'JUNIOR CADET · AGES 8–12 · GREEN LICENCE',
+      title: 'MY QUICK CARD', meta: 'JUNIOR CADET · AGES 8–12 · GREEN LICENSE',
       boxes: [
         { c: 'green', h: '● TRAFFIC LIGHTS', type: 'ul', items: ['<b>Green</b> · safe & fun → go ahead', '<b>Amber</b> · personal → ask a grown-up', '<b>Red</b> · private → STOP, never share'] },
         { c: 'yellow', h: '● THE CADET CODE', type: 'ol', items: ['AI is a tool, not a friend', 'Keep secrets secret', 'Stop & tell a trusted adult', 'Machines make mistakes — check', 'Be kind — never trick, tease, or copy'] },
         { c: 'red', h: '● NEVER SHARE', type: 'ul', items: ['Full name + address', 'Phone number or passwords', 'Photos of you or family', 'Your school', 'Your secrets'] },
-        { c: '', h: '● MY LICENCE', type: 'ul', items: ['<b>AI Driving Licence</b> · unplugged games ✓', '<b>Green Licence</b> · class sandboxes, age 10+', 'AI demos: teacher\'s screen only', 'No accounts in my name, ever'] },
+        { c: '', h: '● MY LICENSE', type: 'ul', items: ['<b>AI Driving License</b> · unplugged games ✓', '<b>Green License</b> · class sandboxes, age 10+', 'AI demos: teacher\'s screen only', 'No accounts in my name, ever'] },
         { c: 'dark', h: '● IS IT REAL?', type: 'ol', items: ['Does a grown-up agree?', 'Can I find it in a book?', 'Would an elder say it\'s true?'] },
         { c: 'amber', h: '● STOP & TELL IF…', type: 'ul', items: ['Something feels scary or weird', 'A machine asks about YOU', 'Someone is being mean', 'You\'re just not sure'] },
       ],
@@ -189,13 +189,13 @@ const TIERS = {
 
   /* ------------------------------------------------ ROAD CREW 12–16 */
   crew: {
-    key: 'crew', label: 'Road Crew', age: '12–16', cls: 'YELLOW LICENCE · CREW', color: 'sky',
+    key: 'crew', label: 'Road Crew', age: '12–16', cls: 'YELLOW LICENSE · CREW', color: 'sky',
     learner: 'Sam Rivera', initials: 'SR', grownup: 'A. Rivera', licId: 'AIDL-T-0096-3320', renewal: 'Year 1',
     nextLessonHref: '/junior-player?lesson=TM-09',
     identity: 'BUILDER & CITIZEN', coreQ: '"How do I build with AI, judge it, and shape it for my community?"',
     licenceIdx: 2, doneThrough: 8, currentModule: 9, totalModules: 34,
     dash: {
-      eyebrow: '▼ SEMESTER 2 · MODULE 9 OF 34 · YELLOW LICENCE',
+      eyebrow: '▼ SEMESTER 2 · MODULE 9 OF 34 · YELLOW LICENSE',
       hello: 'WELCOME BACK,<br/>SAM.',
       intro: 'Semester 2: <b>Bias, Power & Truth</b> — the critical core. Next up: <b>The Bias Hunt</b>. You\'ll audit an image generator for how it represents your people, dress, and streets.',
       ruleOfDay: { tag: 'CREW CODE 02', title: 'Verify — AI output is a claim, never a source.', text: 'Check it against people, primary sources, and your own reasoning. Your Hallucination Lab error report proved why.' },
@@ -210,12 +210,12 @@ const TIERS = {
     upnext: [
       { d: '18', m: 'MAY', t: 'M9 · The Bias Hunt', s: 'Audit an image generator for your community', cta: 'Play', href: '/junior-player?lesson=TM-09', btn: 'btn-sky' },
       { d: '22', m: 'MAY', t: 'M10 · Whose Data? Whose Language?', s: 'Measure translation quality with bilingual elders', cta: 'Play', href: '/junior-player?lesson=TM-10', btn: 'btn-yellow' },
-      { d: '06', m: 'JUN', t: 'Blue Licence gate check', s: 'Bias audit + integrity charter + consent', cta: 'View', view: 'ladder', btn: 'btn-sky' },
+      { d: '06', m: 'JUN', t: 'Blue License gate check', s: 'Bias audit + integrity charter + consent', cta: 'View', view: 'ladder', btn: 'btn-sky' },
     ],
     route: [
-      { n: 'S1', lbl: 'Under the Hood', sub: 'Yellow Licence', s: 'done' },
+      { n: 'S1', lbl: 'Under the Hood', sub: 'Yellow License', s: 'done' },
       { n: 'S2', lbl: 'Bias, Power & Truth · here', sub: 'Critical core', s: 'current' },
-      { n: 'S3', lbl: 'Build for Someone', sub: 'Blue Licence studio', s: 'todo' },
+      { n: 'S3', lbl: 'Build for Someone', sub: 'Blue License studio', s: 'todo' },
       { n: 'S4', lbl: 'Capstone & Citizenship', sub: 'Crew Chief', s: 'todo' },
     ],
     activity: [
@@ -224,7 +224,7 @@ const TIERS = {
       { icon: '', b: 'M7 · Prompting as Specification', t: 'You iterated a prompt to summarize a council report; documented what changed and why in your prompt log.', when: 'Last week' },
     ],
     semesters: [
-      { name: 'Semester 1', theme: 'Under the Hood', stage: 'Foundations · Yellow Licence', mods: [
+      { name: 'Semester 1', theme: 'Under the Hood', stage: 'Foundations · Yellow License', mods: [
         { n: 1, name: 'The AI Landscape Audit', strands: ['S5'], act: 'Log every AI touchpoint in your week; the class builds a "local AI map".', hook: '<span class="swap">⟨Local apps, gov services, shops, transit⟩</span>' },
         { n: 2, name: 'Data Is the Fuel', strands: ['S3'], act: 'Collect a real class dataset — e.g. 200 photos of local street objects. Label it; discover labeling disagreements.', hook: 'The dataset is <span class="swap">⟨local by construction⟩</span>' },
         { n: 3, name: 'Train / Test / Break', strands: ['S3'], act: 'Train an image or sound classifier; hold out a test set; adversarial "break day".', hook: '<span class="swap">⟨Local objects, dialect words, bird calls⟩</span>' },
@@ -244,7 +244,7 @@ const TIERS = {
         { n: 15, name: 'Environment & Compute', strands: ['S5'], act: 'Estimate the energy and water footprint of AI vs. local resource realities; debate.', hook: '<span class="swap">⟨Water-stressed regions⟩</span> foreground water; others energy / e-waste' },
         { n: 16, name: 'Mock Council: Regulate It', strands: ['S5'], act: 'Role-play: draft one AI rule for your city; defend it before a panel.', hook: 'Use the actual <span class="swap">⟨council / panchayat / municipality⟩</span> structure' },
       ]},
-      { name: 'Semester 3', theme: 'Build for Someone', stage: 'Applied studio · Blue Licence', gate: { after: 16, name: 'BLUE LICENCE GATE', text: 'Age 14+, individual tool use. Gate: bias-audit exercise, academic-integrity charter, and guardian consent. Then the Data Ethics Gate before any data is gathered.' }, mods: [
+      { name: 'Semester 3', theme: 'Build for Someone', stage: 'Applied studio · Blue License', gate: { after: 16, name: 'BLUE LICENSE GATE', text: 'Age 14+, individual tool use. Gate: bias-audit exercise, academic-integrity charter, and guardian consent. Then the Data Ethics Gate before any data is gathered.' }, mods: [
         { n: '17–18', name: 'Client Discovery', strands: ['S5','S4'], act: 'Partner with a real local client — shop, clinic outreach, farm co-op, library, NGO — and define a problem AI might help with. Or conclude honestly that it shouldn\'t.', hook: 'Clients from the <span class="swap">⟨Partner Roster⟩</span>' },
         { n: '19–20', name: 'Data Ethics Gate', strands: ['S3','S5'], act: 'Consent forms, data-minimization plan, and community-review sign-off before any data is gathered.', hook: 'Rules from the <span class="swap">⟨Values &amp; Ethics Charter⟩</span>' },
         { n: '21–23', name: 'Build Sprint', strands: ['S1','S2','S3','S4'], act: 'Options ladder by resources: no-code ML tools · block/Python + pre-trained models · LLM workflow with human-in-the-loop · fully unplugged decision-support system. All valid.', hook: 'Rung chosen by the <span class="swap">⟨Infrastructure Reality Check⟩</span>' },
@@ -263,7 +263,7 @@ const TIERS = {
     code: {
       title: 'THE CREW CODE.',
       intro: 'Six commitments, taught, debated, and personally signed. This is what makes you an apprentice practitioner — not a passenger.',
-      sideTitle: 'MY COMMITMENTS', sideNote: 'Acknowledge all 6 and sign. The Crew Code is a condition of every licence above AI Driving Licence — and it\'s revocable.',
+      sideTitle: 'MY COMMITMENTS', sideNote: 'Acknowledge all 6 and sign. The Crew Code is a condition of every license above AI Driving License — and it\'s revocable.',
       sign: 'I have debated, understood, and signed the Crew Code.',
       rules: [
         { b: 'Disclose', p: 'I say when and how I used AI, always.' },
@@ -292,7 +292,7 @@ const TIERS = {
     },
     traffic: {
       title: 'TRAFFIC LIGHT<br/>DATA CHECK.',
-      intro: 'Your Yellow Licence rides on this: sessions are logged, and private data or undisclosed schoolwork use is a licence matter. Scan before you send.',
+      intro: 'Your Yellow License rides on this: sessions are logged, and private data or undisclosed schoolwork use is a license matter. Scan before you send.',
       verdicts: {
         idle: { lbl: 'SCAN IT', act: 'Type or paste your prompt. The signal updates as you write — a quick check before you send.' },
         green: { lbl: 'GREEN · GO', act: 'Safe — general knowledge or study help with no personal data. Go ahead, then verify the output.' },
@@ -318,7 +318,7 @@ const TIERS = {
         { term: 'Training Data', def: 'The fuel. Its quality, gaps, and biases shape everything the model does — including how badly it serves your language.', tags: ['core'] },
         { term: 'Hallucination', def: 'AI stating something false as fact. It isn\'t lying — it\'s predicting likely text. You published an error report; you know.', tags: ['safety'] },
         { term: 'Bias', def: 'Systematically unfair output from unbalanced data — wrong dress, wrong streets, missing people. Measurable. Hunt it.', tags: ['safety'] },
-        { term: 'Bias Audit', def: 'A structured hunt: generate, count, compare against reality (e.g. heritage-center photos), report. A Blue Licence gate.', tags: ['safety'] },
+        { term: 'Bias Audit', def: 'A structured hunt: generate, count, compare against reality (e.g. heritage-center photos), report. A Blue License gate.', tags: ['safety'] },
         { term: 'Deepfake', def: 'Synthetic image, audio, or video that looks real. Detection: source-check, reverse-search, cross-confirm.', tags: ['safety'] },
         { term: 'Appropriate Reliance', def: 'The core skill: knowing when to trust AI, when to verify, and when to refuse to use it at all.', tags: ['core'] },
         { term: 'Disclosure', def: 'Saying when and how you used AI — mandatory on all assessed work. Crew Code rule 1.', tags: ['safety'] },
@@ -333,12 +333,12 @@ const TIERS = {
       ],
     },
     qref: {
-      title: 'ROAD CREW · QUICK CARD', meta: 'ROAD CREW · AGES 12–16 · YELLOW LICENCE',
+      title: 'ROAD CREW · QUICK CARD', meta: 'ROAD CREW · AGES 12–16 · YELLOW LICENSE',
       boxes: [
         { c: 'green', h: '● TRAFFIC LIGHT', type: 'ul', items: ['<b>Green</b> · public/study → go, then verify', '<b>Amber</b> · personal → anonymise / ask', '<b>Red</b> · private or dishonest → STOP'] },
         { c: 'yellow', h: '● THE CREW CODE', type: 'ol', items: ['Disclose — always say when AI helped', 'Verify — a claim, never a source', 'Protect — mine, my family\'s, my community\'s data', 'Own it — work, errors, consequences', 'People, not chatbots, for personal struggles', 'Build for someone'] },
-        { c: 'red', h: '● LICENCE MATTERS', type: 'ul', items: ['Undisclosed AI use in assessed work', 'Personal or community data without consent', 'Companion / persona chatbot use', 'Skipping the Data Ethics Gate'] },
-        { c: '', h: '● MY LICENCE PATH', type: 'ul', items: ['<b>Yellow</b> · logged group sessions ✓', '<b>Blue</b> · 14+, individual tools — gate: bias audit + charter + consent', '<b>Crew Chief</b> · lead a client capstone'] },
+        { c: 'red', h: '● LICENSE MATTERS', type: 'ul', items: ['Undisclosed AI use in assessed work', 'Personal or community data without consent', 'Companion / persona chatbot use', 'Skipping the Data Ethics Gate'] },
+        { c: '', h: '● MY LICENSE PATH', type: 'ul', items: ['<b>Yellow</b> · logged group sessions ✓', '<b>Blue</b> · 14+, individual tools — gate: bias audit + charter + consent', '<b>Crew Chief</b> · lead a client capstone'] },
         { c: 'dark', h: '● BEFORE YOU TRUST', type: 'ol', items: ['Who made this and why?', 'Does a primary source confirm it?', 'Reverse-search the image', 'Would an elder / archive agree?'] },
         { c: 'amber', h: '● GO TO A PERSON FOR…', type: 'ul', items: ['Personal struggles — counselor, mentor, helpline', 'Money, safety, or health decisions', 'Anything you can\'t verify', 'Consent questions about others\' data'] },
       ],
@@ -538,7 +538,7 @@ function renderLanes() {
     </div>`;
 }
 
-/* ================================================= LICENCE LADDER */
+/* ================================================= LICENSE LADDER */
 function renderLadder() {
   const t = T();
   const rows = LADDER.map((l, i) => {
@@ -556,14 +556,14 @@ function renderLadder() {
     <div class="head">
       <div>
         <span class="eyebrow">▼ EARNED · VISIBLE · REVOCABLE</span>
-        <h1>THE LICENCE LADDER.</h1>
-        <p>Tool access is earned like a driving licence — and it can be taken away. One global rule with no exceptions: access always follows <b>both</b> this ladder <b>and</b> local law &amp; platform age terms. Where direct access isn't lawful, teacher-driven demo mode delivers every outcome.</p>
+        <h1>THE LICENSE LADDER.</h1>
+        <p>Tool access is earned like a driving license — and it can be taken away. One global rule with no exceptions: access always follows <b>both</b> this ladder <b>and</b> local law &amp; platform age terms. Where direct access isn't lawful, teacher-driven demo mode delivers every outcome.</p>
       </div>
     </div>
     <div class="ladder">${rows}</div>
     <div class="gate-banner" style="margin-top:8px;"><div class="g-ico">RAIL</div><div><b>${CURRENT === 'cadet' ? 'CADET SAFETY RAILS — HARD REQUIREMENTS' : 'CREW SAFETY RAILS — HARD REQUIREMENTS'}</b>${CURRENT === 'cadet'
       ? 'No unsupervised chatbot access, ever. No accounts in children\'s names. No photos, voices, names, or locations uploaded to any AI. Standing Stop &amp; Tell protocol with a named safeguarding adult.'
-      : 'Generative AI only via school-managed, filtered, logged environments until Blue Licence. Companion-style and emotional-support AI are out of scope — with named human alternatives. Disclosure mandatory on all assessed work. No community data without the Data Ethics Gate.'}</div></div>`;
+      : 'Generative AI only via school-managed, filtered, logged environments until Blue License. Companion-style and emotional-support AI are out of scope — with named human alternatives. Disclosure mandatory on all assessed work. No community data without the Data Ethics Gate.'}</div></div>`;
 }
 
 /* ================================================= CODE (sign-off) */
@@ -713,7 +713,7 @@ function renderTrafficShell() {
   const t = T();
   document.getElementById('tlHead').innerHTML = `
     <div>
-      <span class="eyebrow">▼ ${CURRENT === 'cadet' ? 'GREEN LICENCE GATE PRACTICE' : 'YELLOW LICENCE · LOGGED SESSIONS'}</span>
+      <span class="eyebrow">▼ ${CURRENT === 'cadet' ? 'GREEN LICENSE GATE PRACTICE' : 'YELLOW LICENSE · LOGGED SESSIONS'}</span>
       <h1>${t.traffic.title}</h1>
       <p>${t.traffic.intro}</p>
     </div>`;
@@ -810,7 +810,7 @@ function renderQref() {
 
 /* ================================================= TIER + VIEW SWITCHING */
 const VIEWS = ['dashboard', 'route', 'lanes', 'ladder', 'code', 'badges', 'traffic', 'glossary', 'qref'];
-const CRUMB = { dashboard: 'Dashboard', route: 'Route Map', lanes: 'The Five Lanes', ladder: 'Licence Ladder', code: 'The Code', badges: 'Badges & Portfolio', traffic: 'Traffic Light Check', glossary: 'Glossary', qref: 'Quick Reference' };
+const CRUMB = { dashboard: 'Dashboard', route: 'Route Map', lanes: 'The Five Lanes', ladder: 'License Ladder', code: 'The Code', badges: 'Badges & Portfolio', traffic: 'Traffic Light Check', glossary: 'Glossary', qref: 'Quick Reference' };
 
 function goView(v) {
   VIEWS.forEach(x => document.getElementById('view-' + x).classList.toggle('active', x === v));

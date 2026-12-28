@@ -1,4 +1,4 @@
-// Rewards for licence holders (backend api/rewards.py). People arrive from their licence message
+// Rewards for license holders (backend api/rewards.py). People arrive from their license message
 // ("🎁 Your rewards") with ?token=<rewards-only token, 24h>; the page keeps it in
 // sessionStorage for this tab only, like the avatar page (avatarApi.ts).
 
@@ -31,12 +31,12 @@ export interface RewardsInfo {
   country?: string // the country the codes are for ('' = unknown: only codes for every country)
   country_name?: string
   deal_sites?: DealSite[]
-  message: string // why there are no offers (licence not valid); '' when active
+  message: string // why there are no offers (license not valid); '' when active
 }
 
 export class RewardsError extends Error {}
 
-export const EXPIRED_LINK = 'This link has expired. Open “Your rewards” again from your licence message.'
+export const EXPIRED_LINK = 'This link has expired. Open “Your rewards” again from your license message.'
 
 export function saveToken(token: string) {
   try { sessionStorage.setItem(TOKEN_KEY, token) } catch (e) {}

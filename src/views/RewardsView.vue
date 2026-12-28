@@ -2,9 +2,9 @@
   <div class="rw">
     <header class="rw-bar">
       <div class="rw-bar-in">
-        <a class="rw-brand" href="/" aria-label="AI Driving Licence home">
+        <a class="rw-brand" href="/" aria-label="AI Driving License home">
           <img :src="aidlLogo" alt="" class="rw-logo" />
-          <span class="rw-brand-text">AI DRIVING<br />LICENCE<small>LICENCE HOLDER PERKS</small></span>
+          <span class="rw-brand-text">AI DRIVING<br />LICENSE<small>LICENSE HOLDER PERKS</small></span>
         </a>
         <span class="rw-spacer"></span>
         <span v-if="info?.licence_number" class="rw-chip">
@@ -19,8 +19,8 @@
 
       <section v-else-if="lockedLink" class="rw-gate">
         <div class="rw-gate-head"><span>🔒 REWARDS ARE LOCKED</span></div>
-        <b>Rewards are only for a valid licence</b>
-        <p>Your AI Driving Licence isn't valid right now, so rewards are paused. Renew it to unlock them again.</p>
+        <b>Rewards are only for a valid license</b>
+        <p>Your AI Driving License isn't valid right now, so rewards are paused. Renew it to unlock them again.</p>
       </section>
 
       <section v-else-if="error" class="rw-gate">
@@ -42,7 +42,7 @@
             <p>
               Hi {{ info.name }}. Thanks for driving AI safely: copy a code and use it on the shop's site.
               <template v-if="info.country_name"><br />Codes for shops in <b>{{ info.country_name }}</b></template>
-              <template v-if="validUntil"> · Licence valid until {{ validUntil }}</template>
+              <template v-if="validUntil"> · License valid until {{ validUntil }}</template>
             </p>
           </div>
           <div class="rw-stats">
@@ -126,7 +126,7 @@ const copied = ref('')
 const query = ref('')
 const sort = ref<'soon' | 'shop'>('soon')
 const shown = ref(PAGE)
-const lockedLink = ref(false) // an old link after the licence stopped being valid (backend ?error=licence)
+const lockedLink = ref(false) // an old link after the license stopped being valid (backend ?error=licence)
 
 const active = computed(() => info.value?.licence_status === 'ACTIVE')
 const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })

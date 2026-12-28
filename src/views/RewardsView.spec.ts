@@ -62,7 +62,7 @@ describe('RewardsView', () => {
     expect(badges).toEqual(['Ends today', 'Ends in 1 day', 'Ends in 3 days'])
   })
 
-  it('shows no codes without a valid licence, and says how to reopen an old link', async () => {
+  it('shows no codes without a valid license, and says how to reopen an old link', async () => {
     await open({ token: 't' }, reply(200, body({ licence_status: 'EXPIRED', message: 'Rewards are paused.' })))
     expect(el.textContent).toContain('Rewards are paused.')
     app!.unmount()

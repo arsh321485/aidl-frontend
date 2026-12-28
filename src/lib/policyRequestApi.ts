@@ -11,7 +11,7 @@ export interface PolicyRequest {
   company: string
   country: string
   employees: string
-  needs: string[] // e.g. ['A new AI policy', 'AIDL licences for our employees']
+  needs: string[] // e.g. ['A new AI policy', 'AIDL licenses for our employees']
 }
 
 // POST /api/policy-request/ — PolicyRequest → {ok: true}. `source` tells the team which page it came from.

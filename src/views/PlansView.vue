@@ -222,7 +222,7 @@ const previewTotal = ref(0)
 const hours = Array.from({ length: 15 }, (_, i) => i + 6)
 
 const currentLabel = computed(() => data.value?.plans.find((p) => p.current)?.label || '')
-// The Trial is 7 days from the day the programme starts; upgrading extends everyone's licences.
+// The Trial is 7 days from the day the programme starts; upgrading extends everyone's licenses.
 const trialLine = computed(() => {
   const t = data.value?.usage.trial
   if (!t) return ''

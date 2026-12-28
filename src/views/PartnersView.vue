@@ -8,8 +8,8 @@
     <div>
       <span class="pp-eb" style="background:var(--pp-y);color:var(--pp-ink)">AIDL partner programme</span>
       <h1>Add a new lane to your revenue.</h1>
-      <p>Resell the AI Driving Licence to the customers you already serve. Four products, one partnership: AIDL for organisations and hospitals, AIDL for Schools, and the AI Driving Licence course for individual learners.</p>
-      <p>Every organisation now has staff using AI. You bring the customer, AIDL brings the policy, the training and a licence anyone can verify — and you earn on every seat.</p>
+      <p>Resell the AI Driving License to the customers you already serve. Four products, one partnership: AIDL for organisations and hospitals, AIDL for Schools, and the AI Driving License course for individual learners.</p>
+      <p>Every organisation now has staff using AI. You bring the customer, AIDL brings the policy, the training and a license anyone can verify — and you earn on every seat.</p>
       <div class="pp-row"><a class="pp-btn" href="#apply">Apply to partner</a><a class="pp-btn pp-ghost" href="#sell">See what you sell</a></div>
     </div>
     <div class="pp-art">
@@ -52,7 +52,7 @@
 <!-- Facts strip -->
 <section class="pp-facts" aria-label="Programme at a glance"><div class="pp-wrap">
   <div><b>4</b><span>products to sell: organisations, hospitals, schools and individual learners</span></div>
-  <div><b>25%</b><span>partner margin on every AI Driving Licence course you sell</span></div>
+  <div><b>25%</b><span>partner margin on every AI Driving License course you sell</span></div>
   <div><b>Recurring</b><span>monthly and annual subscriptions that renew with your customer</span></div>
   <div><b>2 platforms</b><span>Slack, Microsoft Teams or Google Workspace for organisations and hospitals; the AIDL Student &amp; Learner Driver platform for schools and individuals</span></div>
 </div></section>
@@ -61,8 +61,8 @@
 <section class="pp-band pp-sell" id="sell">
   <div class="pp-wrap">
     <span class="pp-eb">What you sell</span>
-    <h2>Four lanes. One licence everyone recognises.</h2>
-    <p>Each product ends the same way: people learn, they're tested, and they earn an AI Driving Licence that anyone can verify. Pick the lanes that match your customers, or sell all four.</p>
+    <h2>Four lanes. One license everyone recognises.</h2>
+    <p>Each product ends the same way: people learn, they're tested, and they earn an AI Driving License that anyone can verify. Pick the lanes that match your customers, or sell all four.</p>
     <div class="pp-pgrid">
       <article v-for="p in PRODUCTS" :key="p.key" class="pp-pc">
         <header><h3>{{ p.name }}</h3><small>{{ p.tag }}</small></header>
@@ -77,7 +77,7 @@
     </div>
     <div class="pp-addon">
       <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="4" width="52" height="56" rx="6" fill="#ffcc00"/><path d="M16 20h32M16 30h32M16 40h20" stroke="#14140f" stroke-width="5"/><circle cx="46" cy="44" r="9" fill="#1f6b3a"/><path d="M41 44l4 4 6-7" stroke="#fff" stroke-width="3" fill="none"/></svg>
-      <div><h3>Door-opener: "Don't have an AI policy? We build it for you."</h3><p>Many prospects stall because they don't have an AI policy yet. Offer AIDL's policy-building service to companies, hospitals and schools: a short questionnaire or 30-minute call, a tailored draft, revisions until the customer signs off, then it goes live in AIDL with a licence for every person. Quoted per customer.</p></div>
+      <div><h3>Door-opener: "Don't have an AI policy? We build it for you."</h3><p>Many prospects stall because they don't have an AI policy yet. Offer AIDL's policy-building service to companies, hospitals and schools: a short questionnaire or 30-minute call, a tailored draft, revisions until the customer signs off, then it goes live in AIDL with a license for every person. Quoted per customer.</p></div>
     </div>
   </div>
 </section>
@@ -172,7 +172,7 @@
   <div class="pp-wrap pp-agrid">
     <div>
       <span class="pp-eb">Apply</span>
-      <h2>Get your partner licence.</h2>
+      <h2>Get your partner license.</h2>
       <p>Tell us about your business and your customers. It takes about three minutes.</p>
       <p style="font-weight:700;margin-bottom:8px">What happens next</p>
       <ul>
@@ -207,7 +207,7 @@
           </div>
           <span class="pp-err">{{ errs.products }}</span>
         </fieldset>
-        <label class="pp-f pp-w"><span>Licences you expect to sell in year one</span><select v-model="form.expectedLicences"><option value="">Choose a range</option><option value="<500">Under 500</option><option value="500-2000">500-2,000</option><option value="2000-10000">2,000-10,000</option><option value="10000+">Over 10,000</option></select></label>
+        <label class="pp-f pp-w"><span>Licenses you expect to sell in year one</span><select v-model="form.expectedLicences"><option value="">Choose a range</option><option value="<500">Under 500</option><option value="500-2000">500-2,000</option><option value="2000-10000">2,000-10,000</option><option value="10000+">Over 10,000</option></select></label>
         <label class="pp-f pp-w"><span>Anything else we should know?</span><textarea v-model="form.message" placeholder="Your customers, sectors you focus on, deals already in view"></textarea></label>
         <div class="pp-hp" aria-hidden="true"><label>Leave this field empty<input v-model="form.honeypot" tabindex="-1" autocomplete="off"></label></div>
 
@@ -258,21 +258,21 @@ const COURSE_MARGIN = 0.25
 
 const PRODUCTS = [
   { key: 'organisations', tag: 'For companies', name: 'AIDL for organisations',
-    pts: ['Your AI policy, agreed by every employee point by point', 'A verifiable AI Driving Licence for each person in about 10 minutes', 'Learning cards after the licence: 104 a year on Basic, 208 on Advanced', 'Advanced adds oversight dashboards, audit-ready compliance export, single sign-on and directory sync', 'Runs inside Slack, Microsoft Teams or Google Workspace, for 10 to 10,000+ users'],
+    pts: ['Your AI policy, agreed by every employee point by point', 'A verifiable AI Driving License for each person in about 10 minutes', 'Learning cards after the license: 104 a year on Basic, 208 on Advanced', 'Advanced adds oversight dashboards, audit-ready compliance export, single sign-on and directory sync', 'Runs inside Slack, Microsoft Teams or Google Workspace, for 10 to 10,000+ users'],
     price: [['Trial', 'Free - up to 5 users and 1 admin'], ['Basic', 'USD 6 per user / year'], ['Advanced', 'USD 12 per user / year'], ['Billing', 'Annual per active user, paid in advance'], ['Admins', 'Always free']],
     earn: 'Recurring margin on every paid seat, for as long as the customer renews.' },
   { key: 'hospitals', tag: 'For hospitals', name: 'AIDL for hospitals',
-    pts: ['Two lanes: a Clinical Licence for doctors, nurses and pharmacists, and a Hospital Staff Licence for non-clinical teams', 'One Hospital AI Policy and one clear rule for patient data', 'A dated licence record for every member of staff', 'AIDL never asks for patient data and never sees what anyone types into AI', 'Runs inside Slack, Microsoft Teams or Google Workspace, fitted around shifts'],
+    pts: ['Two lanes: a Clinical License for doctors, nurses and pharmacists, and a Hospital Staff License for non-clinical teams', 'One Hospital AI Policy and one clear rule for patient data', 'A dated license record for every member of staff', 'AIDL never asks for patient data and never sees what anyone types into AI', 'Runs inside Slack, Microsoft Teams or Google Workspace, fitted around shifts'],
     price: [['Trial', 'Free - up to 5 users and 1 admin'], ['Basic', 'USD 6 per user / year'], ['Advanced', 'USD 12 per user / year'], ['Billing', 'Annual per active user, paid in advance'], ['Admins', 'Always free']],
     earn: 'Recurring margin on every paid seat, for as long as the hospital renews.' },
   { key: 'schools', tag: 'For schools', name: 'AIDL for Schools',
-    pts: ['Runs on the AIDL Student & Learner Driver platform', 'Teachers and staff, plus students in grades 6 to 12', 'Students open AIDL from a link in Google Classroom, which signs them in', 'Each school gets its own instance; the portal shows only a student\'s name and class code', 'Learn, test and earn the licence, with individual gamification'],
+    pts: ['Runs on the AIDL Student & Learner Driver platform', 'Teachers and staff, plus students in grades 6 to 12', 'Students open AIDL from a link in Google Classroom, which signs them in', 'Each school gets its own instance; the portal shows only a student\'s name and class code', 'Learn, test and earn the license, with individual gamification'],
     price: [['Plan', 'One plan for every school, no free tier'], ['Price', 'USD 2 per student or teacher / year'], ['Billing', 'Annual or multi-year term, paid upfront'], ['Adding users', 'Any time, prorated for the rest of the term'], ['Reducing users', 'At renewal']],
     earn: 'Margin on every seat, renewing each school year.' },
-  { key: 'course', tag: 'For individuals', name: 'AI Driving Licence course',
-    pts: ['The Road Edition course, on the AIDL Student & Learner Driver platform', 'Every lesson mapped to driving, with graphics on every slide', 'Starts by asking each learner about their AI experience and language, then frames questions to suit', 'Ends with an AI Driving Licence anyone can verify', 'Sell to professionals, job seekers, students and training cohorts'],
+  { key: 'course', tag: 'For individuals', name: 'AI Driving License course',
+    pts: ['The Road Edition course, on the AIDL Student & Learner Driver platform', 'Every lesson mapped to driving, with graphics on every slide', 'Starts by asking each learner about their AI experience and language, then frames questions to suit', 'Ends with an AI Driving License anyone can verify', 'Sell to professionals, job seekers, students and training cohorts'],
     price: [['Price', 'USD 30 per learner'], ['Billing', 'One-time purchase']],
-    earn: 'Fixed 25% partner margin: USD 7.50 on every licence you sell.' },
+    earn: 'Fixed 25% partner margin: USD 7.50 on every license you sell.' },
 ]
 
 const PRODUCT_OPTIONS = [
@@ -301,7 +301,7 @@ const GETS: [string, string, string][] = [
   ['kit', 'The AIDL brand kit', 'Logo, colours, type and usage rules, so everything you send looks like AIDL.'],
   ['page', 'Your own AIDL partner page', 'A page for your customers, built to the aidrivinglicence.ai brand guidelines.'],
   ['demo', 'A free trial to close with', 'Start organisations and hospitals on the free Trial for up to 5 users and 1 admin, with a policy template and 3 learning cards.'],
-  ['code', 'Discount codes for your country', 'Partner-sourced promo codes that reward people who hold an AIDL licence.'],
+  ['code', 'Discount codes for your country', 'Partner-sourced promo codes that reward people who hold an AIDL license.'],
   ['pol', 'The policy-building offer', 'Lead with "we\'ll build your AI policy" for prospects that don\'t have one yet.'],
   ['team', 'A direct line to our team', 'Book calls for deal support, product questions and customer onboarding.'],
 ]
@@ -320,12 +320,12 @@ const BUSINESS_TYPES: [string, string][] = [
 const ALL_BUSINESS_TYPES: [string, string][] = [...BUSINESS_TYPES, ['other', 'Other']]
 
 const FAQS: [string, string][] = [
-  ['How much can I earn?', 'On the AI Driving Licence course you keep a fixed 25% margin: USD 7.50 on every USD 30 licence. Margins on subscriptions for companies, hospitals and schools are agreed in your partner agreement, and you keep earning each time the customer renews. Use the estimator above to size your first year.'],
+  ['How much can I earn?', 'On the AI Driving License course you keep a fixed 25% margin: USD 7.50 on every USD 30 license. Margins on subscriptions for companies, hospitals and schools are agreed in your partner agreement, and you keep earning each time the customer renews. Use the estimator above to size your first year.'],
   ['What do my customers pay?', 'Companies and hospitals: Basic is USD 6 and Advanced USD 12 per user per year, flat rate at any team size, paid annually in advance. Admins are always free. Schools pay USD 2 per student or teacher per year. The course is USD 30 per learner. Prices are in US dollars, before local taxes.'],
   ['Do I need to sell all four products?', 'No. Choose the products that fit your customers. Many partners start with one audience and add others later.'],
-  ['Where does each product run?', 'AIDL for organisations and AIDL for hospitals run inside Slack, Microsoft Teams or Google Workspace, so there is no new app to roll out. AIDL for Schools and the AI Driving Licence course run on the AIDL Student & Learner Driver platform; school students open it from Google Classroom.'],
-  ['Can customers try before they buy?', 'Yes. Organisations and hospitals can start on the free Trial for up to 5 users and 1 admin. It includes an AI policy template, onboarding and the licence, and 3 learning cards.'],
-  ['What if a customer has no AI policy?', 'Sell the policy-building service. Our team writes the policy with the customer through a short questionnaire or a 30-minute call, revises it until they approve it, then AIDL turns it into point-by-point agreements and a licence for every person.'],
+  ['Where does each product run?', 'AIDL for organisations and AIDL for hospitals run inside Slack, Microsoft Teams or Google Workspace, so there is no new app to roll out. AIDL for Schools and the AI Driving License course run on the AIDL Student & Learner Driver platform; school students open it from Google Classroom.'],
+  ['Can customers try before they buy?', 'Yes. Organisations and hospitals can start on the free Trial for up to 5 users and 1 admin. It includes an AI policy template, onboarding and the license, and 3 learning cards.'],
+  ['What if a customer has no AI policy?', 'Sell the policy-building service. Our team writes the policy with the customer through a short questionnaire or a 30-minute call, revises it until they approve it, then AIDL turns it into point-by-point agreements and a license for every person.'],
   ['Can I sell to organisations with more than 10,000 people?', 'Yes. Above 10,000 users AIDL offers a custom contract, priced at or below the lowest volume rate. Bring the opportunity to us and we will quote it with you.'],
   ['Can I put my own brand on it?', 'You sell under the AIDL brand. You build your own AIDL partner page to the aidrivinglicence.ai brand guidelines, using the brand kit we give you.'],
   ['Is there a fee to apply?', 'No. Applying is free. Commercial terms are agreed with you on a call before you sign anything.'],

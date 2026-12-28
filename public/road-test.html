@@ -1074,7 +1074,7 @@ body { grid-template-columns: minmax(0, 1fr); }
   </a>
   <div class="exam-title">
     ROAD TEST · CLASS O OPERATOR
-    <small>CORPORATE AI DRIVING LICENCE · FINAL ASSESSMENT · PASS MARK 70</small>
+    <small>CORPORATE AI DRIVING LICENSE · FINAL ASSESSMENT · PASS MARK 70</small>
   </div>
   <div class="top-right">
     <div class="pill"><span class="live"></span>EXAMINER <b>SGT. MERIDIAN</b></div>
@@ -1106,7 +1106,7 @@ body { grid-template-columns: minmax(0, 1fr); }
         <div><b>RULE 1</b>No tabs, no notes. Sgt. Meridian sees your screen.</div>
         <div><b>RULE 2</b>One attempt per scenario. No backsies.</div>
         <div><b>RULE 3</b>Fail &lt; 70 = retake required after 24 h.</div>
-        <div><b>RULE 4</b>Pass = Class O · Operator licence is yours.</div>
+        <div><b>RULE 4</b>Pass = Class O · Operator license is yours.</div>
       </div>
 
       <div class="scn-actions" style="border-top: none; margin-top: 24px;">
@@ -1382,7 +1382,7 @@ body { grid-template-columns: minmax(0, 1fr); }
         <div class="stamp-block">
           <span class="scn-eyebrow">▼ EXAMINER'S REPORT</span>
           <h1 id="resultTitle" class="pass">YOU PASSED.</h1>
-          <p class="scn-brief" id="resultLead">All five junctions cleared. Sgt. Meridian signs off on your Class O licence.</p>
+          <p class="scn-brief" id="resultLead">All five junctions cleared. Sgt. Meridian signs off on your Class O license.</p>
           <div class="stamp" id="resultStamp">
             PASS
             <small>CLASS O · OPERATOR</small>
@@ -1393,7 +1393,7 @@ body { grid-template-columns: minmax(0, 1fr); }
         <div>
           <div class="license-cert">
             <div class="lc-head">
-              <span><b>OPERATOR'S LICENCE</b> · CLASS O</span>
+              <span><b>OPERATOR'S LICENSE</b> · CLASS O</span>
               <span id="licIssued">ISSUED 15/05/2026</span>
             </div>
             <div class="lc-grid">
@@ -1843,7 +1843,7 @@ body { grid-template-columns: minmax(0, 1fr); }
     stamp.innerHTML = passed ? `PASS<small>CLASS O · OPERATOR</small>` : `RETAKE<small>${total} OF 70 NEEDED</small>`;
 
     document.getElementById('resultLead').textContent = passed
-      ? `Total ${total} / 100. All five junctions inspected. Sgt. Meridian signs off — your Class O · Operator licence is fully activated.`
+      ? `Total ${total} / 100. All five junctions inspected. Sgt. Meridian signs off — your Class O · Operator license is fully activated.`
       : `Total ${total} / 100. You're ${70 - total} points short of passing. Re-take in 24 hours — review the flagged scenarios in your portal.`;
 
     document.getElementById('licScore').textContent = total;
@@ -1866,7 +1866,7 @@ body { grid-template-columns: minmax(0, 1fr); }
       </div>`;
     }).join('');
 
-    addNote(passed ? `${total}/100. Cleared. Signing off your licence.` : `${total}/100. Short of pass mark. Review and retake.`, passed ? 'ok' : 'warn', 'EXAM END');
+    addNote(passed ? `${total}/100. Cleared. Signing off your license.` : `${total}/100. Short of pass mark. Review and retake.`, passed ? 'ok' : 'warn', 'EXAM END');
   }
 
   document.getElementById('retakeBtn').addEventListener('click', () => location.reload());

@@ -4,7 +4,7 @@
 // into the page DOM.
 // ============================================================
 (function () {
-  // --- pick lesson by ?lesson=ID, default Operator's Licence ---
+  // --- pick lesson by ?lesson=ID, default Operator's License ---
   const params = new URLSearchParams(location.search);
   const id = params.get('lesson') || 'M-2-04';
   const LESSON = window.AIDL_LESSONS[id] || window.AIDL_LESSONS['M-2-04'];
@@ -305,9 +305,9 @@
     const next = LESSON.segments[Math.min(LESSON.segments.length - 1, seg.idx)];
     if (next.idx === seg.idx) {
       const msg = {
-        L: LESSON.id + " complete. AI Driving Licence progress saved.",
-        C: LESSON.id + " complete. Operator's Licence progress saved to the compliance ledger.",
-        A: LESSON.id + " complete. Work saved to your Licence Portfolio for capstone re-use.",
+        L: LESSON.id + " complete. AI Driving License progress saved.",
+        C: LESSON.id + " complete. Operator's License progress saved to the compliance ledger.",
+        A: LESSON.id + " complete. Work saved to your License Portfolio for capstone re-use.",
       }[LESSON.level] || 'Lesson complete.';
       const nextLesson = LESSON.next && window.AIDL_LESSONS[LESSON.next];
       if (nextLesson) {
@@ -315,7 +315,7 @@
           location.search = '?lesson=' + encodeURIComponent(nextLesson.id);
         }
       } else {
-        alert(msg + '\n\nThat was the final module in this level \u2014 licence track complete. \ud83c\udf93');
+        alert(msg + '\n\nThat was the final module in this level \u2014 license track complete. \ud83c\udf93');
       }
       return;
     }

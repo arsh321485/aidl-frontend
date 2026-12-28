@@ -244,14 +244,14 @@ function noteFor(list: number, q: { rate: number }) {
 const plans = computed(() => {
   const a = props.audience
   const trial = {
-    companies: ['Company AI Policy template', 'Onboarding and licence', '3 learning cards'],
-    hospitals: ['Hospital AI Policy template', 'Onboarding and licence', '3 learning cards'],
-    schools: ['School AI Policy template', 'Educator onboarding and licence', '3 learning cards'],
+    companies: ['Company AI Policy template', 'Onboarding and license', '3 learning cards'],
+    hospitals: ['Hospital AI Policy template', 'Onboarding and license', '3 learning cards'],
+    schools: ['School AI Policy template', 'Educator onboarding and license', '3 learning cards'],
   }[a]
   const basic = {
-    companies: ['Everything in Trial, for every employee', 'Point-by-point policy agreement and licence for each user', 'Runs in Slack, Microsoft Teams or Google Workspace', '104 learning cards a year', 'Completion dashboard'],
-    hospitals: ['Everything in Trial, for every member of staff', 'Point-by-point policy agreement and licence for each user', 'Runs in Slack, Microsoft Teams or Google Workspace', '104 learning cards a year', 'Completion dashboard'],
-    schools: ['All staff and all students, staff free', 'Both student bands: Grades 6–8 Learner\'s Permit, Grades 9–12 full licence', 'Point-by-point policy agreement and licence for each person', 'Runs in Google Classroom, Moodle, Slack, Teams or Google Workspace', '104 learning cards a year (teacher and student sets)', 'Completion dashboard'],
+    companies: ['Everything in Trial, for every employee', 'Point-by-point policy agreement and license for each user', 'Runs in Slack, Microsoft Teams or Google Workspace', '104 learning cards a year', 'Completion dashboard'],
+    hospitals: ['Everything in Trial, for every member of staff', 'Point-by-point policy agreement and license for each user', 'Runs in Slack, Microsoft Teams or Google Workspace', '104 learning cards a year', 'Completion dashboard'],
+    schools: ['All staff and all students, staff free', 'Both student bands: Grades 6–8 Learner\'s Permit, Grades 9–12 full license', 'Point-by-point policy agreement and license for each person', 'Runs in Google Classroom, Moodle, Slack, Teams or Google Workspace', '104 learning cards a year (teacher and student sets)', 'Completion dashboard'],
   }[a]
   const adv = {
     companies: ['Everything in Basic', '208 learning cards a year', 'Oversight dashboards and audit-ready compliance export', 'Single sign-on and directory sync', 'Custom policy rules by team or role', 'Priority support'],

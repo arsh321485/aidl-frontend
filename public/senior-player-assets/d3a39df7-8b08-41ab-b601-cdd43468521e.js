@@ -7,7 +7,7 @@ window.AIDL_LESSONS = {};
 window.AIDL_LEVELS = {
   L: {
     code: 'L',
-    name: "AI Driving Licence",
+    name: "AI Driving License",
     audience: 'General Public · Consumer',
     accent: 'sky',            // light blue accent
     accentColor: '#6fb3e0',
@@ -17,7 +17,7 @@ window.AIDL_LEVELS = {
   },
   C: {
     code: 'C',
-    name: "Operator's Licence",
+    name: "Operator's License",
     audience: 'Corporate · Workplace',
     accent: 'red',
     accentColor: '#e23a2e',
@@ -39,7 +39,7 @@ window.AIDL_LEVELS = {
 
 // ============================================================
 // LEVEL 1 (L) — M-1-03 · The PREP Prompting Framework
-// AI Driving Licence. Friendly tone. 70% threshold.
+// AI Driving License. Friendly tone. 70% threshold.
 // ============================================================
 window.AIDL_LESSONS['M-1-03'] = {
   id: 'M-1-03',
@@ -47,7 +47,7 @@ window.AIDL_LESSONS['M-1-03'] = {
   next: 'M-1-04',
   title: 'M-1-03 · The PREP Prompting Framework',
   titleTop: 'M-1-03 · THE PREP PROMPTING FRAMEWORK',
-  sub: 'LEVEL 1 · AI DRIVING LICENCE · MODULE 3 OF 7 · 50 MIN · PASS MARK 70%',
+  sub: 'LEVEL 1 · AI DRIVING LICENSE · MODULE 3 OF 7 · 50 MIN · PASS MARK 70%',
   duration: 50 * 60, // 3000s
   instructor: 'DRIVER ED',
   instructorRole: 'INSTRUCTOR · FUNDAMENTALS',
@@ -182,7 +182,7 @@ window.AIDL_LESSONS['M-1-03'] = {
         sub: 'step 4 of 4 · what NOT to do',
         paragraphs: [
           'The last part: <strong>what NOT to include</strong>. This is where you protect yourself. Even on a consumer tool, you should always tell the AI what to leave out.',
-          'For a AI Driving Licence, a good Parameters line might be: "Don\'t include my full name or address. Don\'t invent any facts — if you don\'t know, just say so."',
+          'For a AI Driving License, a good Parameters line might be: "Don\'t include my full name or address. Don\'t invent any facts — if you don\'t know, just say so."',
         ],
         examples: {
           title: 'Useful Parameters for daily use',
@@ -234,7 +234,7 @@ window.AIDL_LESSONS['M-1-03'] = {
 
 // ============================================================
 // LEVEL 2 (C) — M-2-04 · The AI Acceptable Use Policy
-// Operator's Licence. Compliance. 100% binary attestation.
+// Operator's License. Compliance. 100% binary attestation.
 // ============================================================
 window.AIDL_LESSONS['M-2-04'] = {
   id: 'M-2-04',
@@ -272,7 +272,7 @@ window.AIDL_LESSONS['M-2-04'] = {
             { kind: 'bad', text: 'Skip the scroll · Skip the sign-off — both block downstream modules' },
           ]
         },
-        callout: { title: 'Why this is binary', body: 'Pass marks across the Operator\'s Licence are 75%. This module is the exception. AUP attestation is 100% — you either signed or you didn\'t. There is no partial credit.', icRed: true, icIcon: '!' }
+        callout: { title: 'Why this is binary', body: 'Pass marks across the Operator\'s License are 75%. This module is the exception. AUP attestation is 100% — you either signed or you didn\'t. There is no partial credit.', icRed: true, icIcon: '!' }
       }
     },
     {
@@ -405,7 +405,7 @@ window.AIDL_LESSONS['M-2-04'] = {
     { t: 1340, kind: 'msg',  text: 'Consequences. People underestimate this. A single §6 flag follows you for two years.' },
     { t: 1640, kind: 'msg',  text: 'Now read the AUP. <i>All</i> of it. The system tracks your scroll position — you cannot skip ahead.' },
     { t: 1900, kind: 'note', text: 'Take notes if it helps. The clauses you\'re unsure about — flag them now. We\'ll cover them in M-2-09 escalation.' },
-    { t: 2180, kind: 'msg',  text: 'Attestation. Type your full legal name and tick the box. This signature is binding for the duration of your Operator\'s Licence.' },
+    { t: 2180, kind: 'msg',  text: 'Attestation. Type your full legal name and tick the box. This signature is binding for the duration of your Operator\'s License.' },
     { t: 2360, kind: 'warn', text: 'Do not click attest until you have actually read the document. Falsely attesting is itself a §6 violation.' },
     { t: 2540, kind: 'msg',  text: 'Signed. Logged. Ledgered. You may proceed to M-2-05. Drive carefully out there.' },
   ]
@@ -588,6 +588,6 @@ window.AIDL_LESSONS['M-3-03'] = {
     { t: 2660, kind: 'warn', text: 'Quiz checkpoint. Two STRIDE categories in play simultaneously. Common pattern — peer reviewers test for it.' },
     { t: 2960, kind: 'msg',  text: 'Mitigation library. Memorise the shape — at least one named control per category, drawn from this list or justified novel.' },
     { t: 3380, kind: 'msg',  text: 'Peer review preview. Your blueprint Section 5 inherits this work directly. Two reviewers, 72-hour window.' },
-    { t: 3760, kind: 'msg',  text: 'Module clear. Risk register exported to your Licence Portfolio. Proceed to M-3-04 when ready.' },
+    { t: 3760, kind: 'msg',  text: 'Module clear. Risk register exported to your License Portfolio. Proceed to M-3-04 when ready.' },
   ]
 };

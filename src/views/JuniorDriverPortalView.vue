@@ -21,8 +21,8 @@
     <div class="nav-item" data-view="lanes"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></span>The Five Lanes</div>
   </div>
   <div class="nav-group">
-    <h6>Licence</h6>
-    <div class="nav-item" data-view="ladder"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18M7 15h4"></path></svg></span>Licence Ladder</div>
+    <h6>License</h6>
+    <div class="nav-item" data-view="ladder"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18M7 15h4"></path></svg></span>License Ladder</div>
     <div class="nav-item" data-view="code"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2h9l4 4v16H6z"></path><path d="M14 2v5h5"></path></svg></span><span id="navCode">The Cadet Code</span></div>
     <div class="nav-item" data-view="badges"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="9" r="6"></circle><path d="M8 14l-2 8 6-3 6 3-2-8"></path></svg></span>Badges &amp; Portfolio</div>
   </div>
@@ -33,11 +33,11 @@
     <div class="nav-item" data-view="qref"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span>Quick Reference</div>
   </div>
   <div class="side-card">
-    <div>MY LICENCE</div>
+    <div>MY LICENSE</div>
     <div class="lic-name" id="sideName">RILEY LEE</div>
     <div class="lic-id" id="sideId">AIDL-J-0042-1180</div>
     <div class="lic-meter"><i id="sideMeter" style="width: 31%;"></i></div>
-    <div class="lic-meter-label"><span id="sideClass">GREEN LICENCE</span><span id="sideProg">in progress</span></div>
+    <div class="lic-meter-label"><span id="sideClass">GREEN LICENSE</span><span id="sideProg">in progress</span></div>
     <button type="button" class="side-dl-btn" onclick="downloadLicense()">⬇ DOWNLOAD LICENSE</button>
   </div>
 </aside>
@@ -72,7 +72,7 @@
   <div class="page view active" id="view-dashboard" data-screen-label="01 Dashboard"></div>
   <div class="page view" id="view-route" data-screen-label="02 Route Map"></div>
   <div class="page view" id="view-lanes" data-screen-label="03 The Five Lanes"></div>
-  <div class="page view" id="view-ladder" data-screen-label="04 Licence Ladder"></div>
+  <div class="page view" id="view-ladder" data-screen-label="04 License Ladder"></div>
   <div class="page view" id="view-code" data-screen-label="05 The Code">
     <div class="head" id="codeHead"></div>
     <div class="aup-grid">

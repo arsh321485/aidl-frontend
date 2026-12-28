@@ -28,7 +28,7 @@ export const AUDIENCES: Audience[] = [
       ...spots('/home', [['top', 'Overview'], ['how', 'How it works'], ['admins', 'For admins'], ['drivers', 'For your team'], ['cards', 'The cards'], ['control', 'Oversight'], ['compliance', 'Compliance'], ['pricing', 'Pricing'], ['policy', 'AI policy'], ['start', 'Get started']]),
     ],
     footer: [
-      ...spots('/home', [['top', 'Overview'], ['how', 'How it works'], ['admins', 'For admins'], ['drivers', 'For your team'], ['cards', 'The cards'], ['control', 'Oversight'], ['compliance', 'Compliance'], ['licences', 'Sample licences']]),
+      ...spots('/home', [['top', 'Overview'], ['how', 'How it works'], ['admins', 'For admins'], ['drivers', 'For your team'], ['cards', 'The cards'], ['control', 'Oversight'], ['compliance', 'Compliance'], ['licences', 'Sample licenses']]),
       { id: 'pricing', label: 'Pricing', path: '/home' }, // the pricing section on the companies page
     ],
   },

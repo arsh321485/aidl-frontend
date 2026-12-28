@@ -76,7 +76,7 @@ const router = createRouter({
       meta: { public: true },
     },
     {
-      // Previous landing page (individual / junior enroll, licence sign-in,
+      // Previous landing page (individual / junior enroll, license sign-in,
       // verify) — kept running for individuals, but deliberately not linked
       // from the new B2B landing page; reachable by direct link only.
       path: '/classic',
@@ -139,14 +139,14 @@ const router = createRouter({
       meta: { requiresAdmin: true },
     },
     {
-      // Licence avatar — opened from Slack ("Create my avatar") with ?token=
+      // License avatar — opened from Slack ("Create my avatar") with ?token=
       path: '/avatar',
       name: 'avatar',
       component: AvatarView,
       meta: { public: true },
     },
     {
-      // Rewards for licence holders — opened from the licence message ("🎁 See your rewards") with ?token=
+      // Rewards for license holders — opened from the license message ("🎁 See your rewards") with ?token=
       path: '/rewards',
       name: 'rewards',
       component: RewardsView,

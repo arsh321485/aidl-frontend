@@ -730,7 +730,7 @@ window.AIDL_JR_LESSONS['J-05'] = {
         template: 'jrreflect',
         learned: 'Your <b>6 Golden Promises</b> — private stays private, ask when unsure, be kind, check before you believe, do your own thinking, and <b>speak up</b>.',
         take: 'Promises only count if you keep them! Head to your portal, tick all 6 rules, and sign your name to earn your My-Rules badge.',
-        next: '<b>J-06 · Show & Tell.</b> Your big finish — share what you made and earn your Junior Licence!',
+        next: '<b>J-06 · Show & Tell.</b> Your big finish — share what you made and earn your Junior License!',
       }
     },
   ],
@@ -767,7 +767,7 @@ window.AIDL_JR_LESSONS['J-06'] = {
         template: 'jrconcept',
         sign: { kind: 'circle', glyph: '🏁' },
         heading: 'You made it to the finish line!',
-        sub: 'lesson 6 of 6 · licence day is close',
+        sub: 'lesson 6 of 6 · license day is close',
         paragraphs: [
           'Look how far you\'ve driven! You know what AI is, how to ask it nicely, how to make things, the Traffic Light, and your 6 promises.',
           'The last stop is <strong>Show & Tell</strong>: you share something you made with AI — and teach someone what you learned. Teaching is the best way to remember!',
@@ -782,7 +782,7 @@ window.AIDL_JR_LESSONS['J-06'] = {
             { kind: 'good', text: 'J-05 · Your 6 promises ✓' },
           ]
         },
-        callout: { title: 'Licence day!', body: 'Finish this lesson and your Junior Cadet licence is complete. Grown-up high-fives guaranteed.' }
+        callout: { title: 'License day!', body: 'Finish this lesson and your Junior Cadet license is complete. Grown-up high-fives guaranteed.' }
       }
     },
     {
@@ -846,7 +846,7 @@ window.AIDL_JR_LESSONS['J-06'] = {
     },
     {
       idx: 5, kind: 'reflect', start: 1860, end: 2400,
-      title: 'GRADUATION · LICENCE EARNED!',
+      title: 'GRADUATION · LICENSE EARNED!',
       eyebrow: 'STOP 05 · GRADUATION',
       body: {
         template: 'jrreflect',
@@ -858,13 +858,13 @@ window.AIDL_JR_LESSONS['J-06'] = {
   ],
   commentary: [
     { t: 0,    kind: 'msg',  text: 'FINAL STOP! 🏁 I\'m so proud of how far you\'ve driven.' },
-    { t: 200,  kind: 'note', text: 'Today: plan your Show & Tell, then collect your licence!' },
+    { t: 200,  kind: 'note', text: 'Today: plan your Show & Tell, then collect your license!' },
     { t: 360,  kind: 'msg',  text: 'Three parts: SHOW what you made, TELL how, TEACH one thing.' },
     { t: 640,  kind: 'note', text: 'Teaching someone is the best way to remember it forever.' },
     { t: 820,  kind: 'msg',  text: 'Quick check! Which Show & Tell gets the gold star?' },
     { t: 1180, kind: 'msg',  text: 'Now plan yours! Fill the three boxes — Show, Tell, Teach.' },
     { t: 1600, kind: 'note', text: 'For TEACH, pick your favourite: Magic Words, Traffic Light, or the park test.' },
-    { t: 1900, kind: 'msg',  text: '🎓 LICENCE EARNED! You\'re officially a Junior Cadet driver!' },
+    { t: 1900, kind: 'msg',  text: '🎓 LICENSE EARNED! You\'re officially a Junior Cadet driver!' },
     { t: 2200, kind: 'msg',  text: 'Go show your grown-up — and see you in Road Crew when you\'re 12!' },
   ]
 };

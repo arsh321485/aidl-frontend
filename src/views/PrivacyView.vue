@@ -4,7 +4,7 @@
 <div class="sp-wrap">
 <span class="sp-eb">Privacy &amp; data governance</span>
 <h1 class="sp-h1">Privacy Policy</h1>
-<p class="sp-lede">How AIDL (AI Driving Licence) collects, stores, keeps and removes information when your organization uses it in Slack, Microsoft Teams or Google Workspace.</p>
+<p class="sp-lede">How AIDL (AI Driving License) collects, stores, keeps and removes information when your organization uses it in Slack, Microsoft Teams or Google Workspace.</p>
 <p class="pv-updated">Last updated: {{ PRIVACY_UPDATED }}</p>
 </div>
 </header>
@@ -20,7 +20,7 @@
 <section class="pv-summary sp-card">
 <h2 class="sp-h2">The short version</h2>
 <ul>
-<li>We store only the Slack, Microsoft Teams or Google Workspace data AIDL needs to run your AI policy, training and licences.</li>
+<li>We store only the Slack, Microsoft Teams or Google Workspace data AIDL needs to run your AI policy, training and licenses.</li>
 <li>AIDL <strong>only reads its own messages to each person; it never reads channels or other conversations</strong>. It only sees those messages and the buttons people press on them.</li>
 <li>We <strong>do not sell</strong> your data and <strong>do not use it to train AI models</strong>.</li>
 <li>Workspace admins can ask us to delete their workspace's data at any time; we do it within 30 days.</li>
@@ -60,7 +60,7 @@
 <li><strong>People taking part:</strong> Slack, Microsoft or Google user ID, display name, email address (where the scope is granted), time zone and profile picture. In Google Workspace, AIDL also keeps the email addresses admins invite, when they were invited and reminded, and which step each person has reached.</li>
 <li><strong>What admins set up:</strong> answers to the AI policy questions, each published policy version, co-admins and their rights, card approvals, allowed apps and plan choices.</li>
 <li><strong>Uploaded Acceptable Use Policy (optional):</strong> if an admin uploads their own AUP (PDF, Word or text file), AIDL keeps the file name, type and size, the text read from it and the policy cards drafted from it. The text is sent to OpenAI's API only to draft those cards, which admins review before anything is sent. The original file is not kept. OpenAI does not use data sent through its API to train its models, and AIDL does not use it to train AI models either.</li>
-<li><strong>What employees do in AIDL:</strong> agreement to each policy point (with date and policy version), "Got it" acknowledgements of learning cards, Traffic Light votes and ratings, the avatar they create, and their licence number and validity.</li>
+<li><strong>What employees do in AIDL:</strong> agreement to each policy point (with date and policy version), "Got it" acknowledgements of learning cards, Traffic Light votes and ratings, the avatar they create, and their license number and validity.</li>
 <li><strong>App requests:</strong> the app or website named, what it is for and what data it would use, plus the admin's decision and reply.</li>
 <li><strong>Billing:</strong> plan, seat count and payment status. Card payments are handled by Stripe — we never see or store full card numbers.</li>
 <li><strong>Interactions:</strong> the button clicks and form entries people make on AIDL's own messages, used only to carry out that action.</li>
@@ -73,9 +73,9 @@
 <section id="retention">
 <h2 class="sp-h2">4. Data retention policy</h2>
 <ul>
-<li><strong>While AIDL is installed:</strong> workspace and member data is kept for as long as the workspace uses AIDL, so the Admin Center, licences and compliance records keep working.</li>
-<li><strong>When someone leaves the AIDL channel:</strong> their licence is paused and cards stop. Their agreement and learning history is kept so the organization keeps its compliance record, until the workspace's data is deleted or the person asks us to delete it.</li>
-<li><strong>Licences</strong> are valid for as long as the organization's plan entitles them to: until the end of the 7-day Trial, or one year on a paid plan. They are extended when the plan is upgraded.</li>
+<li><strong>While AIDL is installed:</strong> workspace and member data is kept for as long as the workspace uses AIDL, so the Admin Center, licenses and compliance records keep working.</li>
+<li><strong>When someone leaves the AIDL channel:</strong> their license is paused and cards stop. Their agreement and learning history is kept so the organization keeps its compliance record, until the workspace's data is deleted or the person asks us to delete it.</li>
+<li><strong>Licenses</strong> are valid for as long as the organization's plan entitles them to: until the end of the 7-day Trial, or one year on a paid plan. They are extended when the plan is upgraded.</li>
 <li><strong>Sign-in codes and sign-in state</strong> are short-lived and expire shortly after they are issued.</li>
 <li><strong>Server logs</strong> are kept by our hosting provider for a limited period and used only to run and fix the service.</li>
 <li><strong>Billing records</strong> are kept only as long as tax and accounting law requires.</li>
@@ -89,7 +89,7 @@
 <li><strong>Removing AIDL from Microsoft Teams:</strong> a team owner can remove AIDL from the team (<em>Team → Manage team → Apps → AIDL → Remove</em>), and a Microsoft 365 admin can block it for the whole organization from <em>Teams admin center → Manage apps → AIDL → Block</em>. AIDL can then no longer post to the team or message its members.</li>
 <li><strong>Removing AIDL from Google Workspace:</strong> each person can uninstall the AIDL add-on from the <em>Google Workspace Marketplace → Manage apps</em>, and a Google Workspace admin can remove it for everyone from the <em>Google Admin console → Apps → Google Workspace Marketplace apps</em>. People can also remove AIDL's access to their Google account at <em>myaccount.google.com → Security → Third-party connections</em>.</li>
 <li><strong>Deleting a workspace's data:</strong> workspace admins or account owners can email <a :href="'mailto:' + PRIVACY_EMAIL">{{ PRIVACY_EMAIL }}</a>. We delete the workspace's tokens, member data, policies, acknowledgements and app requests within 30 days and confirm by email. Billing records we must keep by law are retained only for that purpose.</li>
-<li><strong>Deleting one person's data:</strong> employees can ask their organization's AIDL admin, or email us directly. We delete it within 30 days. Their licence then stops verifying.</li>
+<li><strong>Deleting one person's data:</strong> employees can ask their organization's AIDL admin, or email us directly. We delete it within 30 days. Their license then stops verifying.</li>
 <li><strong>Archiving:</strong> AIDL does not archive workspace data after deletion. Copies held in our providers' backups are removed as those backups expire on their normal schedule.</li>
 </ul>
 </section>
@@ -97,7 +97,7 @@
 <section id="use">
 <h2 class="sp-h2">6. How we use information</h2>
 <ul>
-<li>To run AIDL: build and publish your AI policy, deliver Welcome and learning-card messages, issue and renew licences and keep the Admin Center up to date.</li>
+<li>To run AIDL: build and publish your AI policy, deliver Welcome and learning-card messages, issue and renew licenses and keep the Admin Center up to date.</li>
 <li>To give admins oversight of their own organization: progress, acknowledgements, app requests and coverage exports.</li>
 <li>To keep the records an auditor may ask for — which policy version each person agreed to and when, and what they completed.</li>
 <li>To send sign-in codes and service emails, answer support requests, prevent abuse and fix problems.</li>
@@ -109,8 +109,8 @@
 <section id="sharing">
 <h2 class="sp-h2">7. Who can see it</h2>
 <ul>
-<li><strong>Your organization's AIDL admins</strong> see their team's agreements, licence status, card acknowledgements and app requests.</li>
-<li><strong>Licence holders choose who sees their licence.</strong> A licence shows the holder's name, avatar, licence number and validity; anyone it is shared with can view and verify it.</li>
+<li><strong>Your organization's AIDL admins</strong> see their team's agreements, license status, card acknowledgements and app requests.</li>
+<li><strong>License holders choose who sees their license.</strong> A license shows the holder's name, avatar, license number and validity; anyone it is shared with can view and verify it.</li>
 <li><strong>Sub-processors</strong> who host and run AIDL for us, only for that purpose:</li>
 </ul>
 <div class="pv-table"><table>

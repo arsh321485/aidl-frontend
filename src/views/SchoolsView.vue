@@ -12,30 +12,30 @@
 <div class="ln-hh">
 <div class="ln-heye"><i></i>NOW FOR SCHOOLS · TEACHERS &amp; STUDENTS</div>
 <h1 class="ln-htitle">SCHOOL ZONE:<span>DRIVE AI SAFELY</span></h1>
-<p class="ln-hsub">One AI policy for staff, one AI agreement for students, and a licence that proves every person has learned the rules — inside Microsoft Teams, Google Classroom or your school’s LMS.</p>
+<p class="ln-hsub">One AI policy for staff, one AI agreement for students, and a license that proves every person has learned the rules — inside Microsoft Teams, Google Classroom or your school’s LMS.</p>
 <div class="ln-hcta"><a class="ln-btn ln-y" href="#teachers">For teachers &amp; staff →</a><a class="ln-btn" href="#students">For students →</a></div>
 </div>
 </section>
 
-<div class="ln-mq" aria-hidden="true"><div><span>STAFF LICENSED IN 10 MINUTES</span><i>●</i><span>STUDENTS IN GRADES 6–12</span><i>●</i><span>FIRST NAME AND SCHOOL ONLY ON STUDENT LICENCES</span><i>●</i><span>NO AI TRAINING ON STUDENT DATA</span><i>●</i><span>ALIGNED TO UNESCO AI COMPETENCIES</span><i>●</i><span>ANNUAL PER-SCHOOL PRICING</span><i>●</i><span>STAFF LICENSED IN 10 MINUTES</span><i>●</i><span>STUDENTS IN GRADES 6–12</span><i>●</i><span>FIRST NAME AND SCHOOL ONLY ON STUDENT LICENCES</span><i>●</i><span>NO AI TRAINING ON STUDENT DATA</span><i>●</i><span>ALIGNED TO UNESCO AI COMPETENCIES</span><i>●</i><span>ANNUAL PER-SCHOOL PRICING</span><i>●</i></div></div>
+<div class="ln-mq" aria-hidden="true"><div><span>STAFF LICENSED IN 10 MINUTES</span><i>●</i><span>STUDENTS IN GRADES 6–12</span><i>●</i><span>FIRST NAME AND SCHOOL ONLY ON STUDENT LICENSES</span><i>●</i><span>NO AI TRAINING ON STUDENT DATA</span><i>●</i><span>ALIGNED TO UNESCO AI COMPETENCIES</span><i>●</i><span>ANNUAL PER-SCHOOL PRICING</span><i>●</i><span>STAFF LICENSED IN 10 MINUTES</span><i>●</i><span>STUDENTS IN GRADES 6–12</span><i>●</i><span>FIRST NAME AND SCHOOL ONLY ON STUDENT LICENSES</span><i>●</i><span>NO AI TRAINING ON STUDENT DATA</span><i>●</i><span>ALIGNED TO UNESCO AI COMPETENCIES</span><i>●</i><span>ANNUAL PER-SCHOOL PRICING</span><i>●</i></div></div>
 
 <section class="ln-band">
 <div class="ln-wrap">
 <span class="ln-eb">▼ TWO LANES, ONE SCHOOL</span>
 <h2 class="ln-h2">Pick your lane.</h2>
-<p class="ln-lede">Schools need two things: staff who use AI safely with pupil data, and students who know the rules before they hand in work. AIDL gives each its own route to a licence, run from the same Admin Center.</p>
+<p class="ln-lede">Schools need two things: staff who use AI safely with pupil data, and students who know the rules before they hand in work. AIDL gives each its own route to a license, run from the same Admin Center.</p>
 <div class="ln-lanes">
 <a class="ln-lane-card ln-k" href="#teachers">
 <span class="ln-tag">LANE 1 · TEACHERS &amp; SCHOOL STAFF</span>
-<h3>The Educator Licence.</h3>
-<p>Every teacher, assistant and leader agrees to your School AI Policy point by point, learns what pupil data must never go into an AI tool, and gets a licence for the school year.</p>
+<h3>The Educator License.</h3>
+<p>Every teacher, assistant and leader agrees to your School AI Policy point by point, learns what pupil data must never go into an AI tool, and gets a license for the school year.</p>
 <div class="ln-lstats"><div><b>10 MIN</b><span>TO LICENSED</span></div><div><b>14</b><span>POLICY CARDS</span></div><div><b>52</b><span>CARDS A YEAR</span></div></div>
 <span class="ln-go">Explore the staff lane →</span>
 </a>
 <a class="ln-lane-card" href="#students">
 <span class="ln-tag">LANE 2 · STUDENTS, GRADES 6 TO 12</span>
 <h3>From Learner’s Permit to licensed driver.</h3>
-<p>Age-banded agreements, Traffic Light checks and short lessons through your LMS or Google Classroom. Grades 6–8 earn a Learner’s Permit; Grades 9–12 earn the full Student AI Driving Licence.</p>
+<p>Age-banded agreements, Traffic Light checks and short lessons through your LMS or Google Classroom. Grades 6–8 earn a Learner’s Permit; Grades 9–12 earn the full Student AI Driving License.</p>
 <div class="ln-lstats"><div><b>2</b><span>GRADE BANDS</span></div><div><b>11–18</b><span>AGE RANGE</span></div><div><b>24</b><span>CARDS IN G9–12</span></div></div>
 <span class="ln-go">Explore the student lane →</span>
 </a>
@@ -65,7 +65,7 @@
 <div class="ln-wrap">
 <span class="ln-eb">▼ LANE 1 · FOR TEACHERS &amp; STAFF</span>
 <h2 class="ln-h2">Ten minutes to a staff room that drives safely.</h2>
-<p class="ln-lede">Each member of staff gets a private message in Teams (or opens the course in your LMS or Google Classroom). Three short cards, a quick check after each, and the licence arrives. Pick a step to see it.</p>
+<p class="ln-lede">Each member of staff gets a private message in Teams (or opens the course in your LMS or Google Classroom). Three short cards, a quick check after each, and the license arrives. Pick a step to see it.</p>
 <div class="ln-stp">
 <div ref="stepList" class="ln-stl" role="tablist" aria-label="Staff onboarding steps" @keydown="onStepKey">
 <button v-for="(s, i) in steps" :key="s.t" type="button" class="ln-st-b" role="tab" :id="'tt' + i" aria-controls="tPanel" :aria-selected="i === step ? 'true' : 'false'" :tabindex="i === step ? 0 : -1" @click="step = i"><span class="ln-n">{{ i + 1 }}</span><span>{{ s.t }}<small>{{ s.s }}</small></span></button>
@@ -77,9 +77,9 @@
 
 <section class="ln-band">
 <div class="ln-wrap">
-<span class="ln-eb">▼ AFTER THE EDUCATOR LICENCE</span>
+<span class="ln-eb">▼ AFTER THE EDUCATOR LICENSE</span>
 <h2 class="ln-h2">One card a week, all school year.</h2>
-<p class="ln-lede">The licence is the start. 52 short learning cards follow, written for the jobs teachers actually do with AI: planning, marking, feedback, reports and parent emails.</p>
+<p class="ln-lede">The license is the start. 52 short learning cards follow, written for the jobs teachers actually do with AI: planning, marking, feedback, reports and parent emails.</p>
 <div class="ln-split">
 <div class="ln-box">
 <span class="ln-tag">52 LEARNING CARDS · 8 TOPICS</span>
@@ -104,7 +104,7 @@
 <ol class="ln-wk">
 <li><b>WEEK 1</b><span><strong>Prepare.</strong> Fill in the 14 policy cards, approve onboarding, head teacher sends the launch message.</span></li>
 <li><b>WEEK 2</b><span><strong>Launch.</strong> Press Start, run the 15-minute staff meeting, Welcome cards go out.</span></li>
-<li><b>WEEK 3</b><span><strong>Complete.</strong> One day-7 reminder, the AI lead nudges teams, licences are issued.<span class="ln-gate">GATE · 80% OF STAFF LICENSED (SUGGESTED)</span></span></li>
+<li><b>WEEK 3</b><span><strong>Complete.</strong> One day-7 reminder, the AI lead nudges teams, licenses are issued.<span class="ln-gate">GATE · 80% OF STAFF LICENSED (SUGGESTED)</span></span></li>
 <li><b>WEEK 4</b><span><strong>Embed.</strong> First learning cards, coverage export, report to governors.</span></li>
 </ol>
 </div>
@@ -123,8 +123,8 @@
 <section class="ln-band ln-alt" id="students">
 <div class="ln-wrap">
 <span class="ln-eb">▼ LANE 2 · FOR STUDENTS</span>
-<h2 class="ln-h2">The right licence for every age.</h2>
-<p class="ln-lede">Two grade bands, each with its own agreement, Traffic Light check and lessons, delivered through your LMS or Google Classroom. Every student earns a permit or licence of their own. Pick a band.</p>
+<h2 class="ln-h2">The right license for every age.</h2>
+<p class="ln-lede">Two grade bands, each with its own agreement, Traffic Light check and lessons, delivered through your LMS or Google Classroom. Every student earns a permit or license of their own. Pick a band.</p>
 <div ref="trackList" class="ln-gbs" role="tablist" aria-label="Grade bands" @keydown="onTrackKey">
 <button v-for="(b, i) in tracks" :key="b.k" type="button" class="ln-gb" role="tab" :id="'gt' + i" aria-controls="gPanel" :aria-selected="i === current ? 'true' : 'false'" :tabindex="i === current ? 0 : -1" @click="current = i"><span class="ln-t">BAND {{ b.k }} &middot; {{ b.a.toUpperCase() }}</span><b>G{{ b.g }}</b><span>{{ b.stage }}</span></button>
 </div>
@@ -162,7 +162,7 @@
 <h2 class="ln-h2">Wherever your school already works.</h2>
 <p class="ln-lede">No new portal for teachers to learn. AIDL runs in the tools your school already pays for.</p>
 <div class="ln-plat">
-<div class="ln-pl"><span class="ln-s ln-live">LIVE</span><h3>Google Workspace for Education</h3><p>A ready-made Google Classroom course with Google Forms checks, scheduled cards and an automatic licence register. Sign in with Google.</p><span class="ln-for">STAFF · GRADES 6–12</span></div>
+<div class="ln-pl"><span class="ln-s ln-live">LIVE</span><h3>Google Workspace for Education</h3><p>A ready-made Google Classroom course with Google Forms checks, scheduled cards and an automatic license register. Sign in with Google.</p><span class="ln-for">STAFF · GRADES 6–12</span></div>
 <div class="ln-pl"><span class="ln-s ln-live">LIVE</span><h3>Microsoft Teams for Education</h3><p>The full Admin Center and staff flow as Adaptive Cards, with Microsoft Entra sign-in.</p><span class="ln-for">STAFF · STUDENTS 13+</span></div>
 <div class="ln-pl"><span class="ln-s ln-live">LIVE</span><h3>LTI 1.3 &amp; rostering</h3><p>Single sign-on, gradebook and roster sync through LTI 1.3, OneRoster, Clever and ClassLink, plus a Google Classroom add-on.</p><span class="ln-for">DISTRICTS &amp; SCHOOL GROUPS</span></div>
 </div>
@@ -191,9 +191,9 @@
 <h3>Our rules for minors</h3>
 <ul>
 <li><span><b>Grades 6–12 only.</b> AIDL is not offered to children below Grade 6.</span></li>
-<li><span><b>First name and school only</b> on a student licence and its verification link.</span></li>
+<li><span><b>First name and school only</b> on a student license and its verification link.</span></li>
 <li><span><b>Illustrated avatars only.</b> No photos of students, ever.</span></li>
-<li><span><b>No LinkedIn or public sharing</b> of student licences, and no marketing email to students.</span></li>
+<li><span><b>No LinkedIn or public sharing</b> of student licenses, and no marketing email to students.</span></li>
 <li><span><b>No AI training on student data.</b></span></li>
 <li><span><b>One-click export and deletion</b> of all data for a school.</span></li>
 <li><span><b>AIDL never sees what anyone types into AI.</b> It records agreements, cards read and quiz results only.</span></li>
@@ -223,10 +223,10 @@
 <h2 class="ln-h2">Priced per school, per year.</h2>
 <p class="ln-lede">No per-seat monthly bills. Start free with your staff, then license the whole school for one annual fee.</p>
 <div class="ln-price">
-<div class="ln-pr"><span class="ln-tag">STAFF FREE</span><h3>Free</h3><div class="ln-amt">$0</div><span class="ln-per">UP TO 25 STAFF</span><ul><li>Educator onboarding and licence</li><li>School AI Policy template</li><li>3 learning cards</li></ul><a class="ln-btn ln-ghost" href="#pilot">Start free</a></div>
+<div class="ln-pr"><span class="ln-tag">STAFF FREE</span><h3>Free</h3><div class="ln-amt">$0</div><span class="ln-per">UP TO 25 STAFF</span><ul><li>Educator onboarding and license</li><li>School AI Policy template</li><li>3 learning cards</li></ul><a class="ln-btn ln-ghost" href="#pilot">Start free</a></div>
 <div class="ln-pr ln-hl"><span class="ln-tag" style="color:var(--ink)">MOST SCHOOLS</span><h3>School</h3><div class="ln-amt">from $1,500</div><span class="ln-per">PER SCHOOL / YEAR · BY ENROLMENT</span><ul><li>All staff and all students</li><li>Both student bands, Grades 6–12</li><li>Full teacher and student card sets</li><li>Completion dashboard and coverage export</li></ul><a class="ln-btn" href="#pilot">Book a pilot →</a></div>
 <div class="ln-pr"><span class="ln-tag">DISTRICT · GROUP</span><h3>District</h3><div class="ln-amt">$1–$3</div><span class="ln-per">PER STUDENT / YEAR</span><ul><li>Many schools, one central admin</li><li>Single sign-on and roster sync</li><li>Data residency options</li><li>Volume tiers</li></ul><a class="ln-btn ln-ghost" href="#pilot">Talk to us</a></div>
-<div class="ln-pr"><span class="ln-tag">MINISTRY · NATIONAL</span><h3>National</h3><div class="ln-amt">Custom</div><span class="ln-per">NEGOTIATED CONTRACT</span><ul><li>Country-wide licence</li><li>Localisation and local hosting</li><li>Training of trainers</li><li>Curriculum mapping</li></ul><a class="ln-btn ln-ghost" href="#pilot">Talk to us</a></div>
+<div class="ln-pr"><span class="ln-tag">MINISTRY · NATIONAL</span><h3>National</h3><div class="ln-amt">Custom</div><span class="ln-per">NEGOTIATED CONTRACT</span><ul><li>Country-wide license</li><li>Localisation and local hosting</li><li>Training of trainers</li><li>Curriculum mapping</li></ul><a class="ln-btn ln-ghost" href="#pilot">Talk to us</a></div>
 </div>
 <div class="ln-billing"><div><b>Buying the way schools buy</b><span>Annual billing in local currency · invoice, purchase order or bank transfer · VAT/GST invoices · tender pack with security and accessibility answers · equity programme for low-income public schools</span></div><a class="ln-btn ln-y" href="#pilot">Request a quote →</a></div>
 <p class="ln-note">INDICATIVE PILOT PRICING. FINAL PRICES ARE SET WITH EACH SCHOOL OR GROUP.</p>
@@ -289,10 +289,10 @@ const T=[
 '<li><span><b>Check before you trust</b>Read every output for errors, bias and anything age-inappropriate.</span></li>'+
 '<li><span><b>Be open about it</b>Say when AI helped make a resource or a piece of feedback.</span></li>'+
 '<li><span><b>Keep learning human</b>Use AI to free up time for pupils, not to replace your judgement.</span></li></ol>'+
-'<div class="ln-quiz"><b>QUICK CHECK</b>One scenario question to finish, then the licence is issued.</div>'},
-{t:'Your Educator Licence',s:'Valid to the end of the school year',tag:'LICENSED',h:
+'<div class="ln-quiz"><b>QUICK CHECK</b>One scenario question to finish, then the license is issued.</div>'},
+{t:'Your Educator License',s:'Valid to the end of the school year',tag:'LICENSED',h:
 '<h4>Congratulations, [Name].</h4><p>You&rsquo;re licensed to use AI at [School] until [end of school year]. Download it or add it to your professional development record.</p>'+
-'<div class="ln-lic"><div class="ln-lic-hd"><span>AI DRIVING LICENCE &middot; EDUCATOR</span><span>[SCHOOL]</span></div><div class="ln-lic-b"><div class="ln-lic-av" aria-hidden="true"><svg width="44" height="52" viewBox="0 0 44 52"><circle cx="22" cy="17" r="10" fill="#e9b07a" stroke="#14140f" stroke-width="2"/><path d="M4 50c2-12 10-17 18-17s16 5 18 17" fill="#2e6fae" stroke="#14140f" stroke-width="2"/></svg></div>'+
+'<div class="ln-lic"><div class="ln-lic-hd"><span>AI DRIVING LICENSE &middot; EDUCATOR</span><span>[SCHOOL]</span></div><div class="ln-lic-b"><div class="ln-lic-av" aria-hidden="true"><svg width="44" height="52" viewBox="0 0 44 52"><circle cx="22" cy="17" r="10" fill="#e9b07a" stroke="#14140f" stroke-width="2"/><path d="M4 50c2-12 10-17 18-17s16 5 18 17" fill="#2e6fae" stroke="#14140f" stroke-width="2"/></svg></div>'+
 '<dl><dt>NAME</dt><dd>[Name]</dd><dt>ROLE</dt><dd>Teacher</dd><dt>ISSUED</dt><dd>[Date]</dd><dt>VALID TO</dt><dd>End of school year</dd><dt>NO.</dt><dd class="ln-m">AIDL-E-xxxx-xxxx</dd></dl></div>'+
 '<div class="ln-lic-ft">AGREED TO [SCHOOL] AI POLICY V[X] &middot; TRAFFIC LIGHT CHECK &middot; EDUCATOR&rsquo;S HIGHWAY CODE</div></div>'+
 '<p style="font-size:13px;color:#5c5b5c;margin:14px 0 0">Renewal each school year: re-agree to changed points only, plus a 3-question refresher. New staff complete it in induction week.</p>'}
@@ -305,10 +305,10 @@ const G=[
 f:[['DELIVERY','LMS or Google Classroom'],['AGREEMENT','Student AI Agreement · 8 points'],['HIGHWAY CODE','5 rules'],['CHECKS','2 checks'],['CARDS','20 · about every 2 weeks'],['PERMIT NO.','AIDL-S-G68-nnnnn']],
 l:['SCORM and Common Cartridge course, or a Google Classroom script','Results report to the teacher&rsquo;s gradebook','Parent letter; parental consent handled by the school for under-13s'],
 side:'<div class="ln-lic ln-stu"><div class="ln-lic-hd"><span>LEARNER&rsquo;S PERMIT</span><span>GRADES 6&ndash;8</span></div><div class="ln-lic-b"><div class="ln-lic-av">'+avatar+'</div><dl><dt>NAME</dt><dd>[First name]</dd><dt>SCHOOL</dt><dd>[School]</dd><dt>VALID TO</dt><dd>End of school year</dd><dt>NO.</dt><dd class="ln-m">AIDL-S-G68-nnnnn</dd></dl></div><div class="ln-lic-ft">FIRST NAME + SCHOOL ONLY &middot; ILLUSTRATED AVATAR &middot; NOT SHAREABLE</div></div>'},
-{k:'B',g:'9–12',a:'Ages 14–18',stage:'Student AI Driving Licence',sub:'Individual licence',p:'Older students earn the full licence: a 10-point agreement covering coursework, exams, wellbeing and deepfakes, three checks, and a weekly card through the school year.',
-f:[['DELIVERY','LMS or Google Classroom'],['AGREEMENT','Student AI Agreement · 10 points'],['HIGHWAY CODE','5 rules'],['CHECKS','3 checks'],['CARDS','24 · weekly'],['LICENCE NO.','AIDL-S-G912-nnnnn']],
-l:['Covers academic integrity and citing AI in coursework','Evaluating AI content and spotting deepfakes, in line with PISA 2029','Parent letter; licence emailed to the student only if the school chooses'],
-side:'<div class="ln-lic ln-stu"><div class="ln-lic-hd"><span>STUDENT AI DRIVING LICENCE</span><span>GRADES 9&ndash;12</span></div><div class="ln-lic-b"><div class="ln-lic-av">'+avatar+'</div><dl><dt>NAME</dt><dd>[First name]</dd><dt>SCHOOL</dt><dd>[School]</dd><dt>VALID TO</dt><dd>End of school year</dd><dt>NO.</dt><dd class="ln-m">AIDL-S-G912-nnnnn</dd></dl></div><div class="ln-lic-ft">FIRST NAME + SCHOOL ONLY &middot; ILLUSTRATED AVATAR &middot; NOT SHAREABLE</div></div>'}
+{k:'B',g:'9–12',a:'Ages 14–18',stage:'Student AI Driving License',sub:'Individual license',p:'Older students earn the full license: a 10-point agreement covering coursework, exams, wellbeing and deepfakes, three checks, and a weekly card through the school year.',
+f:[['DELIVERY','LMS or Google Classroom'],['AGREEMENT','Student AI Agreement · 10 points'],['HIGHWAY CODE','5 rules'],['CHECKS','3 checks'],['CARDS','24 · weekly'],['LICENSE NO.','AIDL-S-G912-nnnnn']],
+l:['Covers academic integrity and citing AI in coursework','Evaluating AI content and spotting deepfakes, in line with PISA 2029','Parent letter; license emailed to the student only if the school chooses'],
+side:'<div class="ln-lic ln-stu"><div class="ln-lic-hd"><span>STUDENT AI DRIVING LICENSE</span><span>GRADES 9&ndash;12</span></div><div class="ln-lic-b"><div class="ln-lic-av">'+avatar+'</div><dl><dt>NAME</dt><dd>[First name]</dd><dt>SCHOOL</dt><dd>[School]</dd><dt>VALID TO</dt><dd>End of school year</dd><dt>NO.</dt><dd class="ln-m">AIDL-S-G912-nnnnn</dd></dl></div><div class="ln-lic-ft">FIRST NAME + SCHOOL ONLY &middot; ILLUSTRATED AVATAR &middot; NOT SHAREABLE</div></div>'}
 ];
 
 // Onboarding step-through (left list, right card).

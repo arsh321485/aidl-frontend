@@ -856,7 +856,7 @@ window.AIDL_JR_LESSONS['T-06'] = {
         template: 'jrreflect',
         learned: 'The full Road Crew vocabulary — from <b>LLM</b> and <b>training data</b> to <b>hallucination</b>, <b>bias</b>, <b>deepfake</b>, and <b>PII</b> — and you taught one back in your own words.',
         take: 'If you can explain a word to a friend, you own it. Teach someone your word this week — for real.',
-        next: '<b>T-07 · Road Test.</b> The final project: plan it, build it, present it, earn your licence.',
+        next: '<b>T-07 · Road Test.</b> The final project: plan it, build it, present it, earn your license.',
       }
     },
   ],
@@ -893,7 +893,7 @@ window.AIDL_JR_LESSONS['T-07'] = {
         template: 'jrconcept',
         sign: { kind: 'circle', glyph: '🏁' },
         heading: 'Road Test day',
-        sub: 'the last stop before your Class T licence',
+        sub: 'the last stop before your Class T license',
         paragraphs: [
           'This is it. The Road Test isn\'t a written exam — it\'s a <strong>project</strong>: something real you make with AI, presented to your group, that shows every skill from T-01 to T-06.',
           'Today you\'ll learn what examiners look for, and <strong>plan your project</strong> so you walk in prepared.',
@@ -978,7 +978,7 @@ window.AIDL_JR_LESSONS['T-07'] = {
       body: {
         template: 'jrreflect',
         learned: 'How to plan and pass the Road Test: a scoped <b>GOAL</b>, PRO <b>PROMPTS</b>, a real <b>VERIFY</b> plan, and an honest <b>CREDIT</b> line. The examiner grades the driver, not the paint job.',
-        take: 'You now drive AI the way pros do: think first, prompt sharp, verify always, credit honestly. Present your project — your Class T licence is waiting.',
+        take: 'You now drive AI the way pros do: think first, prompt sharp, verify always, credit honestly. Present your project — your Class T license is waiting.',
         next: '<b>Present at your Road Test session</b> — then keep driving. The habits you built here work for life.',
       }
     },
@@ -991,7 +991,7 @@ window.AIDL_JR_LESSONS['T-07'] = {
     { t: 1240, kind: 'msg',  text: 'Checkpoint: Amir vs. Blake. Think like an examiner.' },
     { t: 1720, kind: 'msg',  text: 'The big one — write your real project plan. All four boxes.' },
     { t: 2400, kind: 'note', text: 'VERIFY is where most plans are weak. Name your actual sources.' },
-    { t: 3050, kind: 'msg',  text: '🎓 Plan complete — you\'re ready. Go earn that Class T licence!' },
+    { t: 3050, kind: 'msg',  text: '🎓 Plan complete — you\'re ready. Go earn that Class T license!' },
     { t: 3400, kind: 'msg',  text: 'It\'s been a pleasure riding shotgun. Drive far. — Co-Pilot' },
   ]
 };

@@ -493,7 +493,7 @@
           <span class="section-eyebrow">▼ ADULT LICENSE</span>
           <h2 class="section-title">YOUR LICENSE<br/>TO DRIVE AI.</h2>
         </div>
-        <p class="section-sub">Just like a real DMV — one written standard, one road test, one credential employers can verify. Start with your AI Driving Licence.</p>
+        <p class="section-sub">Just like a real DMV — one written standard, one road test, one credential employers can verify. Start with your AI Driving License.</p>
       </div>
 
       <div class="training-grid" style="grid-template-columns:minmax(0,520px);justify-content:center">
@@ -511,7 +511,7 @@
               <circle cx="40" cy="50" r="6" fill="#14140f"></circle>
             </svg>
           </div>
-          <h3 class="tr-name">AI DRIVING<br/>LICENCE</h3>
+          <h3 class="tr-name">AI DRIVING<br/>LICENSE</h3>
           <p class="tr-desc">For the new driver. Learn how AI models actually work, write your first useful prompts, and pass the written exam.</p>
           <div class="tr-meta">
             <div><b>4 WK</b>duration</div>
@@ -573,7 +573,7 @@
       <div class="top">
         <div>
           <span class="section-eyebrow">▼ JUNIOR LICENSES</span>
-          <h2 class="section-title">AI DRIVING LICENCES<br/>FOR AGES 8–16.</h2>
+          <h2 class="section-title">AI DRIVING LICENSES<br/>FOR AGES 8–16.</h2>
         </div>
         <p class="section-sub">Same driving school, two safe age-tuned tracks for younger drivers. Supervised agents, a parent dashboard, and a real, verifiable AIDL Junior license at the finish.</p>
       </div>
@@ -670,7 +670,7 @@
       <div class="lic-grid">
         <div class="lic-card">
           <div class="lic-top">
-            <span><b>AI DRIVING LICENCE</b></span>
+            <span><b>AI DRIVING LICENSE</b></span>
             <span>ISSUED 03/14/2026</span>
           </div>
           <div class="lic-main">
@@ -687,13 +687,13 @@
             <span class="lic-stamp">Fundamentals ✓</span>
             <span class="lic-stamp">Written Exam ✓</span>
             <span class="lic-stamp">Safe-Use ✓</span>
-            <button type="button" class="lic-stamp lic-dl-btn" @click="downloadDemoLicense({ holder: 'Alex Morgan', licenseId: 'AIDL-0042-9381', classLabel: 'AI DRIVING LICENCE', issued: '03/14/2026', expires: '03/14/2027', dob: '04/12/1994', hoursLabel: '14 / 20 hrs' })">⬇ Download</button>
+            <button type="button" class="lic-stamp lic-dl-btn" @click="downloadDemoLicense({ holder: 'Alex Morgan', licenseId: 'AIDL-0042-9381', classLabel: 'AI DRIVING LICENSE', issued: '03/14/2026', expires: '03/14/2027', dob: '04/12/1994', hoursLabel: '14 / 20 hrs' })">⬇ Download</button>
           </div>
         </div>
 
         <div class="lic-card">
           <div class="lic-top">
-            <span><b>AI DRIVING LICENCE</b></span>
+            <span><b>AI DRIVING LICENSE</b></span>
             <span>ISSUED 04/29/2026</span>
           </div>
           <div class="lic-main">
@@ -710,13 +710,13 @@
             <span class="lic-stamp">Fundamentals ✓</span>
             <span class="lic-stamp">Written Exam ✓</span>
             <span class="lic-stamp">Safe-Use ✓</span>
-            <button type="button" class="lic-stamp lic-dl-btn" @click="downloadDemoLicense({ holder: 'Jamie Okafor', licenseId: 'AIDL-1182-4421', classLabel: 'AI DRIVING LICENCE', issued: '04/29/2026', expires: '04/29/2027', dob: '08/02/1991', hoursLabel: '11 / 20 hrs' })">⬇ Download</button>
+            <button type="button" class="lic-stamp lic-dl-btn" @click="downloadDemoLicense({ holder: 'Jamie Okafor', licenseId: 'AIDL-1182-4421', classLabel: 'AI DRIVING LICENSE', issued: '04/29/2026', expires: '04/29/2027', dob: '08/02/1991', hoursLabel: '11 / 20 hrs' })">⬇ Download</button>
           </div>
         </div>
 
         <div class="lic-card">
           <div class="lic-top">
-            <span><b>AI DRIVING LICENCE</b></span>
+            <span><b>AI DRIVING LICENSE</b></span>
             <span>ISSUED 05/04/2026</span>
           </div>
           <div class="lic-main">
@@ -733,7 +733,7 @@
             <span class="lic-stamp">Fundamentals ✓</span>
             <span class="lic-stamp">Written Exam ✓</span>
             <span class="lic-stamp">Safe-Use ✓</span>
-            <button type="button" class="lic-stamp lic-dl-btn" @click="downloadDemoLicense({ holder: 'Priya Reddy', licenseId: 'AIDL-HC-2204', classLabel: 'AI DRIVING LICENCE', issued: '05/04/2026', expires: '05/04/2027', dob: '11/19/1988', hoursLabel: '17 / 20 hrs' })">⬇ Download</button>
+            <button type="button" class="lic-stamp lic-dl-btn" @click="downloadDemoLicense({ holder: 'Priya Reddy', licenseId: 'AIDL-HC-2204', classLabel: 'AI DRIVING LICENSE', issued: '05/04/2026', expires: '05/04/2027', dob: '11/19/1988', hoursLabel: '17 / 20 hrs' })">⬇ Download</button>
           </div>
         </div>
 
@@ -802,7 +802,7 @@
           <p>Whether you're entering the AI economy, getting better at the job you already have, or training your people to work with AI — it starts with a license. These are the seven job families our adult licensees get hired into. No coding background required for most of them.</p>
           <div class="jh-meta">
             <span class="chip">7 JOB FAMILIES</span>
-            <span class="chip">LICENCE HOLDERS PRIORITISED</span>
+            <span class="chip">LICENSE HOLDERS PRIORITISED</span>
             <span class="chip">PAID PER TASK OR HOURLY</span>
           </div>
         </div>
@@ -1063,7 +1063,7 @@ async function loadCaptcha() {
 
 // The emailed 6-digit code, after Register (AI-C-004) and Sign In (AI-C-008).
 const otpChallenge = ref<OtpChallenge | null>(null)
-// The account created by Register (holds the AI Driving Licence the server issued).
+// The account created by Register (holds the AI Driving License the server issued).
 const signupUser = ref<ApiUser | null>(null)
 const otpPurpose = ref<'signup' | 'signin'>('signup')
 const otpError = ref('')
@@ -1411,24 +1411,24 @@ const SENIOR_CLASSES: ClassCode[] = ['L', 'O', 'S']
 const JUNIOR_CLASSES: ClassCode[] = ['J', 'T']
 
 const CLASS_LABELS: Record<ClassCode, string> = {
-  L: 'AI DRIVING LICENCE',
+  L: 'AI DRIVING LICENSE',
   O: 'CLASS O · OPERATOR',
   S: 'CLASS S · SPECIALIST',
   J: 'JUNIOR CADET · CLASS J',
   T: 'ROAD CREW · CLASS T'
 }
 
-const CLASS_SHORT: Record<ClassCode, string> = { L: 'AI DRIVING LICENCE', O: 'CLASS O', S: 'CLASS S', J: 'CLASS J', T: 'CLASS T' }
+const CLASS_SHORT: Record<ClassCode, string> = { L: 'AI DRIVING LICENSE', O: 'CLASS O', S: 'CLASS S', J: 'CLASS J', T: 'CLASS T' }
 const CLASS_FULL: Record<ClassCode, string> = { L: '', O: 'OPERATOR', S: 'SPECIALIST', J: 'JUNIOR CADET', T: 'ROAD CREW' }
 
 const REGISTRY: Record<string, RegistryEntry> = {
-  'AIDL-1182-4421': { holder: 'Jamie Okafor', cls: 'AI DRIVING LICENCE',     classCode: 'L', iss: '04/29/2026', exp: '04/29/2027', hrs: '11 hrs · in progress', end: '—', email: 'jamie@company.com', password: 'demo1234', enrollAs: 'individual' },
-  'AIDL-0042-9381': { holder: 'Alex Morgan',  cls: 'AI DRIVING LICENCE',     classCode: 'L', iss: '03/14/2026', exp: '03/14/2027', hrs: '14 hrs · in progress',    end: '—', email: 'alex@company.com', password: 'demo1234', enrollAs: 'individual' },
-  'AIDL-HC-2204':   { holder: 'Priya Reddy',  cls: 'AI DRIVING LICENCE',     classCode: 'L', iss: '05/04/2026', exp: '05/04/2027', hrs: '17 hrs · in progress', end: '—', email: 'priya@company.com', password: 'demo1234', enrollAs: 'individual' },
+  'AIDL-1182-4421': { holder: 'Jamie Okafor', cls: 'AI DRIVING LICENSE',     classCode: 'L', iss: '04/29/2026', exp: '04/29/2027', hrs: '11 hrs · in progress', end: '—', email: 'jamie@company.com', password: 'demo1234', enrollAs: 'individual' },
+  'AIDL-0042-9381': { holder: 'Alex Morgan',  cls: 'AI DRIVING LICENSE',     classCode: 'L', iss: '03/14/2026', exp: '03/14/2027', hrs: '14 hrs · in progress',    end: '—', email: 'alex@company.com', password: 'demo1234', enrollAs: 'individual' },
+  'AIDL-HC-2204':   { holder: 'Priya Reddy',  cls: 'AI DRIVING LICENSE',     classCode: 'L', iss: '05/04/2026', exp: '05/04/2027', hrs: '17 hrs · in progress', end: '—', email: 'priya@company.com', password: 'demo1234', enrollAs: 'individual' },
   'AIDL-X-SAFE-0918': { holder: 'Sam Chen',     cls: 'SAFETY ENDORSEMENT',    classCode: null, iss: '04/01/2026', exp: '04/01/2027', hrs: '32 red-team hrs',               end: '—' },
   'AIDL-J-3301-7742': { holder: 'Riya Sharma',  cls: 'JUNIOR CADET · CLASS J', classCode: 'J', iss: '02/10/2026', exp: '02/10/2027', hrs: '9 hrs · in progress',  end: '—' },
   'AIDL-T-5560-2213': { holder: 'Kabir Anand',  cls: 'ROAD CREW · CLASS T',    classCode: 'T', iss: '01/22/2026', exp: '01/22/2027', hrs: '22 hrs · sim solo ✓',  end: '+ Safety' },
-  'AIDL-ORG-3390':  { holder: 'Acme Corp',    cls: 'AI DRIVING LICENCE',     classCode: 'L', iss: '02/02/2026', exp: '02/02/2027', hrs: '6 hrs · in progress', end: '—', email: 'admin@acme.com', password: 'demo1234', enrollAs: 'organization', orgName: 'Acme Corp' }
+  'AIDL-ORG-3390':  { holder: 'Acme Corp',    cls: 'AI DRIVING LICENSE',     classCode: 'L', iss: '02/02/2026', exp: '02/02/2027', hrs: '6 hrs · in progress', end: '—', email: 'admin@acme.com', password: 'demo1234', enrollAs: 'organization', orgName: 'Acme Corp' }
 }
 
 function loadDynamicRegistry(): Record<string, RegistryEntry> {
@@ -1604,7 +1604,7 @@ async function handleSubmit() {
   }
 
   if (isOtpChallenge(result)) {
-    askForCode(result, 'signup')  // avatar + licence only after the code
+    askForCode(result, 'signup')  // avatar + license only after the code
     return
   }
   afterSignup()
@@ -1668,7 +1668,7 @@ function onAvatarConfirmed(avatar: AvatarConfig) {
   saveAvatarForEmail(form.email, avatar)
 
   const cls = activeClass.value
-  // Individuals get their AI Driving Licence from the server at sign-up (a year; no plan involved).
+  // Individuals get their AI Driving License from the server at sign-up (a year; no plan involved).
   const server = cls === 'L' && signupUser.value?.licence_number ? signupUser.value : null
   const licenseId = server ? String(server.licence_number) : generateLicenseId(cls)
   const holder = `${form.firstName} ${form.lastName}`.trim() || 'AIDL Member'
@@ -1808,7 +1808,7 @@ function submitSignIn(track: 'senior' | 'junior') {
   }
   const entry = lookupLicense(id)
   if (!entry || !entry.classCode) {
-    signInError.value = 'No licence found with that ID.'
+    signInError.value = 'No license found with that ID.'
     return
   }
   if (!JUNIOR_CLASSES.includes(entry.classCode)) {
@@ -1827,7 +1827,7 @@ const verifyResult = reactive({
   statusColor: '#2ec866',
   time: 'Checked just now · Registry block #4,221,098',
   holder: 'Jamie Okafor',
-  cls: 'AI DRIVING LICENCE',
+  cls: 'AI DRIVING LICENSE',
   issued: '04/29/2026',
   expires: '04/29/2027',
   hours: '11 hrs · in progress',

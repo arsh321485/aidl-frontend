@@ -12,7 +12,7 @@
   </RouterLink></div>
 
   <div class="tier-toggle" id="tierToggle">
-    <button data-tier="learner">LICENCE<small>ENTRY</small></button>
+    <button data-tier="learner">LICENSE<small>ENTRY</small></button>
     <button data-tier="operator">OPERATOR<small>CLASS O</small></button>
     <button data-tier="specialist">SPECIALIST<small>CLASS S</small></button>
   </div>
@@ -59,7 +59,7 @@
   </div>
 
   <div class="side-card">
-    <div>YOUR LICENCE</div>
+    <div>YOUR LICENSE</div>
     <div class="lic-name" id="sideName">ALEX MORGAN</div>
     <div class="lic-id" id="sideId">AIDL-O-1182-4421</div>
     <div class="lic-meter"><i id="sideMeter"></i></div>

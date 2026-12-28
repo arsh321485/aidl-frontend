@@ -5,8 +5,8 @@
 <DriveHero
   tag="Now live in Slack · Microsoft Teams · Google Workspace"
   tag-short="Live in Slack · Teams · Google Workspace"
-  title="Licence to drive AI"
-  sub="Write your AI policy, get every employee to agree to it, and issue each one a verifiable AI Driving Licence in about ten minutes."
+  title="License to drive AI"
+  sub="Write your AI policy, get every employee to agree to it, and issue each one a verifiable AI Driving License in about ten minutes."
   primary-label="Get your team licensed" primary-href="#start"
   secondary-label="See plans" secondary-href="#pricing"
 />
@@ -47,9 +47,9 @@
 <p class="lp-lede">Admins steer from a single Admin Center message that keeps updating instead of flooding the channel. Employees get everything privately, one card at a time.</p>
 <div class="lp-sides">
 <div class="lp-side lp-k"><span class="lp-tag">ADMIN · THE INSTRUCTOR</span><h3>Set the rules, then watch the road.</h3><p>Click <span class="lp-v-s">“Add to Slack”</span><span class="lp-v-t">“Add to Teams”</span><span class="lp-v-g">“Add to Google Workspace”</span> and AIDL creates its own <span class="lp-v-s">#aidl channel</span><span class="lp-v-t">AIDL team and channel</span><span class="lp-v-g">AIDL space</span>, makes you Master admin and posts your Admin Center. Six steps unlock one after another.</p>
-<ol><li>Create and approve your AI policy</li><li>Add co-admins with only the rights they need</li><li>Add your team, up to your seats</li><li>Approve the cards before anything is sent</li><li>Start — everyone gets their Welcome</li><li>Track licences and card reads</li></ol></div>
-<div class="lp-side"><span class="lp-tag">EMPLOYEE · THE DRIVER</span><h3>Ten minutes to road-ready.</h3><p>A private Welcome message walks each person through three cards. Finish them, save an avatar, and the licence arrives — valid for as long as your plan runs: the 7-day Trial, or a year on a paid plan.</p>
-<ol><li>Open the Welcome card</li><li>Agree to the 14 policy points</li><li>Learn the Traffic Light rule</li><li>Learn the 5-rule Highway Code</li><li>Create an avatar</li><li>Download or share the licence</li></ol></div>
+<ol><li>Create and approve your AI policy</li><li>Add co-admins with only the rights they need</li><li>Add your team, up to your seats</li><li>Approve the cards before anything is sent</li><li>Start — everyone gets their Welcome</li><li>Track licenses and card reads</li></ol></div>
+<div class="lp-side"><span class="lp-tag">EMPLOYEE · THE DRIVER</span><h3>Ten minutes to road-ready.</h3><p>A private Welcome message walks each person through three cards. Finish them, save an avatar, and the license arrives — valid for as long as your plan runs: the 7-day Trial, or a year on a paid plan.</p>
+<ol><li>Open the Welcome card</li><li>Agree to the 14 policy points</li><li>Learn the Traffic Light rule</li><li>Learn the 5-rule Highway Code</li><li>Create an avatar</li><li>Download or share the license</li></ol></div>
 </div>
 </div>
 </section>
@@ -74,7 +74,7 @@
 <section class="lp-band" id="drivers">
 <div class="lp-wrap">
 <span class="lp-eb">▼ FOR YOUR TEAM</span>
-<h2 class="lp-h2">From Welcome to licence.</h2>
+<h2 class="lp-h2">From Welcome to license.</h2>
 <p class="lp-lede">Each step is a private message that updates in place, with a progress bar — not a course portal, not a login.</p>
 <div class="lp-stp">
 <div class="lp-stl" role="tablist">
@@ -90,12 +90,12 @@
 
 <section class="lp-band" style="background:var(--cream-2)">
 <div class="lp-wrap">
-<span class="lp-eb">▼ AFTER THE LICENCE</span>
+<span class="lp-eb">▼ AFTER THE LICENSE</span>
 <h2 class="lp-h2">The learning keeps arriving.</h2>
-<p class="lp-lede">The licence is the start. Short learning cards follow on your plan’s schedule, and everyone keeps their own garage of what they’ve read.</p>
+<p class="lp-lede">The license is the start. Short learning cards follow on your plan’s schedule, and everyone keeps their own garage of what they’ve read.</p>
 <div class="lp-g3">
-<div class="lp-tile"><span class="lp-sign"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="13" rx="2"></rect><path d="M10.4 8.6 L15 11 L10.4 13.4 Z"></path><path d="M8 20.5 h8"></path></svg></span><h3>Learning cards</h3><p>The first card lands right after the licence; the rest follow the plan, in each person’s own time zone.</p><ul><li>“Card 5 of 48” with topic, picture and company info</li><li>“Got it” turns into “Acknowledged · 22 Oct” — the admin sees it</li><li>One reminder after 7 days, never more</li></ul></div>
-<div class="lp-tile"><span class="lp-sign"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"></rect><path d="M8.6 4.5 V19.5"></path><path d="M11.4 9.2 h6.4"></path><path d="M11.4 12.6 h6.4"></path><path d="M11.4 16 h4.4"></path><path d="M6 9.2 h.01"></path><path d="M6 12.6 h.01"></path><path d="M6 16 h.01"></path></svg></span><h3>Your licence</h3><p>Yours to keep and show, straight from the licence card.</p><ul><li>Download it as an image</li><li>Share the link, or post it on LinkedIn</li><li>Change your avatar once, from the Menu</li></ul></div>
+<div class="lp-tile"><span class="lp-sign"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="13" rx="2"></rect><path d="M10.4 8.6 L15 11 L10.4 13.4 Z"></path><path d="M8 20.5 h8"></path></svg></span><h3>Learning cards</h3><p>The first card lands right after the license; the rest follow the plan, in each person’s own time zone.</p><ul><li>“Card 5 of 48” with topic, picture and company info</li><li>“Got it” turns into “Acknowledged · 22 Oct” — the admin sees it</li><li>One reminder after 7 days, never more</li></ul></div>
+<div class="lp-tile"><span class="lp-sign"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"></rect><path d="M8.6 4.5 V19.5"></path><path d="M11.4 9.2 h6.4"></path><path d="M11.4 12.6 h6.4"></path><path d="M11.4 16 h4.4"></path><path d="M6 9.2 h.01"></path><path d="M6 12.6 h.01"></path><path d="M6 16 h.01"></path></svg></span><h3>Your license</h3><p>Yours to keep and show, straight from the license card.</p><ul><li>Download it as an image</li><li>Share the link, or post it on LinkedIn</li><li>Change your avatar once, from the Menu</li></ul></div>
 <div class="lp-tile"><span class="lp-sign"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 V13"></path><path d="M12 13 L6 7"></path><path d="M12 13 L18 7"></path><path d="M6 7 h3.1"></path><path d="M6 7 v3.1"></path><path d="M18 7 h-3.1"></path><path d="M18 7 v3.1"></path></svg></span><h3>Request an app</h3><p>Name the app, the site, what it’s for and what data it would touch. AIDL answers before an admin has to.</p><ul><li>Already allowed? “Go ahead.”</li><li>Already requested? You’re added to that request</li><li>Otherwise it goes to an admin, and the answer comes back by message</li></ul></div>
 </div>
 </div>
@@ -140,8 +140,8 @@
 <div class="lp-ov">
 <div class="lp-panel"><h3>When the team changes</h3><p>Channel membership is the switch. No spreadsheets to keep in sync.</p>
 <div class="lp-ev"><div>JOINS #AIDL</div><div>Set up automatically and sent their Welcome message.</div></div>
-<div class="lp-ev"><div>LEAVES OR REMOVED</div><div>Licence paused, future cards stop, Master admin notified.</div></div>
-<div class="lp-ev"><div>ADDED BACK</div><div>Licence returns; cards continue from where they stopped.</div></div>
+<div class="lp-ev"><div>LEAVES OR REMOVED</div><div>License paused, future cards stop, Master admin notified.</div></div>
+<div class="lp-ev"><div>ADDED BACK</div><div>License returns; cards continue from where they stopped.</div></div>
 <div class="lp-ev"><div>PLAN IS FULL</div><div>Taken back out of the channel — both they and the Master admin are told why.</div></div>
 <div class="lp-ev"><div>OTHER ADMIN ACTS</div><div>Master admin gets a message: new admin, policy change, card approval, app decision.</div></div>
 </div>
@@ -160,7 +160,7 @@
 <div class="lp-wrap">
 <span class="lp-eb">▼ REGULATORY &amp; COMPLIANCE</span>
 <h2 class="lp-h2">Meet regulatory and compliance requirements.</h2>
-<p class="lp-lede">AI literacy is becoming a legal requirement. Every AIDL licence is a dated, per-person record of what each employee learned and agreed to, ready to show an auditor.</p>
+<p class="lp-lede">AI literacy is becoming a legal requirement. Every AIDL license is a dated, per-person record of what each employee learned and agreed to, ready to show an auditor.</p>
 <div class="lp-rc">
 <div class="lp-rcc"><span class="lp-rct">EU · IN FORCE</span><h3>EU AI Act, Article 4</h3><p>Organisations that deploy AI must make sure staff using it have sufficient AI literacy. Applies since 2&nbsp;Feb&nbsp;2025.</p></div>
 <div class="lp-rcc"><span class="lp-rct">ITALY · IN FORCE</span><h3>Law 132/2025</h3><p>Employers must tell workers when AI is used in their work. Decrees extend AI training across public bodies and the professions.</p></div>
@@ -200,12 +200,12 @@
 <div>
 <span class="lp-eb">▼ AI POLICY, BUILT FOR YOU</span>
 <h2>Don’t have a policy? We build it for you.</h2>
-<p class="lp-pol-lede">No AI policy yet? Our team writes one for your company: which AI tools are allowed, what data never goes in, and who approves new tools. Then AIDL turns it into point-by-point agreements and a licence for every employee.</p>
+<p class="lp-pol-lede">No AI policy yet? Our team writes one for your company: which AI tools are allowed, what data never goes in, and who approves new tools. Then AIDL turns it into point-by-point agreements and a license for every employee.</p>
 <ol>
 <li><div><b>Tell us about you</b><span>A short questionnaire or a 30-minute call about how your employees use AI today.</span></div></li>
 <li><div><b>We draft your policy</b><span>Tailored to your industry, the laws where you operate and the AI tools your teams already use.</span></div></li>
 <li><div><b>You review and sign off</b><span>Your leaders comment and we revise until it’s approved.</span></div></li>
-<li><div><b>It goes live in AIDL</b><span>Every person agrees to it point by point and earns a verifiable licence.</span></div></li>
+<li><div><b>It goes live in AIDL</b><span>Every person agrees to it point by point and earns a verifiable license.</span></div></li>
 </ol>
 </div>
 <form class="lp-polf" novalidate @submit.prevent="submitPolicy">
@@ -239,9 +239,9 @@
 
 <section class="lp-band lp-vf" id="licences">
 <div class="lp-wrap">
-<span class="lp-eb">▼ SAMPLE LICENCE</span>
-<h2 class="lp-h2">One licence, your colours</h2>
-<p class="lp-lede">Every person who finishes the onboarding cards gets an AI Driving Licence with their name, your organization and a unique licence number, valid for as long as your plan runs (the 7-day Trial, or a year on a paid plan).</p>
+<span class="lp-eb">▼ SAMPLE LICENSE</span>
+<h2 class="lp-h2">One license, your colours</h2>
+<p class="lp-lede">Every person who finishes the onboarding cards gets an AI Driving License with their name, your organization and a unique license number, valid for as long as your plan runs (the 7-day Trial, or a year on a paid plan).</p>
 <div class="lp-vf-grid">
 <div v-for="(c, i) in licenceSamples" :key="i" class="lp-vf-card" v-html="c"></div>
 </div>
@@ -279,7 +279,7 @@ type Platform = ChatPlatformId
 // "AI policy, built for you" — the "Build my AI policy" form (#policy).
 const POL_ROLES = ['CEO / founder', 'CIO / CTO', 'CISO / IT security', 'Legal / compliance', 'HR / people', 'Operations', 'Other']
 const POL_SIZES = ['Under 50', '50–249', '250–999', '1,000–4,999', '5,000+']
-const POL_NEEDS = ['A new AI policy', 'A review of our current policy', 'AIDL licences for our employees']
+const POL_NEEDS = ['A new AI policy', 'A review of our current policy', 'AIDL licenses for our employees']
 const pol = reactive({ name: '', email: '', role: POL_ROLES[0]!, company: '', country: '', employees: POL_SIZES[0]!, needs: [POL_NEEDS[0]!] })
 const polState = ref<'idle' | 'sending' | 'done' | 'error'>('idle')
 const polMsg = ref('')
@@ -323,14 +323,14 @@ async function submitWaitlist() {
   try {
     await joinWaitlist(wlEmail.value)
     wlState.value = 'done'
-    wlMsg.value = "You're on the list — we'll email you when personal licences open."
+    wlMsg.value = "You're on the list — we'll email you when personal licenses open."
   } catch (e) {
     wlState.value = 'error'
     wlMsg.value = e instanceof Error ? e.message : 'Could not join the waitlist. Please try again later.'
   }
 }
 
-// Sample licences in the licence designs (LicenseIssuedModal) other than
+// Sample licenses in the license designs (LicenseIssuedModal) other than
 // Road Sign, each with a different avatar (above the footer).
 const svgNode = (n: ShapeNode): string =>
   `<${n.tag}${Object.entries(n.attrs ?? {}).map(([k, v]) => ` ${k}="${v}"`).join('')}>${(n.children ?? []).map(svgNode).join('')}</${n.tag}>`
@@ -349,7 +349,7 @@ const licenceStyles = [
   { bg: '#12613c', ink: '#f2f7f2', accent: '#f5ecd2', numColor: '#f5ecd2', number: 'AIDL-7391-3306', avatar: licenceAvatar3 },
 ]
 // The home page's Arabic switch (public/i18n/aidl-i18n.js) marks <html data-aidl-lang="ar">. It skips
-// SVG, so the sample licences are redrawn in Arabic here when the page switches.
+// SVG, so the sample licenses are redrawn in Arabic here when the page switches.
 const pageArabic = ref(false)
 const readLang = () => { pageArabic.value = document.documentElement.getAttribute('data-aidl-lang') === 'ar' }
 let langWatch: MutationObserver | null = null
@@ -371,7 +371,7 @@ const plan = ref<PlanKey>('basic')
 const pickedTopics = ref<string[]>(['Data Protection & Confidentiality', 'Output Verification & Model Limits', 'AI-Enabled Security Threats'])
 const cardsShown = ref(6)
 const planInfo = computed(() => PLANS.find(p => p.key === plan.value)!)
-// Trial: a card with each licence, then two a week for its 7 days: the first 3 starter cards.
+// Trial: a card with each license, then two a week for its 7 days: the first 3 starter cards.
 const TRIAL_CARDS = STARTER_CARDS.slice(0, 3)
 const STARTER_TOPICS = [...new Set(TRIAL_CARDS.map(c => c.topic))]
 
@@ -474,7 +474,7 @@ const heroSteps = [
   { title: 'Add team', note: '3 free seats', state: 'now', action: 'Add people' },
   { title: 'Approve cards', note: '3 starter cards waiting', state: 'lock' },
   { title: 'Start', note: 'Needs starter cards approved', state: 'lock' },
-  { title: 'Licences & cards', note: '', state: 'lock' },
+  { title: 'Licenses & cards', note: '', state: 'lock' },
 ]
 
 // Steppers: t/s = tab title/subtitle, h/w = heading/why, m = mock message
@@ -500,7 +500,7 @@ const ADMIN: Step[] = [
  m:'<div class="lp-card"><p class="lp-ct">Add another admin &middot; Dan Okafor</p><p class="lp-cs">Permissions (optional)</p><div class="lp-perms"><span class="lp-perm lp-on"><b>Approve Apps</b> &mdash; change the AI / IT app lists</span><span class="lp-perm lp-on"><b>Access Cards</b> &mdash; view and send reference cards</span><span class="lp-perm"><b>Request New Cards</b> &mdash; request new awareness cards for review</span><span class="lp-perm"><b>Manage admins</b> &mdash; add, edit and remove admins</span><span class="lp-perm"><b>Manage plan &amp; billing</b> &mdash; upgrade the plan</span><span class="lp-perm lp-on"><b>Approve cards</b> &mdash; approve the cards sent to the team</span></div><p class="lp-cs" style="margin:10px 0 0">You can only give the permissions you have yourself. &middot; 5 of 50 admin seats used</p><div class="lp-btns" style="margin-top:12px">'+B('Send Admin Invite',1)+'</div></div>',
  f:['Edit or Remove next to any admin','A removed admin is taken out of AIDL completely','The Master admin can never be removed']},
 {t:'Add team',s:'Invite up to your seats',h:'Bring people into #aidl',w:'AIDL lists Slack people not yet in the channel. Select some or all &mdash; never more than your free seats.',
- m:'<div class="lp-card"><p class="lp-ct">Add your team</p><p class="lp-cs">Pick the people who should earn an AI licence</p><div class="lp-row"><span class="lp-chip">&#9989; Select all people (4)</span></div><div class="lp-row"><span class="lp-chip lp-on">Aisha Khan</span></div><div class="lp-row"><span class="lp-chip lp-on">Marcus Webb</span></div><div class="lp-row"><span class="lp-chip lp-on">Lena Fischer</span></div><div class="lp-row"><span class="lp-chip">Sam Ortiz</span></div><p class="lp-cs" style="margin:10px 0 0">3 seats left on your Trial plan (2 of 5 used)</p><div class="lp-btns" style="margin-top:10px">'+B('Add people',1)+'</div></div>',
+ m:'<div class="lp-card"><p class="lp-ct">Add your team</p><p class="lp-cs">Pick the people who should earn an AI license</p><div class="lp-row"><span class="lp-chip">&#9989; Select all people (4)</span></div><div class="lp-row"><span class="lp-chip lp-on">Aisha Khan</span></div><div class="lp-row"><span class="lp-chip lp-on">Marcus Webb</span></div><div class="lp-row"><span class="lp-chip lp-on">Lena Fischer</span></div><div class="lp-row"><span class="lp-chip">Sam Ortiz</span></div><p class="lp-cs" style="margin:10px 0 0">3 seats left on your Trial plan (2 of 5 used)</p><div class="lp-btns" style="margin-top:10px">'+B('Add people',1)+'</div></div>',
  f:['Each person gets an AIDL account and a private Welcome message','If AIDL can&rsquo;t message someone, you get a private warning','Plan full? Anyone added to the channel is taken out again, and told why']},
 {t:'Approve cards',s:'Nothing goes out unapproved',h:'You decide every card that reaches the team',w:'Start with the 3 onboarding cards, then work through the awareness cards month by month. Preview every card exactly as your team will see it.',
  m:'<div class="lp-card"><p class="lp-ct">Onboarding cards</p><div class="lp-row">AI Acceptable Use Policy<span class="lp-r"><span class="lp-st-tag lp-g">APPROVED</span></span></div><div class="lp-row">Traffic Light Check<span class="lp-r"><span class="lp-st-tag lp-g">APPROVED</span></span></div><div class="lp-row">The Highway Code<span class="lp-r">'+B('Preview')+' '+B('Approve',1)+'</span></div></div><div class="lp-card"><p class="lp-ct">Awareness cards &middot; Month 2 of 12</p><p class="lp-cs">Cards 9&ndash;16 &middot; each card: Preview, Approve, Skip or Swap</p><div class="lp-btns">'+B('Approve month 2',1)+B('&larr; Month 1')+B('Month 3 &rarr;')+'</div></div>',
@@ -508,23 +508,23 @@ const ADMIN: Step[] = [
 {t:'Start',s:'One button for everyone',h:'Press Start, and everyone gets their Welcome',w:'Unlocks once your team is added and the 3 onboarding cards are approved. People who join later start automatically.',
  m:'<div class="lp-card"><p class="lp-ct">Ready to start</p><p class="lp-cs">12 people in #aidl</p><div class="lp-btns">'+B('Start for 12',1)+'</div></div><div class="lp-card"><p class="lp-ct">Progress</p><div class="lp-row">Agreed to the policy<span class="lp-r">8 of 12</span></div><div class="lp-bar2"><i style="width:67%"></i></div><div class="lp-row">Licensed<span class="lp-r">5 of 12</span></div><div class="lp-bar2"><i style="width:42%"></i></div><div class="lp-btns" style="margin-top:10px">'+B('Remind people who haven&rsquo;t finished')+'</div></div>',
  f:['A reminder re-sends each person the exact card they&rsquo;re stuck on','Changed the policy? Approve the new version, then Send new version so everyone agrees again']},
-{t:'Licences &amp; cards',s:'Coverage you can prove',h:'Who is licensed, who has read what',w:'Licensed counts, people waiting for a seat, and this month&rsquo;s card reads &mdash; in the same message.',
+{t:'Licenses &amp; cards',s:'Coverage you can prove',h:'Who is licensed, who has read what',w:'Licensed counts, people waiting for a seat, and this month&rsquo;s card reads &mdash; in the same message.',
  m:'<div class="lp-card"><div class="lp-row"><b>Cards acknowledged this month</b><span class="lp-r"><b style="color:#1d1c1d;font-size:15px">81%</b></span></div><div class="lp-row">Licensed<span class="lp-r"><span class="lp-st-tag lp-g">9 of 12</span></span></div><div class="lp-row">Waiting for a seat<span class="lp-r"><span class="lp-st-tag lp-a">1</span></span></div><div class="lp-row">Last week<span class="lp-r">24 sent &middot; 20 acknowledged</span></div><div class="lp-btns" style="margin-top:10px">'+B('View team progress',1)+B('Export coverage')+B('Acknowledgement alerts')+'</div></div><div class="lp-card"><p class="lp-ct">Overdue &middot; reminded 3+ days ago</p><div class="lp-row">Sam Ortiz &middot; Card 7<span class="lp-r">'+B('Remind')+'</span></div><div class="lp-row">Lena Fischer &middot; Card 6<span class="lp-r">&#9989; Reminded by an admin</span></div></div>',
  f:['Export coverage as CSV &mdash; a copy also arrives by message','Remind tells the person the admin asked','Alerts: none, one a day, or every Got it &mdash; plus late-person alerts']}
 ];
 const USER: Step[] = [
-{t:'Welcome',s:'About 10 minutes',h:'&ldquo;Hi Your Name, welcome to your AI Driving Licence&rdquo;',w:'A private message with the three steps ahead. If the admin hasn&rsquo;t started yet, it says the first card arrives soon.',
- m:'<div class="lp-card"><p class="lp-ct">Welcome to your AI Driving Licence</p><p class="lp-cs">About 10 minutes &middot; 3 cards</p><div class="lp-row">1 &middot; AI policy</div><div class="lp-row">2 &middot; Traffic Light</div><div class="lp-row">3 &middot; Highway Code</div><div class="lp-btns" style="margin-top:10px">'+B('Let&rsquo;s go',1)+'</div></div>'},
+{t:'Welcome',s:'About 10 minutes',h:'&ldquo;Hi Your Name, welcome to your AI Driving License&rdquo;',w:'A private message with the three steps ahead. If the admin hasn&rsquo;t started yet, it says the first card arrives soon.',
+ m:'<div class="lp-card"><p class="lp-ct">Welcome to your AI Driving License</p><p class="lp-cs">About 10 minutes &middot; 3 cards</p><div class="lp-row">1 &middot; AI policy</div><div class="lp-row">2 &middot; Traffic Light</div><div class="lp-row">3 &middot; Highway Code</div><div class="lp-btns" style="margin-top:10px">'+B('Let&rsquo;s go',1)+'</div></div>'},
 {t:'AI policy',s:'Card 1 of 3 &middot; 14 points',h:'Agree to the policy, point by point',w:'Each point is a picture in the same message, with a progress bar. One tap per point.',
  m:'<div class="lp-card"><p class="lp-ct">Card 1 of 3 &middot; AI policy</p><p class="lp-cs">Point 3 of 14 &middot; Approved AI tools</p><div class="lp-bar2"><i style="width:21%"></i></div><div class="lp-btns" style="margin-top:10px">'+B('I agree to point 3',1)+'</div></div><div class="lp-card"><p class="lp-ct"><span class="lp-ok">&#10003;</span> I agreed to all 14 points</p><p class="lp-cs" style="margin:0">Card turns green &middot; AGREED</p></div>'},
 {t:'Traffic Light',s:'Card 2 of 3',h:'What&rsquo;s safe to share with AI',w:'Three colours, one decision before every prompt.',
  m:'<div class="lp-card"><p class="lp-ct">Card 2 of 3 &middot; Traffic Light</p><div class="lp-tl" style="margin:8px 0 12px"><div class="lp-g"><b>Green</b>Safe to share</div><div class="lp-a"><b>Amber</b>Be careful</div><div class="lp-r"><b>Red</b>Never share with AI</div></div><div class="lp-btns">'+B('Got it. Next: The Highway Code &rarr;',1)+'</div></div>'},
 {t:'Highway Code',s:'Card 3 of 3 &middot; 5 rules',h:'The five everyday rules',w:'The rules every new driver follows when using AI at work.',
- m:'<div class="lp-card"><p class="lp-ct">Card 3 of 3 &middot; Highway Code</p><p class="lp-cs">5 everyday rules for using AI</p><div class="lp-bar2"><i style="width:100%"></i></div><div class="lp-btns" style="margin-top:10px">'+B('Got it. Get my licence',1)+'</div></div><div class="lp-card"><p class="lp-ct">Your next card is on its way</p><p class="lp-cs" style="margin:0">Shown if the admin hasn&rsquo;t approved the next card yet &mdash; it arrives by itself.</p></div>'},
-{t:'Avatar',s:'One quick step',h:'Create your avatar',w:'It goes on your licence. Make it from the Welcome message or after the cards &mdash; your licence arrives as soon as it&rsquo;s saved.',
- m:'<div class="lp-card" style="display:flex;gap:14px;align-items:center"><img class="lp-lic-av" style="flex:none" src="'+licenceAvatar+'" alt="" /><div><p class="lp-ct">Create my avatar</p><p class="lp-cs">Shown on your licence</p><div class="lp-btns">'+B('Create my avatar',1)+'</div></div></div><div class="lp-card"><p class="lp-ct">Almost there</p><p class="lp-cs" style="margin:0">No free seat? The licence is issued as soon as one opens.</p></div>'},
-{t:'Licence',s:'Valid for your plan: 7 days on Trial, 1 year paid',h:'&ldquo;You&rsquo;re road-ready!&rdquo;',w:'Name, avatar, licence number, company and logo &mdash; ready to download or post. The same message says when your next card arrives.',
- m:'<div class="lp-card"><p class="lp-ct">&#127881; You&rsquo;re road-ready, Your Name!</p><p class="lp-cs">All three cards done and the policy agreed &middot; <b style="color:#1a7f37">ISSUED</b> &middot; valid till <b>22 October 2027</b></p><div class="lp-lic-img">'+licenceSvg({name:'Your Name',org:'YOUR ORG NAME',number:'AIDL-4417-0932',issued:'22/10/2026',expires:'22/10/2027',logo:aidlLogo,avatar:licenceAvatar})+'</div><div class="lp-row" style="margin-top:10px">&#9989; Northwind AUP agreed &middot; &#9989; Traffic Light Check &middot; &#9989; The Highway Code</div><p class="lp-cs" style="margin:6px 0 0">&#128467;&#65039; Your next card arrives <b>Tuesday, 27 October</b>.</p><div class="lp-btns" style="margin-top:12px">'+B('Download licence',1)+B(LI+'Share on LinkedIn')+B('☰ Menu')+'</div></div>'}
+ m:'<div class="lp-card"><p class="lp-ct">Card 3 of 3 &middot; Highway Code</p><p class="lp-cs">5 everyday rules for using AI</p><div class="lp-bar2"><i style="width:100%"></i></div><div class="lp-btns" style="margin-top:10px">'+B('Got it. Get my license',1)+'</div></div><div class="lp-card"><p class="lp-ct">Your next card is on its way</p><p class="lp-cs" style="margin:0">Shown if the admin hasn&rsquo;t approved the next card yet &mdash; it arrives by itself.</p></div>'},
+{t:'Avatar',s:'One quick step',h:'Create your avatar',w:'It goes on your license. Make it from the Welcome message or after the cards &mdash; your license arrives as soon as it&rsquo;s saved.',
+ m:'<div class="lp-card" style="display:flex;gap:14px;align-items:center"><img class="lp-lic-av" style="flex:none" src="'+licenceAvatar+'" alt="" /><div><p class="lp-ct">Create my avatar</p><p class="lp-cs">Shown on your license</p><div class="lp-btns">'+B('Create my avatar',1)+'</div></div></div><div class="lp-card"><p class="lp-ct">Almost there</p><p class="lp-cs" style="margin:0">No free seat? The license is issued as soon as one opens.</p></div>'},
+{t:'License',s:'Valid for your plan: 7 days on Trial, 1 year paid',h:'&ldquo;You&rsquo;re road-ready!&rdquo;',w:'Name, avatar, license number, company and logo &mdash; ready to download or post. The same message says when your next card arrives.',
+ m:'<div class="lp-card"><p class="lp-ct">&#127881; You&rsquo;re road-ready, Your Name!</p><p class="lp-cs">All three cards done and the policy agreed &middot; <b style="color:#1a7f37">ISSUED</b> &middot; valid till <b>22 October 2027</b></p><div class="lp-lic-img">'+licenceSvg({name:'Your Name',org:'YOUR ORG NAME',number:'AIDL-4417-0932',issued:'22/10/2026',expires:'22/10/2027',logo:aidlLogo,avatar:licenceAvatar})+'</div><div class="lp-row" style="margin-top:10px">&#9989; Northwind AUP agreed &middot; &#9989; Traffic Light Check &middot; &#9989; The Highway Code</div><p class="lp-cs" style="margin:6px 0 0">&#128467;&#65039; Your next card arrives <b>Tuesday, 27 October</b>.</p><div class="lp-btns" style="margin-top:12px">'+B('Download license',1)+B(LI+'Share on LinkedIn')+B('☰ Menu')+'</div></div>'}
 ];
 
 const adminStep = ref(0)
@@ -534,7 +534,7 @@ const userCur = computed(() => USER[userStep.value]!)
 </script>
 
 <style>
-/* Landing page — "AI Driving Licence v2" design. Every class is prefixed
+/* Landing page — "AI Driving License v2" design. Every class is prefixed
    lp- so the global portal / classic-site stylesheets can't leak in. */
 .lp-root{--cream:#f5ecd2;--cream-2:#f0e3bd;--cream-3:#e6d8a8;--asphalt:#14140f;--asphalt-2:#1f1e16;--yellow:#ffcc00;--amber:#ff9d00;--red:#e23a2e;--green:#2ec866;--green-ink:#0d6b38;--sky:#6fb3e0;--ink:#14140f;--muted:#5f5843;--line:#d8c98f}
 :where(.lp-root),:where(.lp-root) *,:where(.lp-root) *::before,:where(.lp-root) *::after{box-sizing:border-box}
@@ -785,7 +785,7 @@ const userCur = computed(() => USER[userStep.value]!)
 .lp-tl .lp-g{background:#e5f6ec;border:1px solid #9fd7b5}
 .lp-tl .lp-a{background:#fff4d6;border:1px solid #ebcd7a}
 .lp-tl .lp-r{background:#fdecea;border:1px solid #ebaaa4}
-/* mini licence */
+/* mini license */
 .lp-lic-av{width:62px;height:62px;border-radius:50%;border:3px solid #f0c14b;background:#3a3020;display:block;object-fit:cover;font-family:"Bungee",sans-serif;font-size:20px;color:#ffcc00}
 .lp-lic-img svg{display:block;width:100%;max-width:300px;height:auto}
 /* Admin step 1: the AI policy builder popup header */
@@ -807,7 +807,7 @@ const userCur = computed(() => USER[userStep.value]!)
 .lp-pc i{color:#616061;font-size:12px}
 .lp-pc small{display:block;font-size:12px;color:#616061}
 .lp-pc .lp-sb{min-width:64px;text-align:center}
-/* AFTER LICENCE */
+/* AFTER LICENSE */
 .lp-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
 .lp-tile{border:3px solid var(--ink);background:var(--cream);box-shadow:6px 6px 0 var(--ink);padding:26px;display:flex;flex-direction:column;gap:12px}
 .lp-tile .lp-sign{width:58px;height:58px;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center}

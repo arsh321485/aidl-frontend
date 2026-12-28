@@ -85,7 +85,7 @@
         <div class="stat-strip">
           <div class="stat"><div class="k">SEATS PURCHASED</div><div class="v">{{ seatTotal }}</div><div class="d">Fleet plan &middot; renews 01 Mar</div></div>
           <div class="stat hi"><div class="k">DRIVERS ENROLLED</div><div class="v">{{ seatUsed }}</div><div class="d up">+7 this week</div></div>
-          <div class="stat"><div class="k">LICENCES ISSUED</div><div class="v">18</div><div class="d">56% of enrolled</div></div>
+          <div class="stat"><div class="k">LICENSES ISSUED</div><div class="v">18</div><div class="d">56% of enrolled</div></div>
           <div class="stat"><div class="k">AUP UNSIGNED</div><div class="v">6</div><div class="d warn">Blocks Data Ethics Gate</div></div>
         </div>
         <div class="two-col">
@@ -296,7 +296,7 @@
               <div class="field full"><label>Send To Group</label>
                 <select v-model="destGroup">
                   <option value="All drivers (32)">All drivers (32)</option>
-                  <option value="AI Driving Licence (9)">AI Driving Licence (9)</option>
+                  <option value="AI Driving License (9)">AI Driving License (9)</option>
                   <option value="Key: OPS-ONBOARD (11)">Key: OPS-ONBOARD (11)</option>
                   <option value="AUP unsigned (6)">AUP unsigned (6)</option>
                 </select>
@@ -345,7 +345,7 @@
             </div>
             <div class="drip-card" style="margin-top:24px">
               <div class="card-head" style="margin-bottom:14px"><h3>New Joiner Drip</h3><span class="tag" :class="{ live: dripOn }">{{ dripOn ? 'ON' : 'PAUSED' }}</span></div>
-              <div class="switch-row" style="margin-bottom:16px"><div class="switch" :class="{ on: dripOn }" @click="toggleDrip"><i></i></div><div class="sw-text"><b>Send automatically on sign-up</b><small>{{ wk === 'slack' ? 'The moment a new licence is issued, these cards arrive as a Slack DM.' : 'The moment a new licence is issued, these cards arrive as a Teams chat message.' }}</small></div></div>
+              <div class="switch-row" style="margin-bottom:16px"><div class="switch" :class="{ on: dripOn }" @click="toggleDrip"><i></i></div><div class="sw-text"><b>Send automatically on sign-up</b><small>{{ wk === 'slack' ? 'The moment a new license is issued, these cards arrive as a Slack DM.' : 'The moment a new license is issued, these cards arrive as a Teams chat message.' }}</small></div></div>
               <div :class="{ 'drip-off': !dripOn }">
                 <div class="field" style="margin-bottom:14px"><label>Cards In The Welcome Pack</label>
                   <div class="chip-pick">
@@ -360,7 +360,7 @@
                   </div>
                   <div class="field"><label>Applies To</label>
                     <select v-model="dripWho">
-                      <option>Every new licence</option><option>Specific dispatch key</option>
+                      <option>Every new license</option><option>Specific dispatch key</option>
                     </select>
                   </div>
                 </div>
@@ -645,8 +645,8 @@ import aidlLogo from '../assets/images/aidl-logo-licence.png'
 /*
  * Fleet Office — Org Admin dashboard.
  * Converted from the standalone "Fleet Office" HTML mockup.
- * Only AI Driving Licence is live for now — every place the original mockup
- * offered a choice between licence classes has been narrowed to the one live licence,
+ * Only AI Driving License is live for now — every place the original mockup
+ * offered a choice between license classes has been narrowed to the one live license,
  * and demo rows tagged Class O or Class S were dropped or relabelled.
  */
 
@@ -822,7 +822,7 @@ const cards: CardDef[] = [
   { id: 'aup', ico: '📄', t: 'Acceptable Use v3.1', k: 'POLICY · SIGNATURE REQUIRED', d: 'Your live AUP with the summary drivers actually read.' },
   { id: 'apps', ico: '🧩', t: 'Approved Apps Registry', k: 'REGISTRY · 12 ENTRIES', d: 'Which AI and IT tools are approved, conditional or prohibited, and for what data.' },
   { id: 'prep', ico: '🅿️', t: 'PREP Prompt Card', k: 'TECHNIQUE', d: 'Purpose, Role, Expectations, Parameters — the four-part prompt frame.' },
-  { id: 'ethics', ico: '⚖️', t: 'Data Ethics Gate', k: 'GATE BRIEFING', d: 'What blocks a licence: unsigned policy, unlogged agents, unreviewed output.' },
+  { id: 'ethics', ico: '⚖️', t: 'Data Ethics Gate', k: 'GATE BRIEFING', d: 'What blocks a license: unsigned policy, unlogged agents, unreviewed output.' },
   { id: 'museum', ico: '🏛️', t: 'Mistake Museum', k: 'WORKED EXAMPLES', d: 'Real failures from the fleet, de-identified, with what should have happened.' },
 ]
 const picked = reactive<Record<string, boolean>>({ traffic: true, aup: true })
@@ -862,12 +862,12 @@ function toggleDrip() {
 }
 const dripChips = reactive<Record<string, boolean>>({ aup: true, traffic: true, apps: true })
 const dripDelay = ref('Immediately')
-const dripWho = ref('Every new licence')
+const dripWho = ref('Every new license')
 
 const scheds = reactive<SchedEntry[]>([
   { cards: 'Traffic Light Check', group: 'All drivers (32)', dest: 'slack:#ai-training', cad: 'Weekly · Mon 09:00', next: 'Mon 10 Aug, 09:00', on: true },
   { cards: 'Acceptable Use v3.1', group: 'AUP unsigned (6)', dest: 'slack:DM', cad: 'Fortnightly · Thu 08:30', next: 'Thu 13 Aug, 08:30', on: true },
-  { cards: 'Mistake Museum', group: 'AI Driving Licence (9)', dest: 'slack:#engineering', cad: 'Monthly · 1st 10:00', next: 'Tue 01 Sep, 10:00', on: false },
+  { cards: 'Mistake Museum', group: 'AI Driving License (9)', dest: 'slack:#engineering', cad: 'Monthly · 1st 10:00', next: 'Tue 01 Sep, 10:00', on: false },
 ])
 const runningSchedCount = computed(() => scheds.filter((s) => s.on).length)
 

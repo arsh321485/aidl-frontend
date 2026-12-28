@@ -290,7 +290,7 @@
           location.search = '?lesson=' + encodeURIComponent(nextLesson.id);
         }
       } else {
-        alert(msg + '\n\nThat was the LAST lesson in your tier \u2014 licence earned! \ud83c\udf93');
+        alert(msg + '\n\nThat was the LAST lesson in your tier \u2014 license earned! \ud83c\udf93');
       }
       return;
     }
