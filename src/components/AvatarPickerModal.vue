@@ -10,6 +10,10 @@
         <div v-if="mode === 'presets'" class="ap-scroll">
           <p class="ap-sub">Choose a ready-made face for your license, or build your own.</p>
           <div class="ap-grid">
+            <button type="button" class="ap-option ap-custom" @click="openCustom">
+              <span class="ap-plus">+</span>
+              <small>Create Your Own</small>
+            </button>
             <button
               v-for="preset in presets"
               :key="preset.name"
@@ -19,10 +23,6 @@
               @click="selected = preset"
             >
               <span class="ap-thumb"><AvatarBuilder :config="preset" /></span>
-            </button>
-            <button type="button" class="ap-option ap-custom" @click="openCustom">
-              <span class="ap-plus">+</span>
-              <small>Create Your Own</small>
             </button>
           </div>
         </div>
