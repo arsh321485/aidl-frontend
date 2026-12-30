@@ -897,6 +897,7 @@ import { notifyError, notifyLoading, notifyClose } from '../lib/notify.js'
 import { downloadLicenseCertificate } from '../lib/downloadLicense.js'
 import { startTeamsLogin, consumeTeamsAuthCallback } from '../lib/msTeamsAuth'
 import { startSlackLogin } from '../lib/slackAuth'
+import { askOrgKind } from '../lib/orgKind'
 import { isOnHold, notifyComingSoon } from '../lib/platforms'
 import { startGoogleChatLogin } from '../lib/googleChatAuth'
 import { startMoodleLogin } from '../lib/moodleAuth'
@@ -1502,9 +1503,11 @@ function startSession(licenseId: string, entry: RegistryEntry) {
 // through the backend to /auth/callback (TeamsCallbackView, mode=slack).
 async function signInWithSlack() {
   if (isOnHold('slack')) return notifyComingSoon('slack')
+  const kind = await askOrgKind()
+  if (!kind) return
   notifyLoading('Opening Slack…', 'One moment')
   try {
-    await startSlackLogin('organization')
+    await startSlackLogin('organization', undefined, kind)
   } catch (e) {
     notifyClose()
     notifyError(
@@ -1521,9 +1524,11 @@ async function signInWithSlack() {
 // is picked up by consumeTeamsAuthCallback() in onMounted below.
 async function signInWithTeams() {
   if (isOnHold('teams')) return notifyComingSoon('teams')
+  const kind = await askOrgKind()
+  if (!kind) return
   notifyLoading('Opening Microsoft Teams…', 'One moment')
   try {
-    await startTeamsLogin('organization')
+    await startTeamsLogin('organization', kind)
   } catch (e) {
     notifyClose()
     notifyError(

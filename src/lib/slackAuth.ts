@@ -4,6 +4,7 @@
 // consumeTeamsAuthCallback() in msTeamsAuth.ts picks the tokens up.
 
 import type { EnrollAs } from './msTeamsAuth'
+import type { OrgKind } from './orgKind'
 import type { PolicyAnswers } from './orgPolicyQuestions'
 
 const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined) || 'http://localhost:8000'
@@ -11,10 +12,11 @@ const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined) || 'http:
 // Call when the user clicks SLACK. Redirects the browser to Slack's
 // sign-in page. The admin isn't logged in yet while answering the policy
 // questions, so the answers travel with the login (guide 4.7).
-export async function startSlackLogin(enrollAs: EnrollAs, policyAnswers?: PolicyAnswers): Promise<void> {
+export async function startSlackLogin(enrollAs: EnrollAs, policyAnswers?: PolicyAnswers, kind?: OrgKind): Promise<void> {
   let data: { auth_url?: string; message?: string; policy?: string } = {}
   const query = new URLSearchParams({ enroll_as: enrollAs })
   if (policyAnswers) query.set('policy', JSON.stringify(policyAnswers))
+  if (kind) query.set('sector', kind)
   try {
     const res = await fetch(`${API_BASE}/api/auth/slack/login/?${query}`, {
       headers: { Accept: 'application/json' },

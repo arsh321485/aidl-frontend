@@ -2,6 +2,8 @@
 // AIDL_MS_TEAMS_API_RESPONSE.docx (repo root) for the backend contract this
 // file implements.
 
+import type { OrgKind } from './orgKind'
+
 export type EnrollAs = 'individual' | 'organization'
 
 const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined) || 'http://localhost:8000'
@@ -24,9 +26,9 @@ interface TeamsLoginResponse {
 // Call when the user clicks TEAMS. Redirects the browser to Microsoft's
 // sign-in page; the backend callback sends them back with tokens in the URL
 // (see consumeTeamsAuthCallback).
-export async function startTeamsLogin(enrollAs: EnrollAs): Promise<void> {
+export async function startTeamsLogin(enrollAs: EnrollAs, kind?: OrgKind): Promise<void> {
   console.log('[TeamsAuth] startTeamsLogin: API_BASE =', API_BASE, 'enrollAs =', enrollAs)
-  const res = await fetch(`${API_BASE}/api/auth/teams/login/?enroll_as=${enrollAs}`, {
+  const res = await fetch(`${API_BASE}/api/auth/teams/login/?enroll_as=${enrollAs}${kind ? `&sector=${kind}` : ''}`, {
     headers: { Accept: 'application/json' },
   })
   console.log('[TeamsAuth] startTeamsLogin: login/ response status =', res.status)
