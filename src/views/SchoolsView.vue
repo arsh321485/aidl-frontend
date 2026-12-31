@@ -2,20 +2,14 @@
 <div class="ln ln-school" @click="onAnchorClick">
 <SiteNav audience="schools" />
 
-<section class="ln-hero">
-<div class="ln-sun" aria-hidden="true"></div><div class="ln-cloud ln-c1" aria-hidden="true"></div><div class="ln-cloud ln-c2" aria-hidden="true"></div>
-<div class="ln-road" aria-hidden="true"></div><div class="ln-dash" aria-hidden="true"></div><div class="ln-zebra" aria-hidden="true"></div>
-<div class="ln-rs ln-rs-1" aria-hidden="true"><div class="ln-plate ln-diamond"><span>SCHOOL<br>ZONE</span></div><div class="ln-post"></div></div>
-<div class="ln-rs ln-rs-2" aria-hidden="true"><div class="ln-plate ln-round">G6–12</div><div class="ln-post"></div></div>
-<div class="ln-rs ln-rs-3" aria-hidden="true"><div class="ln-plate ln-white">AGREE<br>LEARN<br>LICENSE</div><div class="ln-post"></div></div>
-<div class="ln-rs ln-rs-4" aria-hidden="true"><div class="ln-plate ln-red">STAFF<br>FIRST</div><div class="ln-post"></div></div>
-<div class="ln-hh">
-<div class="ln-heye"><i></i>NOW FOR SCHOOLS · TEACHERS &amp; STUDENTS</div>
-<h1 class="ln-htitle">SCHOOL ZONE:<span>DRIVE AI SAFELY</span></h1>
-<p class="ln-hsub">One AI policy for staff, one AI agreement for students, and a license that proves every person has learned the rules — inside Microsoft Teams, Google Classroom or your school’s LMS.</p>
-<div class="ln-hcta"><a class="ln-btn ln-y" href="#teachers">For teachers &amp; staff →</a><a class="ln-btn" href="#students">For students →</a></div>
-</div>
-</section>
+<DriveHero
+  tag="Now for schools · Teachers & students"
+  tag-short="For schools · Teachers & students"
+  title="School zone: drive AI safely"
+  sub="One AI policy for staff, one AI agreement for students, and a license that proves every person has learned the rules."
+  primary-label="Get your school licensed" primary-href="#pilot"
+  secondary-label="See plans" secondary-href="#pricing"
+/>
 
 <div class="ln-mq" aria-hidden="true"><div><span>STAFF LICENSED IN 10 MINUTES</span><i>●</i><span>STUDENTS IN GRADES 6–12</span><i>●</i><span>FIRST NAME AND SCHOOL ONLY ON STUDENT LICENSES</span><i>●</i><span>NO AI TRAINING ON STUDENT DATA</span><i>●</i><span>ALIGNED TO UNESCO AI COMPETENCIES</span><i>●</i><span>ANNUAL PER-SCHOOL PRICING</span><i>●</i><span>STAFF LICENSED IN 10 MINUTES</span><i>●</i><span>STUDENTS IN GRADES 6–12</span><i>●</i><span>FIRST NAME AND SCHOOL ONLY ON STUDENT LICENSES</span><i>●</i><span>NO AI TRAINING ON STUDENT DATA</span><i>●</i><span>ALIGNED TO UNESCO AI COMPETENCIES</span><i>●</i><span>ANNUAL PER-SCHOOL PRICING</span><i>●</i></div></div>
 
@@ -267,6 +261,7 @@ import { computed } from 'vue'
 import '../assets/landing.css'
 import SiteNav from '../components/SiteNav.vue'
 import SiteFooter from '../components/SiteFooter.vue'
+import DriveHero from '../components/DriveHero.vue'
 import { useLandingPage, useTabs, usePilotForm } from '../lib/landingPage'
 
 const { onAnchorClick } = useLandingPage('AIDL for Schools — AI Driving License for teachers and students')

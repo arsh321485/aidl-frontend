@@ -1,7 +1,7 @@
 <template>
 <!-- The hero (design: AIDL-hero-panel-handoff-v3/aidl-hero-panel.html): the view from the driver's seat. Desktop and mobile
      have their own scene; CSS shows one of them (mobile up to 760px). The scenes are trusted SVG
-     files from src/assets/hero, shown with v-html. The Companies and Hospitals pages pass their text.
+     files from src/assets/hero, shown with v-html. The Companies, Hospitals and Schools pages pass their text.
      Desktop fills the first screen below the sticky site nav (--sn-h, set by SiteNav). -->
 <section ref="root" class="aidl-hero" :aria-label="title">
 <div class="aidl-hero__cab">

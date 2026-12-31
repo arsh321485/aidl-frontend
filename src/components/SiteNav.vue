@@ -186,15 +186,16 @@ watch(() => route.fullPath, closeMore)
 <style>
 .sn-top{--sn-ink:#14140f;--sn-cream:#f5ecd2;--sn-yellow:#ffcc00;--sn-red:#e23a2e;position:sticky;top:0;z-index:100;background:var(--sn-ink);color:var(--sn-cream);font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .sn-top *{box-sizing:border-box}
-.sn-top .sn-row1{display:flex;align-items:center;gap:18px;max-width:1320px;margin:0 auto;padding:10px 22px}
+/* Sizes fit four tabs, the language button, the links and Sign up in one row. */
+.sn-top .sn-row1{display:flex;align-items:center;gap:12px;max-width:1320px;margin:0 auto;padding:10px 22px}
 .sn-top .sn-brand{display:flex;align-items:center;gap:10px;font-family:"Bungee",sans-serif;font-size:20px;text-decoration:none;color:var(--sn-cream);flex:0 0 auto}
 .sn-top .sn-brand:hover{color:var(--sn-cream)}
 .sn-top .sn-bm{width:42px;height:42px;object-fit:contain;display:block}
 .sn-top .sn-brand:focus-visible{outline:3px solid var(--sn-yellow);outline-offset:3px}
 
 .sn-top .sn-aud{display:flex;gap:6px;margin:0 auto;background:#24231b;border:2px solid #3a382c;padding:5px;border-radius:999px}
-.sn-top .sn-aud a{display:flex;align-items:center;gap:8px;padding:9px 18px 9px 12px;border-radius:999px;font-family:"Bungee",sans-serif;font-size:15px;letter-spacing:.02em;color:#cfc49c;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
-.sn-top .sn-aud svg{width:22px;height:22px;flex:0 0 auto}
+.sn-top .sn-aud a{display:flex;align-items:center;gap:8px;padding:8px 13px 8px 10px;border-radius:999px;font-family:"Bungee",sans-serif;font-size:13px;letter-spacing:.02em;color:#cfc49c;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.sn-top .sn-aud svg{width:18px;height:18px;flex:0 0 auto}
 .sn-top .sn-aud a:hover{color:var(--sn-cream);background:#33321f}
 .sn-top .sn-aud a.sn-on{background:var(--sn-tc);color:var(--sn-ink);box-shadow:0 3px 0 rgba(0,0,0,.4)}
 .sn-top .sn-aud a:focus-visible{outline:3px solid var(--sn-cream);outline-offset:2px}
@@ -202,7 +203,7 @@ watch(() => route.fullPath, closeMore)
 .sn-top .sn-common{display:flex;align-items:center;gap:6px;flex:0 0 auto;position:relative}
 .sn-top .sn-extra{display:contents}
 .sn-top .sn-more{display:none}
-.sn-top .sn-lnk{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;letter-spacing:.06em;padding:9px 12px;color:var(--sn-cream);text-transform:uppercase;text-decoration:none;border:2px solid transparent;white-space:nowrap}
+.sn-top .sn-lnk{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;letter-spacing:.06em;padding:8px;color:var(--sn-cream);text-transform:uppercase;text-decoration:none;border:2px solid transparent;white-space:nowrap}
 .sn-top .sn-lnk:hover,.sn-top .sn-lnk:focus-visible{border-color:var(--sn-yellow);color:var(--sn-cream);outline:none}
 .sn-top .sn-lnk.sn-on{border-color:var(--sn-yellow);color:var(--sn-yellow)}
 
@@ -224,15 +225,8 @@ watch(() => route.fullPath, closeMore)
 /* Sections land just below the nav, whatever its height on this screen. */
 html .lp-root [id],html .ln [id]{scroll-margin-top:calc(var(--sn-h, 130px) + 6px)}
 
-/* ---- laptop / small desktop ---- */
-@media(max-width:1180px){
-  .sn-top .sn-row1{gap:12px}
-  .sn-top .sn-aud a{padding:8px 13px 8px 10px;font-size:13px}
-  .sn-top .sn-aud svg{width:18px;height:18px}
-  .sn-top .sn-lnk{padding:8px}
-}
 /* ---- tablet: tabs drop to their own full-width row ---- */
-@media(max-width:1080px){ /* the tabs get their own row (1080: room for four tabs and "Connect with our team") */
+@media(max-width:1260px){ /* the tabs get their own row when one row is too narrow for everything */
   .sn-top .sn-row1{flex-wrap:wrap;gap:10px;padding:8px 16px}
   .sn-top .sn-aud{order:3;width:100%;margin:0;justify-content:space-between}
   .sn-top .sn-aud a{flex:1;justify-content:center;font-size:12.5px;padding:8px 6px}
