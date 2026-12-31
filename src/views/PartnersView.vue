@@ -1,597 +1,179 @@
 <template>
-<div class="pp" @click="onAnchorClick">
+<div class="dp" :class="{ 'dp-wait': !ready }" @click="onClick" style="font-family: 'Space Grotesk', system-ui, sans-serif; color: #14140f; background: #f0e3bd; overflow-x: clip">
 <SiteNav audience="partners" />
 
-<!-- Hero -->
-<section class="pp-hero" id="overview">
-  <div class="pp-wrap">
-    <div>
-      <span class="pp-eb" style="background:var(--pp-y);color:var(--pp-ink)">AIDL partner programme</span>
-      <h1>Add a new lane to your revenue.</h1>
-      <p>Resell the AI Driving License to the customers you already serve. Four products, one partnership: AIDL for organisations and hospitals, AIDL for Schools, and the AI Driving License course for individual learners.</p>
-      <p>Every organisation now has staff using AI. You bring the customer, AIDL brings the policy, the training and a license anyone can verify — and you earn on every seat.</p>
-      <div class="pp-row"><a class="pp-btn" href="#apply">Apply to partner</a><a class="pp-btn pp-ghost" href="#sell">See what you sell</a></div>
-    </div>
-    <div class="pp-art">
-      <svg viewBox="0 0 560 420" role="img" aria-label="A four-lane motorway under an overhead sign. The lanes are labelled Companies, Hospitals, Schools and Individuals, and all lead to a sign reading Your revenue.">
-        <rect width="560" height="170" fill="#ffcc00"/>
-        <circle cx="280" cy="58" r="34" fill="#fff3b0"/>
-        <rect y="56" width="560" height="364" fill="#14140f"/>
-        <path d="M0 420 L250 56 L310 56 L560 420Z" fill="#3a3a32"/>
-        <path d="M0 420 L250 56 M560 420 L310 56" stroke="#f5ecd2" stroke-width="5"/>
-        <g stroke="#f5ecd2" stroke-width="4" stroke-dasharray="22 18"><path d="M140 420 L265 56"/><path d="M280 420 L280 56"/><path d="M420 420 L295 56"/></g>
-        <rect x="226" y="28" width="108" height="28" rx="3" fill="#14140f"/>
-        <text x="280" y="47" text-anchor="middle" font-family="Bungee,sans-serif" font-size="10" fill="#ffcc00">YOUR REVENUE</text>
-        <rect x="52" y="150" width="10" height="180" fill="#5a5646"/><rect x="498" y="150" width="10" height="180" fill="#5a5646"/>
-        <rect x="40" y="132" width="480" height="12" fill="#5a5646"/>
-        <g text-anchor="middle" fill="#fff" font-family="Bungee,sans-serif">
-          <rect x="44" y="146" width="114" height="78" rx="6" fill="#1f6b3a" stroke="#fff" stroke-width="3"/>
-          <text x="101" y="178" font-size="12">COMPANIES</text><text x="101" y="210" font-size="22">↓</text>
-          <rect x="164" y="146" width="114" height="78" rx="6" fill="#1f6b3a" stroke="#fff" stroke-width="3"/>
-          <text x="221" y="178" font-size="12">HOSPITALS</text><text x="221" y="210" font-size="22">↓</text>
-          <rect x="284" y="146" width="114" height="78" rx="6" fill="#1f6b3a" stroke="#fff" stroke-width="3"/>
-          <text x="341" y="178" font-size="12">SCHOOLS</text><text x="341" y="210" font-size="22">↓</text>
-          <rect x="404" y="146" width="114" height="78" rx="6" fill="#1f6b3a" stroke="#fff" stroke-width="3"/>
-          <text x="461" y="178" font-size="11">INDIVIDUALS</text><text x="461" y="210" font-size="22">↓</text>
-        </g>
-        <g transform="translate(186 318)">
-          <rect x="0" y="22" width="112" height="44" rx="10" fill="#ffcc00" stroke="#14140f" stroke-width="4"/>
-          <path d="M16 22 L30 0 L82 0 L96 22Z" fill="#ffcc00" stroke="#14140f" stroke-width="4"/>
-          <rect x="34" y="6" width="44" height="14" rx="3" fill="#14140f"/>
-          <rect x="34" y="34" width="44" height="16" rx="2" fill="#f5ecd2" stroke="#14140f" stroke-width="2"/>
-          <text x="56" y="46" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#14140f">PARTNER</text>
-          <circle cx="14" cy="36" r="6" fill="#d62828"/><circle cx="98" cy="36" r="6" fill="#d62828"/>
-          <rect x="6" y="64" width="20" height="14" rx="3" fill="#14140f"/><rect x="86" y="64" width="20" height="14" rx="3" fill="#14140f"/>
-        </g>
-      </svg>
-    </div>
-  </div>
-  <div class="pp-road" aria-hidden="true"></div>
+<!-- HERO -->
+<section id="overview" data-spy="overview" style="position: relative; overflow: hidden; padding: 80px 24px 90px; background: #14140f; color: #f0e3bd">
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(rgba(240,227,189,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(240,227,189,.05) 1px, transparent 1px); background-size: 48px 48px"></div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0">
+<p :dir="v.tdir" style="margin: 0; display: inline-block; padding: 8px 14px; background: #ffd21f; color: #14140f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em; animation: bob 2.4s ease-in-out infinite">{{ v.tx.k18 }}</p>
+<h1 :dir="v.tdir" style="margin: 20px 0 16px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; color: #f6f0dc; animation: skid 1.1s cubic-bezier(.2,.9,.25,1) both">{{ v.tx.k19 }} <span style="color: #ffd21f; text-shadow: 4px 4px 0 #e5402b">{{ v.tx.k20 }}</span></h1>
+<p :dir="v.tdir" style="margin: 0 0 14px; font-size: 19px; line-height: 1.55">{{ v.tx.k21 }}</p>
+<p :dir="v.tdir" style="margin: 0 0 28px; font-size: 17px; line-height: 1.55; color: #cfc6a8">{{ v.tx.k22 }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px"><a class="btn" href="#apply" style="padding: 16px 26px; background: #ffd21f; color: #14140f; border: 3px solid #14140f; box-shadow: 5px 5px 0 #e5402b; text-decoration: none; font: 400 17px Bungee">{{ v.tx.k23 }}</a><a class="btn" href="#sell" style="padding: 16px 26px; background: transparent; color: #ffd21f; border: 3px solid #ffd21f; text-decoration: none; font: 400 17px Bungee">{{ v.tx.k24 }}</a></div>
+</div>
+<div class="ph-scene" role="img" aria-label="Driver's view of a four-lane highway: overhead signs for companies, hospitals, schools and individuals, and a dashboard with the AIDL partner badge" style="flex: 1 1 520px; min-width: 0; max-width: 560px; position: relative; height: 420px; border-radius: 22px; overflow: hidden; border: 4px solid #ffd21f; box-shadow: 10px 10px 0 #e5402b; background: linear-gradient(#141a30 0%, #3b2340 45%, #c4553a 78%, #ffb347 100%) 0 0 / 100% 160px no-repeat, #1a1a14">
+<span aria-hidden="true" style="position: absolute; left: 246px; top: 126px; width: 68px; height: 68px; border-radius: 50%; background: #ffd21f; box-shadow: 0 0 60px 20px rgba(255,210,31,.35)"></span>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 160px"><span style="position: absolute; left: 0px; bottom: 0; width: 50px; height: 40px; background: #241c2e; border-top: 2px solid #3a2d44"></span><span style="position: absolute; left: 46px; bottom: 0; width: 30px; height: 62px; background: #241c2e; border-top: 2px solid #3a2d44"></span><span style="position: absolute; left: 80px; bottom: 0; width: 44px; height: 34px; background: #241c2e; border-top: 2px solid #3a2d44"></span><span style="position: absolute; left: 130px; bottom: 0; width: 26px; height: 52px; background: #241c2e; border-top: 2px solid #3a2d44"></span><span style="position: absolute; left: 330px; bottom: 0; width: 40px; height: 46px; background: #241c2e; border-top: 2px solid #3a2d44"></span><span style="position: absolute; left: 374px; bottom: 0; width: 24px; height: 70px; background: #241c2e; border-top: 2px solid #3a2d44"></span><span style="position: absolute; left: 402px; bottom: 0; width: 50px; height: 38px; background: #241c2e; border-top: 2px solid #3a2d44"></span><span style="position: absolute; left: 456px; bottom: 0; width: 30px; height: 58px; background: #241c2e; border-top: 2px solid #3a2d44"></span><span style="position: absolute; left: 490px; bottom: 0; width: 70px; height: 30px; background: #241c2e; border-top: 2px solid #3a2d44"></span></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 160px; bottom: 0; perspective: 260px; perspective-origin: 280px 0; overflow: hidden">
+<div style="position: absolute; left: -100%; width: 300%; top: 0; height: 900px; transform-origin: 50% 0; transform: rotateX(80deg); background: linear-gradient(90deg, #1a1a14 0 41%, #2a2a22 41% 59%, #1a1a14 59%)">
+<div style="position: absolute; inset: 0; background: repeating-linear-gradient(rgba(240,227,189,.03) 0 6px, transparent 6px 40px); animation: roadMv .45s linear infinite"></div><span style="position: absolute; left: 41.5%; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: #f0e3bd; background-size: 100% 130px; "></span><span style="position: absolute; left: 45.75%; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: repeating-linear-gradient(#ffd21f 0 60px, transparent 60px 130px); background-size: 100% 130px; animation: roadMv .45s linear infinite"></span><span style="position: absolute; left: 50%; top: 0; bottom: 0; width: 6px; margin-left: -5px; background: repeating-linear-gradient(#ffd21f 0 60px, transparent 60px 130px); background-size: 100% 130px; animation: roadMv .45s linear infinite"></span><span style="position: absolute; left: 54.25%; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: repeating-linear-gradient(#ffd21f 0 60px, transparent 60px 130px); background-size: 100% 130px; animation: roadMv .45s linear infinite"></span><span style="position: absolute; left: 58.5%; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: #f0e3bd; background-size: 100% 130px; "></span></div>
+</div>
+<span aria-hidden="true" style="position: absolute; left: 280px; top: 160px; width: 8px; height: 40px; margin: -40px 0 0 -4px; background: linear-gradient(#f0e3bd 0 30%, #e5402b 30% 45%, #f0e3bd 45%); border-radius: 2px; transform-origin: 50% 100%; opacity: 0; animation: postL 2.4s 0.0s cubic-bezier(.6,0,1,1) infinite"></span><span aria-hidden="true" style="position: absolute; left: 280px; top: 160px; width: 8px; height: 40px; margin: -40px 0 0 -4px; background: linear-gradient(#f0e3bd 0 30%, #e5402b 30% 45%, #f0e3bd 45%); border-radius: 2px; transform-origin: 50% 100%; opacity: 0; animation: postR 2.4s 0.0s cubic-bezier(.6,0,1,1) infinite"></span><span aria-hidden="true" style="position: absolute; left: 280px; top: 160px; width: 8px; height: 40px; margin: -40px 0 0 -4px; background: linear-gradient(#f0e3bd 0 30%, #e5402b 30% 45%, #f0e3bd 45%); border-radius: 2px; transform-origin: 50% 100%; opacity: 0; animation: postL 2.4s 0.6s cubic-bezier(.6,0,1,1) infinite"></span><span aria-hidden="true" style="position: absolute; left: 280px; top: 160px; width: 8px; height: 40px; margin: -40px 0 0 -4px; background: linear-gradient(#f0e3bd 0 30%, #e5402b 30% 45%, #f0e3bd 45%); border-radius: 2px; transform-origin: 50% 100%; opacity: 0; animation: postR 2.4s 0.6s cubic-bezier(.6,0,1,1) infinite"></span><span aria-hidden="true" style="position: absolute; left: 280px; top: 160px; width: 8px; height: 40px; margin: -40px 0 0 -4px; background: linear-gradient(#f0e3bd 0 30%, #e5402b 30% 45%, #f0e3bd 45%); border-radius: 2px; transform-origin: 50% 100%; opacity: 0; animation: postL 2.4s 1.2s cubic-bezier(.6,0,1,1) infinite"></span><span aria-hidden="true" style="position: absolute; left: 280px; top: 160px; width: 8px; height: 40px; margin: -40px 0 0 -4px; background: linear-gradient(#f0e3bd 0 30%, #e5402b 30% 45%, #f0e3bd 45%); border-radius: 2px; transform-origin: 50% 100%; opacity: 0; animation: postR 2.4s 1.2s cubic-bezier(.6,0,1,1) infinite"></span><span aria-hidden="true" style="position: absolute; left: 280px; top: 160px; width: 8px; height: 40px; margin: -40px 0 0 -4px; background: linear-gradient(#f0e3bd 0 30%, #e5402b 30% 45%, #f0e3bd 45%); border-radius: 2px; transform-origin: 50% 100%; opacity: 0; animation: postL 2.4s 1.8s cubic-bezier(.6,0,1,1) infinite"></span><span aria-hidden="true" style="position: absolute; left: 280px; top: 160px; width: 8px; height: 40px; margin: -40px 0 0 -4px; background: linear-gradient(#f0e3bd 0 30%, #e5402b 30% 45%, #f0e3bd 45%); border-radius: 2px; transform-origin: 50% 100%; opacity: 0; animation: postR 2.4s 1.8s cubic-bezier(.6,0,1,1) infinite"></span>
+<span aria-hidden="true" style="position: absolute; left: 196px; top: 196px; width: 70px; height: 40px; margin-left: -35px; transform: scale(0.55); transform-origin: 50% 100%"><span style="position: absolute; inset: 0; animation: carSway 3s 0s ease-in-out infinite"><span style="position: absolute; left: 12px; right: 12px; top: 0; height: 16px; border-radius: 10px 10px 2px 2px; background: #ffd21f; border: 3px solid #14140f; border-bottom: 0"></span><span style="position: absolute; left: 18px; right: 18px; top: 4px; height: 8px; border-radius: 4px 4px 0 0; background: #8fb4cf"></span><span style="position: absolute; left: 0; right: 0; top: 14px; height: 20px; border-radius: 6px; background: #ffd21f; border: 3px solid #14140f"></span><span style="position: absolute; left: 6px; top: 20px; width: 12px; height: 6px; border-radius: 2px; background: #ff3b2a; box-shadow: 0 0 8px #ff3b2a"></span><span style="position: absolute; right: 6px; top: 20px; width: 12px; height: 6px; border-radius: 2px; background: #ff3b2a; box-shadow: 0 0 8px #ff3b2a"></span><span style="position: absolute; left: 24px; right: 24px; top: 20px; height: 8px; border-radius: 2px; background: #f6f0dc; border: 1px solid #14140f"></span><span style="position: absolute; left: 6px; bottom: 0; width: 12px; height: 8px; background: #14140f; border-radius: 0 0 3px 3px"></span><span style="position: absolute; right: 6px; bottom: 0; width: 12px; height: 8px; background: #14140f; border-radius: 0 0 3px 3px"></span></span></span><span aria-hidden="true" style="position: absolute; left: 256px; top: 214px; width: 70px; height: 40px; margin-left: -35px; transform: scale(0.8); transform-origin: 50% 100%"><span style="position: absolute; inset: 0; animation: carSway 3s 1.1s ease-in-out infinite"><span style="position: absolute; left: 12px; right: 12px; top: 0; height: 16px; border-radius: 10px 10px 2px 2px; background: #e5402b; border: 3px solid #14140f; border-bottom: 0"></span><span style="position: absolute; left: 18px; right: 18px; top: 4px; height: 8px; border-radius: 4px 4px 0 0; background: #8fb4cf"></span><span style="position: absolute; left: 0; right: 0; top: 14px; height: 20px; border-radius: 6px; background: #e5402b; border: 3px solid #14140f"></span><span style="position: absolute; left: 6px; top: 20px; width: 12px; height: 6px; border-radius: 2px; background: #ff3b2a; box-shadow: 0 0 8px #ff3b2a"></span><span style="position: absolute; right: 6px; top: 20px; width: 12px; height: 6px; border-radius: 2px; background: #ff3b2a; box-shadow: 0 0 8px #ff3b2a"></span><span style="position: absolute; left: 24px; right: 24px; top: 20px; height: 8px; border-radius: 2px; background: #f6f0dc; border: 1px solid #14140f"></span><span style="position: absolute; left: 6px; bottom: 0; width: 12px; height: 8px; background: #14140f; border-radius: 0 0 3px 3px"></span><span style="position: absolute; right: 6px; bottom: 0; width: 12px; height: 8px; background: #14140f; border-radius: 0 0 3px 3px"></span></span></span><span aria-hidden="true" style="position: absolute; left: 318px; top: 190px; width: 70px; height: 40px; margin-left: -35px; transform: scale(0.45); transform-origin: 50% 100%"><span style="position: absolute; inset: 0; animation: carSway 3s 2.2s ease-in-out infinite"><span style="position: absolute; left: 12px; right: 12px; top: 0; height: 16px; border-radius: 10px 10px 2px 2px; background: #2fb45a; border: 3px solid #14140f; border-bottom: 0"></span><span style="position: absolute; left: 18px; right: 18px; top: 4px; height: 8px; border-radius: 4px 4px 0 0; background: #8fb4cf"></span><span style="position: absolute; left: 0; right: 0; top: 14px; height: 20px; border-radius: 6px; background: #2fb45a; border: 3px solid #14140f"></span><span style="position: absolute; left: 6px; top: 20px; width: 12px; height: 6px; border-radius: 2px; background: #ff3b2a; box-shadow: 0 0 8px #ff3b2a"></span><span style="position: absolute; right: 6px; top: 20px; width: 12px; height: 6px; border-radius: 2px; background: #ff3b2a; box-shadow: 0 0 8px #ff3b2a"></span><span style="position: absolute; left: 24px; right: 24px; top: 20px; height: 8px; border-radius: 2px; background: #f6f0dc; border: 1px solid #14140f"></span><span style="position: absolute; left: 6px; bottom: 0; width: 12px; height: 8px; background: #14140f; border-radius: 0 0 3px 3px"></span><span style="position: absolute; right: 6px; bottom: 0; width: 12px; height: 8px; background: #14140f; border-radius: 0 0 3px 3px"></span></span></span><span aria-hidden="true" style="position: absolute; left: 372px; top: 220px; width: 70px; height: 40px; margin-left: -35px; transform: scale(0.9); transform-origin: 50% 100%"><span style="position: absolute; inset: 0; animation: carSway 3s 0.6s ease-in-out infinite"><span style="position: absolute; left: 12px; right: 12px; top: 0; height: 16px; border-radius: 10px 10px 2px 2px; background: #2c6fd1; border: 3px solid #14140f; border-bottom: 0"></span><span style="position: absolute; left: 18px; right: 18px; top: 4px; height: 8px; border-radius: 4px 4px 0 0; background: #8fb4cf"></span><span style="position: absolute; left: 0; right: 0; top: 14px; height: 20px; border-radius: 6px; background: #2c6fd1; border: 3px solid #14140f"></span><span style="position: absolute; left: 6px; top: 20px; width: 12px; height: 6px; border-radius: 2px; background: #ff3b2a; box-shadow: 0 0 8px #ff3b2a"></span><span style="position: absolute; right: 6px; top: 20px; width: 12px; height: 6px; border-radius: 2px; background: #ff3b2a; box-shadow: 0 0 8px #ff3b2a"></span><span style="position: absolute; left: 24px; right: 24px; top: 20px; height: 8px; border-radius: 2px; background: #f6f0dc; border: 1px solid #14140f"></span><span style="position: absolute; left: 6px; bottom: 0; width: 12px; height: 8px; background: #14140f; border-radius: 0 0 3px 3px"></span><span style="position: absolute; right: 6px; bottom: 0; width: 12px; height: 8px; background: #14140f; border-radius: 0 0 3px 3px"></span></span></span>
+<div aria-hidden="true" style="position: absolute; left: 110px; top: 50px; width: 340px; transform-origin: 170px 110px; animation: gantryZoom 4.8s cubic-bezier(.5,0,.9,.6) infinite">
+<div style="display: flex; gap: 6px; padding: 6px; background: #14140f; border: 3px solid #5a5a4e; border-radius: 6px"><div style="flex: 1; padding: 6px 4px; border-radius: 4px; background: #ffd21f; color: #14140f; border: 2px solid #f0e3bd; text-align: center; font: 700 10px 'JetBrains Mono'; letter-spacing: .06em">{{ v.tx.k25 }}<div style="font: 400 14px Bungee; margin-top: 2px">↓</div></div><div style="flex: 1; padding: 6px 4px; border-radius: 4px; background: #e5402b; color: #fff; border: 2px solid #f0e3bd; text-align: center; font: 700 10px 'JetBrains Mono'; letter-spacing: .06em">{{ v.tx.k26 }}<div style="font: 400 14px Bungee; margin-top: 2px">↓</div></div><div style="flex: 1; padding: 6px 4px; border-radius: 4px; background: #2fb45a; color: #fff; border: 2px solid #f0e3bd; text-align: center; font: 700 10px 'JetBrains Mono'; letter-spacing: .06em">{{ v.tx.k27 }}<div style="font: 400 14px Bungee; margin-top: 2px">↓</div></div><div style="flex: 1; padding: 6px 4px; border-radius: 4px; background: #2c6fd1; color: #fff; border: 2px solid #f0e3bd; text-align: center; font: 700 10px 'JetBrains Mono'; letter-spacing: .06em">{{ v.tx.k28 }}<div style="font: 400 14px Bungee; margin-top: 2px">↓</div></div></div>
+<span style="position: absolute; left: 6px; top: 100%; width: 6px; height: 70px; background: #5a5a4e"></span><span style="position: absolute; right: 6px; top: 100%; width: 6px; height: 70px; background: #5a5a4e"></span>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 104px; background: linear-gradient(#14140f, #0b0b08); border-top: 4px solid #2a2a22; border-radius: 50% 50% 0 0 / 30px 30px 0 0; display: flex; align-items: center; justify-content: center; gap: 22px; padding-top: 8px">
+<svg width="86" height="56" viewBox="0 0 86 56"><path d="M8 50 A35 35 0 0 1 78 50" fill="none" stroke="#3a3a30" stroke-width="7" stroke-linecap="round" /><path d="M8 50 A35 35 0 0 1 64 22" fill="none" stroke="#ffd21f" stroke-width="7" stroke-linecap="round" /><g style="transform-origin: 43px 50px; animation: needle 2.4s ease-in-out infinite"><path d="M43 50 L43 20" stroke="#e5402b" stroke-width="3.5" stroke-linecap="round" /></g><circle cx="43" cy="50" r="5" fill="#f0e3bd" /></svg>
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 10px; background: #1c1c16; border: 2px solid #ffd21f; min-width: 200px"><img :src="IMG.logo" alt="" width="40" height="40" style="animation: bob 2.4s ease-in-out infinite"><div><div style="font: 700 10px 'JetBrains Mono'; letter-spacing: .12em; color: #cfc6a8">{{ v.tx.k29 }}</div><div style="font: 400 18px Bungee; color: #ffd21f; margin-top: 2px">{{ v.tx.k30 }}</div><div style="font: 700 9px 'JetBrains Mono'; color: #cfc6a8; letter-spacing: .1em">{{ v.tx.k31 }}</div></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px; font: 700 10px 'JetBrains Mono'; color: #cfc6a8"><span style="display: flex; gap: 6px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 3px; background: #2fb45a"></span>{{ v.tx.k32 }}</span><span style="display: flex; gap: 6px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 3px; background: #ffd21f"></span>{{ v.tx.k33 }}</span><span style="display: flex; gap: 6px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 3px; background: #e5402b; animation: blink 1s steps(2) infinite"></span>{{ v.tx.k34 }}</span></div>
+</div>
+<span aria-hidden="true" style="position: absolute; left: 14px; top: 12px; padding: 4px 10px; border-radius: 6px; background: rgba(20,20,15,.7); color: #ffd21f; font: 700 10px 'JetBrains Mono'; letter-spacing: .12em">{{ v.tx.k35 }}</span>
+</div>
+</div>
+<div style="position: relative; max-width: 1200px; margin: 56px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px"><div class="rv" style="padding: 20px; border-radius: 14px; background: #1f1f18; border: 2px solid #3a3a30; animation-delay: 0.0s"><div style="font: 400 34px Bungee; color: #ffd21f">4</div><p :dir="v.tdir" style="margin: 8px 0 0; font-size: 14px; line-height: 1.45">{{ v.tx.k36 }}</p></div><div class="rv" style="padding: 20px; border-radius: 14px; background: #1f1f18; border: 2px solid #3a3a30; animation-delay: 0.1s"><div style="font: 400 34px Bungee; color: #ffd21f">25%</div><p :dir="v.tdir" style="margin: 8px 0 0; font-size: 14px; line-height: 1.45">{{ v.tx.k37 }}</p></div><div class="rv" style="padding: 20px; border-radius: 14px; background: #1f1f18; border: 2px solid #3a3a30; animation-delay: 0.2s"><div style="font: 400 34px Bungee; color: #ffd21f">{{ v.tx.k38 }}</div><p :dir="v.tdir" style="margin: 8px 0 0; font-size: 14px; line-height: 1.45">{{ v.tx.k39 }}</p></div><div class="rv" style="padding: 20px; border-radius: 14px; background: #1f1f18; border: 2px solid #3a3a30; animation-delay: 0.30000000000000004s"><div style="font: 400 34px Bungee; color: #ffd21f">{{ v.tx.k40 }}</div><p :dir="v.tdir" style="margin: 8px 0 0; font-size: 14px; line-height: 1.45">{{ v.tx.k41 }}</p></div></div>
 </section>
-
-<!-- Facts strip -->
-<section class="pp-facts" aria-label="Programme at a glance"><div class="pp-wrap">
-  <div><b>4</b><span>products to sell: organisations, hospitals, schools and individual learners</span></div>
-  <div><b>25%</b><span>partner margin on every AI Driving License course you sell</span></div>
-  <div><b>Recurring</b><span>monthly and annual subscriptions that renew with your customer</span></div>
-  <div><b>2 platforms</b><span>Slack, Microsoft Teams or Google Workspace for organisations and hospitals; the AIDL Student &amp; Learner Driver platform for schools and individuals</span></div>
-</div></section>
-
-<!-- What you sell -->
-<section class="pp-band pp-sell" id="sell">
-  <div class="pp-wrap">
-    <span class="pp-eb">What you sell</span>
-    <h2>Four lanes. One license everyone recognises.</h2>
-    <p>Each product ends the same way: people learn, they're tested, and they earn an AI Driving License that anyone can verify. Pick the lanes that match your customers, or sell all four.</p>
-    <div class="pp-pgrid">
-      <article v-for="p in PRODUCTS" :key="p.key" class="pp-pc">
-        <header><h3>{{ p.name }}</h3><small>{{ p.tag }}</small></header>
-        <div class="pp-bd">
-          <ul><li v-for="(pt, i) in p.pts" :key="i">{{ pt }}</li></ul>
-          <div class="pp-price">
-            <div v-for="(r, i) in p.price" :key="i"><span>{{ r[0] }}</span><span>{{ r[1] }}</span></div>
-            <div class="pp-earn">You earn: {{ p.earn }}</div>
-          </div>
-        </div>
-      </article>
-    </div>
-    <div class="pp-addon">
-      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="4" width="52" height="56" rx="6" fill="#ffcc00"/><path d="M16 20h32M16 30h32M16 40h20" stroke="#14140f" stroke-width="5"/><circle cx="46" cy="44" r="9" fill="#1f6b3a"/><path d="M41 44l4 4 6-7" stroke="#fff" stroke-width="3" fill="none"/></svg>
-      <div><h3>Door-opener: "Don't have an AI policy? We build it for you."</h3><p>Many prospects stall because they don't have an AI policy yet. Offer AIDL's policy-building service to companies, hospitals and schools: a short questionnaire or 30-minute call, a tailored draft, revisions until the customer signs off, then it goes live in AIDL with a license for every person. Quoted per customer.</p></div>
-    </div>
-  </div>
+<!-- WHAT YOU SELL -->
+<section id="sell" data-spy="sell" style="padding: 96px 24px; background: #f6f0dc">
+<div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k42 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 64px); line-height: 1.04; color: inherit">{{ v.tx.k43 }} <span style="color: #e5402b">{{ v.tx.k44 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 34px; max-width: 760px; font-size: 19px; line-height: 1.55">{{ v.tx.k45 }}</p>
+<div role="group" aria-label="Products" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin-bottom: 22px">
+<template v-for="(pb, pbI) in v.prodBtns" :key="pbI"><button type="button" @click="pb.pick" :aria-pressed="pb.on" :style="`position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px; text-align: left; cursor: pointer; border-radius: 16px; border: 3px solid #14140f; background: ${pb.bg}; color: ${pb.fg}; box-shadow: ${pb.sh}; transform: ${pb.tf}; transition: all .3s cubic-bezier(.2,.9,.25,1)`"><span :style="`position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: ${pb.c}`"></span><span style="font: 700 11px 'JetBrains Mono'; letter-spacing: .1em; opacity: .85">{{ pb.k }}</span><span style="font: 400 19px Bungee">{{ pb.t }}</span><span style="font-size: 14px; opacity: .85">{{ pb.p }}</span></button></template>
+</div>
+<div :key="v.prod.key" role="region" aria-live="polite" aria-label="Product details" :style="`display: flex; flex-wrap: wrap; gap: 26px; padding: 30px; border-radius: 22px; background: #14140f; color: #f0e3bd; border: 4px solid #14140f; box-shadow: 12px 12px 0 ${v.prod.c}; animation: detIn .45s cubic-bezier(.2,.9,.25,1) both`">
+<div style="flex: 1.3 1 420px; min-width: 0">
+<div :style="`font: 700 12px 'JetBrains Mono'; letter-spacing: .12em; color: ${v.prod.c}`">{{ v.prod.k }}</div>
+<h3 :dir="v.tdir" style="margin: 6px 0 16px; font-family: Bungee, sans-serif; font-weight: 400; font-size: 32px; color: #f6f0dc">{{ v.prod.t }}</h3>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px"><template v-for="(pt, ptI) in v.prod.pts" :key="ptI"><li :dir="v.tdir" :style="`display: flex; gap: 12px; font-size: 16px; line-height: 1.45; animation: rowIn .45s calc(${ptI} * .08s) both`"><span :style="`flex: 0 0 22px; height: 22px; border-radius: 50%; background: ${v.prod.c}; color: #14140f; display: flex; align-items: center; justify-content: center; font: 700 12px 'JetBrains Mono'`">✓</span>{{ pt }}</li></template></ul>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<template v-for="(rw, rwI) in v.prod.rows" :key="rwI"><div :style="`display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 10px; background: #1f1f18; border: 2px solid #3a3a30; animation: rowIn .45s calc(.2s + ${rwI} * .08s) both`"><span style="font: 700 11px 'JetBrains Mono'; letter-spacing: .08em; color: #b5ab8c">{{ rw.k }}</span><span style="text-align: right; font-weight: 700; font-size: 14px">{{ rw.v }}</span></div></template>
+<div :style="`margin-top: 6px; padding: 16px; border-radius: 12px; background: ${v.prod.c}; color: #14140f; font-size: 15px; line-height: 1.45; animation: licPop .6s .35s cubic-bezier(.2,.9,.25,1.3) both`"><b style="font: 400 15px Bungee">{{ v.tx.k46 }}</b> {{ v.prod.earn }}</div>
+</div>
+</div>
+<div class="rv" style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; padding: 24px; border-radius: 18px; background: #ffd21f; border: 4px solid #14140f">
+<span aria-hidden="true" style="flex: 0 0 64px; height: 64px; border-radius: 12px; background: #14140f; color: #ffd21f; display: flex; align-items: center; justify-content: center; font: 400 28px Bungee; animation: swing 3s ease-in-out infinite">🗝</span>
+<div style="flex: 1 1 500px; min-width: 0"><div style="font: 400 20px Bungee">{{ v.tx.k47 }}</div><p :dir="v.tdir" style="margin: 6px 0 0; font-size: 15px; line-height: 1.5">{{ v.tx.k48 }}</p></div>
+</div>
+</div>
 </section>
-
-<!-- Earnings estimator -->
-<section class="pp-band pp-calc" id="earn">
-  <div class="pp-wrap">
-    <span class="pp-eb" style="background:var(--pp-y);color:var(--pp-ink)">Earnings estimator</span>
-    <h2>See what a year on the road is worth.</h2>
-    <p>Enter the customers you could bring on in your first year. The estimate uses AIDL's live prices, including volume bands for organisations and hospitals and the 10% saving on annual billing.</p>
-    <div class="pp-cgrid">
-      <div class="pp-inp">
-        <div class="pp-grp"><h4>Companies</h4><div class="pp-gi2">
-          <label class="pp-fl">Company customers<input type="number" v-model.number="est.coN" min="0" max="1000" inputmode="numeric"></label>
-          <label class="pp-fl">Average users per company<input type="number" v-model.number="est.coU" min="0" max="20000" inputmode="numeric"></label>
-          <label class="pp-fl">Plan<select v-model="est.coP"><option value="basic">Basic (USD 5 list)</option><option value="advanced">Advanced (USD 15 list)</option></select></label>
-          <label class="pp-fl">Billing<select v-model="est.coB"><option value="monthly">Monthly</option><option value="annual">Annual upfront (10% off)</option></select></label>
-        </div></div>
-        <div class="pp-grp"><h4>Hospitals</h4><div class="pp-gi2">
-          <label class="pp-fl">Hospital customers<input type="number" v-model.number="est.hoN" min="0" max="1000" inputmode="numeric"></label>
-          <label class="pp-fl">Average staff per hospital<input type="number" v-model.number="est.hoU" min="0" max="20000" inputmode="numeric"></label>
-          <label class="pp-fl">Plan<select v-model="est.hoP"><option value="basic">Basic (USD 5 list)</option><option value="advanced">Advanced (USD 15 list)</option></select></label>
-          <label class="pp-fl">Billing<select v-model="est.hoB"><option value="monthly">Monthly</option><option value="annual">Annual upfront (10% off)</option></select></label>
-        </div></div>
-        <div class="pp-grp"><h4>Schools</h4><div class="pp-gi2">
-          <label class="pp-fl">School customers<input type="number" v-model.number="est.scN" min="0" max="5000" inputmode="numeric"></label>
-          <label class="pp-fl">Students and teachers per school<input type="number" v-model.number="est.scU" min="0" max="20000" inputmode="numeric"></label>
-        </div></div>
-        <div class="pp-grp"><h4>Individual course</h4><div class="pp-gi2">
-          <label class="pp-fl">Learners<input type="number" v-model.number="est.inU" min="0" max="100000" inputmode="numeric"></label>
-        </div></div>
-        <div class="pp-grp"><h4>Your subscription margin <span style="font:500 14px var(--pp-fb);color:#b9b5a3">(example rate)</span></h4>
-          <div class="pp-mg"><input type="range" min="5" max="40" step="1" v-model.number="est.margin"><output>{{ est.margin }}%</output></div>
-          <p class="pp-hint">Applies to companies, hospitals and schools. Your actual rate is set in your partner agreement. The course margin is always 25%.</p>
-        </div>
-      </div>
-      <div class="pp-out" aria-live="polite">
-        <h3>Your estimated first-year earnings</h3>
-        <div class="pp-big">USD {{ fmt(totalEarn) }}</div>
-        <div style="font-weight:600">on USD {{ fmt(totalSales) }} of AIDL sales</div>
-        <div class="pp-lines">
-          <div v-for="r in estRows" :key="r.name"><span>{{ r.name }}<small v-if="r.note"> · {{ r.note }}</small></span><b>USD {{ fmt(r.earn) }}</b><span class="pp-bar"><i :style="{ width: (r.earn / maxEarn * 100).toFixed(1) + '%' }"></i></span></div>
-        </div>
-        <p class="pp-note">An estimate, not an offer. The course margin is fixed at 25%. Subscription margins for companies, hospitals and schools are set in your partner agreement; the slider shows an example rate. Prices in US dollars, before local taxes; admins are free and not counted.</p>
-      </div>
-    </div>
-  </div>
+<!-- EARNINGS -->
+<section id="earnings" data-spy="earnings" style="position: relative; overflow: hidden; padding: 96px 24px; background: #14140f; color: #f0e3bd">
+<div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #ffd21f; color: #14140f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k49 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 64px); line-height: 1.04; color: #f6f0dc">{{ v.tx.k50 }} <span style="color: #ffd21f">{{ v.tx.k51 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 36px; max-width: 760px; font-size: 19px; line-height: 1.55">{{ v.tx.k52 }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 1.4 1 540px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px">
+<div style="padding: 18px; border-radius: 16px; background: #1f1f18; border: 2px solid #3a3a30; border-top: 6px solid #ffd21f"><div style="font: 400 18px Bungee; color: #f6f0dc">{{ v.tx.k0 }}</div><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px dashed #3a3a30"><span style="font-size: 14px">{{ v.tx.k53 }}</span><span style="display: flex; align-items: center; gap: 6px"><button type="button" @click="v.est.cc.dec" aria-label="Fewer: Company customers" style="width: 30px; height: 30px; border-radius: 8px; border: 2px solid #ffd21f; background: transparent; color: #ffd21f; cursor: pointer; font: 700 16px 'JetBrains Mono'">−</button><span :key="v.est.cc.v" style="min-width: 64px; text-align: center; font: 400 18px Bungee; color: #ffd21f; animation: numPop .3s ease both">{{ v.est.cc.v }}</span><button type="button" @click="v.est.cc.inc" aria-label="More: Company customers" style="width: 30px; height: 30px; border-radius: 8px; border: 2px solid #ffd21f; background: #ffd21f; color: #14140f; cursor: pointer; font: 700 16px 'JetBrains Mono'">+</button></span></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px dashed #3a3a30"><span style="font-size: 14px">{{ v.tx.k54 }}</span><span style="display: flex; align-items: center; gap: 6px"><button type="button" @click="v.est.cu.dec" aria-label="Fewer: Average users per company" style="width: 30px; height: 30px; border-radius: 8px; border: 2px solid #ffd21f; background: transparent; color: #ffd21f; cursor: pointer; font: 700 16px 'JetBrains Mono'">−</button><span :key="v.est.cu.v" style="min-width: 64px; text-align: center; font: 400 18px Bungee; color: #ffd21f; animation: numPop .3s ease both">{{ v.est.cu.v }}</span><button type="button" @click="v.est.cu.inc" aria-label="More: Average users per company" style="width: 30px; height: 30px; border-radius: 8px; border: 2px solid #ffd21f; background: #ffd21f; color: #14140f; cursor: pointer; font: 700 16px 'JetBrains Mono'">+</button></span></div><div style="display: flex; gap: 6px; margin-top: 10px"><template v-for="(o, oI) in v.est.cPlan" :key="oI"><button type="button" @click="o.pick" :aria-pressed="o.on" :style="`flex: 1; padding: 8px 6px; border-radius: 8px; cursor: pointer; border: 2px solid #ffd21f; background: ${o.bg}; color: ${o.fg}; font: 700 11px 'JetBrains Mono'`">{{ o.t }}</button></template></div></div>
+<div style="padding: 18px; border-radius: 16px; background: #1f1f18; border: 2px solid #3a3a30; border-top: 6px solid #e5402b"><div style="font: 400 18px Bungee; color: #f6f0dc">{{ v.tx.k1 }}</div><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px dashed #3a3a30"><span style="font-size: 14px">{{ v.tx.k55 }}</span><span style="display: flex; align-items: center; gap: 6px"><button type="button" @click="v.est.hc.dec" aria-label="Fewer: Hospital customers" style="width: 30px; height: 30px; border-radius: 8px; border: 2px solid #ffd21f; background: transparent; color: #ffd21f; cursor: pointer; font: 700 16px 'JetBrains Mono'">−</button><span :key="v.est.hc.v" style="min-width: 64px; text-align: center; font: 400 18px Bungee; color: #ffd21f; animation: numPop .3s ease both">{{ v.est.hc.v }}</span><button type="button" @click="v.est.hc.inc" aria-label="More: Hospital customers" style="width: 30px; height: 30px; border-radius: 8px; border: 2px solid #ffd21f; background: #ffd21f; color: #14140f; cursor: pointer; font: 700 16px 'JetBrains Mono'">+</button></span></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px dashed #3a3a30"><span style="font-size: 14px">{{ v.tx.k56 }}</span><span style="display: flex; align-items: center; gap: 6px"><button type="button" @click="v.est.hu.dec" aria-label="Fewer: Average staff per hospital" style="width: 30px; height: 30px; border-radius: 8px; border: 2px solid #ffd21f; background: transparent; color: #ffd21f; cursor: pointer; font: 700 16px 'JetBrains Mono'">−</button><span :key="v.est.hu.v" style="min-width: 64px; text-align: center; font: 400 18px Bungee; color: #ffd21f; animation: numPop .3s ease both">{{ v.est.hu.v }}</span><button type="button" @click="v.est.hu.inc" aria-label="More: Average staff per hospital" style="width: 30px; height: 30px; border-radius: 8px; border: 2px solid #ffd21f; background: #ffd21f; color: #14140f; cursor: pointer; font: 700 16px 'JetBrains Mono'">+</button></span></div><div style="display: flex; gap: 6px; margin-top: 10px"><template v-for="(o, oI) in v.est.hPlan" :key="oI"><button type="button" @click="o.pick" :aria-pressed="o.on" :style="`flex: 1; padding: 8px 6px; border-radius: 8px; cursor: pointer; border: 2px solid #ffd21f; background: ${o.bg}; color: ${o.fg}; font: 700 11px 'JetBrains Mono'`">{{ o.t }}</button></template></div></div>
+<div style="padding: 18px; border-radius: 16px; background: #1f1f18; border: 2px solid #3a3a30; border-top: 6px solid #2fb45a"><div style="font: 400 18px Bungee; color: #f6f0dc">{{ v.tx.k57 }}</div><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px dashed #3a3a30"><span style="font-size: 14px">{{ v.tx.k58 }}</span><span style="display: flex; align-items: center; gap: 6px"><button type="button" @click="v.est.sc.dec" aria-label="Fewer: School customers" style="width: 30px; height: 30px; border-radius: 8px; border: 2px solid #ffd21f; background: transparent; color: #ffd21f; cursor: pointer; font: 700 16px 'JetBrains Mono'">−</button><span :key="v.est.sc.v" style="min-width: 64px; text-align: center; font: 400 18px Bungee; color: #ffd21f; animation: numPop .3s ease both">{{ v.est.sc.v }}</span><button type="button" @click="v.est.sc.inc" aria-label="More: School customers" style="width: 30px; height: 30px; border-radius: 8px; border: 2px solid #ffd21f; background: #ffd21f; color: #14140f; cursor: pointer; font: 700 16px 'JetBrains Mono'">+</button></span></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px dashed #3a3a30"><span style="font-size: 14px">{{ v.tx.k59 }}</span><span style="display: flex; align-items: center; gap: 6px"><button type="button" @click="v.est.su.dec" aria-label="Fewer: Students and teachers per school" style="width: 30px; height: 30px; border-radius: 8px; border: 2px solid #ffd21f; background: transparent; color: #ffd21f; cursor: pointer; font: 700 16px 'JetBrains Mono'">−</button><span :key="v.est.su.v" style="min-width: 64px; text-align: center; font: 400 18px Bungee; color: #ffd21f; animation: numPop .3s ease both">{{ v.est.su.v }}</span><button type="button" @click="v.est.su.inc" aria-label="More: Students and teachers per school" style="width: 30px; height: 30px; border-radius: 8px; border: 2px solid #ffd21f; background: #ffd21f; color: #14140f; cursor: pointer; font: 700 16px 'JetBrains Mono'">+</button></span></div></div>
+<div style="padding: 18px; border-radius: 16px; background: #1f1f18; border: 2px solid #3a3a30; border-top: 6px solid #2c6fd1"><div style="font: 400 18px Bungee; color: #f6f0dc">{{ v.tx.k60 }}</div><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px dashed #3a3a30"><span style="font-size: 14px">{{ v.tx.k61 }}</span><span style="display: flex; align-items: center; gap: 6px"><button type="button" @click="v.est.il.dec" aria-label="Fewer: Learners" style="width: 30px; height: 30px; border-radius: 8px; border: 2px solid #ffd21f; background: transparent; color: #ffd21f; cursor: pointer; font: 700 16px 'JetBrains Mono'">−</button><span :key="v.est.il.v" style="min-width: 64px; text-align: center; font: 400 18px Bungee; color: #ffd21f; animation: numPop .3s ease both">{{ v.est.il.v }}</span><button type="button" @click="v.est.il.inc" aria-label="More: Learners" style="width: 30px; height: 30px; border-radius: 8px; border: 2px solid #ffd21f; background: #ffd21f; color: #14140f; cursor: pointer; font: 700 16px 'JetBrains Mono'">+</button></span></div><div style="margin-top: 12px; font: 700 11px 'JetBrains Mono'; letter-spacing: .08em; color: #b5ab8c">{{ v.tx.k62 }}</div><div style="display: flex; gap: 6px; margin-top: 10px"><template v-for="(o, oI) in v.est.mOpts" :key="oI"><button type="button" @click="o.pick" :aria-pressed="o.on" :style="`flex: 1; padding: 8px 6px; border-radius: 8px; cursor: pointer; border: 2px solid #ffd21f; background: ${o.bg}; color: ${o.fg}; font: 700 11px 'JetBrains Mono'`">{{ o.t }}</button></template></div></div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; position: sticky; top: 90px; padding: 26px; border-radius: 22px; background: #ffd21f; color: #14140f; border: 4px solid #14140f; box-shadow: 10px 10px 0 #e5402b">
+<div style="font: 700 12px 'JetBrains Mono'; letter-spacing: .12em">{{ v.tx.k63 }}</div>
+<div :key="v.est.key" style="font: 400 clamp(40px, 4.4vw, 58px) Bungee; line-height: 1.05; margin: 8px 0 2px; animation: numPop .45s cubic-bezier(.2,.9,.25,1.3) both">{{ v.est.total }}</div>
+<div style="font-size: 15px; font-weight: 700">{{ t('From total AIDL sales of') }} {{ v.est.sales }}</div>
+<div aria-hidden="true" style="display: flex; height: 18px; margin: 18px 0 14px; border-radius: 9px; overflow: hidden; border: 3px solid #14140f; background: #fff">
+<template v-for="(pp, ppI) in v.est.parts" :key="ppI"><span :style="`width: ${pp.w}%; background: ${pp.c}; transition: width .6s cubic-bezier(.2,.9,.25,1)`"></span></template>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<template v-for="(pp, ppI) in v.est.parts" :key="ppI"><div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(20,20,15,.08)"><span :style="`width: 12px; height: 12px; border-radius: 3px; background: ${pp.c}; border: 2px solid #14140f`"></span><span style="flex: 1; font-size: 14px">{{ pp.t }}</span><b style="font-size: 15px">{{ pp.v }}</b></div></template>
+</div>
+<p :dir="v.tdir" style="margin: 14px 0 0; font-size: 12px; line-height: 1.45">{{ v.tx.k64 }}</p>
+</div>
+</div>
+</div>
 </section>
-
-<!-- How it works -->
-<section class="pp-band" id="how">
-  <div class="pp-wrap">
-    <span class="pp-eb">How it works</span>
-    <h2>From application to first sale.</h2>
-    <div class="pp-steps">
-      <div v-for="(s, i) in STEPS" :key="i" class="pp-st"><span>{{ i + 1 }}</span><h3>{{ s[0] }}</h3><p>{{ s[1] }}</p></div>
-    </div>
-  </div>
+<!-- HOW IT WORKS -->
+<section id="how" data-spy="how" style="padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k65 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 64px); line-height: 1.04; color: inherit">{{ v.tx.k66 }} <span style="color: #e5402b">{{ v.tx.k67 }}</span></h2>
+<div aria-hidden="true" class="rv" style="position: relative; height: 70px; margin: 30px 0 22px; border-radius: 14px; background: #26261e; border: 4px solid #14140f; overflow: hidden">
+<div style="position: absolute; left: 0; right: -68px; top: 29px; height: 4px; background: repeating-linear-gradient(90deg, #ffd21f 0 34px, transparent 34px 68px); animation: dashMove .7s linear infinite"></div>
+<div style="position: absolute; top: 12px; animation: howCar 10s ease-in-out infinite"><svg width="90" height="40" viewBox="0 0 90 40"><path d="M4 30 V20 Q6 10 18 9 L32 3 H58 L72 10 Q86 12 86 22 V30 Z" fill="#e5402b" stroke="#14140f" stroke-width="3" /><path d="M35 7 H56 L66 13 H30 Z" fill="#8fb4cf" /><circle cx="22" cy="31" r="7" fill="#14140f" /><circle cx="68" cy="31" r="7" fill="#14140f" /></svg></div>
+<div style="position: absolute; right: 14px; top: 14px; width: 40px; height: 34px; background: conic-gradient(#fff 0 25%, #14140f 0 50%, #fff 0 75%, #14140f 0) 0 0 / 12px 12px; border: 2px solid #fff"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px"><div style="position: relative; padding: 70px 16px 18px; border-radius: 16px; background: #fff; border: 3px solid #14140f; animation: polOn 10s 0s ease-in-out infinite"><span style="position: absolute; left: 16px; top: 16px; width: 42px; height: 42px; border-radius: 50%; background: #ffd21f; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 400 18px Bungee">1</span><div style="font: 400 19px Bungee">{{ v.tx.k68 }}</div><p :dir="v.tdir" style="margin: 6px 0 0; font-size: 14px; line-height: 1.45">{{ v.tx.k69 }}</p></div><div style="position: relative; padding: 70px 16px 18px; border-radius: 16px; background: #fff; border: 3px solid #14140f; animation: polOn 10s 2s ease-in-out infinite"><span style="position: absolute; left: 16px; top: 16px; width: 42px; height: 42px; border-radius: 50%; background: #ffd21f; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 400 18px Bungee">2</span><div style="font: 400 19px Bungee">{{ v.tx.k70 }}</div><p :dir="v.tdir" style="margin: 6px 0 0; font-size: 14px; line-height: 1.45">{{ v.tx.k71 }}</p></div><div style="position: relative; padding: 70px 16px 18px; border-radius: 16px; background: #fff; border: 3px solid #14140f; animation: polOn 10s 4s ease-in-out infinite"><span style="position: absolute; left: 16px; top: 16px; width: 42px; height: 42px; border-radius: 50%; background: #ffd21f; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 400 18px Bungee">3</span><div style="font: 400 19px Bungee">{{ v.tx.k72 }}</div><p :dir="v.tdir" style="margin: 6px 0 0; font-size: 14px; line-height: 1.45">{{ v.tx.k73 }}</p></div><div style="position: relative; padding: 70px 16px 18px; border-radius: 16px; background: #fff; border: 3px solid #14140f; animation: polOn 10s 6s ease-in-out infinite"><span style="position: absolute; left: 16px; top: 16px; width: 42px; height: 42px; border-radius: 50%; background: #ffd21f; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 400 18px Bungee">4</span><div style="font: 400 19px Bungee">{{ v.tx.k74 }}</div><p :dir="v.tdir" style="margin: 6px 0 0; font-size: 14px; line-height: 1.45">{{ v.tx.k75 }}</p></div><div style="position: relative; padding: 70px 16px 18px; border-radius: 16px; background: #fff; border: 3px solid #14140f; animation: polOn 10s 8s ease-in-out infinite"><span style="position: absolute; left: 16px; top: 16px; width: 42px; height: 42px; border-radius: 50%; background: #ffd21f; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 400 18px Bungee">5</span><div style="font: 400 19px Bungee">{{ v.tx.k76 }}</div><p :dir="v.tdir" style="margin: 6px 0 0; font-size: 14px; line-height: 1.45">{{ v.tx.k77 }}</p></div></div>
+</div>
 </section>
-
-<!-- What you get -->
-<section class="pp-band pp-get" id="get">
-  <div class="pp-wrap">
-    <span class="pp-eb">What you get</span>
-    <h2>Everything you need to sell from day one.</h2>
-    <div class="pp-ggrid">
-      <div v-for="g in GETS" :key="g[0]" class="pp-gi">
-        <div v-html="ICONS[g[0]]"></div>
-        <h3>{{ g[1] }}</h3>
-        <p>{{ g[2] }}</p>
-      </div>
-    </div>
-  </div>
+<!-- WHAT YOU GET -->
+<section id="get" data-spy="get" style="padding: 96px 24px; background: #f6f0dc; border-top: 4px solid #14140f">
+<div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k78 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 64px); line-height: 1.04; color: inherit">{{ v.tx.k79 }} <span style="color: #e5402b">{{ v.tx.k80 }}</span></h2>
+<div style="margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px"><div class="tilt" style="position: relative; overflow: hidden; padding: 24px; border-radius: 18px; background: #14140f; color: #f0e3bd; border: 4px solid #14140f; animation: cardDeal .7s 0.0s cubic-bezier(.2,.9,.25,1.2) both"><span aria-hidden="true" style="display: inline-flex; width: 54px; height: 54px; border-radius: 14px; background: #ffd21f; align-items: center; justify-content: center; font-size: 26px; animation: bobT 2.4s ease-in-out infinite">🎨</span><div style="margin-top: 14px; font: 400 19px Bungee; color: #f6f0dc">{{ v.tx.k81 }}</div><p :dir="v.tdir" style="margin: 8px 0 0; font-size: 15px; line-height: 1.5">{{ v.tx.k82 }}</p><span aria-hidden="true" style="position: absolute; top: -30%; bottom: -30%; left: 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,210,31,.18), transparent); animation: signGlint 7s 0.0s ease-in-out infinite"></span></div><div class="tilt" style="position: relative; overflow: hidden; padding: 24px; border-radius: 18px; background: #14140f; color: #f0e3bd; border: 4px solid #14140f; animation: cardDeal .7s 0.1s cubic-bezier(.2,.9,.25,1.2) both"><span aria-hidden="true" style="display: inline-flex; width: 54px; height: 54px; border-radius: 14px; background: #ffd21f; align-items: center; justify-content: center; font-size: 26px; animation: bobT 2.6s ease-in-out infinite">🧭</span><div style="margin-top: 14px; font: 400 19px Bungee; color: #f6f0dc">{{ v.tx.k83 }}</div><p :dir="v.tdir" style="margin: 8px 0 0; font-size: 15px; line-height: 1.5">{{ v.tx.k84 }}</p><span aria-hidden="true" style="position: absolute; top: -30%; bottom: -30%; left: 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,210,31,.18), transparent); animation: signGlint 7s 0.9s ease-in-out infinite"></span></div><div class="tilt" style="position: relative; overflow: hidden; padding: 24px; border-radius: 18px; background: #14140f; color: #f0e3bd; border: 4px solid #14140f; animation: cardDeal .7s 0.2s cubic-bezier(.2,.9,.25,1.2) both"><span aria-hidden="true" style="display: inline-flex; width: 54px; height: 54px; border-radius: 14px; background: #ffd21f; align-items: center; justify-content: center; font-size: 26px; animation: bobT 2.8s ease-in-out infinite">🚦</span><div style="margin-top: 14px; font: 400 19px Bungee; color: #f6f0dc">{{ v.tx.k85 }}</div><p :dir="v.tdir" style="margin: 8px 0 0; font-size: 15px; line-height: 1.5">{{ v.tx.k86 }}</p><span aria-hidden="true" style="position: absolute; top: -30%; bottom: -30%; left: 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,210,31,.18), transparent); animation: signGlint 7s 1.8s ease-in-out infinite"></span></div><div class="tilt" style="position: relative; overflow: hidden; padding: 24px; border-radius: 18px; background: #14140f; color: #f0e3bd; border: 4px solid #14140f; animation: cardDeal .7s 0.3s cubic-bezier(.2,.9,.25,1.2) both"><span aria-hidden="true" style="display: inline-flex; width: 54px; height: 54px; border-radius: 14px; background: #ffd21f; align-items: center; justify-content: center; font-size: 26px; animation: bobT 3.0s ease-in-out infinite">🏷</span><div style="margin-top: 14px; font: 400 19px Bungee; color: #f6f0dc">{{ v.tx.k87 }}</div><p :dir="v.tdir" style="margin: 8px 0 0; font-size: 15px; line-height: 1.5">{{ v.tx.k88 }}</p><span aria-hidden="true" style="position: absolute; top: -30%; bottom: -30%; left: 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,210,31,.18), transparent); animation: signGlint 7s 2.7s ease-in-out infinite"></span></div><div class="tilt" style="position: relative; overflow: hidden; padding: 24px; border-radius: 18px; background: #14140f; color: #f0e3bd; border: 4px solid #14140f; animation: cardDeal .7s 0.4s cubic-bezier(.2,.9,.25,1.2) both"><span aria-hidden="true" style="display: inline-flex; width: 54px; height: 54px; border-radius: 14px; background: #ffd21f; align-items: center; justify-content: center; font-size: 26px; animation: bobT 3.2s ease-in-out infinite">📜</span><div style="margin-top: 14px; font: 400 19px Bungee; color: #f6f0dc">{{ v.tx.k89 }}</div><p :dir="v.tdir" style="margin: 8px 0 0; font-size: 15px; line-height: 1.5">{{ v.tx.k90 }}</p><span aria-hidden="true" style="position: absolute; top: -30%; bottom: -30%; left: 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,210,31,.18), transparent); animation: signGlint 7s 3.6s ease-in-out infinite"></span></div><div class="tilt" style="position: relative; overflow: hidden; padding: 24px; border-radius: 18px; background: #14140f; color: #f0e3bd; border: 4px solid #14140f; animation: cardDeal .7s 0.5s cubic-bezier(.2,.9,.25,1.2) both"><span aria-hidden="true" style="display: inline-flex; width: 54px; height: 54px; border-radius: 14px; background: #ffd21f; align-items: center; justify-content: center; font-size: 26px; animation: bobT 3.4s ease-in-out infinite">📞</span><div style="margin-top: 14px; font: 400 19px Bungee; color: #f6f0dc">{{ v.tx.k91 }}</div><p :dir="v.tdir" style="margin: 8px 0 0; font-size: 15px; line-height: 1.5">{{ v.tx.k92 }}</p><span aria-hidden="true" style="position: absolute; top: -30%; bottom: -30%; left: 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,210,31,.18), transparent); animation: signGlint 7s 4.5s ease-in-out infinite"></span></div></div>
+</div>
 </section>
-
-<!-- Who it's for -->
-<section class="pp-band pp-who" id="who">
-  <div class="pp-wrap">
-    <div>
-      <span class="pp-eb">Who it's for</span>
-      <h2>Already in the room? Then you're the right partner.</h2>
-      <p>AIDL fits businesses that already advise, supply or train organisations. If your customers ask "what are we doing about AI?", you have the answer in your bag.</p>
-    </div>
-    <div class="pp-chips">
-      <span v-for="t in BUSINESS_TYPES" :key="t[0]">{{ t[1] }}</span>
-    </div>
-  </div>
+<!-- WHO IT'S FOR -->
+<section id="who" data-spy="who" style="padding: 96px 24px; background: #ffd21f; border-top: 4px solid #14140f; border-bottom: 4px solid #14140f">
+<div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k93 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 64px); line-height: 1.04; color: inherit">{{ v.tx.k94 }} <span style="color: #e5402b">{{ v.tx.k95 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 34px; max-width: 760px; font-size: 19px; line-height: 1.55">{{ v.tx.k96 }}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px 16px"><div class="sign" style="display: flex; flex-direction: column; align-items: center; animation: lawSignUp .7s 0.10s cubic-bezier(.2,.9,.3,1.2) both"><div style="width: 100%; box-sizing: border-box; padding: 18px 16px; background: #2b6b3a; color: #fff; border: 4px solid #fff; outline: 4px solid #2b6b3a; border-radius: 12px; text-align: center; font: 400 16px Bungee; line-height: 1.25">{{ v.tx.k97 }}</div><div style="width: 10px; height: 26px; background: #8b8b80"></div></div><div class="sign" style="display: flex; flex-direction: column; align-items: center; animation: lawSignUp .7s 0.18s cubic-bezier(.2,.9,.3,1.2) both"><div style="width: 100%; box-sizing: border-box; padding: 18px 16px; background: #2c6fd1; color: #fff; border: 4px solid #fff; outline: 4px solid #2c6fd1; border-radius: 12px; text-align: center; font: 400 16px Bungee; line-height: 1.25">{{ v.tx.k98 }}</div><div style="width: 10px; height: 26px; background: #8b8b80"></div></div><div class="sign" style="display: flex; flex-direction: column; align-items: center; animation: lawSignUp .7s 0.26s cubic-bezier(.2,.9,.3,1.2) both"><div style="width: 100%; box-sizing: border-box; padding: 18px 16px; background: #e5402b; color: #fff; border: 4px solid #fff; outline: 4px solid #e5402b; border-radius: 12px; text-align: center; font: 400 16px Bungee; line-height: 1.25">{{ v.tx.k99 }}</div><div style="width: 10px; height: 26px; background: #8b8b80"></div></div><div class="sign" style="display: flex; flex-direction: column; align-items: center; animation: lawSignUp .7s 0.34s cubic-bezier(.2,.9,.3,1.2) both"><div style="width: 100%; box-sizing: border-box; padding: 18px 16px; background: #2b6b3a; color: #fff; border: 4px solid #fff; outline: 4px solid #2b6b3a; border-radius: 12px; text-align: center; font: 400 16px Bungee; line-height: 1.25">{{ v.tx.k100 }}</div><div style="width: 10px; height: 26px; background: #8b8b80"></div></div><div class="sign" style="display: flex; flex-direction: column; align-items: center; animation: lawSignUp .7s 0.42s cubic-bezier(.2,.9,.3,1.2) both"><div style="width: 100%; box-sizing: border-box; padding: 18px 16px; background: #2c6fd1; color: #fff; border: 4px solid #fff; outline: 4px solid #2c6fd1; border-radius: 12px; text-align: center; font: 400 16px Bungee; line-height: 1.25">{{ v.tx.k101 }}</div><div style="width: 10px; height: 26px; background: #8b8b80"></div></div><div class="sign" style="display: flex; flex-direction: column; align-items: center; animation: lawSignUp .7s 0.50s cubic-bezier(.2,.9,.3,1.2) both"><div style="width: 100%; box-sizing: border-box; padding: 18px 16px; background: #e5402b; color: #fff; border: 4px solid #fff; outline: 4px solid #e5402b; border-radius: 12px; text-align: center; font: 400 16px Bungee; line-height: 1.25">{{ v.tx.k102 }}</div><div style="width: 10px; height: 26px; background: #8b8b80"></div></div><div class="sign" style="display: flex; flex-direction: column; align-items: center; animation: lawSignUp .7s 0.58s cubic-bezier(.2,.9,.3,1.2) both"><div style="width: 100%; box-sizing: border-box; padding: 18px 16px; background: #2b6b3a; color: #fff; border: 4px solid #fff; outline: 4px solid #2b6b3a; border-radius: 12px; text-align: center; font: 400 16px Bungee; line-height: 1.25">{{ v.tx.k103 }}</div><div style="width: 10px; height: 26px; background: #8b8b80"></div></div><div class="sign" style="display: flex; flex-direction: column; align-items: center; animation: lawSignUp .7s 0.66s cubic-bezier(.2,.9,.3,1.2) both"><div style="width: 100%; box-sizing: border-box; padding: 18px 16px; background: #2c6fd1; color: #fff; border: 4px solid #fff; outline: 4px solid #2c6fd1; border-radius: 12px; text-align: center; font: 400 16px Bungee; line-height: 1.25">{{ v.tx.k104 }}</div><div style="width: 10px; height: 26px; background: #8b8b80"></div></div><div class="sign" style="display: flex; flex-direction: column; align-items: center; animation: lawSignUp .7s 0.74s cubic-bezier(.2,.9,.3,1.2) both"><div style="width: 100%; box-sizing: border-box; padding: 18px 16px; background: #e5402b; color: #fff; border: 4px solid #fff; outline: 4px solid #e5402b; border-radius: 12px; text-align: center; font: 400 16px Bungee; line-height: 1.25">{{ v.tx.k105 }}</div><div style="width: 10px; height: 26px; background: #8b8b80"></div></div></div>
+</div>
 </section>
-
-<!-- Apply form -->
-<section class="pp-band pp-apply" id="apply">
-  <div class="pp-wrap pp-agrid">
-    <div>
-      <span class="pp-eb">Apply</span>
-      <h2>Get your partner license.</h2>
-      <p>Tell us about your business and your customers. It takes about three minutes.</p>
-      <p style="font-weight:700;margin-bottom:8px">What happens next</p>
-      <ul>
-        <li>We review your application and reply by email.</li>
-        <li>We book a call to agree territory, products and margins.</li>
-        <li>You sign the partner agreement and get the AIDL brand kit.</li>
-      </ul>
-      <p style="margin-top:18px">Prefer to talk first? <a href="https://bookings.cloud.microsoft/book/ClientMeeting@secureitlabservices.com/" style="font-weight:700">Book a call with our team</a>.</p>
-    </div>
-    <div>
-      <form v-if="!submitted" @submit.prevent="onSubmit" novalidate>
-        <fieldset><legend>About you</legend></fieldset>
-        <label class="pp-f"><span>Full name <i>*</i></span><input v-model="form.name" autocomplete="name" :aria-invalid="!!errs.name || undefined"><span class="pp-err">{{ errs.name }}</span></label>
-        <label class="pp-f"><span>Job title</span><input v-model="form.jobTitle" autocomplete="organization-title"></label>
-        <label class="pp-f"><span>Work email <i>*</i></span><input v-model="form.email" type="email" autocomplete="email" :aria-invalid="!!errs.email || undefined"><span class="pp-err">{{ errs.email }}</span></label>
-        <label class="pp-f"><span>Phone (with country code)</span><input v-model="form.phone" type="tel" autocomplete="tel" placeholder="+1 555 010 0000"></label>
-
-        <fieldset style="margin-top:8px"><legend>About your business</legend></fieldset>
-        <label class="pp-f"><span>Company name <i>*</i></span><input v-model="form.company" autocomplete="organization" :aria-invalid="!!errs.company || undefined"><span class="pp-err">{{ errs.company }}</span></label>
-        <label class="pp-f"><span>Website</span><input v-model="form.website" type="url" placeholder="https://" :aria-invalid="!!errs.website || undefined"><span class="pp-err">{{ errs.website }}</span></label>
-        <label class="pp-f"><span>Country <i>*</i></span><select v-model="form.countryCode" :aria-invalid="!!errs.countryCode || undefined"><option value="">Choose a country</option><option v-for="c in countries" :key="c.code" :value="c.code">{{ c.name }}</option></select><span class="pp-err">{{ errs.countryCode }}</span></label>
-        <label class="pp-f"><span>Business type <i>*</i></span><select v-model="form.businessType" :aria-invalid="!!errs.businessType || undefined"><option value="">Choose one</option><option v-for="t in ALL_BUSINESS_TYPES" :key="t[0]" :value="t[0]">{{ t[1] }}</option></select><span class="pp-err">{{ errs.businessType }}</span></label>
-        <label class="pp-f"><span>Number of active customers</span><select v-model="form.activeCustomers"><option value="">Choose a range</option><option value="1-10">1-10</option><option value="11-50">11-50</option><option value="51-200">51-200</option><option value="200+">200+</option></select></label>
-        <label class="pp-f"><span>Countries or regions you sell into</span><input v-model="form.territory" placeholder="e.g. United Kingdom, Ireland"></label>
-
-        <fieldset style="margin-top:8px"><legend>What you want to sell <span class="pp-req">*</span></legend>
-          <div class="pp-opts">
-            <label v-for="p in PRODUCT_OPTIONS" :key="p.key" class="pp-opt">
-              <input type="checkbox" :value="p.key" v-model="form.products">
-              <span><b>{{ p.tag }}</b>{{ p.name }}</span>
-            </label>
-          </div>
-          <span class="pp-err">{{ errs.products }}</span>
-        </fieldset>
-        <label class="pp-f pp-w"><span>Licenses you expect to sell in year one</span><select v-model="form.expectedLicences"><option value="">Choose a range</option><option value="<500">Under 500</option><option value="500-2000">500-2,000</option><option value="2000-10000">2,000-10,000</option><option value="10000+">Over 10,000</option></select></label>
-        <label class="pp-f pp-w"><span>Anything else we should know?</span><textarea v-model="form.message" placeholder="Your customers, sectors you focus on, deals already in view"></textarea></label>
-        <div class="pp-hp" aria-hidden="true"><label>Leave this field empty<input v-model="form.honeypot" tabindex="-1" autocomplete="off"></label></div>
-
-        <label class="pp-agree"><input type="checkbox" v-model="form.consent"><span>I agree that AIDL may contact me about this application and store these details to process it, as set out in the <router-link to="/privacy">privacy notice</router-link>. <span class="pp-req">*</span></span></label>
-        <span class="pp-err" style="grid-column:1/-1">{{ errs.consent }}</span>
-        <div class="pp-sub"><button class="pp-btn pp-dk" type="submit" :disabled="sending">{{ sending ? 'Sending...' : 'Submit application →' }}</button><span style="font-size:14px;color:var(--pp-mut)">Fields marked * are required.</span></div>
-      </form>
-      <div v-else class="pp-done" tabindex="-1" role="status">
-        <h3>Application received.</h3>
-        <p>Thanks, {{ form.name }}. We'll review {{ form.company }}'s application and reply to {{ form.email }}. Next step: a call to agree products, territory and margins.</p>
-        <router-link class="pp-btn" to="/home">Back to AIDL</router-link>
-      </div>
-    </div>
-  </div>
+<!-- APPLY -->
+<section id="apply" data-spy="apply" style="padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 36px">
+<div style="flex: 1 1 380px; min-width: 0">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k106 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 64px); line-height: 1.04; color: inherit">{{ v.tx.k107 }} <span style="color: #e5402b">{{ v.tx.k108 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 26px; max-width: 760px; font-size: 19px; line-height: 1.55">{{ v.tx.k109 }}</p>
+<div style="padding: 22px; border-radius: 18px; background: #14140f; color: #f0e3bd">
+<div style="font: 400 18px Bungee; color: #ffd21f; margin-bottom: 12px">{{ v.tx.k110 }}</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<li :dir="v.tdir" style="display: flex; gap: 12px; font-size: 15px; line-height: 1.45; animation: rowIn .5s .1s both"><span style="flex: 0 0 26px; height: 26px; border-radius: 50%; background: #ffd21f; color: #14140f; display: flex; align-items: center; justify-content: center; font: 400 12px Bungee">1</span>{{ v.tx.k111 }}</li>
+<li :dir="v.tdir" style="display: flex; gap: 12px; font-size: 15px; line-height: 1.45; animation: rowIn .5s .25s both"><span style="flex: 0 0 26px; height: 26px; border-radius: 50%; background: #ffd21f; color: #14140f; display: flex; align-items: center; justify-content: center; font: 400 12px Bungee">2</span>{{ v.tx.k112 }}</li>
+<li :dir="v.tdir" style="display: flex; gap: 12px; font-size: 15px; line-height: 1.45; animation: rowIn .5s .4s both"><span style="flex: 0 0 26px; height: 26px; border-radius: 50%; background: #ffd21f; color: #14140f; display: flex; align-items: center; justify-content: center; font: 400 12px Bungee">3</span>{{ v.tx.k113 }}</li>
+</ol>
+<p :dir="v.tdir" style="margin: 16px 0 0; font-size: 14px">{{ v.tx.k114 }} <a target="_blank" rel="noopener noreferrer" href="https://bookings.cloud.microsoft/book/ClientMeeting@secureitlabservices.com/?ismsaljsauthenabled" style="color: #ffd21f; font-weight: 700">{{ v.tx.k115 }}</a></p>
+</div>
+</div>
+<PartnerForm :t="t" :dir="v.tdir" style="flex: 1.3 1 480px; min-width: 0" />
+</div>
 </section>
-
 <!-- FAQ -->
-<section class="pp-band pp-faq" id="faq">
-  <div class="pp-wrap">
-    <span class="pp-eb">FAQ</span>
-    <h2>Questions partners ask.</h2>
-    <details v-for="(f, i) in FAQS" :key="i"><summary>{{ f[0] }}</summary><p>{{ f[1] }}</p></details>
-  </div>
+<section id="faq" data-spy="faq" style="padding: 96px 24px; background: #f6f0dc; border-top: 4px solid #14140f">
+<div style="max-width: 900px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k137 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 64px); line-height: 1.04; color: inherit">{{ v.tx.k138 }}</h2>
+<div style="margin-top: 26px; display: flex; flex-direction: column; gap: 10px">
+<template v-for="(fq, fqI) in v.faqs" :key="fqI"><div :style="`border-radius: 14px; border: 3px solid #14140f; background: ${fq.bg}; overflow: hidden; transition: background .3s`"><button type="button" @click="fq.pick" :aria-expanded="fq.on" style="width: 100%; display: flex; align-items: center; gap: 14px; padding: 18px 20px; text-align: left; cursor: pointer; border: 0; background: transparent; color: #14140f; font: 400 17px Bungee"><span :style="`flex: 0 0 30px; height: 30px; border-radius: 50%; background: #14140f; color: #ffd21f; display: flex; align-items: center; justify-content: center; font: 700 16px 'JetBrains Mono'; transform: rotate(${fq.rot}deg); transition: transform .3s`">+</span>{{ fq.q }}</button><div :style="`display: grid; grid-template-rows: ${fq.rows}; transition: grid-template-rows .35s cubic-bezier(.2,.9,.25,1)`"><div style="overflow: hidden"><p :dir="v.tdir" style="margin: 0; padding: 0 20px 20px 64px; font-size: 16px; line-height: 1.55">{{ fq.a }}</p></div></div></div></template>
+</div>
+</div>
 </section>
-
-<!-- Footer (the same one as Companies, Schools and Hospitals) -->
+<!-- CTA -->
+<section style="position: relative; overflow: hidden; padding: 100px 24px; text-align: center; background: #14140f; color: #f0e3bd">
+<div aria-hidden="true" style="position: absolute; left: 0; right: -68px; bottom: 40px; height: 4px; background: repeating-linear-gradient(90deg, #ffd21f 0 34px, transparent 34px 68px); animation: dashMove .7s linear infinite"></div>
+<h2 class="rv" :dir="v.tdir" style="margin: 0 0 14px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(34px, 5vw, 64px); color: #f6f0dc">{{ v.tx.k139 }}</h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 auto 28px; max-width: 620px; font-size: 19px; line-height: 1.5">{{ v.tx.k140 }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center"><a class="btn" href="#apply" style="padding: 16px 26px; background: #ffd21f; color: #14140f; border: 3px solid #ffd21f; box-shadow: 5px 5px 0 #e5402b; text-decoration: none; font: 400 17px Bungee">{{ v.tx.k23 }}</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://bookings.cloud.microsoft/book/ClientMeeting@secureitlabservices.com/?ismsaljsauthenabled" style="padding: 16px 26px; color: #ffd21f; border: 3px solid #ffd21f; text-decoration: none; font: 400 17px Bungee">{{ v.tx.k141 }}</a></div>
+</section>
 <SiteFooter audience="partners" />
 </div>
 </template>
 
 <script setup lang="ts">
-import { reactive, computed, ref } from 'vue'
-import SiteFooter from '@/components/SiteFooter.vue'
-import SiteNav from '@/components/SiteNav.vue'
-import { scrollToSpot, siteNavHeight } from '@/lib/siteNav'
-import { submitPartnerApplication } from '@/lib/partnerApi'
+import SiteNav from '../components/SiteNav.vue'
+import SiteFooter from '../components/SiteFooter.vue'
+import { IMG } from '../site/images'
+import PartnerForm from '../site/forms/PartnerForm.vue'
+import { useDesignPage } from '../site/page'
+import { useSitePage } from '../site/useSitePage'
+import Page from '../site/partners/logic.js'
+import en from '../site/partners/en.json'
+import css from '../site/partners/page.css?inline'
+import '../site/site.css'
 
-const BANDS: [number, string, number, number][] = [
-  [10, 'Team', 5, 15], [50, 'Growth', 4.5, 13.5], [250, 'Business', 4, 12],
-  [500, 'Scale', 3.5, 10.5], [1000, 'Enterprise', 3, 9], [2500, 'Enterprise Plus', 2.5, 7.5],
-  [5000, 'Strategic', 2, 6],
-]
-const CUSTOM_ABOVE = 10000
-const ANNUAL_DISCOUNT = 0.10
-const SCHOOL_PRICE_YEAR = 2
-const COURSE_PRICE = 30
-const COURSE_MARGIN = 0.25
-
-const PRODUCTS = [
-  { key: 'organisations', tag: 'For companies', name: 'AIDL for organisations',
-    pts: ['Your AI policy, agreed by every employee point by point', 'A verifiable AI Driving License for each person in about 10 minutes', 'Learning cards after the license: 104 a year on Basic, 208 on Advanced', 'Advanced adds oversight dashboards, audit-ready compliance export, single sign-on and directory sync', 'Runs inside Slack, Microsoft Teams or Google Workspace, for 10 to 10,000+ users'],
-    price: [['Trial', 'Free - up to 5 users and 1 admin'], ['Basic', 'USD 6 per user / year'], ['Advanced', 'USD 12 per user / year'], ['Billing', 'Annual per active user, paid in advance'], ['Admins', 'Always free']],
-    earn: 'Recurring margin on every paid seat, for as long as the customer renews.' },
-  { key: 'hospitals', tag: 'For hospitals', name: 'AIDL for hospitals',
-    pts: ['Two lanes: a Clinical License for doctors, nurses and pharmacists, and a Hospital Staff License for non-clinical teams', 'One Hospital AI Policy and one clear rule for patient data', 'A dated license record for every member of staff', 'AIDL never asks for patient data and never sees what anyone types into AI', 'Runs inside Slack, Microsoft Teams or Google Workspace, fitted around shifts'],
-    price: [['Trial', 'Free - up to 5 users and 1 admin'], ['Basic', 'USD 6 per user / year'], ['Advanced', 'USD 12 per user / year'], ['Billing', 'Annual per active user, paid in advance'], ['Admins', 'Always free']],
-    earn: 'Recurring margin on every paid seat, for as long as the hospital renews.' },
-  { key: 'schools', tag: 'For schools', name: 'AIDL for Schools',
-    pts: ['Runs on the AIDL Student & Learner Driver platform', 'Teachers and staff, plus students in grades 6 to 12', 'Students open AIDL from a link in Google Classroom, which signs them in', 'Each school gets its own instance; the portal shows only a student\'s name and class code', 'Learn, test and earn the license, with individual gamification'],
-    price: [['Plan', 'One plan for every school, no free tier'], ['Price', 'USD 2 per student or teacher / year'], ['Billing', 'Annual or multi-year term, paid upfront'], ['Adding users', 'Any time, prorated for the rest of the term'], ['Reducing users', 'At renewal']],
-    earn: 'Margin on every seat, renewing each school year.' },
-  { key: 'course', tag: 'For individuals', name: 'AI Driving License course',
-    pts: ['The Road Edition course, on the AIDL Student & Learner Driver platform', 'Every lesson mapped to driving, with graphics on every slide', 'Starts by asking each learner about their AI experience and language, then frames questions to suit', 'Ends with an AI Driving License anyone can verify', 'Sell to professionals, job seekers, students and training cohorts'],
-    price: [['Price', 'USD 30 per learner'], ['Billing', 'One-time purchase']],
-    earn: 'Fixed 25% partner margin: USD 7.50 on every license you sell.' },
-]
-
-const PRODUCT_OPTIONS = [
-  ...PRODUCTS.map(p => ({ key: p.key, tag: p.tag, name: p.name })),
-  { key: 'policy-service', tag: 'Add-on', name: 'AI policy-building service' },
-]
-
-const STEPS: [string, string][] = [
-  ['Apply', 'Fill in the form on this page. It takes about three minutes.'],
-  ['Talk to us', 'We call you to agree products, territory and margins.'],
-  ['Sign', 'Sign the partner agreement that sets out those terms.'],
-  ['Get set up', 'Receive the AIDL brand kit and build your partner page.'],
-  ['Sell and earn', 'Start customers on a trial, get them licensed and earn on every renewal.'],
-]
-
-const ICONS: Record<string, string> = {
-  kit: '<svg viewBox="0 0 46 46" aria-hidden="true"><rect x="3" y="10" width="40" height="30" rx="4" fill="#ffcc00" stroke="#14140f" stroke-width="3"/><circle cx="16" cy="25" r="6" fill="#14140f"/><path d="M27 21h11M27 29h8" stroke="#14140f" stroke-width="3"/></svg>',
-  page: '<svg viewBox="0 0 46 46" aria-hidden="true"><rect x="4" y="5" width="38" height="36" rx="4" fill="#fff" stroke="#14140f" stroke-width="3"/><rect x="4" y="5" width="38" height="9" fill="#14140f"/><rect x="10" y="20" width="26" height="6" fill="#ffcc00"/><path d="M10 32h18" stroke="#14140f" stroke-width="3"/></svg>',
-  demo: '<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" fill="#ffcc00" stroke="#14140f" stroke-width="3"/><path d="M19 14l12 9-12 9z" fill="#14140f"/></svg>',
-  code: '<svg viewBox="0 0 46 46" aria-hidden="true"><path d="M4 14h30l8 9-8 9H4z" fill="#ffcc00" stroke="#14140f" stroke-width="3"/><circle cx="34" cy="23" r="3" fill="#14140f"/><path d="M10 20h14M10 26h10" stroke="#14140f" stroke-width="3"/></svg>',
-  pol: '<svg viewBox="0 0 46 46" aria-hidden="true"><rect x="8" y="3" width="30" height="40" rx="3" fill="#fff" stroke="#14140f" stroke-width="3"/><path d="M14 13h18M14 21h18M14 29h10" stroke="#14140f" stroke-width="3"/><circle cx="33" cy="34" r="8" fill="#1f6b3a"/><path d="M29 34l3 3 5-6" stroke="#fff" stroke-width="2.5" fill="none"/></svg>',
-  team: '<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="#ffcc00" stroke="#14140f" stroke-width="3"/><circle cx="31" cy="18" r="6" fill="#fff" stroke="#14140f" stroke-width="3"/><path d="M4 40c1-9 6-13 12-13s11 4 12 13M24 40c1-7 4-10 8-10s8 3 9 10" fill="none" stroke="#14140f" stroke-width="3"/></svg>',
-}
-
-const GETS: [string, string, string][] = [
-  ['kit', 'The AIDL brand kit', 'Logo, colours, type and usage rules, so everything you send looks like AIDL.'],
-  ['page', 'Your own AIDL partner page', 'A page for your customers, built to the aidrivinglicence.ai brand guidelines.'],
-  ['demo', 'A free trial to close with', 'Start organisations and hospitals on the free Trial for up to 5 users and 1 admin, with a policy template and 3 learning cards.'],
-  ['code', 'Discount codes for your country', 'Partner-sourced promo codes that reward people who hold an AIDL license.'],
-  ['pol', 'The policy-building offer', 'Lead with "we\'ll build your AI policy" for prospects that don\'t have one yet.'],
-  ['team', 'A direct line to our team', 'Book calls for deal support, product questions and customer onboarding.'],
-]
-
-const BUSINESS_TYPES: [string, string][] = [
-  ['msp', 'IT and managed service providers'],
-  ['cyber-grc', 'Cybersecurity and GRC consultancies'],
-  ['training', 'Training and L&D providers'],
-  ['hr', 'HR and people-ops consultancies'],
-  ['edtech', 'Education technology resellers'],
-  ['health-it', 'Healthcare IT suppliers'],
-  ['saas', 'Software and SaaS resellers'],
-  ['agency', 'Business and digital agencies'],
-  ['association', 'Professional associations'],
-]
-const ALL_BUSINESS_TYPES: [string, string][] = [...BUSINESS_TYPES, ['other', 'Other']]
-
-const FAQS: [string, string][] = [
-  ['How much can I earn?', 'On the AI Driving License course you keep a fixed 25% margin: USD 7.50 on every USD 30 license. Margins on subscriptions for companies, hospitals and schools are agreed in your partner agreement, and you keep earning each time the customer renews. Use the estimator above to size your first year.'],
-  ['What do my customers pay?', 'Companies and hospitals: Basic is USD 6 and Advanced USD 12 per user per year, flat rate at any team size, paid annually in advance. Admins are always free. Schools pay USD 2 per student or teacher per year. The course is USD 30 per learner. Prices are in US dollars, before local taxes.'],
-  ['Do I need to sell all four products?', 'No. Choose the products that fit your customers. Many partners start with one audience and add others later.'],
-  ['Where does each product run?', 'AIDL for organisations and AIDL for hospitals run inside Slack, Microsoft Teams or Google Workspace, so there is no new app to roll out. AIDL for Schools and the AI Driving License course run on the AIDL Student & Learner Driver platform; school students open it from Google Classroom.'],
-  ['Can customers try before they buy?', 'Yes. Organisations and hospitals can start on the free Trial for up to 5 users and 1 admin. It includes an AI policy template, onboarding and the license, and 3 learning cards.'],
-  ['What if a customer has no AI policy?', 'Sell the policy-building service. Our team writes the policy with the customer through a short questionnaire or a 30-minute call, revises it until they approve it, then AIDL turns it into point-by-point agreements and a license for every person.'],
-  ['Can I sell to organisations with more than 10,000 people?', 'Yes. Above 10,000 users AIDL offers a custom contract, priced at or below the lowest volume rate. Bring the opportunity to us and we will quote it with you.'],
-  ['Can I put my own brand on it?', 'You sell under the AIDL brand. You build your own AIDL partner page to the aidrivinglicence.ai brand guidelines, using the brand kit we give you.'],
-  ['Is there a fee to apply?', 'No. Applying is free. Commercial terms are agreed with you on a call before you sign anything.'],
-  ['What happens after I apply?', 'We review your application and reply by email. If your business is a fit, we book a call to agree products, territory and margins, then send the partner agreement.'],
-]
-
-// Country list from browser
-const countries = computed(() => {
-  const CODES = 'AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI XK KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PS PA PG PY PE PH PL PT PR QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA KR SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW'.split(' ')
-  try {
-    const dn = new Intl.DisplayNames(['en'], { type: 'region' })
-    return CODES.map(c => ({ code: c, name: dn.of(c) || c })).sort((a, b) => a.name.localeCompare(b.name))
-  } catch {
-    return CODES.map(c => ({ code: c, name: c }))
-  }
-})
-
-// Estimator
-const est = reactive({ coN: 4, coU: 150, coP: 'basic', coB: 'monthly', hoN: 2, hoU: 600, hoP: 'basic', hoB: 'monthly', scN: 5, scU: 800, inU: 200, margin: 20 })
-
-function monthly(users: number, adv: boolean) {
-  if (users <= 0) return { cost: 0, band: '' }
-  let i = BANDS.length - 1
-  while (i > 0 && users < BANDS[i]![0]) i--
-  const b = BANDS[i]!, k = adv ? 3 : 2
-  let cost = users * b[k]
-  if (i < BANDS.length - 1) { const n = BANDS[i + 1]!; cost = Math.min(cost, n[0] * n[k]) }
-  const band = users > CUSTOM_ABOVE ? 'Custom contract' : `${b[1]} band`
-  return { cost, band }
-}
-
-const estRows = computed(() => {
-  const m = est.margin / 100
-  const sub = (n: number, u: number, adv: boolean, bill: string) => {
-    const r = monthly(u, adv)
-    return { yr: r.cost * 12 * (bill === 'annual' ? 1 - ANNUAL_DISCOUNT : 1) * n, band: n ? r.band : '' }
-  }
-  const co = sub(est.coN, est.coU, est.coP === 'advanced', est.coB)
-  const ho = sub(est.hoN, est.hoU, est.hoP === 'advanced', est.hoB)
-  return [
-    { name: 'Companies', sales: co.yr, earn: co.yr * m, note: co.band },
-    { name: 'Hospitals', sales: ho.yr, earn: ho.yr * m, note: ho.band },
-    { name: 'Schools', sales: est.scN * est.scU * SCHOOL_PRICE_YEAR, earn: est.scN * est.scU * SCHOOL_PRICE_YEAR * m, note: '' },
-    { name: 'Individual course', sales: est.inU * COURSE_PRICE, earn: est.inU * COURSE_PRICE * COURSE_MARGIN, note: '25% margin' },
-  ]
-})
-
-const totalSales = computed(() => estRows.value.reduce((a, r) => a + r.sales, 0))
-const totalEarn = computed(() => estRows.value.reduce((a, r) => a + r.earn, 0))
-const maxEarn = computed(() => Math.max(1, ...estRows.value.map(r => r.earn)))
-
-function fmt(n: number) { return Math.round(n).toLocaleString('en-US') }
-
-// Form
-const form = reactive({
-  name: '', jobTitle: '', email: '', phone: '', company: '', website: '',
-  countryCode: '', businessType: '', activeCustomers: '', territory: '',
-  products: [] as string[], expectedLicences: '', message: '', consent: false,
-  honeypot: '',
-})
-const errs = reactive<Record<string, string>>({})
-const sending = ref(false)
-const submitted = ref(false)
-
-async function onSubmit() {
-  Object.keys(errs).forEach(k => { errs[k] = '' })
-  if (!form.name.trim()) errs.name = 'Enter your full name.'
-  if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errs.email = 'Enter a valid work email.'
-  if (!form.company.trim()) errs.company = 'Enter your company name.'
-  if (!form.countryCode) errs.countryCode = 'Choose your country.'
-  if (!form.businessType) errs.businessType = 'Choose your business type.'
-  if (form.website && !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(form.website)) errs.website = 'Enter a full address starting with https://'
-  if (!form.products.length) errs.products = 'Choose at least one product.'
-  if (!form.consent) errs.consent = 'Please agree so we can contact you.'
-  if (Object.values(errs).some(v => v)) return
-
-  if (form.honeypot) { submitted.value = true; return }
-
-  const countryName = countries.value.find(c => c.code === form.countryCode)?.name || form.countryCode
-  const allProducts = PRODUCT_OPTIONS
-  const productNames = form.products.map(k => allProducts.find(p => p.key === k)?.name || k)
-
-  sending.value = true
-  try {
-    await submitPartnerApplication({
-      submittedAt: new Date().toISOString(),
-      language: 'en',
-      source: location.href,
-      name: form.name.trim(),
-      jobTitle: form.jobTitle.trim(),
-      email: form.email.trim(),
-      phone: form.phone.trim(),
-      company: form.company.trim(),
-      website: form.website.trim(),
-      countryCode: form.countryCode,
-      country: countryName,
-      businessType: form.businessType,
-      businessTypeLabel: ALL_BUSINESS_TYPES.find(t => t[0] === form.businessType)?.[1] || form.businessType,
-      activeCustomers: form.activeCustomers,
-      territory: form.territory.trim(),
-      products: form.products,
-      productNames,
-      expectedYearOneLicences: form.expectedLicences,
-      message: form.message.trim(),
-      consent: true,
-    })
-    submitted.value = true
-  } catch {
-    errs.consent = 'We couldn\'t send your application. Please try again.'
-  } finally {
-    sending.value = false
-  }
-}
-
-function onAnchorClick(e: MouseEvent) {
-  const a = (e.target as HTMLElement).closest?.('a[href^="#"]') as HTMLAnchorElement | null
-  if (!a) return
-  e.preventDefault()
-  const id = a.getAttribute('href')!.slice(1)
-  scrollToSpot(id)
-  history.replaceState(history.state, '', '#' + id)
-}
+// The page's data is in src/site/partners/logic.js, its texts in en.json and tr/<language>.json.
+const { v, t, ready } = useDesignPage(Page, { title: "AIDL partner programme", en, css, load: import.meta.glob('../site/partners/tr/*.json') })
+const { onClick } = useSitePage()
 </script>
-
-<style scoped>
-.pp { --pp-ink: #14140f; --pp-ink2: #24231b; --pp-y: #ffcc00; --pp-cream: #f5ecd2; --pp-cream2: #f0e3bd; --pp-line: #d9cba0; --pp-mut: #5a5646; --pp-red: #d62828; --pp-green: #1f6b3a; --pp-road: #2a2a24;
-  --pp-fh: Bungee, "Arial Black", sans-serif; --pp-fb: "Space Grotesk", system-ui, sans-serif; --pp-fm: "JetBrains Mono", ui-monospace, monospace;
-  background: var(--pp-cream); color: var(--pp-ink); font: 17px/1.55 var(--pp-fb); }
-.pp h1, .pp h2, .pp h3 { font-family: var(--pp-fh); font-weight: 400; line-height: 1.05; margin: 0 0 .45em; }
-.pp h2 { font-size: clamp(28px, 4.4vw, 46px); } .pp h3 { font-size: 19px; }
-.pp p { margin: 0 0 1em; max-width: 66ch; }
-.pp-wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
-.pp-band { padding: 80px 0; }
-.pp-eb { display: inline-block; font: 700 12px var(--pp-fm); letter-spacing: .16em; text-transform: uppercase; background: var(--pp-ink); color: var(--pp-y); padding: 6px 10px; margin-bottom: 18px; }
-.pp-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 10px 20px; border-radius: 7px; background: var(--pp-y); color: var(--pp-ink); border: 2px solid var(--pp-ink); box-shadow: 3px 3px 0 var(--pp-ink); font: 15px var(--pp-fh); text-decoration: none; cursor: pointer; }
-.pp-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--pp-ink); }
-.pp-btn.pp-dk { background: var(--pp-ink); color: var(--pp-y); box-shadow: 3px 3px 0 var(--pp-y); }
-
-/* Hero */
-.pp-hero { background: var(--pp-ink); color: var(--pp-cream); overflow: hidden; }
-.pp-hero .pp-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 72px; }
-.pp-hero h1 { font-size: clamp(38px, 5.8vw, 66px); color: var(--pp-y); }
-.pp-hero p { font-size: 19px; color: #e8e2cf; }
-.pp-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
-.pp-ghost { background: transparent; color: var(--pp-cream); border-color: var(--pp-cream); box-shadow: 3px 3px 0 var(--pp-y); }
-.pp-art { border: 5px solid var(--pp-cream); border-radius: 14px; overflow: hidden; box-shadow: 10px 10px 0 var(--pp-y); background: var(--pp-y); }
-.pp-art svg { display: block; width: 100%; height: auto; }
-.pp-road { height: 40px; background: repeating-linear-gradient(90deg, var(--pp-cream) 0 56px, transparent 56px 104px) center/100% 5px no-repeat, var(--pp-road); }
-@media (max-width: 880px) { .pp-hero .pp-wrap { grid-template-columns: 1fr; gap: 36px; } }
-
-/* Facts */
-.pp-facts { background: var(--pp-cream2); border-bottom: 2px solid var(--pp-ink); }
-.pp-facts .pp-wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-top: 36px; padding-bottom: 36px; }
-.pp-facts b { display: block; font: clamp(28px, 3vw, 38px)/1.1 var(--pp-fh); margin-bottom: 8px; white-space: nowrap; }
-.pp-facts span { font-size: 15px; color: var(--pp-mut); }
-@media (max-width: 760px) { .pp-facts .pp-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-/* Products */
-.pp-sell h2 { max-width: 20ch; }
-.pp-pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 30px; }
-.pp-pc { background: #fff; border: 3px solid var(--pp-ink); border-radius: 12px; box-shadow: 6px 6px 0 var(--pp-ink); display: flex; flex-direction: column; overflow: hidden; }
-.pp-pc header { background: var(--pp-ink); color: var(--pp-cream); padding: 16px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.pp-pc header h3 { margin: 0; color: var(--pp-y); font-size: 21px; }
-.pp-pc header small { font: 700 11px var(--pp-fm); letter-spacing: .1em; text-transform: uppercase; opacity: .8; text-align: end; }
-.pp-bd { padding: 20px 22px; flex: 1; display: flex; flex-direction: column; }
-.pp-bd ul { margin: 0 0 16px; padding-inline-start: 20px; } .pp-bd li { margin-bottom: 5px; }
-.pp-price { margin-top: auto; border-top: 2px dashed var(--pp-line); padding-top: 14px; display: grid; gap: 6px; }
-.pp-price div { display: grid; grid-template-columns: minmax(6.5em, max-content) minmax(0, 1fr); gap: 4px 16px; font-size: 15.5px; align-items: baseline; }
-.pp-price div span:first-child { color: var(--pp-mut); }
-.pp-price div span:last-child { font-weight: 700; text-align: end; }
-.pp-earn { background: var(--pp-y); border: 2px solid var(--pp-ink); border-radius: 8px; padding: 10px 12px; margin-top: 8px; font-weight: 600; font-size: 15px; }
-.pp-addon { margin-top: 26px; background: var(--pp-ink); color: var(--pp-cream); border-radius: 12px; padding: 22px 26px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; }
-.pp-addon h3 { color: var(--pp-y); margin-bottom: 6px; }
-.pp-addon p { margin: 0; color: #e8e2cf; }
-@media (max-width: 860px) { .pp-pgrid { grid-template-columns: 1fr; } .pp-addon { grid-template-columns: 1fr; } }
-
-/* Estimator */
-.pp-calc { background: var(--pp-ink); color: var(--pp-cream); }
-.pp-calc h2 { color: var(--pp-y); }
-.pp-cgrid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 32px; margin-top: 28px; align-items: start; }
-.pp-inp { display: grid; gap: 14px; }
-.pp-grp { background: var(--pp-ink2); border: 2px solid #3a392e; border-radius: 10px; padding: 16px 18px; }
-.pp-grp h4 { font: 16px var(--pp-fh); color: var(--pp-y); margin: 0 0 12px; }
-.pp-gi2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
-.pp-fl { display: grid; gap: 6px; font-weight: 600; font-size: 14.5px; }
-.pp-fl input, .pp-fl select { font: 600 16px var(--pp-fb); min-height: 44px; padding: 8px 10px; border-radius: 7px; border: 2px solid var(--pp-y); background: var(--pp-cream); color: var(--pp-ink); width: 100%; }
-.pp-mg { display: flex; align-items: center; gap: 14px; }
-.pp-mg input[type=range] { flex: 1; accent-color: var(--pp-y); min-height: 44px; }
-.pp-mg output { font: 24px Bungee, sans-serif; color: var(--pp-y); min-width: 3.2em; text-align: end; }
-.pp-hint { color: #b9b5a3; font-size: 13.5px; margin: 6px 0 0; }
-.pp-out { background: var(--pp-y); color: var(--pp-ink); border-radius: 12px; padding: 24px; border: 3px solid var(--pp-cream); box-shadow: 8px 8px 0 var(--pp-cream); position: sticky; top: 130px; }
-.pp-out h3 { font-size: 16px; margin-bottom: 12px; }
-.pp-big { font: clamp(40px, 5vw, 58px)/1 Bungee, sans-serif; margin: 4px 0 6px; }
-.pp-lines { display: grid; gap: 8px; margin: 18px 0 0; border-top: 2px solid var(--pp-ink); padding-top: 14px; }
-.pp-lines div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; font-size: 15px; }
-.pp-lines small { font-weight: 500; color: #3d3a2c; }
-.pp-bar { grid-column: 1/-1; height: 8px; background: rgba(20,20,15,.15); border-radius: 4px; overflow: hidden; }
-.pp-bar i { display: block; height: 100%; background: var(--pp-ink); }
-.pp-note { font-size: 13.5px; margin: 14px 0 0; color: #3d3a2c; }
-@media (max-width: 880px) { .pp-cgrid { grid-template-columns: 1fr; } .pp-out { position: static; } }
-@media (max-width: 520px) { .pp-gi2 { grid-template-columns: 1fr; } }
-
-/* Steps */
-.pp-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin-top: 34px; position: relative; }
-.pp-steps::before { content: ""; position: absolute; inset-inline: 0; top: 34px; height: 22px; background: repeating-linear-gradient(90deg, var(--pp-cream) 0 34px, transparent 34px 60px) center/100% 4px no-repeat, var(--pp-road); border-radius: 4px; }
-.pp-st { position: relative; padding: 0 12px; }
-.pp-st span { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--pp-y); border: 4px solid var(--pp-ink); font: 28px Bungee, sans-serif; margin-bottom: 16px; position: relative; }
-.pp-st h3 { font-size: 17px; margin-bottom: 6px; }
-.pp-st p { font-size: 15.5px; margin: 0; }
-@media (max-width: 900px) { .pp-steps { grid-template-columns: 1fr; gap: 18px; } .pp-steps::before { inset-inline-start: 26px; inset-inline-end: auto; width: 16px; top: 0; bottom: 0; height: auto; background: repeating-linear-gradient(180deg, var(--pp-cream) 0 24px, transparent 24px 44px) center/4px 100% no-repeat, var(--pp-road); } .pp-st { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 4px 18px; padding: 0; } .pp-st span { grid-row: span 2; margin: 0; } }
-
-/* What you get */
-.pp-get { background: var(--pp-cream2); border-block: 2px solid var(--pp-ink); }
-.pp-ggrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
-.pp-gi { background: #fff; border: 2px solid var(--pp-ink); border-radius: 10px; padding: 20px; }
-.pp-gi :deep(svg) { width: 46px; height: 46px; margin-bottom: 10px; }
-.pp-gi h3 { font-size: 17px; }
-.pp-gi p { font-size: 15.5px; margin: 0; }
-@media (max-width: 900px) { .pp-ggrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .pp-ggrid { grid-template-columns: 1fr; } }
-
-/* Who */
-.pp-who .pp-wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
-.pp-chips { display: flex; flex-wrap: wrap; gap: 10px; }
-.pp-chips span { border: 2px solid var(--pp-ink); border-radius: 999px; padding: 8px 16px; font-weight: 600; background: #fff; }
-.pp-chips span:nth-child(3n+1) { background: var(--pp-y); }
-@media (max-width: 860px) { .pp-who .pp-wrap { grid-template-columns: 1fr; } }
-
-/* Apply form */
-.pp-apply { background: var(--pp-y); }
-.pp-agrid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 40px; align-items: start; }
-.pp-agrid ul { padding-inline-start: 20px; margin: 0; } .pp-agrid li { margin-bottom: 8px; }
-.pp form { background: #fff; border: 3px solid var(--pp-ink); border-radius: 12px; box-shadow: 8px 8px 0 var(--pp-ink); padding: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
-.pp fieldset { grid-column: 1/-1; border: 0; padding: 0; margin: 0; }
-.pp legend { font: 16px var(--pp-fh); margin-bottom: 10px; padding: 0; }
-.pp-f { display: grid; gap: 6px; font-weight: 600; font-size: 15px; align-content: start; }
-.pp-f.pp-w { grid-column: 1/-1; }
-.pp-f i, .pp-req { font-style: normal; color: var(--pp-red); }
-.pp-f input, .pp-f select, .pp-f textarea { font: 16px var(--pp-fb); padding: 10px 12px; min-height: 46px; border: 2px solid var(--pp-ink); border-radius: 7px; background: var(--pp-cream); color: var(--pp-ink); width: 100%; }
-.pp-f textarea { min-height: 96px; resize: vertical; }
-.pp-f input[aria-invalid=true], .pp-f select[aria-invalid=true] { border-color: var(--pp-red); background: #fde8e8; }
-.pp-err { color: var(--pp-red); font-size: 13.5px; font-weight: 600; min-height: 1px; }
-.pp-err:empty { display: none; }
-.pp-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.pp-opt { display: flex; gap: 10px; align-items: flex-start; border: 2px solid var(--pp-ink); border-radius: 8px; padding: 10px 12px; cursor: pointer; background: var(--pp-cream); font-weight: 500; font-size: 15px; }
-.pp-opt:has(input:checked) { background: var(--pp-ink); color: var(--pp-y); }
-.pp-opt input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--pp-y); flex: none; }
-.pp-opt b { display: block; font-weight: 700; }
-.pp-agree { grid-column: 1/-1; display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
-.pp-agree input { width: 22px; height: 22px; flex: none; accent-color: var(--pp-ink); margin-top: 1px; }
-.pp-hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.pp-sub { grid-column: 1/-1; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-.pp-done { background: var(--pp-ink); color: var(--pp-cream); border-radius: 12px; padding: 28px; box-shadow: 8px 8px 0 #fff; }
-.pp-done h3 { color: var(--pp-y); font-size: 26px; }
-@media (max-width: 900px) { .pp-agrid { grid-template-columns: 1fr; } }
-@media (max-width: 600px) { .pp form { grid-template-columns: 1fr; padding: 18px; } .pp-opts { grid-template-columns: 1fr; } }
-
-/* FAQ */
-.pp-faq .pp-wrap { max-width: 900px; }
-.pp details { border-bottom: 2px solid var(--pp-ink); padding: 16px 0; }
-.pp summary { cursor: pointer; font-weight: 700; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-.pp summary::-webkit-details-marker { display: none; }
-.pp summary::after { content: "+"; font: 22px Bungee, sans-serif; line-height: 1; flex: none; }
-.pp details[open] summary::after { content: "\2212"; }
-.pp details p { margin: 10px 0 0; }
-
-/* The shared footer keeps its own text size and spacing, not this page's */
-.sf-foot { font-size: 16px; line-height: normal; }
-</style>

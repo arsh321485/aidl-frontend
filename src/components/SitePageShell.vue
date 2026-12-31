@@ -11,6 +11,7 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import '../assets/lp.css'
 import SiteNav from './SiteNav.vue'
 import SiteFooter from './SiteFooter.vue'
 import type { Spot } from '../lib/siteNav'

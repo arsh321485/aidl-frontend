@@ -1,365 +1,646 @@
 <template>
-<div class="ln ln-hosp" @click="onAnchorClick">
+<div class="dp" :class="{ 'dp-wait': !ready }" @click="onClick" :data-tod="v.th.key" :style="`--pg: ${v.th.pg}; --pg2: ${v.th.pg2}; --tx: ${v.th.tx}; --sun: ${v.th.sun}; --ln: ${v.th.ln}; font-family: 'Space Grotesk', system-ui, sans-serif; color: var(--tx); background: var(--pg); overflow-x: clip; transition: background .8s, color .8s`">
+
+<!-- NAV -->
 <SiteNav audience="hospitals" />
 
-<DriveHero
-  tag="Now for hospitals · Clinical & non-clinical staff"
-  tag-short="For hospitals · Clinical & non-clinical"
-  title="Hospital zone: drive AI safely"
-  sub="One AI policy for everyone who works in your hospital, one rule for patient data, and a dated license that proves each person learned it."
-  primary-label="Get your staff licensed" primary-href="/home?for=hospital#start"
-  secondary-label="See plans" secondary-href="#pricing"
-/>
+<!-- SUB NAV -->
 
-<div class="ln-mq" aria-hidden="true"><div><span>STAFF LICENSED IN 10 MINUTES</span><i>●</i><span>PATIENT DATA STAYS OUT OF UNAPPROVED AI</span><i>●</i><span>FITS AROUND SHIFTS</span><i>●</i><span>A DATED RECORD FOR EVERY CLINICIAN</span><i>●</i><span>AIDL NEVER ASKS FOR PATIENT DATA</span><i>●</i><span>STAFF LICENSED IN 10 MINUTES</span><i>●</i><span>PATIENT DATA STAYS OUT OF UNAPPROVED AI</span><i>●</i><span>FITS AROUND SHIFTS</span><i>●</i><span>A DATED RECORD FOR EVERY CLINICIAN</span><i>●</i><span>AIDL NEVER ASKS FOR PATIENT DATA</span><i>●</i></div></div>
+<!-- HERO: driving scene -->
+<section class="ph-hero" id="overview" data-spy="overview" :style="`position: relative; height: 880px; overflow: hidden; background: ${v.env.skyBot}`">
+<canvas :ref="v.setCanvas" role="img" aria-label="Live driving view through a hospital zone: ambulances, hospital signs and the five staff rules at the roadside, lit for your local time of day" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<div style="position: absolute; left: 50%; top: 92px; z-index: 4; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border-radius: 999px; background: rgba(20,20,15,.82); color: #f0e3bd; font: 700 11px 'JetBrains Mono', monospace; white-space: nowrap">
+<span style="padding: 2px 7px; border-radius: 999px; background: #2fb45a; color: #14140f">{{ v.tx.k19 }}</span>{{ v.env.hud }}</div>
+<template v-if="v.driving">
+<div class="hero-side" role="group" aria-label="Four AI Driving Licenses, one for each colour scheme" style="position: absolute; left: calc(50% - 590px); bottom: 250px; z-index: 5; width: 300px; height: 178px">
+<div style="position: absolute; inset: 0; "><div style="position: absolute; inset: 0; opacity: 0; transform-origin: 50% 100%; filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)); animation: licSeq 12s 0.6s linear infinite both"><svg viewBox="0 0 813 483" width="100%" style="display: block; direction: ltr" role="img" aria-label="AI Driving License for Your Name, AIDL-4417-0932"><defs><clipPath id="lpl-card-c0"><rect x="3" y="3" width="794" height="464" rx="24" /></clipPath><clipPath id="lpl-ph-c0"><rect x="40" y="148" width="150" height="188" rx="10" /></clipPath><clipPath id="lpl-lg-c0"><circle cx="64" cy="56" r="36" /></clipPath><pattern id="lpl-hz-c0" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#14140F" /></pattern><pattern id="lpl-gl-lpl-bg-AIDL-4417-0932-c0" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="9" cy="9" r="7" fill="none" stroke="#e8eef7" stroke-opacity=".06" stroke-width="1" /></pattern></defs><rect x="16" y="16" width="794" height="464" rx="24" fill="#14140F" /><g clip-path="url(#lpl-card-c0)"><rect width="800" height="470" fill="#16233a" /><rect width="800" height="470" fill="url(#lpl-gl-lpl-bg-AIDL-4417-0932-c0)" /><rect width="800" height="112" fill="#14140F" /><rect y="112" width="800" height="12" fill="url(#lpl-hz-c0)" /><g><circle cx="64" cy="56" r="40" fill="#ffcc00" /><g clip-path="url(#lpl-lg-c0)"><image :href="IMG.logo" x="28" y="20" width="72" height="72"></image></g></g><text x="122" y="54" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="32" fill="#ffcc00" letter-spacing="1">{{ v.tx.k20 }}</text><text x="124" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#F5ECD2" letter-spacing="2">{{ v.tx.k21 }}</text><g><g clip-path="url(#lpl-ph-c0)"><svg x="40" y="148" width="150" height="188" viewBox="0 0 200 220"><rect x="0" y="0" width="200" height="220" fill="#cfd6de" /><ellipse cx="100" cy="62" rx="44" ry="27" fill="#8a3b24" /><circle cx="100" cy="38" r="13" fill="#8a3b24" /><path d="M92.2,38 Q100,28.9 107.8,38" stroke="rgba(0,0,0,0.16)" stroke-width="1.4" fill="none" /><path d="M93.5,43.2 Q100,35.4 106.5,43.2" stroke="rgba(0,0,0,0.16)" stroke-width="1.2" fill="none" /><rect x="82" y="128" width="36" height="44" rx="6" fill="#e0a978" /><path d="M100,40 C128,40 146,58 148,86 L148,116 Q148,140 124,146 L76,146 Q52,140 52,116 L52,86 C54,58 72,40 100,40 Z" fill="#e0a978" /><ellipse cx="53" cy="96" rx="6" ry="9" fill="#e0a978" /><ellipse cx="147" cy="96" rx="6" ry="9" fill="#e0a978" /><ellipse cx="68" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><ellipse cx="132" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><path d="M68,78 q11,-6 22,-1" stroke="#3a2c22" stroke-width="4.4" fill="none" stroke-linecap="round" /><path d="M110,77 q11,-5 22,1" stroke="#3a2c22" stroke-width="4.4" fill="none" stroke-linecap="round" /><path d="M70,94 q8,-10 16,0" stroke="#1b1410" stroke-width="3.2" fill="none" stroke-linecap="round" /><path d="M114,94 q8,-10 16,0" stroke="#1b1410" stroke-width="3.2" fill="none" stroke-linecap="round" /><path d="M97,98 Q94,110 100,114" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="2.5" stroke-linecap="round" /><path d="M84,124 Q100,132 116,124" fill="none" stroke="#8a5a4a" stroke-width="3" stroke-linecap="round" /><path d="M84,116 Q100,108 116,116 Q100,122 84,116 Z" fill="#8a3b24" /><path d="M54,80 Q50,38 100,34 Q150,38 146,80 L146,64 Q100,40 54,64 Z" fill="#8a3b24" /><path d="M62,87 Q78,75 94,87 Q94,105 78,107 Q62,105 62,87 Z" fill="rgba(30,40,60,0.55)" stroke="#1b1410" stroke-width="2.5" /><path d="M106,87 Q122,75 138,87 Q138,105 122,107 Q106,105 106,87 Z" fill="rgba(30,40,60,0.55)" stroke="#1b1410" stroke-width="2.5" /><path d="M94,85 L106,85" stroke="#1b1410" stroke-width="2.5" /><path d="M20,220 Q24,170 100,153 Q176,170 180,220 Z" fill="#14140f" /><path d="M56,160 L68,220 L44,220 Q42,188 56,160 Z" fill="rgba(0,0,0,0.18)" /><path d="M144,160 L132,220 L156,220 Q158,188 144,160 Z" fill="rgba(0,0,0,0.18)" /><ellipse cx="100" cy="154" rx="22" ry="8" fill="#2a2a26" /><path d="M100,155 L100,220" fill="none" stroke="#2a2a26" stroke-width="3" /><circle cx="100" cy="173" r="1.8" fill="#c9c2a8" /><circle cx="100" cy="188" r="1.8" fill="#c9c2a8" /><circle cx="100" cy="203" r="1.8" fill="#c9c2a8" /><rect x="42" y="210" width="14" height="8" rx="3" fill="#2a2a26" /><rect x="144" y="210" width="14" height="8" rx="3" fill="#2a2a26" /></svg></g><rect x="40" y="148" width="150" height="188" rx="10" fill="none" stroke="#e8eef7" stroke-width="4" /></g><text x="220" y="168" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#e8eef7" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k22 }}</text><text x="220" y="208" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="38" fill="#e8eef7">{{ v.tx.k23 }}</text><text x="220" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#e8eef7" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k24 }}</text><text x="220" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#e8eef7">22/10/2026</text><text x="380" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#e8eef7" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k25 }}</text><text x="380" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#e8eef7">22/10/2027</text><text x="220" y="326" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#e8eef7" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k26 }}</text><text x="220" y="356" font-family="Courier New, monospace" font-weight="700" font-size="26" fill="#ffcc00" letter-spacing="1">AIDL-4417-0932</text><rect y="410" width="800" height="60" fill="#14140F" /><line x1="0" y1="440" x2="800" y2="440" stroke="#ffcc00" stroke-width="3" stroke-dasharray="26 16" /></g><rect x="3" y="3" width="794" height="464" rx="24" fill="none" stroke="#14140F" stroke-width="6" /></svg></div></div>
+<div style="position: absolute; inset: 0; "><div style="position: absolute; inset: 0; opacity: 0; transform-origin: 50% 100%; filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)); animation: licSeq 12s 3.6s linear infinite both"><svg viewBox="0 0 813 483" width="100%" style="display: block; direction: ltr" role="img" aria-label="AI Driving License for Your Name, AIDL-5120-1187"><defs><clipPath id="lpl-card-c1"><rect x="3" y="3" width="794" height="464" rx="24" /></clipPath><clipPath id="lpl-ph-c1"><rect x="40" y="148" width="150" height="188" rx="10" /></clipPath><clipPath id="lpl-lg-c1"><circle cx="64" cy="56" r="36" /></clipPath><pattern id="lpl-hz-c1" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#14140F" /></pattern><linearGradient id="lpl-bg-AIDL-5120-1187-c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f6f2" /><stop offset="0.5" stop-color="#d9d7cd" /><stop offset="1" stop-color="#f2f0e9" /></linearGradient><pattern id="lpl-gl-lpl-bg-AIDL-5120-1187-c1" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="9" cy="9" r="7" fill="none" stroke="#14140f" stroke-opacity=".06" stroke-width="1" /></pattern></defs><rect x="16" y="16" width="794" height="464" rx="24" fill="#14140F" /><g clip-path="url(#lpl-card-c1)"><rect width="800" height="470" fill="url(#lpl-bg-AIDL-5120-1187-c1)" /><rect width="800" height="470" fill="url(#lpl-gl-lpl-bg-AIDL-5120-1187-c1)" /><rect width="800" height="112" fill="#14140F" /><rect y="112" width="800" height="12" fill="url(#lpl-hz-c1)" /><g><circle cx="64" cy="56" r="40" fill="#e23a2e" /><g clip-path="url(#lpl-lg-c1)"><image :href="IMG.logo" x="28" y="20" width="72" height="72"></image></g></g><text x="122" y="54" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="32" fill="#e23a2e" letter-spacing="1">{{ v.tx.k20 }}</text><text x="124" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#F5ECD2" letter-spacing="2">{{ v.tx.k21 }}</text><g><g clip-path="url(#lpl-ph-c1)"><svg x="40" y="148" width="150" height="188" viewBox="0 0 200 220"><rect x="0" y="0" width="200" height="220" fill="#bfe3f0" /><rect x="82" y="128" width="36" height="44" rx="6" fill="#e0a978" /><path d="M100,40 C128,40 146,58 148,86 L148,116 Q148,140 124,146 L76,146 Q52,140 52,116 L52,86 C54,58 72,40 100,40 Z" fill="#e0a978" /><ellipse cx="53" cy="96" rx="6" ry="9" fill="#e0a978" /><ellipse cx="147" cy="96" rx="6" ry="9" fill="#e0a978" /><ellipse cx="68" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><ellipse cx="132" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><path d="M68,78 q11,-6 22,-1" stroke="#3a2c22" stroke-width="4.4" fill="none" stroke-linecap="round" /><path d="M110,77 q11,-5 22,1" stroke="#3a2c22" stroke-width="4.4" fill="none" stroke-linecap="round" /><ellipse cx="78" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="78" cy="93" r="4.2" fill="#5b3a24" /><circle cx="78" cy="93" r="2" fill="#1b1410" /><circle cx="76.2" cy="91" r="1.3" fill="#fff" /><path d="M70.6,88.68 Q78,83.64 85.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><ellipse cx="122" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="122" cy="93" r="4.2" fill="#5b3a24" /><circle cx="122" cy="93" r="2" fill="#1b1410" /><circle cx="120.2" cy="91" r="1.3" fill="#fff" /><path d="M114.6,88.68 Q122,83.64 129.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><path d="M97,98 Q94,110 100,114" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="2.5" stroke-linecap="round" /><path d="M84,124 Q100,132 116,124" fill="none" stroke="#8a5a4a" stroke-width="3" stroke-linecap="round" /><path d="M53,74 Q49,28 100,25 Q151,28 147,74 L147,56 Q100,32 53,56 Z" fill="#3b2417" /><path d="M88,26 Q84,38 90,46" stroke="rgba(0,0,0,0.16)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M96,30 Q118,32 136,48" stroke="rgba(255,255,255,0.22)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M62,42 Q78,34 88,30" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" fill="none" stroke-linecap="round" /><path d="M20,220 Q24,170 100,153 Q176,170 180,220 Z" fill="#1f2b47" /><path d="M46,174 Q54,158 66,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M154,174 Q146,158 134,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M78,156 L100,151 L92,180 Z" fill="#fdfdfb" /><path d="M122,156 L100,151 L108,180 Z" fill="#fdfdfb" /><path d="M94,158 L106,158 L100,169 Z" fill="#1f2b47" /><path d="M96,167 L104,167 L110,220 L100,227 L90,220 Z" fill="#1f2b47" /><path d="M97,167 L103,167 L100,176 Z" fill="rgba(255,255,255,0.18)" /></svg></g><rect x="40" y="148" width="150" height="188" rx="10" fill="none" stroke="#14140f" stroke-width="4" /></g><text x="220" y="168" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#14140f" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k22 }}</text><text x="220" y="208" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="38" fill="#14140f">{{ v.tx.k23 }}</text><text x="220" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#14140f" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k24 }}</text><text x="220" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#14140f">22/10/2026</text><text x="380" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#14140f" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k25 }}</text><text x="380" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#14140f">22/10/2027</text><text x="220" y="326" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#14140f" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k26 }}</text><text x="220" y="356" font-family="Courier New, monospace" font-weight="700" font-size="26" fill="#c62f24" letter-spacing="1">AIDL-5120-1187</text><rect y="410" width="800" height="60" fill="#14140F" /><line x1="0" y1="440" x2="800" y2="440" stroke="#e23a2e" stroke-width="3" stroke-dasharray="26 16" /></g><rect x="3" y="3" width="794" height="464" rx="24" fill="none" stroke="#14140F" stroke-width="6" /></svg></div></div>
+<div style="position: absolute; inset: 0; "><div style="position: absolute; inset: 0; opacity: 0; transform-origin: 50% 100%; filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)); animation: licSeq 12s 6.6s linear infinite both"><svg viewBox="0 0 813 483" width="100%" style="display: block; direction: ltr" role="img" aria-label="AI Driving License for Your Name, AIDL-6083-2245"><defs><clipPath id="lpl-card-c2"><rect x="3" y="3" width="794" height="464" rx="24" /></clipPath><clipPath id="lpl-ph-c2"><rect x="40" y="148" width="150" height="188" rx="10" /></clipPath><clipPath id="lpl-lg-c2"><circle cx="64" cy="56" r="36" /></clipPath><pattern id="lpl-hz-c2" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#14140F" /></pattern><linearGradient id="lpl-bg-AIDL-6083-2245-c2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9d00" /><stop offset="0.5" stop-color="#e23a2e" /><stop offset="1" stop-color="#7a1f2b" /></linearGradient><pattern id="lpl-gl-lpl-bg-AIDL-6083-2245-c2" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="9" cy="9" r="7" fill="none" stroke="#fff4dd" stroke-opacity=".06" stroke-width="1" /></pattern></defs><rect x="16" y="16" width="794" height="464" rx="24" fill="#14140F" /><g clip-path="url(#lpl-card-c2)"><rect width="800" height="470" fill="url(#lpl-bg-AIDL-6083-2245-c2)" /><rect width="800" height="470" fill="url(#lpl-gl-lpl-bg-AIDL-6083-2245-c2)" /><rect width="800" height="112" fill="#14140F" /><rect y="112" width="800" height="12" fill="url(#lpl-hz-c2)" /><g><circle cx="64" cy="56" r="40" fill="#ff9d00" /><g clip-path="url(#lpl-lg-c2)"><image :href="IMG.logo" x="28" y="20" width="72" height="72"></image></g></g><text x="122" y="54" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="32" fill="#ff9d00" letter-spacing="1">{{ v.tx.k20 }}</text><text x="124" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#F5ECD2" letter-spacing="2">{{ v.tx.k21 }}</text><g><g clip-path="url(#lpl-ph-c2)"><svg x="40" y="148" width="150" height="188" viewBox="0 0 200 220"><rect x="0" y="0" width="200" height="220" fill="#ffd9c2" /><path d="M46,92 Q40,38 100,30 Q160,38 154,92 L160,176 Q132,166 122,146 L78,146 Q68,166 40,176 Z" fill="#1a1210" /><rect x="82" y="128" width="36" height="44" rx="6" fill="#8d5524" /><path d="M100,40 C128,40 146,58 148,86 L148,116 Q148,140 124,146 L76,146 Q52,140 52,116 L52,86 C54,58 72,40 100,40 Z" fill="#8d5524" /><ellipse cx="53" cy="96" rx="6" ry="9" fill="#8d5524" /><ellipse cx="147" cy="96" rx="6" ry="9" fill="#8d5524" /><ellipse cx="68" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><ellipse cx="132" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><path d="M68,78 q11,-6 22,-1" stroke="#1a1210" stroke-width="4.4" fill="none" stroke-linecap="round" /><path d="M110,77 q11,-5 22,1" stroke="#1a1210" stroke-width="4.4" fill="none" stroke-linecap="round" /><ellipse cx="78" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="78" cy="93" r="4.2" fill="#2b1a10" /><circle cx="78" cy="93" r="2" fill="#1b1410" /><circle cx="76.2" cy="91" r="1.3" fill="#fff" /><path d="M70.6,88.68 Q78,83.64 85.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><ellipse cx="122" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="122" cy="93" r="4.2" fill="#2b1a10" /><circle cx="122" cy="93" r="2" fill="#1b1410" /><circle cx="120.2" cy="91" r="1.3" fill="#fff" /><path d="M114.6,88.68 Q122,83.64 129.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><path d="M97,98 Q94,110 100,114" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="2.5" stroke-linecap="round" /><path d="M84,124 Q100,132 116,124" fill="none" stroke="#8a5a4a" stroke-width="3" stroke-linecap="round" /><path d="M53,74 Q49,28 100,25 Q151,28 147,74 L147,56 Q100,32 53,56 Z" fill="#1a1210" /><path d="M88,26 Q84,38 90,46" stroke="rgba(0,0,0,0.16)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M96,30 Q118,32 136,48" stroke="rgba(255,255,255,0.22)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M62,42 Q78,34 88,30" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" fill="none" stroke-linecap="round" /><path d="M20,220 Q24,170 100,153 Q176,170 180,220 Z" fill="#7a1f3d" /><path d="M46,174 Q54,158 66,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M154,174 Q146,158 134,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M78,156 L100,151 L92,180 Z" fill="#fdfdfb" /><path d="M122,156 L100,151 L108,180 Z" fill="#fdfdfb" /><path d="M94,158 L106,158 L100,169 Z" fill="#7a1f3d" /><path d="M96,167 L104,167 L110,220 L100,227 L90,220 Z" fill="#7a1f3d" /><path d="M97,167 L103,167 L100,176 Z" fill="rgba(255,255,255,0.18)" /></svg></g><rect x="40" y="148" width="150" height="188" rx="10" fill="none" stroke="#fff4dd" stroke-width="4" /></g><text x="220" y="168" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff4dd" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k22 }}</text><text x="220" y="208" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="38" fill="#fff4dd">{{ v.tx.k23 }}</text><text x="220" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff4dd" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k24 }}</text><text x="220" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#fff4dd">22/10/2026</text><text x="380" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff4dd" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k25 }}</text><text x="380" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#fff4dd">22/10/2027</text><text x="220" y="326" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff4dd" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k26 }}</text><text x="220" y="356" font-family="Courier New, monospace" font-weight="700" font-size="26" fill="#fff4dd" letter-spacing="1">AIDL-6083-2245</text><rect y="410" width="800" height="60" fill="#14140F" /><line x1="0" y1="440" x2="800" y2="440" stroke="#ff9d00" stroke-width="3" stroke-dasharray="26 16" /></g><rect x="3" y="3" width="794" height="464" rx="24" fill="none" stroke="#14140F" stroke-width="6" /></svg></div></div>
+<div style="position: absolute; inset: 0; "><div style="position: absolute; inset: 0; opacity: 0; transform-origin: 50% 100%; filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)); animation: licSeq 12s 9.6s linear infinite both"><svg viewBox="0 0 813 483" width="100%" style="display: block; direction: ltr" role="img" aria-label="AI Driving License for Your Name, AIDL-7391-3306"><defs><clipPath id="lpl-card-c3"><rect x="3" y="3" width="794" height="464" rx="24" /></clipPath><clipPath id="lpl-ph-c3"><rect x="40" y="148" width="150" height="188" rx="10" /></clipPath><clipPath id="lpl-lg-c3"><circle cx="64" cy="56" r="36" /></clipPath><pattern id="lpl-hz-c3" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#14140F" /></pattern><pattern id="lpl-gl-lpl-bg-AIDL-7391-3306-c3" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="9" cy="9" r="7" fill="none" stroke="#f2f7f2" stroke-opacity=".06" stroke-width="1" /></pattern></defs><rect x="16" y="16" width="794" height="464" rx="24" fill="#14140F" /><g clip-path="url(#lpl-card-c3)"><rect width="800" height="470" fill="#12613c" /><rect width="800" height="470" fill="url(#lpl-gl-lpl-bg-AIDL-7391-3306-c3)" /><rect width="800" height="112" fill="#14140F" /><rect y="112" width="800" height="12" fill="url(#lpl-hz-c3)" /><g><circle cx="64" cy="56" r="40" fill="#f5ecd2" /><g clip-path="url(#lpl-lg-c3)"><image :href="IMG.logo" x="28" y="20" width="72" height="72"></image></g></g><text x="122" y="54" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="32" fill="#f5ecd2" letter-spacing="1">{{ v.tx.k20 }}</text><text x="124" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#F5ECD2" letter-spacing="2">{{ v.tx.k21 }}</text><g><g clip-path="url(#lpl-ph-c3)"><svg x="40" y="148" width="150" height="188" viewBox="0 0 200 220"><rect x="0" y="0" width="200" height="220" fill="#e6dcff" /><path d="M46,92 Q40,38 100,30 Q160,38 154,92 L160,176 Q132,166 122,146 L78,146 Q68,166 40,176 Z" fill="#c9962e" /><rect x="82" y="128" width="36" height="44" rx="6" fill="#f3cfb3" /><path d="M100,40 C128,40 146,58 148,86 L148,116 Q148,140 124,146 L76,146 Q52,140 52,116 L52,86 C54,58 72,40 100,40 Z" fill="#f3cfb3" /><ellipse cx="53" cy="96" rx="6" ry="9" fill="#f3cfb3" /><ellipse cx="147" cy="96" rx="6" ry="9" fill="#f3cfb3" /><ellipse cx="68" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><ellipse cx="132" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><path d="M68,78 q11,-6 22,-1" stroke="#8a6420" stroke-width="4.4" fill="none" stroke-linecap="round" /><path d="M110,77 q11,-5 22,1" stroke="#8a6420" stroke-width="4.4" fill="none" stroke-linecap="round" /><ellipse cx="78" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="78" cy="93" r="4.2" fill="#3f7fbf" /><circle cx="78" cy="93" r="2" fill="#1b1410" /><circle cx="76.2" cy="91" r="1.3" fill="#fff" /><path d="M70.6,88.68 Q78,83.64 85.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><ellipse cx="122" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="122" cy="93" r="4.2" fill="#3f7fbf" /><circle cx="122" cy="93" r="2" fill="#1b1410" /><circle cx="120.2" cy="91" r="1.3" fill="#fff" /><path d="M114.6,88.68 Q122,83.64 129.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><path d="M97,98 Q94,110 100,114" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="2.5" stroke-linecap="round" /><path d="M84,124 Q100,132 116,124" fill="none" stroke="#8a5a4a" stroke-width="3" stroke-linecap="round" /><path d="M53,74 Q49,28 100,25 Q151,28 147,74 L147,56 Q100,32 53,56 Z" fill="#c9962e" /><path d="M88,26 Q84,38 90,46" stroke="rgba(0,0,0,0.16)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M96,30 Q118,32 136,48" stroke="rgba(255,255,255,0.22)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M62,42 Q78,34 88,30" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" fill="none" stroke-linecap="round" /><path d="M20,220 Q24,170 100,153 Q176,170 180,220 Z" fill="#1f6b4a" /><path d="M46,174 Q54,158 66,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M154,174 Q146,158 134,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M78,156 L100,151 L92,180 Z" fill="#fdfdfb" /><path d="M122,156 L100,151 L108,180 Z" fill="#fdfdfb" /><path d="M94,158 L106,158 L100,169 Z" fill="#1f6b4a" /><path d="M96,167 L104,167 L110,220 L100,227 L90,220 Z" fill="#1f6b4a" /><path d="M97,167 L103,167 L100,176 Z" fill="rgba(255,255,255,0.18)" /></svg></g><rect x="40" y="148" width="150" height="188" rx="10" fill="none" stroke="#f2f7f2" stroke-width="4" /></g><text x="220" y="168" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#f2f7f2" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k22 }}</text><text x="220" y="208" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="38" fill="#f2f7f2">{{ v.tx.k23 }}</text><text x="220" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#f2f7f2" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k24 }}</text><text x="220" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#f2f7f2">22/10/2026</text><text x="380" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#f2f7f2" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k25 }}</text><text x="380" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#f2f7f2">22/10/2027</text><text x="220" y="326" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#f2f7f2" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k26 }}</text><text x="220" y="356" font-family="Courier New, monospace" font-weight="700" font-size="26" fill="#f5ecd2" letter-spacing="1">AIDL-7391-3306</text><rect y="410" width="800" height="60" fill="#14140F" /><line x1="0" y1="440" x2="800" y2="440" stroke="#f5ecd2" stroke-width="3" stroke-dasharray="26 16" /></g><rect x="3" y="3" width="794" height="464" rx="24" fill="none" stroke="#14140F" stroke-width="6" /></svg></div></div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: calc(50% - 270px); bottom: 246px; z-index: 6; width: 84px; height: 130px; animation: hcIn 1s cubic-bezier(.2,.9,.25,1.1) both">
+<div style="transform: scaleX(-1); filter: drop-shadow(0 8px 10px rgba(0,0,0,.35))"><svg width="84" height="130" viewBox="0 0 84 130" style="display: block; overflow: visible">
+<ellipse cx="42" cy="126" rx="26" ry="4" fill="rgba(20,20,15,.25)" />
+<rect x="29" y="92" width="10" height="30" rx="3" fill="#1f7a78" /><rect x="27" y="118" width="15" height="7" rx="3" fill="#f6f0dc" stroke="#14140f" stroke-width="2" />
+<rect x="45" y="92" width="10" height="30" rx="3" fill="#1f7a78" /><rect x="43" y="118" width="15" height="7" rx="3" fill="#f6f0dc" stroke="#14140f" stroke-width="2" />
+<path d="M22 60 Q22 52 32 52 H52 Q62 52 62 60 V104 H22 Z" fill="#fff" stroke="#14140f" stroke-width="3" />
+<path d="M34 52 L42 68 L50 52 Z" fill="#2aa198" />
+<path d="M42 68 V104" stroke="#14140f" stroke-width="2" />
+<rect x="46" y="72" width="11" height="9" rx="1.5" fill="#e6f0ef" stroke="#14140f" stroke-width="1.5" /><path d="M49 72 V68 M53 72 V68" stroke="#e5402b" stroke-width="2" />
+<rect x="26" y="82" width="10" height="7" rx="1.5" fill="#e5402b" stroke="#14140f" stroke-width="1.5" /><path d="M31 83.5 V87.5 M29 85.5 H33" stroke="#fff" stroke-width="1.6" />
+<path d="M34 54 Q30 70 38 76 Q42 79 44 74" fill="none" stroke="#14140f" stroke-width="2.5" /><circle cx="44" cy="74" r="3.5" fill="#9aa3a8" stroke="#14140f" stroke-width="1.5" /><path d="M50 54 Q52 62 48 66" fill="none" stroke="#14140f" stroke-width="2.5" />
+<g style="transform-origin: 60px 58px; animation: hcArm 3s linear infinite"><rect x="58" y="54" width="10" height="30" rx="5" fill="#fff" stroke="#14140f" stroke-width="3" /><circle cx="63" cy="86" r="6" fill="#d9a77e" stroke="#14140f" stroke-width="2.5" /><g transform="translate(55 86) rotate(8)"><rect x="0" y="0" width="18" height="22" rx="2" fill="#c98a4b" stroke="#14140f" stroke-width="2" /><rect x="3" y="4" width="12" height="15" fill="#fff" /><rect x="6" y="-2" width="6" height="4" rx="1" fill="#9aa3a8" stroke="#14140f" stroke-width="1.2" /><path d="M5 8 H13 M5 11 H13 M5 14 H10" stroke="#2aa198" stroke-width="1.4" /></g></g>
+<rect x="16" y="54" width="10" height="30" rx="5" fill="#fff" stroke="#14140f" stroke-width="3" /><circle cx="21" cy="86" r="6" fill="#d9a77e" stroke="#14140f" stroke-width="2.5" />
+<circle cx="42" cy="36" r="15" fill="#d9a77e" stroke="#14140f" stroke-width="3" />
+<path d="M27 33 Q28 18 42 18 Q56 18 57 33 Q52 25 42 26 Q32 25 27 33 Z" fill="#3b2a20" stroke="#14140f" stroke-width="2" />
+<circle cx="37" cy="37" r="2" fill="#14140f" /><circle cx="47" cy="37" r="2" fill="#14140f" /><path d="M36 44 Q42 47 48 44" fill="none" stroke="#14140f" stroke-width="2" stroke-linecap="round" />
+<path d="M27 28 Q42 22 57 28" fill="none" stroke="#9aa3a8" stroke-width="2.5" /><circle cx="42" cy="22" r="5" fill="#e6f0ef" stroke="#14140f" stroke-width="2" /><circle cx="42" cy="22" r="2" fill="#14140f" />
+</svg></div>
+<div style="position: absolute; left: 30px; bottom: 132px; padding: 8px 12px; border-radius: 12px; background: #fff; color: #14140f; border: 3px solid #14140f; box-shadow: 4px 4px 0 #14140f; font: 400 14px Bungee; white-space: nowrap; transform-origin: 0 100%; animation: hcAsk 3s linear infinite">{{ v.tx.k27 }}<span style="position: absolute; left: 10px; bottom: -10px; width: 14px; height: 14px; background: #fff; border-right: 3px solid #14140f; border-bottom: 3px solid #14140f; transform: rotate(45deg)"></span></div>
+<div style="position: absolute; left: 30px; bottom: 132px; padding: 8px 12px; border-radius: 12px; background: #2fb45a; color: #fff; border: 3px solid #14140f; box-shadow: 4px 4px 0 #14140f; font: 400 14px Bungee; white-space: nowrap; transform-origin: 0 100%; animation: hcOk 3s linear infinite">{{ v.tx.k28 }}<span style="position: absolute; left: 10px; bottom: -10px; width: 14px; height: 14px; background: #2fb45a; border-right: 3px solid #14140f; border-bottom: 3px solid #14140f; transform: rotate(45deg)"></span></div>
+</div>
 
-<section class="ln-band">
-<div class="ln-wrap">
-<span class="ln-eb">▼ TWO LANES, ONE HOSPITAL</span>
-<h2 class="ln-h2">Pick your lane.</h2>
-<p class="ln-lede">Clinicians use AI to write notes, letters and summaries. The front desk, finance and HR use it to draft and sort. Each group needs its own rules for patient data, and the hospital needs proof that everyone learned them. AIDL gives each its own route to a license, run from the same Admin Center.</p>
-<div class="ln-lanes">
-<a class="ln-lane-card ln-k" href="#clinical">
-<span class="ln-tag">LANE 1 · CLINICAL STAFF</span>
-<h3>The Clinical License.</h3>
-<p>Doctors, nurses, pharmacists and allied health professionals agree to your Hospital AI Policy point by point, learn what patient information may go where, and how to check AI output before it reaches a patient.</p>
-<div class="ln-lstats"><div><b>10 MIN</b><span>TO LICENSED</span></div><div><b>14</b><span>POLICY CARDS</span></div><div><b>5</b><span>CLINICAL RULES</span></div></div>
-<span class="ln-go">Explore the clinical lane →</span>
-</a>
-<a class="ln-lane-card" href="#nonclinical">
-<span class="ln-tag">LANE 2 · NON-CLINICAL STAFF</span>
-<h3>The Hospital Staff License.</h3>
-<p>Patient access, finance, HR, operations, IT and leaders learn the same policy with examples from their own jobs, plus how to spot AI-made scams aimed at hospitals.</p>
-<div class="ln-lstats"><div><b>4</b><span>ROLE TRACKS</span></div><div><b>10 MIN</b><span>TO LICENSED</span></div><div><b>1</b><span>SHARED RULEBOOK</span></div></div>
-<span class="ln-go">Explore the non-clinical lane →</span>
-</a>
+</template>
+<div style="position: absolute; right: 20px; top: 60px; z-index: 6; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(20,20,15,.82)" role="group" aria-label="Preview time of day">
+<span style="padding: 0 8px; font: 700 10px 'JetBrains Mono', monospace; color: #b5ab8c">{{ v.tx.k29 }}</span>
+<template v-for="(b, bI) in v.todBtns" :key="bI"><button type="button" @click="b.pick" :aria-pressed="b.on" :style="`min-height: 32px; padding: 0 11px; border: 0; border-radius: 999px; cursor: pointer; font: 700 11px 'JetBrains Mono', monospace; background: ${b.bg}; color: ${b.fg}`">{{ b.label }}</button></template>
+</div>
+<template v-if="v.driving"><button type="button" @click="v.stopEngine" style="position: absolute; left: 20px; top: 60px; z-index: 6; min-height: 40px; padding: 0 14px 0 8px; display: flex; align-items: center; gap: 8px; border-radius: 999px; border: 2px solid #e5402b; background: rgba(20,20,15,.85); color: #f0e3bd; cursor: pointer; font: 700 11px 'JetBrains Mono', monospace"><span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 50%; background: #e5402b"></span>{{ v.tx.k30 }}</button></template>
+<template v-if="v.off">
+<div style="position: absolute; left: 0; right: 0; top: 52px; bottom: 230px; z-index: 1; background: rgba(8,8,6,.45); pointer-events: none"></div>
+<button type="button" @click="v.startEngine" style="position: absolute; left: 50%; bottom: 252px; z-index: 6; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 26px 10px 12px; border-radius: 999px; border: 3px solid #ffd21f; background: #14140f; color: #ffd21f; cursor: pointer; font: 400 18px Bungee, sans-serif; animation: pulseBtn 1.6s ease-in-out infinite">
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: #e5402b; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 9px 'JetBrains Mono'; line-height: 1.1; text-align: center; box-shadow: inset 0 -3px 0 rgba(0,0,0,.3)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8" stroke="#fff" stroke-width="3" stroke-linecap="round" /><path d="M7.5 6.5a7.5 7.5 0 1 0 9 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" /></svg></span>{{ v.tx.k33 }}</button>
+</template>
+<template v-if="v.starting">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 236px; z-index: 6; pointer-events: none; background: radial-gradient(ellipse at 50% 60%, rgba(255,210,31,.35), transparent 60%); animation: ignite 1.4s ease-out both"></div>
+<div role="status" style="position: absolute; left: 50%; bottom: 262px; z-index: 6; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: #14140f; color: #ffd21f; font: 400 16px Bungee, sans-serif">{{ v.tx.k34 }}</div>
+</template>
+<div style="position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; padding: 124px 24px 0; text-align: center">
+<p :dir="v.tdir" style="display: inline-block; margin: 0 0 18px; padding: 8px 14px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono', monospace; letter-spacing: .08em; animation: bob 2.4s ease-in-out infinite">{{ v.tx.k35 }}</p>
+<h1 :dir="v.tdir" style="margin: 0; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(34px, 5vw, 70px); line-height: 1.02; color: #e5402b; text-shadow: 4px 4px 0 #14140f; animation: skid 1.1s cubic-bezier(.2,.9,.25,1) both">{{ v.tx.k36 }} <span style="color: #fff">{{ v.tx.k37 }}</span></h1>
+<p :dir="v.tdir" style="margin: 18px auto 0; max-width: 640px; font-size: 20px; line-height: 1.45; background: rgba(20,20,15,.88); color: #f6f0dc; padding: 12px 18px; border-radius: 10px; border: 2px solid #ffd21f; box-shadow: 4px 4px 0 #14140f; text-shadow: none; backdrop-filter: blur(4px)">{{ v.tx.k38 }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 24px">
+<a class="btn" href="#start" style="padding: 16px 26px; background: #ffd21f; border: 3px solid #14140f; box-shadow: 5px 5px 0 #14140f; text-decoration: none; font-family: Bungee, sans-serif; font-size: 17px">{{ v.tx.k39 }}</a>
+<a class="btn" href="#pricing" style="padding: 16px 26px; background: #14140f; color: #ffd21f; border: 3px solid #ffd21f; box-shadow: 5px 5px 0 #ffd21f; text-decoration: none; font-family: Bungee, sans-serif; font-size: 17px">{{ v.tx.k40 }}</a>
+</div>
+</div>
+
+<!-- cockpit: windscreen top -->
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 52px; z-index: 3; background: #14140f; border-radius: 0 0 50% 50% / 0 0 26px 26px">
+<div style="position: absolute; left: 5%; width: 32%; top: 10px; height: 40px; border-top: 3px solid #ffd21f; border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform: rotate(-3deg); opacity: .9"></div>
+<div style="position: absolute; right: 5%; width: 32%; top: 10px; height: 40px; border-top: 3px solid #ffd21f; border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform: rotate(3deg); opacity: .9"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 34px; z-index: 4; width: 170px; height: 50px; margin-left: -85px; box-sizing: border-box; padding: 5px; border-radius: 26px; background: #14140f; border: 3px solid #f6f0dc">
+<div :style="`position: relative; width: 100%; height: 100%; border-radius: 20px; overflow: hidden; background: linear-gradient(${v.env.skyTop} 0 50%, ${v.env.grass1} 50%)`">
+<div style="position: absolute; left: 30%; right: 30%; bottom: 0; height: 50%; background: #26261e; clip-path: polygon(0 100%, 100% 100%, 56% 0, 44% 0)"></div>
+<div style="position: absolute; left: 50%; bottom: 2px; width: 3px; height: 50%; margin-left: -1px; background: repeating-linear-gradient(#ffd21f 0 4px, transparent 4px 8px); animation: lane .4s linear infinite reverse"></div>
+</div></div>
+<div aria-hidden="true" style="position: absolute; left: 6px; bottom: 190px; z-index: 5; width: 132px; height: 92px">
+<span style="position: absolute; left: -4px; bottom: 6px; transform: rotate(18deg); transform-origin: 0 100%; width: 34px; height: 14px; border-radius: 4px; background: #14140f; border: 2px solid #3a3a30"></span>
+<div style="position: absolute; inset: 0; border-radius: 14px; background: linear-gradient(160deg, #2a2a22, #14140f 60%); border: 3px solid #f6f0dc; box-shadow: 0 8px 18px rgba(0,0,0,.45), inset 0 0 0 3px #ffd21f; padding: 9px; box-sizing: border-box">
+<div :style="`position: relative; width: 100%; height: 100%; border-radius: 14px; overflow: hidden; background: linear-gradient(${v.env.skyTop} 0 46%, ${v.env.grass1} 46%)`">
+<div style="position: absolute; left: 30%; top: 46%; width: 70%; height: 54%; background: #26261e; clip-path: polygon(0 100%, 100% 100%, 34% 0, 28% 0)"></div>
+<div style="position: absolute; left: 58%; top: 50%; width: 3px; height: 50%; margin-left: -1px; background: repeating-linear-gradient(#ffd21f 0 6px, transparent 6px 12px); animation: lane .4s linear infinite"></div>
+<div style="position: absolute; left: 56%; top: 52%; width: 30px; height: 18px; margin-left: -15px; transform-origin: 50% 0; animation: mirCar 7s 0s ease-in-out infinite"><span style="position: absolute; left: 4px; right: 4px; top: 0; height: 8px; border-radius: 6px 6px 0 0; background: #2c6fd1; border: 1.5px solid #14140f"></span><span style="position: absolute; left: 7px; right: 7px; top: 2px; height: 4px; background: #9fd4f2"></span><span style="position: absolute; left: 0; right: 0; top: 7px; height: 9px; border-radius: 3px; background: #2c6fd1; border: 1.5px solid #14140f"></span><span style="position: absolute; left: 3px; top: 9px; width: 6px; height: 4px; border-radius: 2px; background: #fff6c4; box-shadow: 0 0 6px 2px rgba(255,246,196,.8)"></span><span style="position: absolute; right: 3px; top: 9px; width: 6px; height: 4px; border-radius: 2px; background: #fff6c4; box-shadow: 0 0 6px 2px rgba(255,246,196,.8)"></span></div>
+<span style="position: absolute; top: -20%; bottom: -20%; left: 10%; width: 18%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent); transform: skewX(-24deg); animation: mirGlint 5s ease-in-out infinite"></span>
+<img :src="IMG.logo" alt="" style="position: absolute; left: 5px; top: 5px; width: 20px; height: 20px"><span style="position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font: 700 6px 'JetBrains Mono', monospace; letter-spacing: .04em; color: rgba(246,240,220,.85)">{{ v.tx.k41 }}</span>
+</div></div></div>
+<div aria-hidden="true" style="position: absolute; right: 6px; bottom: 190px; z-index: 5; width: 132px; height: 92px">
+<span style="position: absolute; right: -4px; bottom: 6px; transform: rotate(-18deg); transform-origin: 100% 100%; width: 34px; height: 14px; border-radius: 4px; background: #14140f; border: 2px solid #3a3a30"></span>
+<div style="position: absolute; inset: 0; border-radius: 14px; background: linear-gradient(160deg, #2a2a22, #14140f 60%); border: 3px solid #f6f0dc; box-shadow: 0 8px 18px rgba(0,0,0,.45), inset 0 0 0 3px #ffd21f; padding: 9px; box-sizing: border-box">
+<div :style="`position: relative; width: 100%; height: 100%; border-radius: 14px; overflow: hidden; background: linear-gradient(${v.env.skyTop} 0 46%, ${v.env.grass1} 46%)`">
+<div style="position: absolute; right: 30%; top: 46%; width: 70%; height: 54%; background: #26261e; clip-path: polygon(0 100%, 100% 100%, 72% 0, 66% 0)"></div>
+<div style="position: absolute; left: 42%; top: 50%; width: 3px; height: 50%; margin-left: -1px; background: repeating-linear-gradient(#ffd21f 0 6px, transparent 6px 12px); animation: lane .4s linear infinite"></div>
+<div style="position: absolute; left: 44%; top: 52%; width: 30px; height: 18px; margin-left: -15px; transform-origin: 50% 0; animation: mirCar 7s -3.5s ease-in-out infinite"><span style="position: absolute; left: 4px; right: 4px; top: 0; height: 8px; border-radius: 6px 6px 0 0; background: #e5402b; border: 1.5px solid #14140f"></span><span style="position: absolute; left: 7px; right: 7px; top: 2px; height: 4px; background: #9fd4f2"></span><span style="position: absolute; left: 0; right: 0; top: 7px; height: 9px; border-radius: 3px; background: #e5402b; border: 1.5px solid #14140f"></span><span style="position: absolute; left: 3px; top: 9px; width: 6px; height: 4px; border-radius: 2px; background: #fff6c4; box-shadow: 0 0 6px 2px rgba(255,246,196,.8)"></span><span style="position: absolute; right: 3px; top: 9px; width: 6px; height: 4px; border-radius: 2px; background: #fff6c4; box-shadow: 0 0 6px 2px rgba(255,246,196,.8)"></span></div>
+<span style="position: absolute; top: -20%; bottom: -20%; left: 10%; width: 18%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent); transform: skewX(-24deg); animation: mirGlint 5s ease-in-out infinite"></span>
+<img :src="IMG.logo" alt="" style="position: absolute; left: 5px; top: 5px; width: 20px; height: 20px"><span style="position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font: 700 6px 'JetBrains Mono', monospace; letter-spacing: .04em; color: rgba(246,240,220,.85)">{{ v.tx.k41 }}</span>
+</div></div></div>
+<!-- cockpit: dashboard (original layout) -->
+<div :style="`position: absolute; left: 0; right: 0; bottom: 0; height: 230px; z-index: 4; filter: ${v.dashFilter}; animation: ${v.dashAnim}; background: #1c1c16; border-top: 4px solid #f6f0dc; border-radius: 50% 50% 0 0 / 36px 36px 0 0`">
+<div style="position: absolute; left: calc(50% - 600px); right: calc(50% - 600px); top: 14px; bottom: 0">
+
+<div role="img" aria-label="Ward monitor showing a steady heartbeat" style="position: absolute; left: 30px; top: 24px; width: 150px; height: 108px; border: 2px solid #3a3a30; border-radius: 12px; background: #06140b; overflow: hidden">
+<div style="position: absolute; left: 8px; top: 6px; right: 8px; display: flex; justify-content: space-between; font: 700 8px 'JetBrains Mono'; letter-spacing: .08em; color: #2fb45a"><span>{{ v.tx.k42 }}</span><span style="color: #e5402b; animation: ablink 1s steps(1) infinite">♥</span></div>
+<svg width="300" height="50" viewBox="0 0 300 50" aria-hidden="true" style="position: absolute; left: 0; top: 24px; animation: ecgScroll 2.4s linear infinite"><path d="M0 28 H40 L48 28 L54 12 L60 44 L66 4 L72 36 L78 28 H150 L158 28 L164 12 L170 44 L176 4 L182 36 L188 28 H300" fill="none" stroke="#2fb45a" stroke-width="2.2" style="filter: drop-shadow(0 0 4px #2fb45a)" /></svg>
+<div style="position: absolute; left: 8px; bottom: 6px; right: 8px; display: flex; justify-content: space-between; align-items: baseline; font-family: 'JetBrains Mono'; color: #2fb45a"><span style="font: 400 20px Bungee; color: #7dffa8">72<span style="font: 700 8px 'JetBrains Mono'; margin-left: 3px">{{ v.tx.k43 }}</span></span><span style="font-size: 8px; font-weight: 700; color: #cfc6a8">{{ v.tx.k44 }}</span></div>
+</div>
+
+<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="position: absolute; left: 266px; top: 30px; animation: ablink 1s steps(1) infinite"><path d="M13 3 L5 10 L13 17 Z" fill="#2fb45a" /></svg>
+<div style="position: absolute; left: 196px; top: 70px"><svg width="96" height="78" viewBox="0 0 96 78" role="img" aria-label="Percent of staff licensed gauge">
+<path d="M10 62 A38 38 0 1 1 86 62" fill="#14140f" stroke="#3a3a30" stroke-width="3" />
+<path d="M17 60 A32 32 0 1 1 79 60" fill="none" stroke="#f0e3bd" stroke-width="5" pathLength="100" stroke-dasharray="1 7.3" />
+<g style="transform-origin: 48px 56px; transform: rotate(120deg); animation: npct 14s linear infinite"><path d="M46.8 58 L48 24 L49.2 58 Z" fill="#e5402b" /></g>
+<circle cx="48" cy="56" r="5" fill="#ffd21f" />
+<text x="48" y="48" text-anchor="middle" font-family="Bungee" font-size="13" fill="#fff"></text>
+<text x="48" y="76" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="8" fill="#cfc6a8">{{ v.tx.k45 }}</text>
+</svg><span class="c-pct" style="position: absolute; left: 0; right: 0; top: 30px; text-align: center; font: 400 13px Bungee; color: #fff; --pct: 100"></span></div>
+
+<svg width="236" height="236" viewBox="0 0 236 236" role="img" aria-label="Steering wheel with a red cross" :ref="v.setWheel" style="position: absolute; left: 300px; top: -18px; z-index: 2">
+<circle cx="118" cy="118" r="104" fill="none" stroke="#26261e" stroke-width="22" />
+<circle cx="118" cy="118" r="104" fill="none" stroke="#14140f" stroke-width="22" stroke-dasharray="2 6" opacity=".6" />
+<circle cx="118" cy="118" r="115" fill="none" stroke="#3a3a30" stroke-width="2" />
+<rect x="111" y="6" width="14" height="10" rx="3" fill="#ffd21f" />
+<path d="M18 124 Q60 112 82 118 M218 124 Q176 112 154 118" stroke="#26261e" stroke-width="22" stroke-linecap="round" fill="none" />
+<path d="M100 150 L104 230 M136 150 L132 230" stroke="#26261e" stroke-width="18" />
+<circle cx="44" cy="120" r="5" fill="#3a3a30" /><text x="60" y="124" font-family="JetBrains Mono" font-size="11" fill="#6b6a5c">+</text><circle cx="192" cy="120" r="5" fill="#3a3a30" /><text x="170" y="124" font-family="JetBrains Mono" font-size="11" fill="#6b6a5c">−</text>
+<circle cx="118" cy="118" r="44" fill="#1f1f18" stroke="#3a3a30" stroke-width="3" />
+<circle cx="118" cy="118" r="32" fill="#14140f" stroke="#ffd21f" stroke-width="4" />
+<circle cx="118" cy="118" r="24" fill="#fff" />
+<path d="M110 102 h16 v8 h8 v16 h-8 v8 h-16 v-8 h-8 v-16 h8 z" fill="#e5402b" />
+</svg>
+
+<div style="position: absolute; left: 546px; top: 70px"><svg width="96" height="78" viewBox="0 0 96 78" role="img" aria-label="Ward coverage gauge">
+<path d="M10 62 A38 38 0 1 1 86 62" fill="#14140f" stroke="#3a3a30" stroke-width="3" />
+<path d="M17 60 A32 32 0 1 1 79 60" fill="none" stroke="#f0e3bd" stroke-width="5" pathLength="100" stroke-dasharray="1 7.3" />
+<g style="transform-origin: 48px 56px; transform: rotate(120deg); animation: nxp 14s linear infinite"><path d="M46.8 58 L48 24 L49.2 58 Z" fill="#e5402b" /></g>
+<circle cx="48" cy="56" r="5" fill="#ffd21f" />
+<text x="14" y="70" font-family="JetBrains Mono" font-size="8" font-weight="700" fill="#e5402b">0</text><text x="74" y="70" font-family="JetBrains Mono" font-size="8" font-weight="700" fill="#2fb45a">{{ v.tx.k46 }}</text>
+<text x="48" y="76" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="8" fill="#cfc6a8">{{ v.tx.k47 }}</text>
+</svg><span class="c-xp" style="position: absolute; left: 0; right: 0; top: 30px; text-align: center; font: 400 13px Bungee; color: #fff; --xp: 100"></span></div>
+<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="position: absolute; left: 556px; top: 30px; animation: ablink 1s .5s steps(1) infinite"><path d="M7 3 L15 10 L7 17 Z" fill="#2fb45a" /></svg>
+
+<div style="position: absolute; left: 672px; top: 16px; width: 336px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #1b2135; border: 2px solid #3a4566; font-family: 'JetBrains Mono', monospace; color: #c9d1e6; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 9px; font-weight: 700; letter-spacing: .1em"><span>{{ v.tx.k48 }}</span><span style="padding: 2px 7px; border-radius: 4px; background: #e5402b; color: #fff">{{ v.tx.k49 }}</span></div>
+<div style="margin-top: 8px; font: 400 14px Bungee; color: #fff">{{ v.tx.k50 }}</div>
+<div style="margin-top: 3px; font-size: 10px; font-weight: 700">{{ v.tx.k51 }} <span style="color: #ffd21f">{{ v.tx.k52 }}</span></div>
+<div style="display: flex; gap: 4px; margin-top: 9px"><span style="flex: 1; height: 6px; border-radius: 3px; background: #2e3753; animation: kp1 14s linear infinite"></span><span style="flex: 1; height: 6px; border-radius: 3px; background: #2e3753; animation: kp2 14s linear infinite"></span><span style="flex: 1; height: 6px; border-radius: 3px; background: #2e3753; animation: kp3 14s linear infinite"></span><span style="flex: 1; height: 6px; border-radius: 3px; background: #2e3753; animation: kp4 14s linear infinite"></span><span style="flex: 1; height: 6px; border-radius: 3px; background: #2e3753; animation: kp5 14s linear infinite"></span><span style="flex: 1; height: 6px; border-radius: 3px; background: #2e3753; animation: kp6 14s linear infinite"></span><span style="flex: 1; height: 6px; border-radius: 3px; background: #2e3753; animation: kp7 14s linear infinite"></span></div>
+<div style="margin-top: 6px; font-size: 9px; font-weight: 700; letter-spacing: .06em"><span class="c-stp" style="--stp: 7"></span>{{ v.tx.k53 }} <span class="c-bdg" style="--bdg: 10"></span>{{ v.tx.k54 }}</div>
+<div style="display: flex; gap: 8px; margin-top: 9px"><span style="flex: 1; text-align: center; padding: 5px; border: 1.5px solid #3a4566; border-radius: 5px; font-size: 9px; font-weight: 700">{{ v.tx.k55 }}</span><span style="flex: 1; text-align: center; padding: 5px; border-radius: 5px; background: #ffd21f; color: #14140f; font-size: 9px; font-weight: 700">{{ v.tx.k56 }}</span></div>
+<span aria-hidden="true" style="position: absolute; right: 16px; top: 40px; padding: 4px 10px; border: 3px solid #2fb45a; border-radius: 6px; color: #2fb45a; font: 400 16px Bungee; transform: rotate(-10deg); background: rgba(27,33,53,.9); opacity: 0; animation: kdone 14s linear infinite">{{ v.tx.k57 }}</span>
+</div>
+
+<div style="position: absolute; left: 1037px; top: 22px; width: 121px; display: flex; flex-direction: column; gap: 9px">
+<div style="display: flex; align-items: center; gap: 9px; padding: 8px 10px; border: 2px solid #3a3a30; border-radius: 10px; background: #14140f"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="4" width="18" height="14" rx="3" fill="#f0e3bd" /><rect x="5" y="7" width="12" height="5" rx="1" fill="#2fb45a" style="animation: ablink 1.2s steps(1) infinite" /></svg><div><div style="font: 700 9px 'JetBrains Mono'; color: #ffd21f">{{ v.tx.k58 }}</div><div style="font-size: 11px; color: #f0e3bd">{{ v.tx.k59 }}</div></div></div>
+<div style="display: flex; align-items: center; gap: 9px; padding: 8px 10px; border: 2px solid #3a3a30; border-radius: 10px; background: #14140f"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="5" y="2" width="12" height="6" rx="2" fill="#3d8bff" style="animation: sirenA .6s steps(1) infinite" /><rect x="3" y="9" width="16" height="11" rx="2" fill="#f0e3bd" /><path d="M9.5 11 h3 v3 h3 v3 h-3 v3 h-3 v-3 h-3 v-3 h3z" fill="#e5402b" transform="translate(0 -1.5) scale(1 .85) translate(0 2)" /></svg><div><div style="font: 700 9px 'JetBrains Mono'; color: #ffd21f">{{ v.tx.k60 }}</div><div style="font-size: 11px; color: #f0e3bd">{{ v.tx.k61 }}</div></div></div>
+</div>
+
 </div>
 </div>
 </section>
 
-<section class="ln-band ln-alt" id="why">
-<div class="ln-wrap">
-<span class="ln-eb">▼ WHY HOSPITALS, WHY NOW</span>
-<h2 class="ln-h2">AI is already on the ward.</h2>
-<p class="ln-lede">Staff are using AI with or without permission, and regulators and accreditors now expect hospitals to govern it and train the people using it.</p>
-<div class="ln-stat-strip">
-<div><b>40%</b><span>of healthcare professionals have come across unauthorised AI tools at work</span></div>
-<div><b>~20%</b><span>admit using them, including for direct patient care</span></div>
-<div><b>1 in 2</b><span>who used them did so to work faster</span></div>
+<!-- TICKER -->
+<div style="background: #ffd21f; border-top: 4px solid #14140f; border-bottom: 4px solid #14140f; overflow: hidden; padding: 14px 0">
+<div aria-hidden="true" style="display: flex; gap: 48px; width: max-content; white-space: nowrap; font-family: Bungee, sans-serif; font-size: 22px; color: #14140f; animation: tick 22s linear infinite">
+<span>{{ v.tx.k62 }}</span><span style="color: #e5402b">✚</span><span>{{ v.tx.k63 }}</span><span style="color: #e5402b">✚</span><span>{{ v.tx.k64 }}</span><span style="color: #e5402b">✚</span><span>{{ v.tx.k65 }}</span><span style="color: #e5402b">✚</span><span>{{ v.tx.k66 }}</span><span style="color: #e5402b">✚</span>
+<span>{{ v.tx.k62 }}</span><span style="color: #e5402b">✚</span><span>{{ v.tx.k63 }}</span><span style="color: #e5402b">✚</span><span>{{ v.tx.k64 }}</span><span style="color: #e5402b">✚</span><span>{{ v.tx.k65 }}</span><span style="color: #e5402b">✚</span><span>{{ v.tx.k66 }}</span><span style="color: #e5402b">✚</span>
 </div>
-<p class="ln-note">SOURCE: WOLTERS KLUWER HEALTH SURVEY OF US HEALTHCARE PROFESSIONALS AND ADMINISTRATORS, JANUARY 2026.</p>
-<div class="ln-why">
-<div class="ln-whc"><span class="ln-rct">US · SEP 2025</span><h3>Joint Commission &amp; CHAI guidance</h3><p>Seven elements for responsible AI use in hospitals, from governance to staff education. Voluntary today, and expected to shape future accreditation.</p></div>
-<div class="ln-whc"><span class="ln-rct">US · SINCE MAY 2025</span><h3>Section 1557 decision-support rule</h3><p>Covered providers must take reasonable steps to identify and reduce discrimination when using patient care decision support tools, including AI.</p></div>
-<div class="ln-whc"><span class="ln-rct">US STATES · IN FORCE</span><h3>Telling patients about AI</h3><p>Texas (SB 1188 and TRAIGA) and California (AB 3030) require providers to disclose certain uses of AI in patient care and communications.</p></div>
-<div class="ln-whc"><span class="ln-rct">UK · NHS ENGLAND</span><h3>Ambient scribe guidance</h3><p>Organisations using AI scribes should train staff on approved use and remind clinicians they remain responsible for reviewing every note.</p></div>
-<div class="ln-whc"><span class="ln-rct">EU · IN FORCE</span><h3>AI Act, Article 4</h3><p>Hospitals that deploy AI must take measures to support AI literacy among the staff who use it.</p></div>
-<div class="ln-whc"><span class="ln-rct ln-b">WHO · GLOBAL</span><h3>Guidance on generative AI in health</h3><p>Over 40 recommendations on large multi-modal models, warning that they can produce false, biased or incomplete statements.</p></div>
 </div>
-<p class="ln-note">A SUMMARY FOR PLANNING, NOT LEGAL ADVICE. CHECK THE RULES THAT APPLY TO YOUR HOSPITAL WITH YOUR OWN COUNSEL.</p>
+
+<!-- TWO LANES -->
+<section id="lanes" style="padding: 96px 24px; background: var(--pg2); transition: background .8s">
+<div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k67 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(40px, 5.4vw, 72px); line-height: 1.02">{{ v.tx.k68 }} <span style="color: #e5402b">{{ v.tx.k69 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 40px; max-width: 820px; font-size: 19px; line-height: 1.55">{{ v.tx.k70 }}</p>
+<div aria-hidden="true" class="rv" style="position: relative; height: 190px; border-radius: 18px; background: #26261e; border: 4px solid #14140f; overflow: hidden; margin-bottom: 30px">
+<div style="position: absolute; left: 0; right: 0; top: 10px; height: 3px; background: rgba(246,240,220,.6)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 10px; height: 3px; background: rgba(246,240,220,.6)"></div>
+<div style="position: absolute; left: 0; right: -136px; top: 93px; height: 4px; background: repeating-linear-gradient(90deg, #ffd21f 0 34px, transparent 34px 68px); animation: dashMove .7s linear infinite"></div>
+<div style="position: absolute; left: 18px; top: 22px; padding: 4px 10px; border-radius: 6px; background: #e5402b; color: #fff; font: 700 11px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k71 }}</div>
+<div style="position: absolute; left: 18px; bottom: 22px; padding: 4px 10px; border-radius: 6px; background: #2c6fd1; color: #fff; font: 700 11px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k72 }}</div>
+<div style="position: absolute; left: 0; top: 26px; animation: laneDrive 7s linear infinite">
+<svg width="150" height="58" viewBox="0 0 150 58"><rect x="4" y="8" width="108" height="40" rx="6" fill="#f7f5ec" stroke="#14140f" stroke-width="3" /><path d="M112 18 h18 l14 14 v16 h-32 z" fill="#f7f5ec" stroke="#14140f" stroke-width="3" /><path d="M118 22 h10 l9 10 h-19z" fill="#8fb4cf" /><rect x="4" y="32" width="140" height="6" fill="#e5402b" /><rect x="44" y="14" width="22" height="7" fill="#e5402b" /><rect x="51.5" y="6.5" width="7" height="22" fill="#e5402b" /><rect x="20" y="1" width="18" height="7" rx="2" fill="#3d8bff" style="animation: siren .5s steps(1) infinite" /><circle cx="30" cy="50" r="7" fill="#14140f" /><circle cx="118" cy="50" r="7" fill="#14140f" /><rect x="146" y="34" width="4" height="6" fill="#ffd21f" /></svg>
+</div>
+<div style="position: absolute; left: 0; bottom: 24px; animation: laneDrive 10s -3s linear infinite">
+<svg width="120" height="52" viewBox="0 0 120 52"><path d="M6 40 V26 Q8 14 24 12 L42 4 H78 L96 14 Q112 16 114 28 V40 Z" fill="#ffd21f" stroke="#14140f" stroke-width="3" /><path d="M46 9 H74 L86 16 H40 Z" fill="#8fb4cf" /><circle cx="28" cy="42" r="8" fill="#14140f" /><circle cx="92" cy="42" r="8" fill="#14140f" /><text x="60" y="34" text-anchor="middle" font-family="Bungee" font-size="11" fill="#14140f">AIDL</text></svg>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px">
+<template v-for="(ln, lnI) in v.lanes" :key="lnI">
+<div :class="`tilt ${ln.anim}`" :style="`position: relative; display: flex; flex-direction: column; gap: 14px; padding: 30px; background: #fff; color: #14140f; border: 4px solid #14140f; box-shadow: 10px 10px 0 ${ln.col}`">
+<span :style="`align-self: flex-start; padding: 5px 10px; background: ${ln.col}; color: #fff; font: 700 12px 'JetBrains Mono'; letter-spacing: .1em`">{{ ln.tag }}</span>
+<h3 :dir="v.tdir" style="margin: 0; font-family: Bungee, sans-serif; font-weight: 400; font-size: 32px; line-height: 1.05">{{ ln.title }}</h3>
+<p :dir="v.tdir" style="margin: 0; font-size: 17px; line-height: 1.5">{{ ln.body }}</p>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 4px">
+<template v-for="(st, stI) in ln.stats" :key="stI"><div style="padding: 14px 10px; border: 3px solid #14140f; border-radius: 10px; background: #f6f0dc; text-align: center"><div :style="`font-family: Bungee, sans-serif; font-size: 26px; color: ${ln.col}`">{{ st.v }}</div><div style="margin-top: 4px; font: 700 10px 'JetBrains Mono'; letter-spacing: .08em">{{ st.k }}</div></div></template>
+</div>
+<a class="btn" :href="ln.href" style="align-self: flex-start; margin-top: 6px; padding: 12px 18px; background: #14140f; color: #ffd21f; border: 3px solid #14140f; text-decoration: none; font: 400 15px Bungee">{{ ln.cta }}</a>
+</div>
+</template>
+</div>
 </div>
 </section>
 
-<!-- ============ CLINICAL ============ -->
-<section class="ln-band ln-dark" id="clinical">
-<div class="ln-wrap">
-<span class="ln-eb">▼ LANE 1 · FOR CLINICAL STAFF</span>
-<h2 class="ln-h2">Ten minutes between patients.</h2>
-<p class="ln-lede">Each clinician gets a private message in Teams or Slack, on any shift and any device. Three short cards, a quick check after each, and the license arrives. Pick a step to see it.</p>
-<div class="ln-stp">
-<div ref="stepList" class="ln-stl" role="tablist" aria-label="Clinical onboarding steps" @keydown="onStepKey">
-<button v-for="(s, i) in steps" :key="s.t" type="button" class="ln-st-b" role="tab" :id="'tt' + i" aria-controls="tPanel" :aria-selected="i === step ? 'true' : 'false'" :tabindex="i === step ? 0 : -1" @click="step = i"><span class="ln-n">{{ i + 1 }}</span><span>{{ s.t }}<small>{{ s.s }}</small></span></button>
+<!-- WHY NOW -->
+<section id="why" data-spy="why" style="position: relative; overflow: hidden; padding: 110px 24px; background: #14140f; color: #f0e3bd">
+<svg aria-hidden="true" viewBox="0 0 1200 120" preserveAspectRatio="none" style="position: absolute; left: 0; top: 40px; width: 100%; height: 120px; opacity: .5">
+<path d="M0 60 H380 L410 60 L425 20 L445 105 L465 8 L485 90 L500 60 H760 L785 60 L800 30 L818 95 L836 15 L852 75 L866 60 H1200" fill="none" stroke="#2fb45a" stroke-width="3" pathLength="100" stroke-dasharray="100" style="filter: drop-shadow(0 0 6px #2fb45a); animation: ecg 3.2s linear infinite" />
+</svg>
+<div style="position: relative; max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #ffd21f; color: #14140f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k73 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(40px, 5.4vw, 72px); line-height: 1.02; color: #f6f0dc">{{ v.tx.k74 }} <span style="color: #ffd21f">{{ v.tx.k75 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 44px; max-width: 760px; font-size: 19px; line-height: 1.5">{{ v.tx.k76 }}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 22px">
+<template v-for="(hs, hsI) in v.hstats" :key="hsI">
+<div class="rv" style="position: relative; overflow: hidden; padding: 28px; border-radius: 16px; background: #1f1f18; border: 2px solid #3a3a30">
+<div :style="`font-family: Bungee, sans-serif; font-size: 64px; line-height: 1; color: #ffd21f; text-shadow: 0 0 22px rgba(255,210,31,.35); animation: statPulse 3.2s calc(${hsI} * .4s) ease-in-out infinite`">{{ hs.v }}</div>
+<p :dir="v.tdir" style="margin: 12px 0 0; font-size: 17px; line-height: 1.45">{{ hs.k }}</p>
+<div aria-hidden="true" :style="`position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: #2fb45a; transform-origin: 0 50%; animation: pBar 3.2s calc(${hsI} * .4s) linear infinite`"></div>
 </div>
-<div class="ln-pane"><div class="ln-det" role="tabpanel" id="tPanel" :aria-labelledby="'tt' + step" aria-live="polite"><div class="ln-det-hd"><span class="ln-av">AI</span>AIDL · clinical onboarding<span class="ln-mt">{{ steps[step]!.tag }}</span></div><div class="ln-det-b" v-html="steps[step]!.h"></div></div></div>
+</template>
 </div>
+<p :dir="v.tdir" style="margin: 14px 0 56px; font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #8b8b80">{{ v.tx.k77 }}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); grid-auto-rows: 1fr; gap: 24px">
+<template v-for="(gd, gdI) in v.guide" :key="gdI">
+<div style="display: flex; flex-direction: column; align-items: center; height: 100%">
+<div :style="`position: relative; overflow: hidden; flex: 1 1 auto; width: 100%; box-sizing: border-box; padding: 22px; background: ${gd.bg}; color: #fff; border: 5px solid #fff; outline: 4px solid ${gd.bg}; border-radius: 14px; animation: signLit 9s calc(${gdI} * .8s) ease-in-out infinite`">
+<span aria-hidden="true" :style="`position: absolute; top: -30%; bottom: -30%; left: 0; width: 45%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transform: translateX(-160%) skewX(-18deg); animation: signGlint 9s calc(${gdI} * .8s) ease-in-out infinite`"></span>
+<span style="font: 700 12px 'JetBrains Mono'; letter-spacing: .08em; color: #ffd21f">{{ gd.tag }}</span>
+<h3 :dir="v.tdir" style="margin: 8px 0; font-family: Bungee, sans-serif; font-weight: 400; font-size: 20px; line-height: 1.15">{{ gd.name }}</h3>
+<p :dir="v.tdir" style="margin: 0; font-size: 15px; line-height: 1.45">{{ gd.body }}</p>
+</div>
+<div aria-hidden="true" style="width: 10px; height: 30px; background: #8b8b80"></div>
+</div>
+</template>
+</div>
+<p :dir="v.tdir" style="margin: 22px 0 0; font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #8b8b80">{{ v.tx.k78 }}</p>
 </div>
 </section>
 
-<section class="ln-band">
-<div class="ln-wrap">
-<span class="ln-eb">▼ AFTER THE CLINICAL LICENSE</span>
-<h2 class="ln-h2">One short card a week.</h2>
-<p class="ln-lede">The license is the start. Short learning cards follow, written around the AI that clinicians actually meet: scribes, summaries, decision support and patient-facing messages.</p>
-<div class="ln-split">
-<div class="ln-box">
-<span class="ln-tag">CLINICAL LEARNING CARDS · 8 TOPICS</span>
-<h3>Written for the ward.</h3>
-<p>Two minutes each, read on a phone between tasks. The governance track goes to clinical leaders only.</p>
-<ul class="ln-topics">
-<li><i>01</i>AI basics for clinicians</li>
-<li><i>02</i>Ambient scribes &amp; notes</li>
-<li><i>03</i>Checking AI output</li>
-<li><i>04</i>Bias &amp; fair care</li>
-<li><i>05</i>Telling patients about AI</li>
-<li><i>06</i>Patient data &amp; de-identifying</li>
-<li><i>07</i>Reporting AI problems</li>
-<li class="ln-ld"><i>08</i>Governance (leaders only)</li>
-</ul>
-<div class="ln-types"><span>REFERENCE</span><span>CHECKLIST</span><span>CASE EXAMPLES</span><span>DRILL</span></div>
+<!-- LANE 1 CLINICAL -->
+<section id="clinical" data-spy="clinical" style="padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #e5402b; color: #fff; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k79 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(38px, 5vw, 66px); line-height: 1.04">{{ v.tx.k80 }} <span style="color: #e5402b">{{ v.tx.k81 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 40px; max-width: 760px; font-size: 19px; line-height: 1.5">{{ v.tx.k82 }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div role="group" aria-label="Clinical onboarding steps" style="position: relative; flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="position: absolute; left: 31px; top: 30px; bottom: 30px; width: 14px; background: #26261e; border-radius: 7px"><div style="position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: repeating-linear-gradient(180deg, #ffd21f 0 10px, transparent 10px 20px)"></div></div>
+<template v-for="(cs, csI) in v.csteps" :key="csI">
+<button type="button" @click="cs.pick" :aria-pressed="cs.on" :style="`position: relative; display: flex; align-items: center; gap: 16px; padding: 14px 16px; text-align: left; cursor: pointer; border-radius: 14px; border: 3px solid #14140f; background: ${cs.bg}; color: #14140f; box-shadow: ${cs.sh}; transition: background .25s, box-shadow .25s, transform .25s; transform: ${cs.tf}`">
+<span :style="`flex: 0 0 34px; height: 34px; border-radius: 50%; background: ${cs.dot}; color: ${cs.dotFg}; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 400 15px Bungee`">{{ cs.n }}</span>
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font: 400 18px Bungee">{{ cs.t }}</span><span style="font-size: 14px; color: #3a372c">{{ cs.d }}</span></span>
+</button>
+</template>
 </div>
-<div class="ln-box">
-<span class="ln-tag">LAUNCH KIT</span>
-<h3>From policy to 80% licensed.</h3>
-<p>Ready-made messages from the chief medical and nursing officers, a Welcome card, one reminder and a 10-minute huddle plan for every ward.</p>
-<ol class="ln-wk ln-wk-plain">
-<li><span><strong>Prepare.</strong> Fill in the 14 policy cards with your AI governance group and approve onboarding.</span></li>
-<li><span><strong>Launch.</strong> Press Start, run ward huddles, Welcome cards go out to every shift.</span></li>
-<li><span><strong>Complete.</strong> One day-7 reminder, ward managers nudge their teams, licenses are issued.<span class="ln-gate">GATE · 80% OF STAFF LICENSED (SUGGESTED)</span></span></li>
-<li><span><strong>Embed.</strong> First learning cards, coverage export by department, report to the board.</span></li>
+<div :key="v.cstepKey" role="region" aria-live="polite" aria-label="Clinical step preview" style="flex: 1.4 1 480px; min-width: 0; padding: 22px; border-radius: 22px; background: #14140f; border: 4px solid #14140f; box-shadow: 10px 10px 0 #e5402b; color: #f0e3bd; animation: detIn .45s cubic-bezier(.2,.9,.25,1) both">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font: 700 11px 'JetBrains Mono'; letter-spacing: .1em; color: #b5ab8c"><span style="width: 30px; height: 30px; border-radius: 8px; background: #ffd21f; color: #14140f; display: flex; align-items: center; justify-content: center; font: 400 11px Bungee">AI</span>{{ v.tx.k83 }}<span style="margin-left: auto; padding: 3px 8px; border-radius: 999px; background: #26261e; color: #ffd21f">{{ v.cpre.kick }}</span></div>
+<div style="height: 6px; border-radius: 3px; background: #26261e; overflow: hidden; margin-bottom: 16px"><div :style="`height: 100%; width: ${v.cpre.prog}%; background: #2fb45a; transition: width .6s`"></div></div>
+<h3 :dir="v.tdir" style="margin: 0 0 8px; font-family: Bungee, sans-serif; font-weight: 400; font-size: 28px; color: #f6f0dc">{{ v.cpre.t }}</h3>
+<p :dir="v.tdir" style="margin: 0 0 16px; font-size: 16px; line-height: 1.5">{{ v.cpre.body }}</p>
+<template v-if="v.cpre.isPolicy">
+<div style="padding: 18px; border-radius: 14px; background: #f6f0dc; color: #14140f">
+<div style="font: 700 11px 'JetBrains Mono'; letter-spacing: .1em; color: #e5402b">{{ v.tx.k84 }}</div>
+<div style="margin: 6px 0 8px; font-weight: 700; font-size: 18px; line-height: 1.35">{{ v.tx.k85 }}</div>
+<div style="font-size: 15px; line-height: 1.5; color: #3a372c">{{ v.tx.k86 }}</div>
+<div style="display: inline-block; margin-top: 12px; padding: 9px 16px; border-radius: 8px; background: #2fb45a; color: #fff; font-weight: 700; animation: pBtnG 3s ease-in-out infinite">{{ v.tx.k87 }}</div>
+</div>
+<p :dir="v.tdir" style="margin: 12px 0 0; font-size: 13px; color: #b5ab8c">{{ v.tx.k88 }}</p>
+</template>
+<template v-if="v.cpre.isLight">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<template v-for="(lt, ltI) in v.cpre.lights" :key="ltI"><div :style="`display: flex; gap: 14px; align-items: flex-start; padding: 14px; border-radius: 12px; background: #1f1f18; border-left: 6px solid ${lt.c}; animation: detIn .5s calc(${ltI} * .12s) both`"><span :style="`flex: 0 0 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: ${lt.c}; box-shadow: 0 0 12px ${lt.c}`"></span><span><b :style="`font: 700 12px 'JetBrains Mono'; letter-spacing: .1em; color: ${lt.c}`">{{ lt.k }}</b><br>{{ lt.v }}</span></div></template>
+</div>
+</template>
+<template v-if="v.cpre.isCode">
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px">
+<template v-for="(ru, ruI) in v.cpre.rules" :key="ruI"><li :dir="v.tdir" :style="`display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #1f1f18; animation: detIn .5s calc(${ruI} * .1s) both`"><span style="flex: 0 0 28px; height: 28px; border-radius: 6px; background: #ffd21f; color: #14140f; display: flex; align-items: center; justify-content: center; font: 400 14px Bungee">{{ ru.n }}</span><span><b style="color: #f6f0dc">{{ ru.t }}</b><br><span style="font-size: 14px">{{ ru.v }}</span></span></li></template>
 </ol>
+</template>
+<template v-if="v.cpre.isLic">
+<div style="position: relative; overflow: hidden; padding: 18px 20px; border-radius: 16px; background: linear-gradient(135deg, #f6f0dc, #ffe9a6); color: #14140f; border: 3px solid #e5402b; animation: licPop .7s cubic-bezier(.2,.9,.25,1.3) both">
+<div style="display: flex; align-items: center; justify-content: space-between; font: 700 11px 'JetBrains Mono'; letter-spacing: .1em"><span>{{ v.tx.k89 }}</span><span style="padding: 2px 8px; background: #e5402b; color: #fff">{{ v.tx.k90 }}</span></div>
+<div style="display: flex; gap: 16px; margin-top: 14px; align-items: center">
+<div style="flex: 0 0 74px; height: 88px; border-radius: 10px; background: #bfe3f0; border: 3px solid #14140f; display: flex; align-items: flex-end; justify-content: center; overflow: hidden"><svg width="70" height="78" viewBox="0 0 70 78" aria-hidden="true"><circle cx="35" cy="30" r="17" fill="#e0a978" /><path d="M18 26 Q20 8 35 8 Q50 8 52 26 Q44 16 35 16 Q26 16 18 26Z" fill="#3a2414" /><path d="M8 78 Q12 52 35 52 Q58 52 62 78Z" fill="#f6f0dc" /><path d="M28 52 L35 62 L42 52" fill="none" stroke="#2c6fd1" stroke-width="3" /></svg></div>
+<div style="display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 13px"><b style="font: 700 10px 'JetBrains Mono'">{{ v.tx.k91 }}</b><span>{{ v.tx.k92 }}</span><b style="font: 700 10px 'JetBrains Mono'">{{ v.tx.k93 }}</b><span>{{ v.tx.k94 }}</span><b style="font: 700 10px 'JetBrains Mono'">{{ v.tx.k95 }}</b><span>{{ v.tx.k96 }}</span><b style="font: 700 10px 'JetBrains Mono'">{{ v.tx.k97 }}</b><span>{{ v.tx.k98 }}</span><b style="font: 700 10px 'JetBrains Mono'">{{ v.tx.k99 }}</b><span>AIDL-C-xxxx-xxxx</span></div>
+</div>
+<div style="margin-top: 12px; font: 700 9px 'JetBrains Mono'; letter-spacing: .06em; color: #5a4a10">{{ v.tx.k100 }}</div>
+<span aria-hidden="true" style="position: absolute; top: -30%; bottom: -30%; left: 0; width: 35%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.7), transparent); animation: signGlint 4s ease-in-out infinite"></span>
+</div>
+</template>
+<p :dir="v.tdir" style="margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; background: #26261e; font-size: 14px; line-height: 1.45"><b style="font: 700 11px 'JetBrains Mono'; letter-spacing: .1em; color: #ffd21f">{{ v.cpre.footK }}</b><br>{{ v.cpre.foot }}</p>
 </div>
 </div>
-<div class="ln-roles" aria-label="Hospital admin roles">
-<div class="ln-role"><b>CMIO or CNIO</b><span>Main admin. Approves the policy and presses Start.</span></div>
-<div class="ln-role"><b>AI governance lead</b><span>Runs the rollout and keeps the policy current.</span></div>
-<div class="ln-role"><b>Privacy officer</b><span>Decides requests for new AI tools.</span></div>
-<div class="ln-role"><b>Patient safety lead</b><span>Sees AI problems staff report through AIDL.</span></div>
-<div class="ln-role"><b>CISO or IT lead</b><span>Installs AIDL and keeps the approved-tools list.</span></div>
+
+<div style="margin-top: 80px; display: flex; flex-wrap: wrap; gap: 36px 56px; align-items: flex-start">
+<div style="flex: 1 1 340px; min-width: 0">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k101 }}</p>
+<h3 class="rl" :dir="v.tdir" style="margin: 14px 0 10px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05">{{ v.tx.k102 }}</h3>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 18px; font-size: 17px; line-height: 1.55">{{ v.tx.k103 }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><template v-for="(ct, ctI) in v.ctypes" :key="ctI"><span style="padding: 6px 12px; border-radius: 999px; background: #14140f; color: #ffd21f; font: 700 11px 'JetBrains Mono'; letter-spacing: .08em">{{ ct }}</span></template></div>
+</div>
+<div style="flex: 1.3 1 440px; min-width: 0">
+<div style="font: 700 12px 'JetBrains Mono'; letter-spacing: .12em; margin-bottom: 12px">{{ v.tx.k104 }}</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px">
+<template v-for="(tp, tpI) in v.ctopics" :key="tpI"><div class="tilt" :style="`position: relative; overflow: hidden; display: flex; gap: 12px; align-items: center; padding: 28px 14px 14px; background: #fff; color: #14140f; border: 3px solid #14140f; border-radius: 12px; box-shadow: 5px 5px 0 #14140f; animation: cardDeal .6s calc(${tpI} * .08s) cubic-bezier(.2,.9,.25,1.2) both, ctSpot 12s calc(${tpI} * 1.5s + .8s) ease-in-out infinite`"><span style="font: 400 22px Bungee; color: #e5402b">{{ tp.n }}</span><span style="font-weight: 700; font-size: 15px; line-height: 1.25">{{ tp.t }}</span><span aria-hidden="true" :style="`position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: ${tp.c}`"></span><span aria-hidden="true" :style="`position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: ${tp.c}; opacity: .14; transform-origin: 0 50%; animation: ctFill 12s calc(${tpI} * 1.5s) linear infinite both`"></span><span aria-hidden="true" :style="`position: absolute; top: 0; bottom: 0; left: -50%; width: 35%; background: linear-gradient(100deg, transparent, rgba(255,210,31,.45), transparent); transform: skewX(-18deg); animation: ctShine 12s calc(${tpI} * 1.5s) ease-in-out infinite both`"></span><span aria-hidden="true" :style="`position: absolute; right: 8px; top: 6px; padding: 2px 6px; border-radius: 999px; background: #14140f; color: #ffd21f; font: 700 9px 'JetBrains Mono'; letter-spacing: .08em; opacity: 0; animation: ctNew 12s calc(${tpI} * 1.5s) ease-in-out infinite`">{{ v.tx.k105 }}</span></div></template>
+</div>
+</div>
+</div>
+
+<div class="rv" style="margin-top: 70px; padding: 32px; border-radius: 22px; background: #14140f; color: #f0e3bd; border: 4px solid #14140f; box-shadow: 10px 10px 0 #2fb45a">
+<div style="display: flex; flex-wrap: wrap; gap: 10px 30px; align-items: baseline; justify-content: space-between">
+<div><div style="font: 700 12px 'JetBrains Mono'; letter-spacing: .12em; color: #ffd21f">{{ v.tx.k106 }}</div><h3 :dir="v.tdir" style="margin: 6px 0 0; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(26px, 3.2vw, 40px); color: #f6f0dc">{{ v.tx.k107 }}</h3></div>
+<p :dir="v.tdir" style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.5">{{ v.tx.k108 }}</p>
+</div>
+<div aria-hidden="true" style="position: relative; height: 26px; margin: 34px 0 14px; border-radius: 13px; background: #26261e; overflow: hidden">
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: linear-gradient(90deg, #e5402b, #ffd21f 55%, #2fb45a 80%, #2fb45a); transform-origin: 0 50%; animation: kitFill 8s ease-in-out infinite"></div>
+<div style="position: absolute; left: 75%; top: -2px; bottom: -2px; width: 4px; background: #f6f0dc"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px">
+<template v-for="(sg, sgI) in v.stages" :key="sgI"><div :style="`position: relative; padding: 16px; border-radius: 14px; background: ${sg.bg}; border: 2px solid ${sg.bd}; animation: stageOn 8s calc(${sgI} * 1.6s) ease-in-out infinite`"><div :style="`font: 400 18px Bungee; color: ${sg.c}`">{{ sg.k }}</div><p :dir="v.tdir" style="margin: 6px 0 0; font-size: 14px; line-height: 1.45">{{ sg.v }}</p></div></template>
+</div>
+<div style="margin: 12px 0 26px; font: 700 11px 'JetBrains Mono'; letter-spacing: .1em; color: #2fb45a">{{ v.tx.k109 }}</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px">
+<template v-for="(ro, roI) in v.roles" :key="roI"><div style="padding: 14px; border-radius: 12px; background: #1f1f18; border: 2px solid #3a3a30"><div style="font: 400 15px Bungee; color: #ffd21f">{{ ro.k }}</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.4">{{ ro.v }}</div></div></template>
+</div>
 </div>
 </div>
 </section>
 
-<!-- ============ NON-CLINICAL ============ -->
-<section class="ln-band ln-alt" id="nonclinical">
-<div class="ln-wrap">
-<span class="ln-eb">▼ LANE 2 · FOR NON-CLINICAL STAFF</span>
-<h2 class="ln-h2">Same rules, your examples.</h2>
-<p class="ln-lede">Everyone agrees to the same Hospital AI Policy. The examples, checks and learning cards change with the job, so the rule about patient data makes sense at the front desk as much as in finance. Pick a role.</p>
-<div ref="trackList" class="ln-gbs ln-gbs4" role="tablist" aria-label="Role tracks" @keydown="onTrackKey">
-<button v-for="(b, i) in tracks" :key="b.k" type="button" class="ln-gb" role="tab" :id="'gt' + i" aria-controls="gPanel" :aria-selected="i === current ? 'true' : 'false'" :tabindex="i === current ? 0 : -1" @click="current = i"><span class="ln-t">TRACK {{ i + 1 }}</span><b>{{ b.k }}</b><span>{{ b.sub }}</span></button>
+<!-- LANE 2 NON-CLINICAL -->
+<section id="staff" data-spy="staff" style="padding: 96px 24px; background: var(--pg2); border-top: 4px solid #14140f; transition: background .8s">
+<div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #2c6fd1; color: #fff; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k110 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(38px, 5vw, 66px); line-height: 1.04">{{ v.tx.k111 }} <span style="color: #2c6fd1">{{ v.tx.k112 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 34px; max-width: 800px; font-size: 19px; line-height: 1.5">{{ v.tx.k113 }}</p>
+<div role="group" aria-label="Role tracks" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; margin-bottom: 24px">
+<template v-for="(tb, tbI) in v.trackBtns" :key="tbI"><button type="button" @click="tb.pick" :aria-pressed="tb.on" :style="`display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px; text-align: left; cursor: pointer; border-radius: 14px; border: 3px solid #14140f; background: ${tb.bg}; color: ${tb.fg}; box-shadow: ${tb.sh}; transition: background .25s, box-shadow .25s, transform .25s; transform: ${tb.tf}`"><span style="font: 700 11px 'JetBrains Mono'; letter-spacing: .1em; opacity: .8">{{ tb.k }}</span><span style="font: 400 19px Bungee">{{ tb.t }}</span><span style="font-size: 14px; opacity: .85">{{ tb.d }}</span></button></template>
 </div>
-<div v-if="track" class="ln-gpanel" role="tabpanel" id="gPanel" :aria-labelledby="'gt' + current" aria-live="polite">
-<div><span class="ln-tag">TRACK {{ current + 1 }} &middot; {{ track.sub.toUpperCase() }}</span><h3>{{ track.k }}</h3><p v-html="track.p"></p><div class="ln-facts"><div v-for="x in track.f" :key="x[0]"><span>{{ x[0] }}</span><b>{{ x[1] }}</b></div></div><span class="ln-tag" style="display:block;margin-bottom:8px">LEARNING CARDS INCLUDE</span><ul class="ln-chk"><li v-for="x in track.l" :key="x" v-html="x"></li></ul></div><div><div v-html="lic(track.role)"></div><p class="ln-side-note">Same 14-card policy and 10-minute onboarding as clinical staff; examples and cards change with the role.</p></div>
+<div :key="v.trk.key" role="region" aria-live="polite" aria-label="Role track details" style="display: flex; flex-wrap: wrap; gap: 26px; padding: 28px; border-radius: 22px; background: #fff; color: #14140f; border: 4px solid #14140f; box-shadow: 10px 10px 0 #2c6fd1; animation: detIn .45s cubic-bezier(.2,.9,.25,1) both">
+<div style="flex: 1.4 1 420px; min-width: 0">
+<div style="font: 700 11px 'JetBrains Mono'; letter-spacing: .12em; color: #2c6fd1">{{ v.trk.kick }}</div>
+<h3 :dir="v.tdir" style="margin: 6px 0 10px; font-family: Bungee, sans-serif; font-weight: 400; font-size: 34px">{{ v.trk.t }}</h3>
+<p :dir="v.tdir" style="margin: 0 0 18px; font-size: 17px; line-height: 1.5">{{ v.trk.body }}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 10px; margin-bottom: 18px">
+<template v-for="(ti, tiI) in v.trk.tiles" :key="tiI"><div :style="`padding: 14px; border-radius: 12px; background: #f6f0dc; border-top: 6px solid ${ti.c}; animation: detIn .5s calc(${tiI} * .1s) both`"><div :style="`font: 700 10px 'JetBrains Mono'; letter-spacing: .1em; color: ${ti.c}`">{{ ti.k }}</div><div style="margin-top: 6px; font-weight: 700; font-size: 15px; line-height: 1.35">{{ ti.v }}</div></div></template>
 </div>
+<div style="font: 700 11px 'JetBrains Mono'; letter-spacing: .12em; margin-bottom: 8px">{{ v.tx.k114 }}</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px"><template v-for="(tc, tcI) in v.trk.cards" :key="tcI"><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.4"><span style="flex: 0 0 18px; height: 18px; margin-top: 1px; border-radius: 4px; background: #14140f; color: #ffd21f; display: flex; align-items: center; justify-content: center; font: 700 10px 'JetBrains Mono'">▸</span>{{ tc }}</li></template></ul>
 </div>
-</section>
-
-<section class="ln-band">
-<div class="ln-wrap">
-<span class="ln-eb">▼ WHAT EVERY ROLE LEARNS</span>
-<h2 class="ln-h2">Green means go. Red means never.</h2>
-<p class="ln-lede">One rule for every piece of information that could go into an AI tool, and five habits that keep patients and the hospital safe.</p>
-<div class="ln-stu-tl">
-<div class="ln-lt ln-g"><span class="ln-l">GREEN · GO</span><h3>No patient or staff details</h3><p>Drafting a general email, rewording a policy, summarising a public guideline, planning a meeting.</p></div>
-<div class="ln-lt ln-a"><span class="ln-l">AMBER · APPROVED TOOLS ONLY</span><h3>Internal or de-identified</h3><p>Internal documents, rotas or de-identified data, only in a tool the hospital has approved and contracted.</p></div>
-<div class="ln-lt ln-r"><span class="ln-l">RED · NEVER</span><h3>Identifiable information</h3><p>Patient names, record numbers, dates of birth, insurance details, staff HR files and passwords in any unapproved tool.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div aria-hidden="true" style="position: relative; height: 34px; margin-bottom: -6px">
+<span style="position: absolute; left: 50%; top: -10px; width: 26px; height: 40px; margin-left: -13px; background: repeating-linear-gradient(45deg, #2c6fd1 0 6px, #1b4f9e 6px 12px); clip-path: polygon(0 0, 100% 0, 70% 100%, 30% 100%)"></span>
+<span style="position: absolute; left: 50%; top: 22px; width: 22px; height: 14px; margin-left: -11px; border-radius: 4px; background: #9aa3a8; border: 2px solid #14140f"></span></div>
+<div class="hbadge" style="position: relative; overflow: hidden; border-radius: 18px; background: #fff; color: #14140f; border: 3px solid #14140f; box-shadow: 8px 8px 0 #2c6fd1; transform-origin: 50% -30px; animation: licPop .7s .15s cubic-bezier(.2,.9,.25,1.3) both, badgeSway 5s 1s ease-in-out infinite">
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 8px; width: 30px; height: 6px; margin-left: -15px; border-radius: 3px; background: #e6dcbc; border: 2px solid #14140f"></span>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 22px 16px 12px; background: linear-gradient(135deg, #2c6fd1, #1b4f9e); color: #fff">
+<div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="position: relative; flex: 0 0 30px; height: 30px; border-radius: 8px; background: #fff; border: 2px solid #14140f; animation: snBeat 1.2s ease-in-out infinite"><span style="position: absolute; left: 10px; top: 4px; width: 6px; height: 18px; background: #e5402b"></span><span style="position: absolute; left: 4px; top: 10px; width: 18px; height: 6px; background: #e5402b"></span></span>
+<div><div style="font: 400 14px Bungee">{{ v.tx.k20 }}</div><div style="font: 700 9px 'JetBrains Mono'; letter-spacing: .12em; opacity: .85">{{ v.tx.k115 }}</div></div></div>
+<span style="padding: 3px 8px; border-radius: 999px; background: #ffd21f; color: #14140f; font: 700 9px 'JetBrains Mono'; letter-spacing: .08em; white-space: nowrap">{{ v.tx.k116 }}</span></div>
+<svg aria-hidden="true" width="100%" height="22" viewBox="0 0 300 22" preserveAspectRatio="none" style="display: block; background: #0f1b2e"><path d="M0 11 H70 L78 4 L86 18 L94 0 L102 22 L110 11 H190 L198 4 L206 18 L214 0 L222 22 L230 11 H300" fill="none" stroke="#2fb45a" stroke-width="2" stroke-dasharray="420" style="animation: badgeEcg 2.4s linear infinite" /></svg>
+<div style="display: flex; gap: 14px; padding: 14px 16px 10px; align-items: center">
+<div aria-hidden="true" style="flex: 0 0 70px; height: 84px; border-radius: 10px; background: #dbe8fb; border: 3px solid #14140f; display: flex; align-items: flex-end; justify-content: center; overflow: hidden"><svg width="66" height="74" viewBox="0 0 70 78"><circle cx="35" cy="30" r="16" fill="#c98f66" /><path d="M19 28 Q19 10 35 10 Q51 10 51 28 Q46 18 35 19 Q24 18 19 28Z" fill="#14140f" /><path d="M8 78 Q12 52 35 52 Q58 52 62 78Z" fill="#2c6fd1" /><rect x="30" y="58" width="10" height="12" rx="2" fill="#fff" stroke="#14140f" stroke-width="1.5" /></svg></div>
+<div style="flex: 1; min-width: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; align-items: baseline"><b style="font: 700 10px 'JetBrains Mono'">{{ v.tx.k91 }}</b><span>{{ v.tx.k92 }}</span><b style="font: 700 10px 'JetBrains Mono'">{{ v.tx.k93 }}</b><span :key="v.trk.role" style="font-weight: 700; color: #2c6fd1; animation: detIn .4s both">{{ v.trk.role }}</span><b style="font: 700 10px 'JetBrains Mono'">{{ v.tx.k97 }}</b><span>{{ v.tx.k98 }}</span><b style="font: 700 10px 'JetBrains Mono'">{{ v.tx.k99 }}</b><span style="font-family: 'JetBrains Mono'; font-size: 12px">AIDL-H-xxxx-xxxx</span></div></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 0 16px 14px">
+<div aria-hidden="true" style="display: flex; gap: 1px; height: 26px; padding: 3px 4px; background: #fff; border: 2px solid #14140f; border-radius: 4px"><span style="width: 2px; height: 100%; background: #14140f"></span><span style="width: 1px; height: 100%; background: #14140f"></span><span style="width: 3px; height: 100%; background: #14140f"></span><span style="width: 1px; height: 100%; background: #14140f"></span><span style="width: 2px; height: 100%; background: #14140f"></span><span style="width: 1px; height: 100%; background: #14140f"></span><span style="width: 1px; height: 100%; background: #14140f"></span><span style="width: 3px; height: 100%; background: #14140f"></span><span style="width: 2px; height: 100%; background: #14140f"></span><span style="width: 1px; height: 100%; background: #14140f"></span><span style="width: 2px; height: 100%; background: #14140f"></span><span style="width: 3px; height: 100%; background: #14140f"></span><span style="width: 1px; height: 100%; background: #14140f"></span><span style="width: 1px; height: 100%; background: #14140f"></span><span style="width: 2px; height: 100%; background: #14140f"></span><span style="width: 1px; height: 100%; background: #14140f"></span><span style="width: 3px; height: 100%; background: #14140f"></span><span style="width: 1px; height: 100%; background: #14140f"></span><span style="width: 2px; height: 100%; background: #14140f"></span><span style="width: 2px; height: 100%; background: #14140f"></span><span style="width: 1px; height: 100%; background: #14140f"></span><span style="width: 3px; height: 100%; background: #14140f"></span><span style="width: 1px; height: 100%; background: #14140f"></span></div>
+<div style="flex: 1; font: 700 8.5px 'JetBrains Mono'; letter-spacing: .05em; line-height: 1.5; color: #3a372c">{{ v.tx.k117 }}</div></div>
+<span aria-hidden="true" style="position: absolute; right: 18px; bottom: 46px; padding: 4px 10px; border: 3px solid #2fb45a; border-radius: 6px; color: #2fb45a; font: 400 15px Bungee; transform: rotate(-12deg); opacity: 0; animation: badgeStamp 5s 1.2s ease-out infinite">{{ v.tx.k118 }}</span>
+<span aria-hidden="true" style="position: absolute; top: -30%; bottom: -30%; left: 0; width: 35%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.7), transparent); animation: signGlint 4s ease-in-out infinite; pointer-events: none"></span>
 </div>
-<div class="ln-shc" aria-label="Hospital Staff Highway Code">
-<div><i>1</i><b>Patient data stays out</b>Unless the tool is approved for it.</div>
-<div><i>2</i><b>Ask before you try</b>Request a new tool instead of signing up quietly.</div>
-<div><i>3</i><b>Check before you send</b>AI can be wrong. Read every word.</div>
-<div><i>4</i><b>Spot AI-made scams</b>Fake voices, emails and invoices aimed at hospitals.</div>
-<div><i>5</i><b>Report it fast</b>A slip reported today is a smaller problem tomorrow.</div>
+<p :dir="v.tdir" style="margin: 0; font-size: 14px; line-height: 1.45; color: #3a372c">{{ v.tx.k119 }}</p>
 </div>
-<p class="ln-note">HOSPITAL STAFF HIGHWAY CODE · CLINICAL STAFF LEARN THE CLINICIAN’S HIGHWAY CODE IN LANE 1</p>
-</div>
-</section>
-
-<!-- ============ GUIDANCE MAP ============ -->
-<section class="ln-band ln-alt" id="guidance">
-<div class="ln-wrap">
-<span class="ln-eb">▼ GUIDANCE MAP</span>
-<h2 class="ln-h2">Covers the people side of AI governance.</h2>
-<p class="ln-lede">The Joint Commission and CHAI guidance asks hospitals to govern AI tools and educate the people using them. AIDL covers the staff-facing parts. It does not validate, monitor or audit the AI tools themselves.</p>
-<div class="ln-map">
-<div class="ln-map-r ln-map-h"><span>What the guidance asks</span><span>How AIDL helps</span></div>
-<div class="ln-map-r"><span><b>AI policies and governance</b>A formal, risk-based structure for AI across the organisation.</span><span>A 14-card Hospital AI Policy every member of staff agrees to point by point, with versioning, named admins and a coverage export for the board.</span></div>
-<div class="ln-map-r"><span><b>Patient privacy and transparency</b>Policies on data use, telling patients about AI, and educating staff on how tools work.</span><span>The Traffic Light rule, the Clinician’s Highway Code rule on telling patients, and learning cards on disclosure.</span></div>
-<div class="ln-map-r"><span><b>Data security and data-use protections</b>Strong controls and agreements with vendors.</span><span>App requests: staff ask for a tool instead of using it quietly; the privacy officer approves, rejects or asks back, and staff see the approved list.</span></div>
-<div class="ln-map-r"><span><b>Risk and bias</b>Spotting risks and biases that threaten patient safety or access to care.</span><span>Learning cards on bias and fair care, and on checking AI output before it reaches a patient.</span></div>
-<div class="ln-map-r"><span><b>Safety reporting</b>Learning from AI-related safety events.</span><span>Staff learn to report AI problems through your existing incident process; the patient safety lead sees reports raised through AIDL.</span></div>
-</div>
-<p class="ln-note">BASED ON THE JOINT COMMISSION AND CHAI “GUIDANCE ON THE RESPONSIBLE USE OF AI IN HEALTHCARE”, SEPTEMBER 2025. AIDL IS NOT ENDORSED BY EITHER ORGANISATION.</p>
-</div>
-</section>
-
-<!-- ============ PLATFORMS ============ -->
-<section class="ln-band" id="platforms">
-<div class="ln-wrap">
-<span class="ln-eb">▼ WHERE IT RUNS</span>
-<h2 class="ln-h2">Built for shifts, not desks.</h2>
-<p class="ln-lede">No new portal and no classroom time. AIDL runs in the tools your hospital already uses, on a phone or a ward computer, at any hour.</p>
-<div class="ln-plat">
-<div class="ln-pl"><span class="ln-s ln-live">LIVE</span><h3 class="ln-pl-h"><span class="ln-pl-ic" aria-hidden="true" v-html="getPlatform('teams').icon"></span>Microsoft Teams</h3><p>The full Admin Center and staff flow as Adaptive Cards, with Microsoft Entra sign-in. Works on Teams mobile for staff away from a desk.</p><span class="ln-for">ALL STAFF</span></div>
-<div class="ln-pl"><span class="ln-s ln-live">LIVE</span><h3 class="ln-pl-h"><span class="ln-pl-ic" aria-hidden="true" v-html="getPlatform('slack').icon"></span>Slack</h3><p>The same flow in a dedicated AIDL channel and private messages, for hospitals and research teams that use Slack.</p><span class="ln-for">ALL STAFF</span></div>
-<div class="ln-pl"><span class="ln-s ln-soon">NEW</span><h3 class="ln-pl-h"><span class="ln-pl-ic" aria-hidden="true" v-html="getPlatform('gworkspace').icon"></span>Google Workspace</h3><p>The same flow for hospitals that work in Google Workspace: staff sign in with their Google account, and every step arrives in Gmail.</p><span class="ln-for">ALL STAFF</span></div>
 </div>
 </div>
 </section>
 
-<!-- ============ PRIVACY ============ -->
-<section class="ln-band ln-dark" id="privacy">
-<div class="ln-wrap">
-<span class="ln-eb">▼ PATIENT DATA &amp; SECURITY</span>
-<h2 class="ln-h2">AIDL never needs a patient record.</h2>
-<p class="ln-lede">AIDL trains and records your staff. It has no reason to touch patient information, and it is designed so it never does.</p>
-<div class="ln-priv">
-<div class="ln-pv">
-<h3>How AIDL handles data</h3>
-<ul>
-<li><span><b>No patient data, ever.</b> AIDL never asks for it and has no field to hold it.</span></li>
-<li><span><b>AIDL never sees what anyone types into AI.</b> It records agreements, cards read and quiz results only.</span></li>
-<li><span><b>Staff records stay minimal:</b> name, role, department and license status.</span></li>
-<li><span><b>One-click export and deletion</b> of your hospital’s data.</span></li>
-<li><span><b>Admins are scoped:</b> each co-admin gets only the rights they need, and the main admin is told about every change.</span></li>
+<!-- EVERY ROLE: TRAFFIC LIGHT -->
+<section style="position: relative; overflow: hidden; padding: 96px 24px; background: var(--sun); color: #14140f; border-top: 4px solid #14140f; border-bottom: 4px solid #14140f; transition: background .8s">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M24 18h8v6h6v8h-6v6h-8v-6h-6v-8h6z' fill='%2314140f' fill-opacity='.06'/%3E%3C/svg%3E&quot;) 0 0 / 56px 56px; animation: crossDrift 30s linear infinite"></div>
+<div aria-hidden="true" class="hero-side" style="position: absolute; right: max(24px, calc(50% - 600px)); top: 84px; width: 330px; padding: 14px 16px; border-radius: 16px; background: #0f1b2e; border: 4px solid #14140f; box-shadow: 8px 8px 0 #14140f; color: #2fb45a; font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .08em">
+<div style="display: flex; justify-content: space-between; align-items: center; color: #9fb4cf"><span>{{ v.tx.k120 }}</span><span style="display: flex; align-items: center; gap: 6px; color: #2fb45a"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2fb45a; animation: snBeat 1.2s ease-in-out infinite"></span>{{ v.tx.k19 }}</span></div>
+<svg width="100%" height="70" viewBox="0 0 300 70" preserveAspectRatio="none" style="display: block; margin: 10px 0 8px; background: repeating-linear-gradient(90deg, rgba(47,180,90,.08) 0 1px, transparent 1px 20px), repeating-linear-gradient(0deg, rgba(47,180,90,.08) 0 1px, transparent 1px 14px)"><path d="M0 40 H50 L58 28 L66 52 L74 8 L82 62 L90 40 H150 L158 28 L166 52 L174 8 L182 62 L190 40 H250 L258 28 L266 52 L274 8 L282 62 L290 40 H300" fill="none" stroke="#2fb45a" stroke-width="2.5" stroke-dasharray="620" style="animation: monTrace 3s linear infinite" /></svg>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center">
+<div style="padding: 6px 4px; border-radius: 8px; background: rgba(47,180,90,.15); color: #2fb45a; animation: monLit 6s 0s steps(1) infinite">{{ v.tx.k121 }}<br><span style="font: 400 16px Bungee">{{ v.tx.k122 }}</span></div>
+<div style="padding: 6px 4px; border-radius: 8px; background: rgba(255,176,32,.15); color: #ffb020; animation: monLit 6s 2s steps(1) infinite">{{ v.tx.k123 }}<br><span style="font: 400 16px Bungee">{{ v.tx.k124 }}</span></div>
+<div style="padding: 6px 4px; border-radius: 8px; background: rgba(229,64,43,.15); color: #ff6a55; animation: monLit 6s 4s steps(1) infinite">{{ v.tx.k125 }}<br><span style="font: 400 16px Bungee">{{ v.tx.k126 }}</span></div></div>
+</div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em"><span aria-hidden="true" style="position: relative; width: 22px; height: 22px; border-radius: 5px; background: #fff; animation: snBeat 1.2s ease-in-out infinite"><span style="position: absolute; left: 8px; top: 3px; width: 6px; height: 16px; background: #e5402b"></span><span style="position: absolute; left: 3px; top: 8px; width: 16px; height: 6px; background: #e5402b"></span></span>{{ v.tx.k127 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 64px); line-height: 1.04; max-width: 760px">{{ v.tx.k128 }} <span style="color: #e5402b">{{ v.tx.k129 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 40px; max-width: 760px; font-size: 19px; line-height: 1.5">{{ v.tx.k130 }}</p>
+<svg aria-hidden="true" width="420" height="28" viewBox="0 0 420 28" style="display: block; max-width: 100%; margin: -24px 0 36px"><path d="M0 14 H120 L130 4 L140 24 L150 0 L160 28 L170 14 H420" fill="none" stroke="#e5402b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="520" style="animation: monTrace 2.6s linear infinite" /></svg>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch">
+<div aria-hidden="true" style="flex: 0 0 auto; margin: 0 auto; display: flex; flex-direction: column; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 20px 18px; border-radius: 30px; background: #14140f; border: 4px solid #14140f; box-shadow: 8px 8px 0 rgba(20,20,15,.35)">
+<span style="width: 74px; height: 74px; border-radius: 50%; background: #e5402b; animation: tlR 9s steps(1) infinite"></span>
+<span style="width: 74px; height: 74px; border-radius: 50%; background: #ffb020; animation: tlA 9s steps(1) infinite"></span>
+<span style="width: 74px; height: 74px; border-radius: 50%; background: #2fb45a; animation: tlG 9s steps(1) infinite"></span>
+</div>
+<div style="width: 16px; height: 90px; background: #14140f"></div>
+</div>
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<template v-for="(tl, tlI) in v.tlight" :key="tlI"><div class="ph-row" :style="`--c: ${tl.c}; --fg: ${tl.fg}; --tint: ${tl.tint}; --bd: ${tl.bd}; position: relative; overflow: hidden; display: flex; gap: 18px; align-items: center; padding: 20px 22px; border-radius: 16px; background: var(--tint); color: #14140f; border: 4px solid var(--bd); transition: all .3s; animation: ${tl.anim} 9s steps(1) infinite`"><span aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: var(--c)"></span><span style="flex: 0 0 auto; margin-left: 6px; padding: 6px 10px; border-radius: 8px; background: var(--c); color: var(--fg); border: 2px solid #14140f; font: 700 12px 'JetBrains Mono'; letter-spacing: .08em; white-space: nowrap">{{ tl.k }}</span><span style="flex: 1; min-width: 0"><b style="font-size: 18px">{{ tl.t }}</b><br><span style="font-size: 15px; line-height: 1.45">{{ tl.v }}</span></span><span aria-hidden="true" style="flex: 0 0 44px; height: 44px; border-radius: 50%; background: var(--c); color: var(--fg); border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 400 20px Bungee">{{ tl.ic }}</span></div></template>
+</div>
+</div>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px">
+<div class="tilt" style="display: flex; flex-direction: column; align-items: center; text-align: center"><div style="position: relative; overflow: hidden; width: 100%; box-sizing: border-box; padding: 0 0 16px; background: #1b4f9e; color: #f6f0dc; border: 4px solid #fff; outline: 4px solid #14140f; border-radius: 12px; animation: habitUp .7s 0.20s cubic-bezier(.2,.9,.3,1.2) both, hbCall 10s 0s ease-in-out infinite">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; background: #fff; color: #1b4f9e; font: 700 10px 'JetBrains Mono'; letter-spacing: .1em"><span>{{ v.tx.k131 }}</span><span aria-hidden="true" style="position: relative; width: 16px; height: 16px"><span style="position: absolute; left: 5px; top: 0; width: 6px; height: 16px; background: #e5402b"></span><span style="position: absolute; left: 0; top: 5px; width: 16px; height: 6px; background: #e5402b"></span></span></div>
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 30px; height: 4px; background: #ffd21f; transform-origin: 0 50%; animation: hbBar 10s 0s ease-in-out infinite both"></span>
+<div aria-hidden="true" style="width: 58px; height: 58px; margin: 16px auto 10px; border-radius: 14px; background: #2c6fd1; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; animation: hbIcon 10s 0s ease-in-out infinite"><svg width="38" height="38" viewBox="0 0 40 40"><rect x="9" y="17" width="22" height="16" rx="3" fill="#fff" /><path d="M13 17 V12 A7 7 0 0 1 27 12 V17" fill="none" stroke="#fff" stroke-width="3.5" /><path d="M20 21 V29 M16 25 H24" stroke="#e5402b" stroke-width="3" /></svg></div>
+<div style="padding: 0 12px; font: 400 16px Bungee; color: #fff">{{ v.tx.k132 }}</div><div style="margin-top: 6px; padding: 0 12px; font-size: 14px; line-height: 1.4; color: #dbe8fb">{{ v.tx.k133 }}</div></div><div style="width: 10px; height: 26px; background: #9aa3a8; border: 2px solid #14140f; border-top: 0"></div></div><div class="tilt" style="display: flex; flex-direction: column; align-items: center; text-align: center"><div style="position: relative; overflow: hidden; width: 100%; box-sizing: border-box; padding: 0 0 16px; background: #1b4f9e; color: #f6f0dc; border: 4px solid #fff; outline: 4px solid #14140f; border-radius: 12px; animation: habitUp .7s 0.32s cubic-bezier(.2,.9,.3,1.2) both, hbCall 10s 2s ease-in-out infinite">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; background: #fff; color: #1b4f9e; font: 700 10px 'JetBrains Mono'; letter-spacing: .1em"><span>{{ v.tx.k134 }}</span><span aria-hidden="true" style="position: relative; width: 16px; height: 16px"><span style="position: absolute; left: 5px; top: 0; width: 6px; height: 16px; background: #e5402b"></span><span style="position: absolute; left: 0; top: 5px; width: 16px; height: 6px; background: #e5402b"></span></span></div>
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 30px; height: 4px; background: #ffd21f; transform-origin: 0 50%; animation: hbBar 10s 2s ease-in-out infinite both"></span>
+<div aria-hidden="true" style="width: 58px; height: 58px; margin: 16px auto 10px; border-radius: 14px; background: #2c6fd1; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; animation: hbIcon 10s 2s ease-in-out infinite"><svg width="38" height="38" viewBox="0 0 40 40"><rect x="7" y="4" width="20" height="26" rx="2" fill="#fff" /><path d="M11 11 H23 M11 16 H23 M11 21 H18" stroke="#1b4f9e" stroke-width="2" /><circle cx="25" cy="25" r="7" fill="#1b4f9e" stroke="#fff" stroke-width="3" /><path d="M30 30 L35 35" stroke="#fff" stroke-width="3.5" stroke-linecap="round" /></svg></div>
+<div style="padding: 0 12px; font: 400 16px Bungee; color: #fff">{{ v.tx.k135 }}</div><div style="margin-top: 6px; padding: 0 12px; font-size: 14px; line-height: 1.4; color: #dbe8fb">{{ v.tx.k136 }}</div></div><div style="width: 10px; height: 26px; background: #9aa3a8; border: 2px solid #14140f; border-top: 0"></div></div><div class="tilt" style="display: flex; flex-direction: column; align-items: center; text-align: center"><div style="position: relative; overflow: hidden; width: 100%; box-sizing: border-box; padding: 0 0 16px; background: #1b4f9e; color: #f6f0dc; border: 4px solid #fff; outline: 4px solid #14140f; border-radius: 12px; animation: habitUp .7s 0.44s cubic-bezier(.2,.9,.3,1.2) both, hbCall 10s 4s ease-in-out infinite">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; background: #fff; color: #1b4f9e; font: 700 10px 'JetBrains Mono'; letter-spacing: .1em"><span>{{ v.tx.k137 }}</span><span aria-hidden="true" style="position: relative; width: 16px; height: 16px"><span style="position: absolute; left: 5px; top: 0; width: 6px; height: 16px; background: #e5402b"></span><span style="position: absolute; left: 0; top: 5px; width: 16px; height: 6px; background: #e5402b"></span></span></div>
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 30px; height: 4px; background: #ffd21f; transform-origin: 0 50%; animation: hbBar 10s 4s ease-in-out infinite both"></span>
+<div aria-hidden="true" style="width: 58px; height: 58px; margin: 16px auto 10px; border-radius: 14px; background: #2c6fd1; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; animation: hbIcon 10s 4s ease-in-out infinite"><svg width="38" height="38" viewBox="0 0 40 40"><path d="M9 26 L25 8 L32 14 L16 32 L7 34 Z" fill="#fff" /><path d="M22 11 L29 17" stroke="#1b4f9e" stroke-width="2.4" /><path d="M20 35 H34" stroke="#e5402b" stroke-width="3" stroke-linecap="round" /></svg></div>
+<div style="padding: 0 12px; font: 400 16px Bungee; color: #fff">{{ v.tx.k138 }}</div><div style="margin-top: 6px; padding: 0 12px; font-size: 14px; line-height: 1.4; color: #dbe8fb">{{ v.tx.k139 }}</div></div><div style="width: 10px; height: 26px; background: #9aa3a8; border: 2px solid #14140f; border-top: 0"></div></div><div class="tilt" style="display: flex; flex-direction: column; align-items: center; text-align: center"><div style="position: relative; overflow: hidden; width: 100%; box-sizing: border-box; padding: 0 0 16px; background: #1b4f9e; color: #f6f0dc; border: 4px solid #fff; outline: 4px solid #14140f; border-radius: 12px; animation: habitUp .7s 0.56s cubic-bezier(.2,.9,.3,1.2) both, hbCall 10s 6s ease-in-out infinite">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; background: #fff; color: #1b4f9e; font: 700 10px 'JetBrains Mono'; letter-spacing: .1em"><span>{{ v.tx.k140 }}</span><span aria-hidden="true" style="position: relative; width: 16px; height: 16px"><span style="position: absolute; left: 5px; top: 0; width: 6px; height: 16px; background: #e5402b"></span><span style="position: absolute; left: 0; top: 5px; width: 16px; height: 6px; background: #e5402b"></span></span></div>
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 30px; height: 4px; background: #ffd21f; transform-origin: 0 50%; animation: hbBar 10s 6s ease-in-out infinite both"></span>
+<div aria-hidden="true" style="width: 58px; height: 58px; margin: 16px auto 10px; border-radius: 14px; background: #2c6fd1; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; animation: hbIcon 10s 6s ease-in-out infinite"><svg width="38" height="38" viewBox="0 0 40 40"><rect x="5" y="6" width="30" height="22" rx="6" fill="#fff" /><path d="M12 28 L10 35 L18 28" fill="#fff" /><text x="20" y="24" text-anchor="middle" font-family="Bungee" font-size="16" fill="#1b4f9e">?</text></svg></div>
+<div style="padding: 0 12px; font: 400 16px Bungee; color: #fff">{{ v.tx.k141 }}</div><div style="margin-top: 6px; padding: 0 12px; font-size: 14px; line-height: 1.4; color: #dbe8fb">{{ v.tx.k142 }}</div></div><div style="width: 10px; height: 26px; background: #9aa3a8; border: 2px solid #14140f; border-top: 0"></div></div><div class="tilt" style="display: flex; flex-direction: column; align-items: center; text-align: center"><div style="position: relative; overflow: hidden; width: 100%; box-sizing: border-box; padding: 0 0 16px; background: #1b4f9e; color: #f6f0dc; border: 4px solid #fff; outline: 4px solid #14140f; border-radius: 12px; animation: habitUp .7s 0.68s cubic-bezier(.2,.9,.3,1.2) both, hbCall 10s 8s ease-in-out infinite">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; background: #fff; color: #1b4f9e; font: 700 10px 'JetBrains Mono'; letter-spacing: .1em"><span>{{ v.tx.k143 }}</span><span aria-hidden="true" style="position: relative; width: 16px; height: 16px"><span style="position: absolute; left: 5px; top: 0; width: 6px; height: 16px; background: #e5402b"></span><span style="position: absolute; left: 0; top: 5px; width: 16px; height: 6px; background: #e5402b"></span></span></div>
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 30px; height: 4px; background: #ffd21f; transform-origin: 0 50%; animation: hbBar 10s 8s ease-in-out infinite both"></span>
+<div aria-hidden="true" style="width: 58px; height: 58px; margin: 16px auto 10px; border-radius: 14px; background: #2c6fd1; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; animation: hbIcon 10s 8s ease-in-out infinite"><svg width="38" height="38" viewBox="0 0 40 40"><rect x="14" y="4" width="12" height="20" rx="6" fill="#fff" /><path d="M8 18 A12 12 0 0 0 32 18 M20 30 V36 M13 36 H27" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" /><circle cx="20" cy="11" r="2.6" fill="#e5402b" style="animation: hbFlash 1s steps(2) infinite" /></svg></div>
+<div style="padding: 0 12px; font: 400 16px Bungee; color: #fff">{{ v.tx.k144 }}</div><div style="margin-top: 6px; padding: 0 12px; font-size: 14px; line-height: 1.4; color: #dbe8fb">{{ v.tx.k145 }}</div></div><div style="width: 10px; height: 26px; background: #9aa3a8; border: 2px solid #14140f; border-top: 0"></div></div>
+</div>
+<p :dir="v.tdir" style="margin: 18px 0 0; font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .08em">{{ v.tx.k146 }}</p>
+</div>
+</section>
+
+<!-- GUIDANCE MAP -->
+<section id="guide" data-spy="guide" style="padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k147 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(32px, 4.4vw, 58px); line-height: 1.05">{{ v.tx.k148 }}</h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 40px; max-width: 820px; font-size: 19px; line-height: 1.5">{{ v.tx.k149 }}</p>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="ph-hide" style="display: grid; grid-template-columns: 1fr 90px 1.3fr; gap: 0 10px; font: 700 12px 'JetBrains Mono'; letter-spacing: .1em; padding: 0 6px"><span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="padding: 2px 6px; border-radius: 4px; background: #2c6fd1; color: #fff">{{ v.tx.k150 }}</span>{{ v.tx.k151 }}</span><span></span><span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="padding: 2px 6px; border-radius: 4px; background: #2fb45a; color: #fff">℞</span>{{ v.tx.k152 }}</span></div>
+<template v-for="(gm, gmI) in v.gmap" :key="gmI"><div class="ph-one rv" style="display: grid; grid-template-columns: 1fr 90px 1.3fr; gap: 10px; align-items: stretch">
+<div style="position: relative; padding: 26px 18px 18px; border-radius: 14px; background: #16233a; color: #f0e3bd; border: 3px solid #14140f; box-shadow: inset 0 0 0 2px #2c6fd1"><span aria-hidden="true" style="position: absolute; left: 50%; top: -9px; width: 64px; height: 16px; margin-left: -32px; border-radius: 5px; background: #9aa3a8; border: 3px solid #14140f"></span><span aria-hidden="true" style="position: absolute; right: 12px; top: 10px; font: 700 9px 'JetBrains Mono'; letter-spacing: .1em; color: #9fb4cf">{{ v.tx.k153 }}</span><div style="display: flex; align-items: center; gap: 8px; font: 400 17px Bungee; color: #ffd21f"><span aria-hidden="true" style="position: relative; flex: 0 0 18px; height: 18px; border-radius: 4px; background: #fff"><span style="position: absolute; left: 6px; top: 2px; width: 6px; height: 14px; background: #e5402b"></span><span style="position: absolute; left: 2px; top: 6px; width: 14px; height: 6px; background: #e5402b"></span></span>{{ gm.k }}</div><div style="margin-top: 6px; font-size: 14px; line-height: 1.45">{{ gm.q }}</div></div>
+<div aria-hidden="true" style="position: relative; display: flex; align-items: center"><svg width="100%" height="40" viewBox="0 0 90 40" preserveAspectRatio="none" style="display: block"><path d="M0 20 H26 L31 10 L36 30 L41 4 L46 36 L51 20 H90" fill="none" stroke="#2fb45a" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="140" :style="`animation: gmEcg 2.4s calc(${gmI} * .3s) linear infinite`" /></svg><span :style="`position: absolute; left: 0; top: 50%; width: 22px; height: 11px; margin-top: -5px; border-radius: 6px; background: linear-gradient(90deg, #e5402b 50%, #fff 50%); border: 2px solid #14140f; animation: gmPill 2.4s calc(${gmI} * .3s) ease-in-out infinite`"></span></div>
+<div style="position: relative; overflow: hidden; padding: 18px 18px 18px 58px; border-radius: 14px; background: #fff; color: #14140f; border: 3px solid #14140f; box-shadow: 6px 6px 0 #2fb45a; font-size: 15px; line-height: 1.5; background-image: repeating-linear-gradient(180deg, transparent 0 25px, rgba(44,111,209,.08) 25px 26px)"><span aria-hidden="true" style="position: absolute; left: 14px; top: 14px; width: 32px; height: 32px; border-radius: 8px; background: #2fb45a; color: #fff; border: 2px solid #14140f; display: flex; align-items: center; justify-content: center; font: 700 18px 'Space Grotesk'">℞</span><span aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #2fb45a"></span>{{ gm.a }}<span aria-hidden="true" :style="`position: absolute; right: 12px; bottom: 8px; padding: 2px 8px; border: 2px solid #2fb45a; border-radius: 4px; color: #2fb45a; font: 400 11px Bungee; transform: rotate(-8deg); opacity: 0; animation: gmStamp 4.8s calc(${gmI} * .3s) ease-out infinite`">{{ v.tx.k154 }}</span></div>
+</div></template>
+</div>
+<p :dir="v.tdir" style="margin: 20px 0 0; font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .08em; opacity: .75">{{ v.tx.k155 }}</p>
+</div>
+</section>
+
+<!-- PATIENT DATA -->
+<section id="data" data-spy="data" style="position: relative; overflow: hidden; padding: 110px 24px; background: #10172a; color: #f0e3bd">
+<div style="position: relative; max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #ffd21f; color: #14140f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k156 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.05; color: #f6f0dc">{{ v.tx.k157 }} <span style="color: #e5402b">{{ v.tx.k158 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 26px; font-size: 19px; line-height: 1.5">{{ v.tx.k159 }}</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px">
+<template v-for="(dp, dpI) in v.dataPts" :key="dpI"><li :dir="v.tdir" :style="`display: flex; gap: 12px; font-size: 16px; line-height: 1.45; animation: detIn .6s calc(.2s + ${dpI} * .12s) both`"><span style="flex: 0 0 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: #2fb45a; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 12px 'JetBrains Mono'">✓</span>{{ dp }}</li></template>
 </ul>
 </div>
-<div>
-<span class="ln-tag" style="color:var(--yellow)">RULES YOUR STAFF LEARN TO RESPECT</span>
-<div class="ln-laws" style="margin-top:12px"><span>HIPAA</span><span>SECTION 1557</span><span>STATE AI DISCLOSURE LAWS</span><span>GDPR HEALTH DATA</span><span>UK GDPR</span><span>EU AI ACT ART. 4</span></div>
-<span class="ln-tag" style="color:var(--yellow)">FOR YOUR PROCUREMENT TEAM</span>
-<ul class="ln-cert-l" style="margin-top:8px">
-<li>Security questionnaire answers <span>ON REQUEST</span></li>
-<li>Data processing agreement <span>ON REQUEST</span></li>
-<li>Sub-processor list and hosting regions <span>ON REQUEST</span></li>
-<li>Accessibility statement <span>ON REQUEST</span></li>
-</ul>
-<p class="ln-note">NOT LEGAL ADVICE. AIDL HELPS STAFF UNDERSTAND THESE RULES; COMPLIANCE REMAINS WITH YOUR HOSPITAL.</p>
+<div aria-hidden="true" style="flex: 0 0 auto; margin: 0 auto; position: relative; width: 380px; max-width: 100%; padding: 16px; border-radius: 20px; background: #0b1120; border: 4px solid #2b3350; box-shadow: 10px 10px 0 #e5402b; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center; font: 700 10px 'JetBrains Mono'; letter-spacing: .12em; color: #9fb4cf"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 20px; background: #2fb45a; clip-path: polygon(50% 0, 100% 18%, 100% 55%, 50% 100%, 0 55%, 0 18%)"></span>{{ v.tx.k160 }}</span><span style="color: #2fb45a">{{ v.tx.k161 }}</span></div>
+<div style="position: relative; height: 190px; margin-top: 14px">
+<div style="position: absolute; left: 0; right: 0; height: 64px; border-radius: 12px; background: #18213a; border: 2px solid #2b3350; top: 6px"></div>
+<div style="position: absolute; left: 0; right: 0; height: 64px; border-radius: 12px; background: #18213a; border: 2px solid #2b3350; top: 104px"></div>
+<span style="position: absolute; left: 4px; top: -4px; font: 700 9px 'JetBrains Mono'; letter-spacing: .1em; color: #2fb45a">{{ v.tx.k162 }}</span>
+<span style="position: absolute; left: 4px; top: 94px; font: 700 9px 'JetBrains Mono'; letter-spacing: .1em; color: #ff6a55">{{ v.tx.k163 }}</span>
+<div style="position: absolute; left: 50%; top: -6px; bottom: -6px; width: 10px; margin-left: -5px; border-radius: 5px; background: #2b3350"></div>
+<div style="position: absolute; left: 50%; top: 2px; height: 76px; width: 4px; margin-left: -2px; background: #2fb45a; box-shadow: 0 0 14px 4px rgba(47,180,90,.6); animation: gateScan 1.2s ease-in-out infinite"></div>
+<div style="position: absolute; left: 50%; top: 100px; height: 76px; width: 14px; margin-left: -7px; border-radius: 4px; background: repeating-linear-gradient(45deg, #e5402b 0 8px, #fff 8px 16px); border: 2px solid #14140f; animation: gateBlock 6s ease-in-out infinite"></div>
+<div style="position: absolute; top: 18px; left: 6px; width: 104px; height: 44px; border-radius: 8px; background: #fff; border: 2px solid #14140f; display: flex; align-items: center; gap: 6px; padding: 0 6px; box-sizing: border-box; animation: staffGo 6s ease-in-out infinite"><span style="width: 24px; height: 30px; border-radius: 4px; background: #2c6fd1"></span><span style="font: 700 8px 'JetBrains Mono'; color: #14140f; line-height: 1.3">{{ v.tx.k164 }}<br>{{ v.tx.k165 }}</span></div>
+<span style="position: absolute; right: 8px; top: -10px; padding: 4px 8px; border-radius: 999px; background: #2fb45a; color: #fff; font: 700 10px 'JetBrains Mono'; opacity: 0; animation: okPop 6s ease-in-out infinite">{{ v.tx.k166 }}</span>
+<div style="position: absolute; top: 112px; left: 6px; width: 96px; height: 52px; border-radius: 4px 10px 8px 8px; background: #f6d58a; border: 2px solid #14140f; animation: patGo 6s ease-in-out infinite"><span style="position: absolute; left: -2px; top: -10px; width: 40px; height: 10px; border-radius: 4px 4px 0 0; background: #f6d58a; border: 2px solid #14140f; border-bottom: 0"></span><span style="position: absolute; left: 8px; top: 10px; width: 16px; height: 16px; background: #fff; border-radius: 3px"><span style="position: absolute; left: 6px; top: 2px; width: 4px; height: 12px; background: #e5402b"></span><span style="position: absolute; left: 2px; top: 6px; width: 12px; height: 4px; background: #e5402b"></span></span><span style="position: absolute; left: 30px; top: 12px; font: 700 8px 'JetBrains Mono'; color: #14140f; line-height: 1.3">{{ v.tx.k167 }}<br>{{ v.tx.k165 }}</span></div>
+<span style="position: absolute; right: 20px; top: 126px; padding: 4px 8px; border-radius: 999px; background: #e5402b; color: #fff; font: 700 10px 'JetBrains Mono'; opacity: 0; animation: noPop 6s ease-in-out infinite">{{ v.tx.k168 }}</span>
 </div>
+<div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; font: 700 10px 'JetBrains Mono'; letter-spacing: .06em">
+<span style="padding: 4px 8px; border-radius: 6px; background: rgba(47,180,90,.15); color: #2fb45a">{{ v.tx.k91 }}</span><span style="padding: 4px 8px; border-radius: 6px; background: rgba(47,180,90,.15); color: #2fb45a">{{ v.tx.k93 }}</span><span style="padding: 4px 8px; border-radius: 6px; background: rgba(47,180,90,.15); color: #2fb45a">{{ v.tx.k169 }}</span><span style="padding: 4px 8px; border-radius: 6px; background: rgba(47,180,90,.15); color: #2fb45a">{{ v.tx.k170 }}</span>
+<span style="padding: 4px 8px; border-radius: 6px; background: rgba(229,64,43,.15); color: #ff6a55; text-decoration: line-through">{{ v.tx.k171 }}</span><span style="padding: 4px 8px; border-radius: 6px; background: rgba(229,64,43,.15); color: #ff6a55; text-decoration: line-through">{{ v.tx.k172 }}</span><span style="padding: 4px 8px; border-radius: 6px; background: rgba(229,64,43,.15); color: #ff6a55; text-decoration: line-through">{{ v.tx.k173 }}</span></div>
+</div>
+</div>
+<div style="position: relative; max-width: 1200px; margin: 56px auto 0">
+<div style="font: 700 12px 'JetBrains Mono'; letter-spacing: .12em; color: #ffd21f; margin-bottom: 12px">{{ v.tx.k174 }}</div>
+<div style="overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)"><div style="display: flex; gap: 12px; width: max-content; animation: tick 26s linear infinite"><template v-for="(bd, bdI) in v.badges2" :key="bdI"><span style="padding: 10px 16px; border-radius: 8px; border: 2px solid #f0e3bd; font: 700 13px 'JetBrains Mono'; letter-spacing: .08em; white-space: nowrap">{{ bd }}</span></template></div></div>
+<div style="margin-top: 34px; font: 700 12px 'JetBrains Mono'; letter-spacing: .12em; color: #ffd21f; margin-bottom: 12px">{{ v.tx.k175 }}</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px">
+<template v-for="(pc, pcI) in v.procure" :key="pcI"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 16px; border-radius: 12px; background: #18213a; border: 2px solid #2b3350"><span style="font-weight: 700; font-size: 15px">{{ pc }}</span><span style="flex: 0 0 auto; padding: 3px 8px; border-radius: 6px; background: #2fb45a; color: #fff; font: 700 10px 'JetBrains Mono'">{{ v.tx.k176 }}</span></div></template>
+</div>
+<p :dir="v.tdir" style="margin: 20px 0 0; font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #8b8b80">{{ v.tx.k177 }}</p>
+</div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" data-spy="pricing" style="padding: 96px 24px; background: var(--pg2); border-top: 4px solid #14140f; transition: background .8s">
+<div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k178 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(32px, 4.4vw, 58px); line-height: 1.05">{{ v.tx.k179 }}</h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 44px; max-width: 780px; font-size: 19px; line-height: 1.5">{{ v.tx.k180 }}</p>
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 40px; padding: 26px; border-radius: 20px; background: #14140f; color: #f0e3bd; border: 4px solid #14140f; box-shadow: 10px 10px 0 #e5402b">
+<div style="flex: 1.3 1 460px; min-width: 0">
+<div style="font: 700 12px 'JetBrains Mono'; letter-spacing: .12em; color: #ffd21f">{{ v.tx.k181 }}</div>
+<div style="margin: 8px 0 14px; font: 400 22px Bungee; color: #f6f0dc">{{ v.tx.k182 }}</div>
+<div role="group" aria-label="Number of users" style="display: flex; flex-wrap: wrap; gap: 8px">
+<template v-for="(pc, pcI) in v.pchips" :key="pcI"><button type="button" @click="pc.pick" :aria-pressed="pc.on" :style="`min-width: 64px; padding: 10px 12px; cursor: pointer; border-radius: 10px; border: 2px solid ${pc.bd}; background: ${pc.bg}; color: ${pc.fg}; font: 700 14px 'JetBrains Mono'; transition: all .2s`">{{ pc.t }}</button></template>
+</div>
+<p :key="v.pcalc.key" style="margin: 16px 0 0; font-size: 15px; line-height: 1.5; animation: detIn .4s both">{{ v.pcalc.note }}</p>
+</div>
+<div class="ph-col" :key="v.pcalc.key" style="flex: 1 1 380px; min-width: 0; display: flex; gap: 16px; align-items: center; animation: detIn .45s cubic-bezier(.2,.9,.25,1) both">
+<div aria-hidden="true" style="flex: 0 0 130px; text-align: center">
+<svg width="130" height="90" viewBox="0 0 130 90"><path d="M12 80 A53 53 0 0 1 118 80" fill="none" stroke="#3a3a30" stroke-width="12" stroke-linecap="round" /><path d="M12 80 A53 53 0 0 1 118 80" fill="none" stroke="#2fb45a" stroke-width="12" stroke-linecap="round" pathLength="100" :stroke-dasharray="`${v.pcalc.arc} 100`" style="transition: stroke-dasharray .6s" /><g :style="`transform-origin: 65px 80px; transform: rotate(${v.pcalc.deg}deg); transition: transform .7s cubic-bezier(.3,1.4,.5,1)`"><path d="M63 80 L65 34 L67 80 Z" fill="#e5402b" /></g><circle cx="65" cy="80" r="6" fill="#ffd21f" /></svg>
+<div style="font: 400 20px Bungee; color: #ffd21f; margin-top: -4px">{{ v.pcalc.users }}</div><div style="font: 700 9px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k184 }}</div>
+</div>
+<div style="flex: 1; min-width: 0">
+<div style="font: 700 11px 'JetBrains Mono'; letter-spacing: .1em; color: #b5ab8c">{{ v.tx.k185 }}</div>
+<div style="font: 400 26px Bungee; color: #f6f0dc">{{ v.pcalc.band }}</div>
+<div style="font-size: 13px; margin-bottom: 12px">{{ v.pcalc.range }}</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+<div style="padding: 12px; border-radius: 12px; background: #ffd21f; color: #14140f"><div style="font: 700 10px 'JetBrains Mono'">{{ v.tx.k186 }}</div><div style="font: 400 24px Bungee">{{ v.pcalc.b }}</div><div style="font-size: 11px">{{ v.tx.k187 }}</div><div style="margin-top: 6px; font-size: 12px; font-weight: 700"><b style="font-size: 15px">{{ v.pcalc.bt }}</b> {{ v.pcalc.per }}</div></div>
+<div style="padding: 12px; border-radius: 12px; background: #f6f0dc; color: #14140f"><div style="font: 700 10px 'JetBrains Mono'">{{ v.tx.k188 }}</div><div style="font: 400 24px Bungee">{{ v.pcalc.a }}</div><div style="font-size: 11px">{{ v.tx.k187 }}</div><div style="margin-top: 6px; font-size: 12px; font-weight: 700"><b style="font-size: 15px">{{ v.pcalc.at }}</b> {{ v.pcalc.per }}</div></div>
+</div>
+</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px; align-items: stretch">
+<template v-for="(pl, plI) in v.plans" :key="plI">
+<div :class="`tilt ${pl.anim}`" :style="`position: relative; padding: 32px; background: ${pl.bg}; color: ${pl.fg}; border: 4px solid #14140f; box-shadow: 8px 8px 0 #14140f; display: flex; flex-direction: column; gap: 10px`">
+<span aria-hidden="true" :style="`position: absolute; inset: -12px; border: 3px solid #e5402b; pointer-events: none; opacity: 0; animation: plFrame 9s calc(${plI} * 3s) ease-in-out infinite`"></span><span aria-hidden="true" :style="`position: absolute; left: 0; right: 0; top: 0; height: 5px; background: #e5402b; transform-origin: 0 50%; opacity: 0; pointer-events: none; animation: plBar 9s calc(${plI} * 3s) ease-out infinite`"></span>
+<template v-if="pl.popular"><span style="position: absolute; top: -18px; right: 20px; padding: 6px 12px; background: #e5402b; color: #fff; font: 700 12px 'JetBrains Mono'; border: 3px solid #14140f">{{ v.tx.k189 }}</span><div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none"><div style="position: absolute; top: -20%; bottom: -20%; left: 0; width: 30%; background: linear-gradient(90deg, transparent, rgba(255,210,31,.22), transparent); animation: shine 3.5s ease-in-out infinite"></div></div></template>
+<span style="font: 700 13px 'JetBrains Mono'; letter-spacing: .08em">{{ pl.kicker }}</span>
+<span style="font-family: Bungee, sans-serif; font-size: 52px; line-height: 1">{{ pl.price }}</span>
+<span style="font: 500 14px 'JetBrains Mono'">{{ pl.unit }}</span>
+<ul style="margin: 12px 0 20px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 16px; line-height: 1.35">
+<template v-for="(it, itI) in pl.items" :key="itI"><li :dir="v.tdir" style="display: flex; gap: 10px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex: 0 0 18px; margin-top: 2px"><path class="tk" pathLength="1" d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" /></svg>{{ it }}</li></template>
+</ul>
+<a class="btn" href="#start" :style="`margin-top: auto; text-align: center; padding: 14px; background: ${pl.btnBg}; color: ${pl.btnFg}; border: 3px solid #14140f; text-decoration: none; font-family: Bungee, sans-serif; font-size: 16px`">{{ pl.cta }}</a>
+</div>
+</template>
+</div>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px">
+<div class="fcard" style="position: relative; overflow: hidden; padding: 20px 20px 20px 26px; border-radius: 14px; background: #fff; color: #14140f; border: 3px solid #14140f; animation: fSpot 8s 0s ease-in-out infinite; transition: transform .25s, box-shadow .25s">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #e6dcbc"><span style="position: absolute; inset: 0; background: #2fb45a; transform-origin: 50% 100%; animation: fBar 8s 0s ease-in-out infinite"></span></span>
+<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,210,31,.28), transparent); transform: skewX(-18deg); animation: fShine 8s 0s ease-in-out infinite"></span>
+<div aria-hidden="true" style="height: 44px; margin-bottom: 10px; display: flex; align-items: center"><svg width="54" height="40" viewBox="0 0 54 40"><path d="M5 34 A22 22 0 0 1 49 34" fill="none" stroke="#e6dcbc" stroke-width="6" stroke-linecap="round" /><path d="M5 34 A22 22 0 0 1 27 12" fill="none" stroke="#2fb45a" stroke-width="6" stroke-linecap="round" /><path d="M36 6 L44 14" stroke="#e5402b" stroke-width="3" stroke-dasharray="3 3" /><g style="transform-origin: 27px 34px; animation: fNeedle 3s ease-in-out infinite"><path d="M27 34 L27 14" stroke="#14140f" stroke-width="3.5" stroke-linecap="round" /></g><circle cx="27" cy="34" r="4.5" fill="#14140f" /></svg></div>
+<div style="font: 400 17px Bungee">{{ v.tx.k190 }}</div><p :dir="v.tdir" style="margin: 8px 0 0; font-size: 14px; line-height: 1.5">{{ v.tx.k191 }}</p></div><div class="fcard" style="position: relative; overflow: hidden; padding: 20px 20px 20px 26px; border-radius: 14px; background: #fff; color: #14140f; border: 3px solid #14140f; animation: fSpot 8s 2s ease-in-out infinite; transition: transform .25s, box-shadow .25s">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #e6dcbc"><span style="position: absolute; inset: 0; background: #ffd21f; transform-origin: 50% 100%; animation: fBar 8s 2s ease-in-out infinite"></span></span>
+<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,210,31,.28), transparent); transform: skewX(-18deg); animation: fShine 8s 2s ease-in-out infinite"></span>
+<div aria-hidden="true" style="height: 44px; margin-bottom: 10px; display: flex; align-items: center"><svg width="54" height="40" viewBox="0 0 54 40"><g><rect x="4" y="10" width="13" height="20" rx="3" fill="#ffd21f" stroke="#14140f" stroke-width="2.5" style="animation: none" /><circle cx="10.5" cy="6" r="3" fill="#2fb45a" style="animation: fDot 1.2s ease-in-out infinite" /></g><g><rect x="21" y="10" width="13" height="20" rx="3" fill="#e6dcbc" stroke="#14140f" stroke-width="2.5" style="animation: fSeat 3s ease-in-out infinite" /><circle cx="27.5" cy="6" r="3" fill="#e5402b" style="animation: fSeat 3s ease-in-out infinite" /></g><g><rect x="38" y="10" width="13" height="20" rx="3" fill="#ffd21f" stroke="#14140f" stroke-width="2.5" style="animation: none" /><circle cx="44.5" cy="6" r="3" fill="#2fb45a" style="animation: fDot 1.2s ease-in-out infinite" /></g><path d="M2 34 H52" stroke="#14140f" stroke-width="3" stroke-linecap="round" /></svg></div>
+<div style="font: 400 17px Bungee">{{ v.tx.k192 }}</div><p :dir="v.tdir" style="margin: 8px 0 0; font-size: 14px; line-height: 1.5">{{ v.tx.k193 }}</p></div><div class="fcard" style="position: relative; overflow: hidden; padding: 20px 20px 20px 26px; border-radius: 14px; background: #fff; color: #14140f; border: 3px solid #14140f; animation: fSpot 8s 4s ease-in-out infinite; transition: transform .25s, box-shadow .25s">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #e6dcbc"><span style="position: absolute; inset: 0; background: #2c6fd1; transform-origin: 50% 100%; animation: fBar 8s 4s ease-in-out infinite"></span></span>
+<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,210,31,.28), transparent); transform: skewX(-18deg); animation: fShine 8s 4s ease-in-out infinite"></span>
+<div aria-hidden="true" style="height: 44px; margin-bottom: 10px; display: flex; align-items: center"><svg width="54" height="40" viewBox="0 0 54 40"><circle cx="12" cy="20" r="8" fill="none" stroke="#14140f" stroke-width="3.5" /><path d="M20 20 H38 M32 20 V26 M37 20 V25" stroke="#14140f" stroke-width="3.5" stroke-linecap="round" /><g style="transform-origin: 40px 6px; animation: fSwing 2.4s ease-in-out infinite"><path d="M40 6 L40 12" stroke="#14140f" stroke-width="2" /><rect x="30" y="12" width="21" height="12" rx="3" fill="#2c6fd1" stroke="#14140f" stroke-width="2" /><text x="40.5" y="21" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="7" fill="#fff">{{ v.tx.k194 }}</text></g></svg></div>
+<div style="font: 400 17px Bungee">{{ v.tx.k195 }}</div><p :dir="v.tdir" style="margin: 8px 0 0; font-size: 14px; line-height: 1.5">{{ v.tx.k196 }}</p></div><div class="fcard" style="position: relative; overflow: hidden; padding: 20px 20px 20px 26px; border-radius: 14px; background: #fff; color: #14140f; border: 3px solid #14140f; animation: fSpot 8s 6s ease-in-out infinite; transition: transform .25s, box-shadow .25s">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #e6dcbc"><span style="position: absolute; inset: 0; background: #e5402b; transform-origin: 50% 100%; animation: fBar 8s 6s ease-in-out infinite"></span></span>
+<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,210,31,.28), transparent); transform: skewX(-18deg); animation: fShine 8s 6s ease-in-out infinite"></span>
+<div aria-hidden="true" style="height: 44px; margin-bottom: 10px; display: flex; align-items: center"><svg width="54" height="40" viewBox="0 0 54 40" style="overflow: hidden"><rect x="8" y="2" width="38" height="10" rx="3" fill="#14140f" /><g style="animation: fPrint 3s ease-in-out infinite"><path d="M14 10 H40 V34 L36 31 L32 34 L28 31 L24 34 L20 31 L16 34 L14 32 Z" fill="#fff" stroke="#14140f" stroke-width="2" /><path d="M18 16 H34 M18 21 H30 M18 26 H32" stroke="#e5402b" stroke-width="2.2" stroke-linecap="round" /></g></svg></div>
+<div style="font: 400 17px Bungee">{{ v.tx.k197 }}</div><p :dir="v.tdir" style="margin: 8px 0 0; font-size: 14px; line-height: 1.5">{{ v.tx.k198 }}</p></div>
+</div>
+<p :dir="v.tdir" style="margin: 14px 0 0; font: 700 11px 'JetBrains Mono'; letter-spacing: .08em; opacity: .75">{{ v.tx.k199 }} <a href="mailto:billing@aidrivinglicence.ai" data-chat style="color: inherit">{{ v.tx.k200 }}</a></p>
+</div>
+</section>
+
+<!-- AI POLICY, BUILT FOR YOU -->
+<section id="policy" data-spy="policy" style="position: relative; overflow: hidden; padding: 96px 24px; background: var(--sun); color: #14140f; border-top: 4px solid #14140f; transition: background .8s">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M24 18h8v6h6v8h-6v6h-8v-6h-6v-8h6z' fill='%2314140f' fill-opacity='.06'/%3E%3C/svg%3E&quot;) 0 0 / 56px 56px; animation: crossDrift 30s linear infinite"></div>
+<div aria-hidden="true" class="hero-side" style="position: absolute; right: max(24px, calc(50% - 600px)); top: 70px; width: 290px; transform: rotate(3deg); animation: rxFloat 6s ease-in-out infinite">
+<div style="position: relative; padding: 34px 20px 20px; border-radius: 14px; background: #fff; border: 4px solid #14140f; box-shadow: 8px 8px 0 #2c6fd1">
+<span style="position: absolute; left: 50%; top: -14px; width: 90px; height: 24px; margin-left: -45px; border-radius: 6px; background: #9aa3a8; border: 3px solid #14140f"></span>
+<div style="display: flex; align-items: center; justify-content: space-between; font: 700 10px 'JetBrains Mono'; letter-spacing: .1em; color: #2c6fd1"><span>{{ v.tx.k201 }}</span><span style="position: relative; width: 20px; height: 20px; border-radius: 4px; background: #e5402b"><span style="position: absolute; left: 7px; top: 3px; width: 6px; height: 14px; background: #fff"></span><span style="position: absolute; left: 3px; top: 7px; width: 14px; height: 6px; background: #fff"></span></span></div>
+<div style="margin-top: 4px; font: 400 18px Bungee">{{ v.tx.k202 }}</div>
+<div style="height: 7px; margin: 9px 0; border-radius: 4px; background: #c9d6ea; width: 92%; transform-origin: 0 50%; animation: rxLine 8s 0.0s ease-out infinite both"></div><div style="height: 7px; margin: 9px 0; border-radius: 4px; background: #c9d6ea; width: 78%; transform-origin: 0 50%; animation: rxLine 8s 0.5s ease-out infinite both"></div><div style="height: 7px; margin: 9px 0; border-radius: 4px; background: #c9d6ea; width: 86%; transform-origin: 0 50%; animation: rxLine 8s 1.0s ease-out infinite both"></div><div style="height: 7px; margin: 9px 0; border-radius: 4px; background: #c9d6ea; width: 64%; transform-origin: 0 50%; animation: rxLine 8s 1.5s ease-out infinite both"></div><div style="height: 7px; margin: 9px 0; border-radius: 4px; background: #c9d6ea; width: 80%; transform-origin: 0 50%; animation: rxLine 8s 2.0s ease-out infinite both"></div>
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 14px; font: 700 10px 'JetBrains Mono'; color: #3a372c"><span>{{ v.tx.k203 }}</span><svg width="90" height="24" viewBox="0 0 90 24"><path d="M2 18 C12 2 18 22 28 10 S44 4 50 16 S66 20 72 8 L88 12" fill="none" stroke="#1b4f9e" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="140" style="animation: rxSign 8s 2.6s ease-out infinite both" /></svg></div>
+<span style="position: absolute; right: 16px; bottom: 44px; padding: 4px 10px; border: 3px solid #2fb45a; border-radius: 6px; color: #2fb45a; font: 400 16px Bungee; transform: rotate(-12deg); opacity: 0; animation: rxStamp 8s 3.6s ease-out infinite both">{{ v.tx.k204 }}</span>
+</div></div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em"><span aria-hidden="true" style="position: relative; width: 22px; height: 22px; border-radius: 5px; background: #fff; animation: snBeat 1.2s ease-in-out infinite"><span style="position: absolute; left: 8px; top: 3px; width: 6px; height: 16px; background: #e5402b"></span><span style="position: absolute; left: 3px; top: 8px; width: 16px; height: 6px; background: #e5402b"></span></span>{{ v.tx.k205 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; max-width: 760px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(34px, 4.8vw, 62px); line-height: 1.05">{{ v.tx.k206 }} <span style="color: #e5402b">{{ v.tx.k207 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 40px; max-width: 740px; font-size: 19px; line-height: 1.5">{{ v.tx.k208 }}</p>
+<svg aria-hidden="true" width="420" height="28" viewBox="0 0 420 28" style="display: block; max-width: 100%; margin: -24px 0 36px"><path d="M0 14 H120 L130 4 L140 24 L150 0 L160 28 L170 14 H420" fill="none" stroke="#e5402b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="520" style="animation: monTrace 2.6s linear infinite" /></svg>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="position: relative; flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-left: 34px">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 10px; bottom: 10px; width: 18px; border-radius: 9px; background: #14140f"><div style="position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: repeating-linear-gradient(180deg, #ffd21f 0 10px, transparent 10px 18px)"></div><span style="position: absolute; left: -5px; top: calc(11% - 4px); width: 28px; height: 8px; background: #f6f0dc; border: 2px solid #14140f; border-radius: 2px"></span><span style="position: absolute; left: -5px; top: calc(37% - 4px); width: 28px; height: 8px; background: #f6f0dc; border: 2px solid #14140f; border-radius: 2px"></span><span style="position: absolute; left: -5px; top: calc(63% - 4px); width: 28px; height: 8px; background: #f6f0dc; border: 2px solid #14140f; border-radius: 2px"></span><span style="position: absolute; left: -5px; top: calc(88% - 4px); width: 28px; height: 8px; background: #f6f0dc; border: 2px solid #14140f; border-radius: 2px"></span><svg width="26" height="34" viewBox="0 0 26 34" style="position: absolute; left: -4px; top: 0; z-index: 1; filter: drop-shadow(0 3px 0 rgba(0,0,0,.3)); animation: polCar2 12s ease-in-out infinite"><rect x="2" y="3" width="22" height="28" rx="7" fill="#e5402b" stroke="#14140f" stroke-width="2" /><rect x="6" y="8" width="14" height="7" rx="2" fill="#8fb4cf" /><rect x="5" y="0" width="4" height="4" fill="#ffd21f" /><rect x="17" y="0" width="4" height="4" fill="#ffd21f" /></svg></div>
+<div style="position: relative; overflow: hidden; padding: 18px 56px 18px 64px; border-radius: 14px; background: #fff; color: #14140f; border: 3px solid #14140f; animation: polS0 12s linear infinite"><span aria-hidden="true" style="position: absolute; right: 14px; top: 50%; margin-top: -16px; width: 32px; height: 32px; border-radius: 50%; background: #2fb45a; color: #fff; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 700 16px 'Space Grotesk'; animation: polK0 12s linear infinite">✓</span><span aria-hidden="true" style="position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: #ffd21f; transform-origin: 0 50%; animation: polB0 12s linear infinite"></span><span style="position: absolute; left: 16px; top: 16px; width: 36px; height: 36px; border-radius: 50%; background: #ffd21f; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 400 15px Bungee">1</span><div style="font: 400 17px Bungee">{{ v.tx.k209 }}</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45">{{ v.tx.k210 }}</div></div><div style="position: relative; overflow: hidden; padding: 18px 56px 18px 64px; border-radius: 14px; background: #fff; color: #14140f; border: 3px solid #14140f; animation: polS1 12s linear infinite"><span aria-hidden="true" style="position: absolute; right: 14px; top: 50%; margin-top: -16px; width: 32px; height: 32px; border-radius: 50%; background: #2fb45a; color: #fff; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 700 16px 'Space Grotesk'; animation: polK1 12s linear infinite">✓</span><span aria-hidden="true" style="position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: #ffd21f; transform-origin: 0 50%; animation: polB1 12s linear infinite"></span><span style="position: absolute; left: 16px; top: 16px; width: 36px; height: 36px; border-radius: 50%; background: #ffd21f; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 400 15px Bungee">2</span><div style="font: 400 17px Bungee">{{ v.tx.k211 }}</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45">{{ v.tx.k212 }}</div></div><div style="position: relative; overflow: hidden; padding: 18px 56px 18px 64px; border-radius: 14px; background: #fff; color: #14140f; border: 3px solid #14140f; animation: polS2 12s linear infinite"><span aria-hidden="true" style="position: absolute; right: 14px; top: 50%; margin-top: -16px; width: 32px; height: 32px; border-radius: 50%; background: #2fb45a; color: #fff; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 700 16px 'Space Grotesk'; animation: polK2 12s linear infinite">✓</span><span aria-hidden="true" style="position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: #ffd21f; transform-origin: 0 50%; animation: polB2 12s linear infinite"></span><span style="position: absolute; left: 16px; top: 16px; width: 36px; height: 36px; border-radius: 50%; background: #ffd21f; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 400 15px Bungee">3</span><div style="font: 400 17px Bungee">{{ v.tx.k213 }}</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45">{{ v.tx.k214 }}</div></div><div style="position: relative; overflow: hidden; padding: 18px 56px 18px 64px; border-radius: 14px; background: #fff; color: #14140f; border: 3px solid #14140f; animation: polS3 12s linear infinite"><span aria-hidden="true" style="position: absolute; right: 14px; top: 50%; margin-top: -16px; width: 32px; height: 32px; border-radius: 50%; background: #2fb45a; color: #fff; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 700 16px 'Space Grotesk'; animation: polK3 12s linear infinite">✓</span><span aria-hidden="true" style="position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: #ffd21f; transform-origin: 0 50%; animation: polB3 12s linear infinite"></span><span style="position: absolute; left: 16px; top: 16px; width: 36px; height: 36px; border-radius: 50%; background: #ffd21f; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 400 15px Bungee">4</span><div style="font: 400 17px Bungee">{{ v.tx.k215 }}</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45">{{ v.tx.k216 }}</div></div>
+</div>
+<PolicyForm kind="hospital" :t="t" :dir="v.tdir" style="flex: 1 1 420px; min-width: 0" />
 </div>
 </div>
 </section>
 
-<!-- ============ PRICING ============ -->
-<section class="ln-band" id="pricing">
-<div class="ln-wrap">
-<span class="ln-eb">▼ PRICING FOR HOSPITALS</span>
-<h2 class="ln-h2">The more people you license, the less each one costs.</h2>
-<p class="ln-lede">One rate for everyone in your hospital, set by how many people use AIDL. From 10 to 10,000 users, the price per person drops at every step. Admins are always free.</p>
-<VolumePricing audience="hospitals" plan-href="/home?for=hospital#start" policy-href="#policy" />
+<!-- CTA: the drive continues -->
+<section id="start" data-spy="start" style="position: relative; overflow: hidden; min-height: 680px; padding: 90px 24px 120px; text-align: center; background: #14140f; color: #14140f; border-top: 4px solid #14140f; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<canvas :ref="v.setCanvas2" role="img" aria-label="The same live drive as the top of the page, lit for your local time of day" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,20,15,.15), rgba(20,20,15,0) 40%, rgba(20,20,15,.35))"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 52%; width: min(70%, 760px); height: 30px; transform: translateX(-50%); background: conic-gradient(#fff 0 25%, #14140f 0 50%, #fff 0 75%, #14140f 0) 0 0 / 30px 30px; border: 3px solid #14140f; box-shadow: 0 8px 18px rgba(0,0,0,.35)"></div>
+<div aria-hidden="true" style="position: absolute; left: calc(50% - min(35%, 380px) - 6px); top: 52%; width: 8px; height: 46%; background: #14140f"></div>
+<div aria-hidden="true" style="position: absolute; right: calc(50% - min(35%, 380px) - 6px); top: 52%; width: 8px; height: 46%; background: #14140f"></div>
+<div aria-hidden="true" style="position: absolute; top: 34px; left: 6%; width: 70px; height: 48px; background: conic-gradient(#fff 0 25%, #14140f 0 50%, #fff 0 75%, #14140f 0) 0 0 / 24px 24px; border: 3px solid #14140f; transform-origin: 0 50%; animation: wave 1.2s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; top: 34px; right: 6%; width: 70px; height: 48px; background: conic-gradient(#fff 0 25%, #14140f 0 50%, #fff 0 75%, #14140f 0) 0 0 / 24px 24px; border: 3px solid #14140f; transform-origin: 100% 50%; animation: wave 1.2s ease-in-out infinite; animation-delay: -.6s"></div>
+<div class="rv" style="position: relative; z-index: 2; max-width: 860px; padding: 34px 32px 30px; border-radius: 22px; background: var(--sun); border: 4px solid #14140f; box-shadow: 10px 10px 0 #14140f; transform: translateY(-70px)">
+<h2 :dir="v.tdir" style="margin: 0 0 14px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(34px, 5vw, 64px); line-height: 1.05">{{ v.tx.k236 }}</h2>
+<p :dir="v.tdir" style="margin: 0 auto 26px; max-width: 640px; font-size: 19px; line-height: 1.5">{{ v.tx.k237 }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
+<a class="btn" href="#start" data-signup="slack" style="padding: 16px 26px; background: #14140f; color: #ffd21f; border: 3px solid #14140f; box-shadow: 5px 5px 0 #e5402b; text-decoration: none; font-family: Bungee, sans-serif; font-size: 17px">{{ v.tx.k238 }}</a>
+<a class="btn" href="#start" data-signup="teams" style="padding: 16px 26px; background: #14140f; color: #ffd21f; border: 3px solid #14140f; box-shadow: 5px 5px 0 #e5402b; text-decoration: none; font-family: Bungee, sans-serif; font-size: 17px">{{ v.tx.k239 }}</a>
+<a class="btn" href="#start" data-signup="gworkspace" style="padding: 16px 26px; background: #14140f; color: #ffd21f; border: 3px solid #14140f; box-shadow: 5px 5px 0 #e5402b; text-decoration: none; font-family: Bungee, sans-serif; font-size: 17px">{{ v.tx.k240 }}</a>
+<a class="btn" href="#pricing" style="padding: 16px 26px; background: #f6f0dc; border: 3px solid #14140f; text-decoration: none; font-family: Bungee, sans-serif; font-size: 17px">{{ v.tx.k40 }}</a>
 </div>
-</section>
-
-<!-- ============ AI POLICY, BUILT FOR YOU ============ -->
-<!-- Same service as the Companies page (#policy), worded for hospitals; sends to /api/policy-request/. -->
-<section class="ln-pilot" id="policy">
-<div class="ln-wrap ln-pilot-in">
-<div>
-<span class="ln-eb">▼ AI POLICY, BUILT FOR YOU</span>
-<h2 class="ln-h2">Don’t have a policy? We build it for you.</h2>
-<p class="ln-lede">No AI policy yet? Our team writes your Hospital AI Policy: which AI tools are approved, what patient information never goes in, and who approves new tools. Then AIDL turns it into point-by-point agreements and a license for every member of staff.</p>
-<ul>
-<li><b>Tell us about your hospital.</b> A short questionnaire or a 30-minute call about how clinical and non-clinical staff use AI today.</li>
-<li><b>We draft your policy.</b> Tailored to healthcare, the patient-privacy rules where you operate and the AI tools your staff already use.</li>
-<li><b>Your governance group signs off.</b> Your AI governance group comments and we revise until it’s approved.</li>
-<li><b>It goes live in AIDL.</b> Every member of staff agrees to it point by point and earns a verifiable license.</li>
-</ul>
-</div>
-<form class="ln-pf" novalidate @submit.prevent="submitPolicy">
-<div class="ln-f"><label for="hpName">YOUR NAME</label><input id="hpName" v-model.trim="pol.name" autocomplete="name" required :disabled="polLocked"></div>
-<div class="ln-f"><label for="hpEmail">WORK EMAIL</label><input id="hpEmail" v-model.trim="pol.email" type="email" autocomplete="email" required :disabled="polLocked"></div>
-<div class="ln-f"><label for="hpRole">YOUR ROLE</label><select id="hpRole" v-model="pol.role" :disabled="polLocked"><option v-for="r in POL_ROLES" :key="r">{{ r }}</option></select></div>
-<div class="ln-f"><label for="hpOrg">HOSPITAL OR HEALTH SYSTEM</label><input id="hpOrg" v-model.trim="pol.company" autocomplete="organization" required :disabled="polLocked"></div>
-<div class="ln-f"><label for="hpCountry">COUNTRY</label><input id="hpCountry" v-model.trim="pol.country" autocomplete="country-name" :disabled="polLocked"></div>
-<div class="ln-f"><label for="hpSize">NUMBER OF STAFF</label><select id="hpSize" v-model="pol.employees" :disabled="polLocked"><option v-for="n in POL_SIZES" :key="n">{{ n }}</option></select></div>
-<fieldset class="ln-f ln-full"><legend>WHAT DO YOU NEED?</legend><div class="ln-ck"><label v-for="n in POL_NEEDS" :key="n"><input v-model="pol.needs" type="checkbox" :value="n" :disabled="polLocked"> {{ n }}</label></div></fieldset>
-<button class="ln-btn" type="submit" :disabled="polLocked">{{ polState === 'sending' ? 'Sending…' : 'Build my policy →' }}</button>
-<div class="ln-thanks" :class="{ 'ln-on': polState === 'done' }" role="status">Thanks — we’ve got your request. We’ll be in touch within two working days to start your Hospital AI Policy.</div>
-<div v-if="polState === 'error'" class="ln-formerr" role="alert">{{ polMsg }}</div>
-</form>
+<template v-if="v.off"><div style="margin-top: 18px"><button type="button" @click="v.startEngine" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; background: #14140f; color: #ffd21f; border: 3px solid #14140f; cursor: pointer; font: 700 13px 'JetBrains Mono', monospace; letter-spacing: .08em">{{ v.tx.k241 }}</button></div></template>
 </div>
 </section>
 
 <SiteFooter audience="hospitals" />
+
+<!-- scroll progress road -->
+<div aria-hidden="true" style="position: fixed; left: 0; right: 0; bottom: 0; height: 30px; background: #26261e; border-top: 3px solid #ffd21f; z-index: 20; overflow: hidden">
+<div style="position: absolute; left: 0; right: 0; top: 13px; height: 3px; background: repeating-linear-gradient(90deg, #ffd21f 0 22px, transparent 22px 44px); opacity: .6"></div>
+<div style="position: absolute; right: 8px; top: 4px; width: 20px; height: 20px; border-radius: 4px; background: #2c6fd1; border: 2px solid #fff; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 12px 'Space Grotesk', sans-serif">H</div>
+<svg class="roadcar" width="60" height="28" viewBox="0 0 60 28" style="position: absolute; top: 0; left: 0">
+<path d="M53 13 L60 8 L60 20 Z" fill="#fff6c4" opacity=".8" />
+<path d="M3 21 V6 Q3 4 5 4 H36 V21 Z" fill="#fff" stroke="#14140f" stroke-width="1.5" />
+<path d="M36 21 V9 H44 L51 14 Q53 15 53 18 V21 Z" fill="#fff" stroke="#14140f" stroke-width="1.5" />
+<path d="M38 11 H43 L48 15 H38 Z" fill="#9fd4f2" stroke="#14140f" stroke-width="1" />
+<rect x="3" y="15" width="50" height="3" fill="#e5402b" />
+<path d="M17 7 H21 V9.5 H23.5 V13.5 H21 V16 H17 V13.5 H14.5 V9.5 H17 Z" fill="#e5402b" transform="translate(0 -1)" />
+<rect x="8" y="1" width="5" height="3" rx="1" fill="#e5402b" style="animation: sirenA .5s steps(1) infinite" /><rect x="14" y="1" width="5" height="3" rx="1" fill="#2c6fd1" style="animation: sirenB .5s steps(1) infinite" />
+<g style="transform-origin: 13px 21px; animation: spin .5s linear infinite"><circle cx="13" cy="21" r="5" fill="#14140f" /><rect x="12.3" y="17" width="1.4" height="8" fill="#9aa3a8" /></g>
+<g style="transform-origin: 44px 21px; animation: spin .5s linear infinite"><circle cx="44" cy="21" r="5" fill="#14140f" /><rect x="43.3" y="17" width="1.4" height="8" fill="#9aa3a8" /></g>
+</svg>
+</div>
 </div>
 </template>
 
 <script setup lang="ts">
-// /hospitals — AIDL for Hospitals: the clinical lane and the non-clinical role tracks.
-// Built from AIDL-new-content; styles live in assets/landing.css (all ln- prefixed).
-import { computed, reactive, ref } from 'vue'
-import '../assets/landing.css'
 import SiteNav from '../components/SiteNav.vue'
 import SiteFooter from '../components/SiteFooter.vue'
-import VolumePricing from '../components/VolumePricing.vue'
-import { sendPolicyRequest } from '../lib/policyRequestApi'
-import { getPlatform } from '../lib/platforms'
-import DriveHero from '../components/DriveHero.vue'
-import { useLandingPage, useTabs } from '../lib/landingPage'
+import { IMG } from '../site/images'
+import PolicyForm from '../site/forms/PolicyForm.vue'
+import { useDesignPage } from '../site/page'
+import { useSitePage } from '../site/useSitePage'
+import Page from '../site/hospitals/logic.js'
+import en from '../site/hospitals/en.json'
+import css from '../site/hospitals/page.css?inline'
+import '../site/site.css'
 
-const { onAnchorClick } = useLandingPage('AIDL for Hospitals — AI Driving License for clinical and non-clinical staff')
-
-const T=[
-{t:'Our Hospital AI Policy',s:'14 cards · agree point by point',tag:'CARD 1 OF 3',h:
-'<h4>Our Hospital AI Policy</h4><p>Your hospital&rsquo;s AI policy, split into 14 short cards. Each has the rule, a clinical example and an &ldquo;I agree&rdquo; sentence. Your AI governance group fills in the placeholders once; every clinician agrees to the same version.</p>'+
-'<div class="ln-pc"><span class="ln-k">POLICY CARD 3 OF 14</span><b>Use only the approved AI tools on our list. Any tool that isn&#39;t on it is red.</b><p><strong>Example:</strong> you want help drafting a referral letter. Use the approved tool inside the record system, and never paste notes into a personal chatbot.</p><span class="ln-agree">I agree</span></div>'+
-'<p style="font-size:13px;color:#5c5b5c;margin:0">Placeholders to fill in: [Hospital], [AI governance lead], [Privacy officer], [link to approved tools], [incident reporting route].</p>'},
-{t:'The Clinical Traffic Light',s:'What patient information can go where',tag:'CARD 2 OF 3',h:
-'<h4>The Clinical Traffic Light</h4><p>One rule to run before anything goes into an AI tool.</p><ul class="ln-tl">'+
-'<li><span class="ln-l ln-g">GREEN</span><span>General medical questions, summarising published guidelines, drafting patient leaflets with no patient details.</span></li>'+
-'<li><span class="ln-l ln-a">AMBER</span><span>Notes and letters only in approved, contracted tools such as your hospital&rsquo;s ambient scribe, reviewed before you sign. De-identified cases for teaching.</span></li>'+
-'<li><span class="ln-l ln-r">RED</span><span>Identifiable patient information in any unapproved tool. Acting on AI output for diagnosis or treatment without your own clinical review.</span></li></ul>'+
-'<div class="ln-quiz"><b>QUICK CHECK</b>A colleague pastes a discharge summary, with the patient&rsquo;s name, into a free chatbot to simplify it for the family. Which light is that?</div>'},
-{t:"The Clinician's Highway Code",s:'5 rules for AI in patient care',tag:'CARD 3 OF 3',h:
-'<h4>The Clinician&rsquo;s Highway Code</h4><p>Five rules that apply to every AI tool, now and later.</p><ol class="ln-hc">'+
-'<li><span><b>You&rsquo;re the clinician</b>AI drafts and suggests; you decide, and you sign.</span></li>'+
-'<li><span><b>Protect every patient&rsquo;s data</b>Run the Traffic Light every time.</span></li>'+
-'<li><span><b>Verify before you act</b>Check AI output against the record, guidelines and your own judgement. Watch for errors and bias.</span></li>'+
-'<li><span><b>Tell patients when AI helps</b>Follow your hospital&rsquo;s disclosure rules; in some places the law requires it.</span></li>'+
-'<li><span><b>Report AI problems</b>Wrong output, near misses and data slips go through incident reporting the same day.</span></li></ol>'+
-'<div class="ln-quiz"><b>QUICK CHECK</b>One clinical scenario question to finish, then the license is issued.</div>'},
-{t:'Your Clinical License',s:'Valid for one year',tag:'LICENSED',h:
-'<h4>Congratulations, [Name].</h4><p>You&rsquo;re licensed to use AI at [Hospital] until [date]. Download it or add it to your professional development record.</p>'+
-'<div class="ln-lic"><div class="ln-lic-hd"><span>AI DRIVING LICENSE &middot; CLINICAL</span><span>[HOSPITAL]</span></div><div class="ln-lic-b"><div class="ln-lic-av" aria-hidden="true"><svg width="44" height="52" viewBox="0 0 44 52"><circle cx="22" cy="17" r="10" fill="#e9b07a" stroke="#14140f" stroke-width="2"/><path d="M4 50c2-12 10-17 18-17s16 5 18 17" fill="#2e8a7a" stroke="#14140f" stroke-width="2"/></svg></div>'+
-'<dl><dt>NAME</dt><dd>[Name]</dd><dt>ROLE</dt><dd>Registered nurse</dd><dt>ISSUED</dt><dd>[Date]</dd><dt>VALID TO</dt><dd>[Date + 1 year]</dd><dt>NO.</dt><dd class="ln-m">AIDL-C-xxxx-xxxx</dd></dl></div>'+
-'<div class="ln-lic-ft">AGREED TO [HOSPITAL] AI POLICY V[X] &middot; CLINICAL TRAFFIC LIGHT &middot; CLINICIAN&rsquo;S HIGHWAY CODE</div></div>'+
-'<p style="font-size:13px;color:#5c5b5c;margin:14px 0 0">Renewal every year: re-agree to changed points only, plus a 3-question refresher. New starters complete it during induction.</p>'}
-];
-
-function lic(role: string): string {
-  return '<div class="ln-lic"><div class="ln-lic-hd"><span>AI DRIVING LICENSE &middot; HOSPITAL STAFF</span><span>[HOSPITAL]</span></div><div class="ln-lic-b"><div class="ln-lic-av" aria-hidden="true"><svg width="44" height="52" viewBox="0 0 44 52"><circle cx="22" cy="17" r="10" fill="#c98c4a" stroke="#14140f" stroke-width="2"/><path d="M12 13c2-6 18-6 20 0" fill="#14140f"/><path d="M4 50c2-12 10-17 18-17s16 5 18 17" fill="#ffcc00" stroke="#14140f" stroke-width="2"/></svg></div><dl><dt>NAME</dt><dd>[Name]</dd><dt>ROLE</dt><dd>'+role+'</dd><dt>VALID TO</dt><dd>[Date + 1 year]</dd><dt>NO.</dt><dd class="ln-m">AIDL-H-xxxx-xxxx</dd></dl></div><div class="ln-lic-ft">AGREED TO [HOSPITAL] AI POLICY V[X] &middot; TRAFFIC LIGHT &middot; HOSPITAL STAFF HIGHWAY CODE</div></div>'}
-
-const G=[
-{k:'Patient access',sub:'Front desk, scheduling, call centre',p:'The people patients meet first handle names, dates of birth and insurance details all day. They learn where that information can and can&rsquo;t go, and how to spot a fake caller.',
-f:[['RED EXAMPLE','Pasting a patient list into a chatbot'],['GREEN EXAMPLE','Rewording a general appointment letter'],['WATCH FOR','Voice-cloned calls asking for records']],
-l:['Phone and email scams using AI-cloned voices of doctors or patients','Writing clear patient messages with approved tools','When to pass a question to a clinician'],role:'Patient access'},
-{k:'Finance',sub:'Revenue cycle, billing, coding, purchasing',p:'Claims and invoices carry identifiers that must never leave approved systems. Finance staff learn safe uses of AI for coding queries and how to catch AI-made invoice fraud.',
-f:[['RED EXAMPLE','A claim with patient identifiers in a free tool'],['AMBER EXAMPLE','A de-identified coding query in an approved tool'],['WATCH FOR','Fake supplier invoices and bank-detail changes']],
-l:['Coding and documentation queries without identifiers','Spotting AI-written invoice and payment fraud','Approving AI features inside finance software'],role:'Revenue cycle'},
-{k:'HR & operations',sub:'HR, rotas, facilities, communications',p:'Staff records are confidential too. HR and operations teams learn to use AI for drafting and planning without exposing colleagues&rsquo; personal data.',
-f:[['RED EXAMPLE','Staff HR files or sickness records in AI'],['GREEN EXAMPLE','Drafting a job advert or newsletter'],['WATCH FOR','AI-made fake job applicants and documents']],
-l:['Writing job adverts and policies with AI, safely','Keeping rota and HR data out of unapproved tools','Checking AI-written public statements before they go out'],role:'Human resources'},
-{k:'IT & leaders',sub:'IT, security, executives, board',p:'Leaders set the rules and approve the tools. This track covers deciding app requests, shadow AI, vendor data agreements and reporting AI governance to the board.',
-f:[['DECIDES','App requests: approve, reject or ask'],['OWNS','The approved-tools list'],['REPORTS','Coverage by department to the board']],
-l:['Finding and replacing shadow AI with approved tools','Vendor agreements that cover patient data','What to report to the board, and how often'],role:'IT security'}
-];
-
-// Onboarding step-through (left list, right card).
-const steps = T
-const { current: step, listEl: stepList, onKey: onStepKey } = useTabs(T.length)
-
-// Role tracks (buttons, then one panel).
-const tracks = G
-const { current, listEl: trackList, onKey: onTrackKey } = useTabs(G.length)
-const track = computed(() => G[current.value])
-
-// "Build my AI policy" form (#policy): same request as the Companies page, marked as from Hospitals.
-const POL_ROLES = ['Chief medical or nursing information officer', 'Chief nursing or medical officer', 'AI governance lead', 'Privacy or compliance officer', 'CISO or IT lead', 'Education or training lead', 'Other']
-const POL_SIZES = ['Under 500', '500–1,999', '2,000–9,999', '10,000+', 'Several hospitals']
-const POL_NEEDS = ['A new Hospital AI Policy', 'A review of our current policy', 'AIDL licenses for our staff']
-const pol = reactive({ name: '', email: '', role: POL_ROLES[0]!, company: '', country: '', employees: POL_SIZES[0]!, needs: [POL_NEEDS[0]!] })
-const polState = ref<'idle' | 'sending' | 'done' | 'error'>('idle')
-const polMsg = ref('')
-const polLocked = computed(() => polState.value === 'sending' || polState.value === 'done')
-
-async function submitPolicy() {
-  if (!pol.name || !pol.company) {
-    polState.value = 'error'
-    polMsg.value = 'Please fill in your name and hospital.'
-    return
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pol.email)) {
-    polState.value = 'error'
-    polMsg.value = 'Please enter a valid work email.'
-    return
-  }
-  polState.value = 'sending'
-  try {
-    await sendPolicyRequest({ ...pol, needs: [...pol.needs] }, 'hospitals-page')
-    polState.value = 'done'
-  } catch (e) {
-    polState.value = 'error'
-    polMsg.value = e instanceof Error ? e.message : 'Could not send your request. Please try again later.'
-  }
-}
+// The page's data is in src/site/hospitals/logic.js, its texts in en.json and tr/<language>.json.
+const { v, t, ready } = useDesignPage(Page, { title: "AI Driving License for hospitals", en, css, load: import.meta.glob('../site/hospitals/tr/*.json') })
+const { onClick } = useSitePage(() => 'hospital')
 </script>

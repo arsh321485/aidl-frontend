@@ -24,8 +24,7 @@ export interface LicenceData {
   lang?: 'en' | 'ar'
 }
 
-// Card wording per language. Arabic fonts: the home page's Arabic layer
-// (public/i18n/aidl-i18n.js) serves Arabic glyphs under "Bungee" and "Space Grotesk".
+// Card wording per language.
 const WORDS = {
   en: { title: 'AI DRIVING LICENSE', issuedFor: 'ISSUED FOR ', registry: 'ISSUED UNDER THE AIDL PUBLIC REGISTRY',
         name: '1. NAME', issued: '2. ISSUED', renewed: '3. RENEWED', valid: '3. VALID UNTIL', validR: '4. VALID UNTIL',

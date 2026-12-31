@@ -1,0 +1,26 @@
+body{margin:0;background:#14140f}
+a{color:#14140f}a:hover{color:#b8321f}
+@keyframes shine{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(320%) skewX(-20deg)}}
+@keyframes skid{from{transform:translateX(-160px) skewX(-18deg);filter:blur(10px);opacity:0}60%{transform:translateX(10px) skewX(6deg);filter:blur(0);opacity:1}80%{transform:skewX(-2deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes dashMove{to{transform:translateX(-68px)}}
+@keyframes rise{from{opacity:0;transform:translateY(48px)}}
+@keyframes fromL{from{opacity:0;transform:translateX(-80px) rotate(-3deg)}}
+@keyframes detIn{from{opacity:0;transform:translateY(14px)}}
+@keyframes menuIn{from{opacity:0;transform:translateY(-10px) scale(.92)}}
+@keyframes rowIn{from{opacity:0;transform:translateX(-14px)}}
+@keyframes icoWig{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}60%{transform:rotate(10deg)}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%} .rl{animation:fromL linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+.btn{position:relative;overflow:hidden;transition:transform .18s} .btn:hover{transform:translateY(-3px)} .btn:active{transform:translateY(1px) scale(.97)} .btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:40%;background:rgba(255,255,255,.55);transform:translateX(-120%) skewX(-20deg)} .btn:hover::after{animation:shine .7s ease}
+.hpill:hover .hico{animation:icoWig .5s ease} .hpill:not([aria-current]):hover{background:#3a3a30!important;color:#ffd21f!important} .hlink:hover{background:#ffd21f;color:#14140f!important} .hlink2{position:relative} .hlink2::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;background:#ffd21f;transform:scaleX(0);transform-origin:0 50%;transition:transform .25s} .hlink2:hover::after,.hlink2.on::after{transform:scaleX(1)} .hlogo{transition:transform .5s cubic-bezier(.3,1.6,.5,1)} a:hover>.hlogo{transform:rotate(-14deg) scale(1.08)} .smi:hover{background:#ffd21f} .smi:hover .smiA{transform:translateX(4px)} .smiA{transition:transform .2s}
+.tix{transition:transform .22s} .tix:hover{transform:translateY(-6px) rotate(-.6deg)} .cpy{transition:background .2s,transform .12s} .cpy:active{transform:scale(.95)} .goL:hover .goA{transform:translateX(5px)} .goA{display:inline-block;transition:transform .2s}
+.fld:focus-visible,.cpy:focus-visible,.goL:focus-visible,.btn:focus-visible{outline:4px solid #2f6fd0;outline-offset:3px}
+@keyframes stampIn{from{opacity:0;transform:rotate(-24deg) scale(2.4)}} @keyframes tixIn{from{opacity:0;transform:translateY(34px) rotate(2deg)}} @keyframes odo{from{transform:translateY(-100%)}}
+@keyframes tgCar{0%{transform:translateX(-430px)}18%,46%{transform:translateX(0)}70%,100%{transform:translateX(460px)}} @keyframes tgArm{0%,32%{transform:rotate(0)}41%,72%{transform:rotate(76deg)}82%,100%{transform:rotate(0)}}
+@keyframes tgOn{0%,27%{opacity:0}29%,74%{opacity:1}76%,100%{opacity:0}} @keyframes tgOff{0%,27%{opacity:1}29%,74%{opacity:0}76%,100%{opacity:1}} @keyframes tgGift{0%,34%{opacity:0;transform:translate(70px,-60px) scale(.3)}43%{opacity:1;transform:translate(0,-10px) scale(1.12)}46%,100%{opacity:1;transform:none}}
+@keyframes tgWheel{to{transform:rotate(360deg)}} @keyframes tgStop{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(4deg)}92%{transform:rotate(-1.5deg)}95%{transform:rotate(2deg)}} @keyframes tgCloud{to{transform:translateX(760px)}} @keyframes tgIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media (max-width:1180px){.hdr{flex-wrap:wrap!important}.navr{flex:1 1 auto!important;flex-wrap:wrap!important;min-width:0}}
+@media (max-width:620px){.hdr{padding:10px 16px!important;gap:12px!important}.aud{order:3;width:100%;box-sizing:border-box;justify-content:space-between}.aud .hpill{padding:9px 8px!important;font-size:12px!important}.aud .hico{display:none}.navr{order:2;flex:1 1 100%!important}.signm{position:fixed!important;left:16px;right:16px!important;top:120px!important;width:auto!important}}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}

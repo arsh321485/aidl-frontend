@@ -1,0 +1,15 @@
+/* Base colours and buttons of the site pages built on SitePageShell (Privacy, Terms, Support,
+   AI requirements), and of the Sign up button. */
+.lp-root{--cream:#f5ecd2;--cream-2:#f0e3bd;--cream-3:#e6d8a8;--asphalt:#14140f;--asphalt-2:#1f1e16;--yellow:#ffcc00;--amber:#ff9d00;--red:#e23a2e;--green:#2ec866;--green-ink:#0d6b38;--sky:#6fb3e0;--ink:#14140f;--muted:#5f5843;--line:#d8c98f}
+:where(.lp-root),:where(.lp-root) *,:where(.lp-root) *::before,:where(.lp-root) *::after{box-sizing:border-box}
+.lp-root{min-height:100vh;background:var(--cream);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif}
+.lp-root{overflow-x:clip}
+:where(.lp-root) a{color:var(--ink)}
+:where(.lp-root) a:hover{color:var(--red)}
+.lp-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;background:var(--ink);color:var(--cream);border:3px solid var(--ink);font-family:"Bungee",sans-serif;font-size:14px;text-decoration:none;box-shadow:4px 4px 0 var(--yellow);transition:transform .12s,box-shadow .12s;cursor:pointer}
+.lp-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--yellow);color:var(--cream)}
+.lp-btn.lp-y{background:var(--yellow);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.lp-btn.lp-y:hover{box-shadow:6px 6px 0 var(--ink);color:var(--ink)}
+.lp-btn.lp-ghost{background:transparent;color:var(--ink);box-shadow:none}
+.lp-btn.lp-ghost:hover{background:var(--cream-2)}
+@media(max-width:640px){.lp-arr{display:none}}

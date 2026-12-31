@@ -2,7 +2,7 @@
 <!-- The hero (design: AIDL-hero-panel-handoff-v3/aidl-hero-panel.html): the view from the driver's seat. Desktop and mobile
      have their own scene; CSS shows one of them (mobile up to 760px). The scenes are trusted SVG
      files from src/assets/hero, shown with v-html. The Companies, Hospitals and Schools pages pass their text.
-     Desktop fills the first screen below the sticky site nav (--sn-h, set by SiteNav). -->
+     Desktop fills the first screen below the sticky site nav (--sn-full, set by SiteNav). -->
 <section ref="root" class="aidl-hero" :aria-label="title">
 <div class="aidl-hero__cab">
 <div class="aidl-hero__scenebox" aria-hidden="true" v-html="desktopScene"></div>
@@ -100,7 +100,7 @@ onBeforeUnmount(() => cleanups.forEach((f) => f()))
 </script>
 
 <style>
-.aidl-hero{--aidl-hero-top:var(--sn-h,136px);--ink:#14140F;--cream:#F5ECD2;--yellow:#FFCC00;--red:#E23A2E;--green:#2EC866;background:var(--ink);color:var(--ink);font-family:"Space Grotesk",Arial,sans-serif;margin:0}
+.aidl-hero{--aidl-hero-top:var(--sn-full,136px);--ink:#14140F;--cream:#F5ECD2;--yellow:#FFCC00;--red:#E23A2E;--green:#2EC866;background:var(--ink);color:var(--ink);font-family:"Space Grotesk",Arial,sans-serif;margin:0}
 .aidl-hero *{box-sizing:border-box}
 .aidl-hero__cab{position:relative;width:100%;height:min(max(560px,calc(100svh - var(--aidl-hero-top,136px))),calc(100vw * 856 / 1440));overflow:hidden;container-type:size}
 .aidl-hero__scenebox{position:absolute;inset:0}

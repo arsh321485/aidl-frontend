@@ -12,29 +12,32 @@
     :aria-expanded="open"
     :aria-controls="panelId"
     @click.stop="toggle"
-  >Sign up <span class="su-car" aria-hidden="true">▾</span></button>
+  >{{ ct('Sign up') }} <span class="su-car" aria-hidden="true">▼</span></button>
 
-  <div v-if="open" :id="panelId" ref="panelEl" class="su-panel" role="dialog" aria-label="Sign up with" @click.stop>
-    <p class="su-hd">Sign up with</p>
-    <p class="su-sub">Pick where your team works. Admins are always free.</p>
+  <div v-if="open" :id="panelId" ref="panelEl" class="su-panel" role="dialog" :aria-label="ct('Sign up with')" :dir="shown === 'ar' ? 'rtl' : undefined" @click.stop>
+    <p class="su-hd">{{ ct('Sign up with') }}</p>
+    <p class="su-sub">{{ ct('Pick where your team works. Admins are always free.') }}</p>
     <template v-for="g in groups" :key="g.id">
-      <p class="su-g">{{ g.label.toUpperCase() }}</p>
-      <ul class="su-list" :class="{ 'su-cols': g.items.length > 3 }">
+      <p class="su-g">{{ ct(g.label.toUpperCase()) }}</p>
+      <ul class="su-list">
         <li v-for="p in g.items" :key="p.id">
           <button type="button" class="su-item" :disabled="p.soon" @click="choose(p.id)">
             <span class="su-ic" v-html="p.icon"></span>
-            <span><b>{{ p.name }}</b><small>{{ p.soon ? 'Coming soon' : note(p.id) || `Sign up with ${p.short}` }}</small></span>
+            <span><b>{{ p.name }}</b><small>{{ p.soon ? ct('Coming soon') : ct(note(p.id) || `Sign up with ${p.short}`) }}</small></span><i class="su-go" aria-hidden="true">→</i>
           </button>
         </li>
       </ul>
     </template>
-    <div class="su-ft"><span>Not sure which?</span><RouterLink :to="{ path: '/home', hash: '#pricing' }">Compare plans &rarr;</RouterLink></div>
+    <div class="su-ft"><span>{{ ct('Not sure which?') }}</span><RouterLink :to="{ path: '/home', hash: '#pricing' }">{{ ct('Compare plans →') }}</RouterLink></div>
   </div>
 </div>
 </template>
 
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import '../assets/lp.css'
+import { ct } from '../site/chrome'
+import { shown } from '../site/lang'
 import { PLATFORM_GROUPS, SITE_PLATFORMS, type PlatformId } from '../lib/platforms'
 import { googleWorkspaceSignedIn } from '../lib/googleWorkspaceAuth'
 import type { SignupKind } from '../lib/orgKind'
@@ -105,31 +108,30 @@ onBeforeUnmount(() => {
 <style scoped>
 .su{position:relative;display:inline-block}
 .su-btn{cursor:pointer}
-.su-car{display:inline-block;margin-left:2px;transition:transform .15s}
+.su-car{display:inline-block;font-size:.7em;transition:transform .15s}
 .su-btn[aria-expanded="true"] .su-car{transform:rotate(180deg)}
-.su-panel{position:absolute;top:calc(100% + 12px);inset-inline-start:0;z-index:80;width:380px;max-width:calc(100vw - 32px);background:var(--asphalt,#14140f);color:var(--cream,#f5ecd2);border:3px solid var(--ink,#14140f);box-shadow:8px 8px 0 var(--yellow,#ffcc00);padding:18px 18px 14px;text-align:left}
-.su-right .su-panel{inset-inline-start:auto;inset-inline-end:0}
-.su-center .su-panel{left:50%;right:auto;transform:translateX(-50%)}
-.su-up .su-panel{top:auto;bottom:calc(100% + 12px)}
-.su-hd{font-family:"Bungee",sans-serif;font-size:18px;color:var(--yellow,#ffcc00);margin:0 0 4px}
-.su-sub{font-size:13px;color:#cfc49c;margin:0 0 12px;line-height:1.4}
-.su-g{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.14em;color:#cfc49c;margin:12px 0 6px;border-top:2px dashed #3a382c;padding-top:10px}
-.su-sub + .su-g{border-top:0;padding-top:0}
-.su-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.su-list.su-cols{grid-template-columns:1fr 1fr}
-.su-item{display:flex;width:100%;align-items:center;gap:11px;padding:9px 10px;border:2px solid #3a382c;color:var(--cream,#f5ecd2);font:inherit;font-size:14px;line-height:1.25;background:#1d1c16;text-align:left;cursor:pointer}
-.su-item:hover:not(:disabled),.su-item:focus-visible{border-color:var(--yellow,#ffcc00);background:#2a281e;outline:none}
+.su-panel{position:absolute;top:calc(100% + 14px);left:0;z-index:80;width:330px;max-width:calc(100vw - 32px);background:#f6f0dc;color:#14140f;border:4px solid #14140f;border-radius:16px;box-shadow:10px 10px 0 #ffd21f;padding:18px;text-align:start;animation:su-in .22s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes su-in{from{opacity:0;transform:translateY(-8px)}}
+.su-right .su-panel{left:auto;right:0}
+.su-center .su-panel{left:50%;right:auto;transform:translateX(-50%);animation:none}
+.su-up .su-panel{top:auto;bottom:calc(100% + 14px)}
+.su-hd{font-family:"Bungee",sans-serif;font-size:20px;line-height:1.2;margin:0 0 4px}
+.su-sub{font-size:13px;color:#4d4736;margin:0 0 12px;line-height:1.4}
+.su-g{font:700 10px "JetBrains Mono",monospace;letter-spacing:.12em;color:#6b6553;margin:12px 0 4px}
+.su-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.su-item{display:flex;width:100%;align-items:center;gap:12px;padding:9px 10px;border:0;border-radius:10px;color:#14140f;font:inherit;font-size:14px;line-height:1.25;background:transparent;text-align:start;cursor:pointer}
+.su-item:hover:not(:disabled),.su-item:focus-visible{background:#ffd21f}
+.su-item:focus-visible{outline:3px solid #14140f;outline-offset:-3px}
 .su-item:disabled{opacity:.55;cursor:not-allowed}
-.su-item b{display:block;font-size:14.5px}
-.su-item small{display:block;font-size:12px;color:#cfc49c}
-.su-ic{flex:0 0 32px;height:32px;display:grid;place-items:center}
+.su-item b{display:block;font-size:15px}
+.su-item small{display:block;font-size:12.5px;color:#4d4736}
+.su-ic{flex:0 0 30px;height:30px;display:grid;place-items:center}
 .su-ic :deep(svg){width:28px;height:28px}
-.su-cols .su-ic{flex-basis:26px;height:26px}
-.su-cols .su-ic :deep(svg){width:22px;height:22px}
-.su-ft{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12.5px;color:#cfc49c}
-.su-ft a{color:var(--yellow,#ffcc00)}
-@media(max-width:640px){
-  .su-panel{position:fixed;left:16px!important;right:16px;top:84px;bottom:auto;transform:none!important;width:auto;max-height:calc(100vh - 100px);overflow:auto}
-  .su-list.su-cols{grid-template-columns:1fr}
-}
+.su-go{margin-inline-start:auto;font-style:normal;font-weight:700;opacity:0;transform:translateX(-6px);transition:opacity .15s,transform .15s}
+.su-item:hover:not(:disabled) .su-go,.su-item:focus-visible .su-go{opacity:1;transform:none}
+[dir="rtl"] .su-go{scale:-1 1}
+.su-ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;margin-top:12px;padding-top:12px;border-top:2px dashed #14140f;font-size:13px;color:#4d4736}
+.su-ft a{color:#14140f;font-weight:700}
+.su-ft a:hover{color:#b8321f}
+@media(prefers-reduced-motion:reduce){.su-panel{animation:none}}
 </style>

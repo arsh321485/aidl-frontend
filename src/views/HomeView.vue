@@ -1,1211 +1,837 @@
 <template>
-<div class="lp-root" :class="{ 'lp-pf-teams': platform === 'teams', 'lp-pf-gchat': platform === 'gchat' }">
-<SiteNav audience="companies" :on-signup="signUp" />
+<div class="dp" :class="{ 'dp-wait': !ready }" @click="onClick" :data-tod="v.th.key" :style="`--pg: ${v.th.pg}; --pg2: ${v.th.pg2}; --tx: ${v.th.tx}; --sun: ${v.th.sun}; --ln: ${v.th.ln}; font-family: 'Space Grotesk', system-ui, sans-serif; color: var(--tx); background: var(--pg); overflow-x: clip; transition: background .8s, color .8s`">
 
-<DriveHero
-  tag="Now live in Slack · Microsoft Teams · Google Workspace"
-  tag-short="Live in Slack · Teams · Google Workspace"
-  title="License to drive AI"
-  sub="Write your AI policy, get every employee to agree to it, and issue each one a verifiable AI Driving License in about ten minutes."
-  primary-label="Get your team licensed" primary-href="#start"
-  secondary-label="See plans" secondary-href="#pricing"
-/>
+<!-- NAV -->
+<SiteNav audience="companies" />
 
-<section class="lp-band" style="background:var(--cream-2)">
-<div class="lp-wrap lp-acp">
-<div>
-<span class="lp-eb">▼ THE ADMIN CENTER</span>
-<h2 class="lp-h2">One message runs the whole road.</h2>
-<p class="lp-lede">AIDL posts a single Admin Center in its own channel and keeps updating it in place — plan, seats, progress and the next step to take. The channel never fills up.</p>
-<div class="lp-hstats"><div><b>10 MIN</b><span>TO LICENSED</span></div><div><b>14</b><span>POLICY POINTS</span></div><div><b>1</b><span>CHANNEL MESSAGE</span></div></div>
-</div>
-<div class="lp-win" aria-label="AIDL Admin Center">
-<div class="lp-win-sb"><div class="lp-ws">Northwind</div><div class="lp-sec"><span class="lp-v-s">Channels</span><span class="lp-v-t">Teams › AIDL</span><span class="lp-v-g">Spaces</span></div><div class="lp-ch"><span class="lp-v-s"># general</span><span class="lp-v-t">Announcements</span><span class="lp-v-g">General</span></div><div class="lp-ch lp-on"><span class="lp-v-s"># aidl</span><span class="lp-v-t">General</span><span class="lp-v-g">AIDL</span></div><div class="lp-ch"><span class="lp-v-s"># design</span><span class="lp-v-t">Design</span><span class="lp-v-g">Design</span></div><div class="lp-ch"><span class="lp-v-s"># sales</span><span class="lp-v-t">Sales</span><span class="lp-v-g">Sales</span></div><div class="lp-sec">Apps</div><div class="lp-ch">AIDL</div></div>
-<div class="lp-win-main">
-<div class="lp-win-top"><span class="lp-v-s"># aidl</span><span class="lp-v-t">AIDL › General</span><span class="lp-v-g">AIDL</span> <small>· 14 members</small><span class="lp-pin"><span class="lp-v-s">PINNED</span><span class="lp-v-t">ADAPTIVE CARD</span><span class="lp-v-g">CARD</span> · UPDATES IN PLACE</span></div>
-<div class="lp-msg"><span class="lp-av">AI</span><div style="flex:1;min-width:0">
-<div class="lp-mh"><strong>AIDL</strong><span class="lp-app"><span class="lp-v-s">APP</span><span class="lp-v-t">BOT</span><span class="lp-v-g">APP</span></span><span class="lp-mt">9:02 AM · edited</span></div>
-<div class="lp-ac">
-<div class="lp-ac-hd"><span class="lp-d">AIDL ADMIN CENTER</span><span class="lp-m">MASTER ADMIN</span></div>
-<div class="lp-ac-plan"><span>Plan <b>Team</b></span><span><b>48</b> cards</span><span><b>2</b> / week</span><span><b>12 of 15</b> users</span></div>
-<div class="lp-prog"><div class="lp-bar"><i style="width:33%"></i></div><div class="lp-lb">2 of 6 setup steps done</div></div>
-<div class="lp-steps">
-<div v-for="(s, i) in heroSteps" :key="s.title" class="lp-st" :class="'lp-' + s.state"><span class="lp-dot">{{ s.state === 'done' ? '✓' : s.state === 'now' ? i + 1 : '' }}</span><div class="lp-tx">{{ i + 1 }}. {{ s.title }}<small v-if="s.note">{{ s.note }}</small></div><span v-if="s.action" class="lp-sb lp-pri">{{ s.action }}</span></div>
-</div>
-</div>
-</div></div>
-</div>
-</div>
-</div></section>
+<!-- SUB NAV -->
 
-<div class="lp-mq" aria-hidden="true"><div class="lp-mq-t"><span>AI POLICY IN 14 SHORT CARDS</span><i>●</i><span>AGREED POINT BY POINT</span><i>●</i><span>LICENSED IN 10 MINUTES</span><i>●</i><span>NOTHING SENT UNTIL APPROVED</span><i>●</i><span>COVERAGE EXPORT IN ONE CLICK</span><i>●</i><span>AI POLICY IN 14 SHORT CARDS</span><i>●</i><span>AGREED POINT BY POINT</span><i>●</i><span>LICENSED IN 10 MINUTES</span><i>●</i><span>NOTHING SENT UNTIL APPROVED</span><i>●</i><span>COVERAGE EXPORT IN ONE CLICK</span><i>●</i></div></div>
-
-<section class="lp-band" id="how">
-<div class="lp-wrap">
-<span class="lp-eb">▼ HOW IT WORKS</span>
-<h2 class="lp-h2">One channel. Two seats in the car.</h2>
-<p class="lp-lede">Admins steer from a single Admin Center message that keeps updating instead of flooding the channel. Employees get everything privately, one card at a time.</p>
-<div class="lp-sides">
-<div class="lp-side lp-k"><span class="lp-tag">ADMIN · THE INSTRUCTOR</span><h3>Set the rules, then watch the road.</h3><p>Click <span class="lp-v-s">“Add to Slack”</span><span class="lp-v-t">“Add to Teams”</span><span class="lp-v-g">“Add to Google Workspace”</span> and AIDL creates its own <span class="lp-v-s">#aidl channel</span><span class="lp-v-t">AIDL team and channel</span><span class="lp-v-g">AIDL space</span>, makes you Master admin and posts your Admin Center. Six steps unlock one after another.</p>
-<ol><li>Create and approve your AI policy</li><li>Add co-admins with only the rights they need</li><li>Add your team, up to your seats</li><li>Approve the cards before anything is sent</li><li>Start — everyone gets their Welcome</li><li>Track licenses and card reads</li></ol></div>
-<div class="lp-side"><span class="lp-tag">EMPLOYEE · THE DRIVER</span><h3>Ten minutes to road-ready.</h3><p>A private Welcome message walks each person through three cards. Finish them, save an avatar, and the license arrives — valid for as long as your plan runs: the 7-day Trial, or a year on a paid plan.</p>
-<ol><li>Open the Welcome card</li><li>Agree to the 14 policy points</li><li>Learn the Traffic Light rule</li><li>Learn the 5-rule Highway Code</li><li>Create an avatar</li><li>Download or share the license</li></ol></div>
+<!-- HERO: driving scene -->
+<section class="ph-hero" id="overview" data-spy="overview" :style="`position: relative; height: 880px; overflow: hidden; background: ${v.env.skyBot}`">
+<canvas :ref="v.setCanvas" role="img" aria-label="Live driving view: the road ahead with traffic, lit for your local time of day" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<div style="position: absolute; left: 50%; top: 92px; z-index: 4; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border-radius: 999px; background: rgba(20,20,15,.82); color: #f0e3bd; font: 700 11px 'JetBrains Mono', monospace; white-space: nowrap">
+<span style="padding: 2px 7px; border-radius: 999px; background: #2fb45a; color: #14140f">{{ v.tx.k18 }}</span>{{ v.env.hud }}</div>
+<template v-if="v.driving">
+<div class="hero-side" role="group" aria-label="Four AI Driving Licenses, one for each colour scheme" style="position: absolute; left: calc(50% - 590px); bottom: 250px; z-index: 5; width: 300px; height: 178px">
+<div style="position: absolute; inset: 0; "><div style="position: absolute; inset: 0; opacity: 0; transform-origin: 50% 100%; filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)); animation: licSeq 12s 0.6s linear infinite both"><svg viewBox="0 0 813 483" width="100%" style="display: block; direction: ltr" role="img" aria-label="AI Driving License for Your Name, AIDL-4417-0932"><defs><clipPath id="lpl-card-c0"><rect x="3" y="3" width="794" height="464" rx="24" /></clipPath><clipPath id="lpl-ph-c0"><rect x="40" y="148" width="150" height="188" rx="10" /></clipPath><clipPath id="lpl-lg-c0"><circle cx="64" cy="56" r="36" /></clipPath><pattern id="lpl-hz-c0" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#14140F" /></pattern><pattern id="lpl-gl-lpl-bg-AIDL-4417-0932-c0" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="9" cy="9" r="7" fill="none" stroke="#e8eef7" stroke-opacity=".06" stroke-width="1" /></pattern></defs><rect x="16" y="16" width="794" height="464" rx="24" fill="#14140F" /><g clip-path="url(#lpl-card-c0)"><rect width="800" height="470" fill="#16233a" /><rect width="800" height="470" fill="url(#lpl-gl-lpl-bg-AIDL-4417-0932-c0)" /><rect width="800" height="112" fill="#14140F" /><rect y="112" width="800" height="12" fill="url(#lpl-hz-c0)" /><g><circle cx="64" cy="56" r="40" fill="#ffcc00" /><g clip-path="url(#lpl-lg-c0)"><image :href="IMG.logo" x="28" y="20" width="72" height="72"></image></g></g><text x="122" y="54" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="32" fill="#ffcc00" letter-spacing="1">{{ v.tx.k19 }}</text><text x="124" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#F5ECD2" letter-spacing="2">{{ v.tx.k20 }}</text><g><g clip-path="url(#lpl-ph-c0)"><svg x="40" y="148" width="150" height="188" viewBox="0 0 200 220"><rect x="0" y="0" width="200" height="220" fill="#cfd6de" /><ellipse cx="100" cy="62" rx="44" ry="27" fill="#8a3b24" /><circle cx="100" cy="38" r="13" fill="#8a3b24" /><path d="M92.2,38 Q100,28.9 107.8,38" stroke="rgba(0,0,0,0.16)" stroke-width="1.4" fill="none" /><path d="M93.5,43.2 Q100,35.4 106.5,43.2" stroke="rgba(0,0,0,0.16)" stroke-width="1.2" fill="none" /><rect x="82" y="128" width="36" height="44" rx="6" fill="#e0a978" /><path d="M100,40 C128,40 146,58 148,86 L148,116 Q148,140 124,146 L76,146 Q52,140 52,116 L52,86 C54,58 72,40 100,40 Z" fill="#e0a978" /><ellipse cx="53" cy="96" rx="6" ry="9" fill="#e0a978" /><ellipse cx="147" cy="96" rx="6" ry="9" fill="#e0a978" /><ellipse cx="68" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><ellipse cx="132" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><path d="M68,78 q11,-6 22,-1" stroke="#3a2c22" stroke-width="4.4" fill="none" stroke-linecap="round" /><path d="M110,77 q11,-5 22,1" stroke="#3a2c22" stroke-width="4.4" fill="none" stroke-linecap="round" /><path d="M70,94 q8,-10 16,0" stroke="#1b1410" stroke-width="3.2" fill="none" stroke-linecap="round" /><path d="M114,94 q8,-10 16,0" stroke="#1b1410" stroke-width="3.2" fill="none" stroke-linecap="round" /><path d="M97,98 Q94,110 100,114" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="2.5" stroke-linecap="round" /><path d="M84,124 Q100,132 116,124" fill="none" stroke="#8a5a4a" stroke-width="3" stroke-linecap="round" /><path d="M84,116 Q100,108 116,116 Q100,122 84,116 Z" fill="#8a3b24" /><path d="M54,80 Q50,38 100,34 Q150,38 146,80 L146,64 Q100,40 54,64 Z" fill="#8a3b24" /><path d="M62,87 Q78,75 94,87 Q94,105 78,107 Q62,105 62,87 Z" fill="rgba(30,40,60,0.55)" stroke="#1b1410" stroke-width="2.5" /><path d="M106,87 Q122,75 138,87 Q138,105 122,107 Q106,105 106,87 Z" fill="rgba(30,40,60,0.55)" stroke="#1b1410" stroke-width="2.5" /><path d="M94,85 L106,85" stroke="#1b1410" stroke-width="2.5" /><path d="M20,220 Q24,170 100,153 Q176,170 180,220 Z" fill="#14140f" /><path d="M56,160 L68,220 L44,220 Q42,188 56,160 Z" fill="rgba(0,0,0,0.18)" /><path d="M144,160 L132,220 L156,220 Q158,188 144,160 Z" fill="rgba(0,0,0,0.18)" /><ellipse cx="100" cy="154" rx="22" ry="8" fill="#2a2a26" /><path d="M100,155 L100,220" fill="none" stroke="#2a2a26" stroke-width="3" /><circle cx="100" cy="173" r="1.8" fill="#c9c2a8" /><circle cx="100" cy="188" r="1.8" fill="#c9c2a8" /><circle cx="100" cy="203" r="1.8" fill="#c9c2a8" /><rect x="42" y="210" width="14" height="8" rx="3" fill="#2a2a26" /><rect x="144" y="210" width="14" height="8" rx="3" fill="#2a2a26" /></svg></g><rect x="40" y="148" width="150" height="188" rx="10" fill="none" stroke="#e8eef7" stroke-width="4" /></g><text x="220" y="168" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#e8eef7" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k21 }}</text><text x="220" y="208" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="38" fill="#e8eef7">{{ v.tx.k22 }}</text><text x="220" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#e8eef7" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k23 }}</text><text x="220" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#e8eef7">22/10/2026</text><text x="380" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#e8eef7" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k24 }}</text><text x="380" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#e8eef7">22/10/2027</text><text x="220" y="326" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#e8eef7" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k25 }}</text><text x="220" y="356" font-family="Courier New, monospace" font-weight="700" font-size="26" fill="#ffcc00" letter-spacing="1">AIDL-4417-0932</text><rect y="410" width="800" height="60" fill="#14140F" /><line x1="0" y1="440" x2="800" y2="440" stroke="#ffcc00" stroke-width="3" stroke-dasharray="26 16" /></g><rect x="3" y="3" width="794" height="464" rx="24" fill="none" stroke="#14140F" stroke-width="6" /></svg></div></div>
+<div style="position: absolute; inset: 0; "><div style="position: absolute; inset: 0; opacity: 0; transform-origin: 50% 100%; filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)); animation: licSeq 12s 3.6s linear infinite both"><svg viewBox="0 0 813 483" width="100%" style="display: block; direction: ltr" role="img" aria-label="AI Driving License for Your Name, AIDL-5120-1187"><defs><clipPath id="lpl-card-c1"><rect x="3" y="3" width="794" height="464" rx="24" /></clipPath><clipPath id="lpl-ph-c1"><rect x="40" y="148" width="150" height="188" rx="10" /></clipPath><clipPath id="lpl-lg-c1"><circle cx="64" cy="56" r="36" /></clipPath><pattern id="lpl-hz-c1" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#14140F" /></pattern><linearGradient id="lpl-bg-AIDL-5120-1187-c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f6f2" /><stop offset="0.5" stop-color="#d9d7cd" /><stop offset="1" stop-color="#f2f0e9" /></linearGradient><pattern id="lpl-gl-lpl-bg-AIDL-5120-1187-c1" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="9" cy="9" r="7" fill="none" stroke="#14140f" stroke-opacity=".06" stroke-width="1" /></pattern></defs><rect x="16" y="16" width="794" height="464" rx="24" fill="#14140F" /><g clip-path="url(#lpl-card-c1)"><rect width="800" height="470" fill="url(#lpl-bg-AIDL-5120-1187-c1)" /><rect width="800" height="470" fill="url(#lpl-gl-lpl-bg-AIDL-5120-1187-c1)" /><rect width="800" height="112" fill="#14140F" /><rect y="112" width="800" height="12" fill="url(#lpl-hz-c1)" /><g><circle cx="64" cy="56" r="40" fill="#e23a2e" /><g clip-path="url(#lpl-lg-c1)"><image :href="IMG.logo" x="28" y="20" width="72" height="72"></image></g></g><text x="122" y="54" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="32" fill="#e23a2e" letter-spacing="1">{{ v.tx.k19 }}</text><text x="124" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#F5ECD2" letter-spacing="2">{{ v.tx.k20 }}</text><g><g clip-path="url(#lpl-ph-c1)"><svg x="40" y="148" width="150" height="188" viewBox="0 0 200 220"><rect x="0" y="0" width="200" height="220" fill="#bfe3f0" /><rect x="82" y="128" width="36" height="44" rx="6" fill="#e0a978" /><path d="M100,40 C128,40 146,58 148,86 L148,116 Q148,140 124,146 L76,146 Q52,140 52,116 L52,86 C54,58 72,40 100,40 Z" fill="#e0a978" /><ellipse cx="53" cy="96" rx="6" ry="9" fill="#e0a978" /><ellipse cx="147" cy="96" rx="6" ry="9" fill="#e0a978" /><ellipse cx="68" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><ellipse cx="132" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><path d="M68,78 q11,-6 22,-1" stroke="#3a2c22" stroke-width="4.4" fill="none" stroke-linecap="round" /><path d="M110,77 q11,-5 22,1" stroke="#3a2c22" stroke-width="4.4" fill="none" stroke-linecap="round" /><ellipse cx="78" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="78" cy="93" r="4.2" fill="#5b3a24" /><circle cx="78" cy="93" r="2" fill="#1b1410" /><circle cx="76.2" cy="91" r="1.3" fill="#fff" /><path d="M70.6,88.68 Q78,83.64 85.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><ellipse cx="122" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="122" cy="93" r="4.2" fill="#5b3a24" /><circle cx="122" cy="93" r="2" fill="#1b1410" /><circle cx="120.2" cy="91" r="1.3" fill="#fff" /><path d="M114.6,88.68 Q122,83.64 129.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><path d="M97,98 Q94,110 100,114" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="2.5" stroke-linecap="round" /><path d="M84,124 Q100,132 116,124" fill="none" stroke="#8a5a4a" stroke-width="3" stroke-linecap="round" /><path d="M53,74 Q49,28 100,25 Q151,28 147,74 L147,56 Q100,32 53,56 Z" fill="#3b2417" /><path d="M88,26 Q84,38 90,46" stroke="rgba(0,0,0,0.16)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M96,30 Q118,32 136,48" stroke="rgba(255,255,255,0.22)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M62,42 Q78,34 88,30" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" fill="none" stroke-linecap="round" /><path d="M20,220 Q24,170 100,153 Q176,170 180,220 Z" fill="#1f2b47" /><path d="M46,174 Q54,158 66,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M154,174 Q146,158 134,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M78,156 L100,151 L92,180 Z" fill="#fdfdfb" /><path d="M122,156 L100,151 L108,180 Z" fill="#fdfdfb" /><path d="M94,158 L106,158 L100,169 Z" fill="#1f2b47" /><path d="M96,167 L104,167 L110,220 L100,227 L90,220 Z" fill="#1f2b47" /><path d="M97,167 L103,167 L100,176 Z" fill="rgba(255,255,255,0.18)" /></svg></g><rect x="40" y="148" width="150" height="188" rx="10" fill="none" stroke="#14140f" stroke-width="4" /></g><text x="220" y="168" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#14140f" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k21 }}</text><text x="220" y="208" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="38" fill="#14140f">{{ v.tx.k22 }}</text><text x="220" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#14140f" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k23 }}</text><text x="220" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#14140f">22/10/2026</text><text x="380" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#14140f" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k24 }}</text><text x="380" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#14140f">22/10/2027</text><text x="220" y="326" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#14140f" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k25 }}</text><text x="220" y="356" font-family="Courier New, monospace" font-weight="700" font-size="26" fill="#c62f24" letter-spacing="1">AIDL-5120-1187</text><rect y="410" width="800" height="60" fill="#14140F" /><line x1="0" y1="440" x2="800" y2="440" stroke="#e23a2e" stroke-width="3" stroke-dasharray="26 16" /></g><rect x="3" y="3" width="794" height="464" rx="24" fill="none" stroke="#14140F" stroke-width="6" /></svg></div></div>
+<div style="position: absolute; inset: 0; "><div style="position: absolute; inset: 0; opacity: 0; transform-origin: 50% 100%; filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)); animation: licSeq 12s 6.6s linear infinite both"><svg viewBox="0 0 813 483" width="100%" style="display: block; direction: ltr" role="img" aria-label="AI Driving License for Your Name, AIDL-6083-2245"><defs><clipPath id="lpl-card-c2"><rect x="3" y="3" width="794" height="464" rx="24" /></clipPath><clipPath id="lpl-ph-c2"><rect x="40" y="148" width="150" height="188" rx="10" /></clipPath><clipPath id="lpl-lg-c2"><circle cx="64" cy="56" r="36" /></clipPath><pattern id="lpl-hz-c2" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#14140F" /></pattern><linearGradient id="lpl-bg-AIDL-6083-2245-c2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9d00" /><stop offset="0.5" stop-color="#e23a2e" /><stop offset="1" stop-color="#7a1f2b" /></linearGradient><pattern id="lpl-gl-lpl-bg-AIDL-6083-2245-c2" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="9" cy="9" r="7" fill="none" stroke="#fff4dd" stroke-opacity=".06" stroke-width="1" /></pattern></defs><rect x="16" y="16" width="794" height="464" rx="24" fill="#14140F" /><g clip-path="url(#lpl-card-c2)"><rect width="800" height="470" fill="url(#lpl-bg-AIDL-6083-2245-c2)" /><rect width="800" height="470" fill="url(#lpl-gl-lpl-bg-AIDL-6083-2245-c2)" /><rect width="800" height="112" fill="#14140F" /><rect y="112" width="800" height="12" fill="url(#lpl-hz-c2)" /><g><circle cx="64" cy="56" r="40" fill="#ff9d00" /><g clip-path="url(#lpl-lg-c2)"><image :href="IMG.logo" x="28" y="20" width="72" height="72"></image></g></g><text x="122" y="54" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="32" fill="#ff9d00" letter-spacing="1">{{ v.tx.k19 }}</text><text x="124" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#F5ECD2" letter-spacing="2">{{ v.tx.k20 }}</text><g><g clip-path="url(#lpl-ph-c2)"><svg x="40" y="148" width="150" height="188" viewBox="0 0 200 220"><rect x="0" y="0" width="200" height="220" fill="#ffd9c2" /><path d="M46,92 Q40,38 100,30 Q160,38 154,92 L160,176 Q132,166 122,146 L78,146 Q68,166 40,176 Z" fill="#1a1210" /><rect x="82" y="128" width="36" height="44" rx="6" fill="#8d5524" /><path d="M100,40 C128,40 146,58 148,86 L148,116 Q148,140 124,146 L76,146 Q52,140 52,116 L52,86 C54,58 72,40 100,40 Z" fill="#8d5524" /><ellipse cx="53" cy="96" rx="6" ry="9" fill="#8d5524" /><ellipse cx="147" cy="96" rx="6" ry="9" fill="#8d5524" /><ellipse cx="68" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><ellipse cx="132" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><path d="M68,78 q11,-6 22,-1" stroke="#1a1210" stroke-width="4.4" fill="none" stroke-linecap="round" /><path d="M110,77 q11,-5 22,1" stroke="#1a1210" stroke-width="4.4" fill="none" stroke-linecap="round" /><ellipse cx="78" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="78" cy="93" r="4.2" fill="#2b1a10" /><circle cx="78" cy="93" r="2" fill="#1b1410" /><circle cx="76.2" cy="91" r="1.3" fill="#fff" /><path d="M70.6,88.68 Q78,83.64 85.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><ellipse cx="122" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="122" cy="93" r="4.2" fill="#2b1a10" /><circle cx="122" cy="93" r="2" fill="#1b1410" /><circle cx="120.2" cy="91" r="1.3" fill="#fff" /><path d="M114.6,88.68 Q122,83.64 129.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><path d="M97,98 Q94,110 100,114" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="2.5" stroke-linecap="round" /><path d="M84,124 Q100,132 116,124" fill="none" stroke="#8a5a4a" stroke-width="3" stroke-linecap="round" /><path d="M53,74 Q49,28 100,25 Q151,28 147,74 L147,56 Q100,32 53,56 Z" fill="#1a1210" /><path d="M88,26 Q84,38 90,46" stroke="rgba(0,0,0,0.16)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M96,30 Q118,32 136,48" stroke="rgba(255,255,255,0.22)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M62,42 Q78,34 88,30" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" fill="none" stroke-linecap="round" /><path d="M20,220 Q24,170 100,153 Q176,170 180,220 Z" fill="#7a1f3d" /><path d="M46,174 Q54,158 66,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M154,174 Q146,158 134,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M78,156 L100,151 L92,180 Z" fill="#fdfdfb" /><path d="M122,156 L100,151 L108,180 Z" fill="#fdfdfb" /><path d="M94,158 L106,158 L100,169 Z" fill="#7a1f3d" /><path d="M96,167 L104,167 L110,220 L100,227 L90,220 Z" fill="#7a1f3d" /><path d="M97,167 L103,167 L100,176 Z" fill="rgba(255,255,255,0.18)" /></svg></g><rect x="40" y="148" width="150" height="188" rx="10" fill="none" stroke="#fff4dd" stroke-width="4" /></g><text x="220" y="168" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff4dd" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k21 }}</text><text x="220" y="208" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="38" fill="#fff4dd">{{ v.tx.k22 }}</text><text x="220" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff4dd" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k23 }}</text><text x="220" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#fff4dd">22/10/2026</text><text x="380" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff4dd" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k24 }}</text><text x="380" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#fff4dd">22/10/2027</text><text x="220" y="326" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff4dd" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k25 }}</text><text x="220" y="356" font-family="Courier New, monospace" font-weight="700" font-size="26" fill="#fff4dd" letter-spacing="1">AIDL-6083-2245</text><rect y="410" width="800" height="60" fill="#14140F" /><line x1="0" y1="440" x2="800" y2="440" stroke="#ff9d00" stroke-width="3" stroke-dasharray="26 16" /></g><rect x="3" y="3" width="794" height="464" rx="24" fill="none" stroke="#14140F" stroke-width="6" /></svg></div></div>
+<div style="position: absolute; inset: 0; "><div style="position: absolute; inset: 0; opacity: 0; transform-origin: 50% 100%; filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)); animation: licSeq 12s 9.6s linear infinite both"><svg viewBox="0 0 813 483" width="100%" style="display: block; direction: ltr" role="img" aria-label="AI Driving License for Your Name, AIDL-7391-3306"><defs><clipPath id="lpl-card-c3"><rect x="3" y="3" width="794" height="464" rx="24" /></clipPath><clipPath id="lpl-ph-c3"><rect x="40" y="148" width="150" height="188" rx="10" /></clipPath><clipPath id="lpl-lg-c3"><circle cx="64" cy="56" r="36" /></clipPath><pattern id="lpl-hz-c3" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#14140F" /></pattern><pattern id="lpl-gl-lpl-bg-AIDL-7391-3306-c3" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="9" cy="9" r="7" fill="none" stroke="#f2f7f2" stroke-opacity=".06" stroke-width="1" /></pattern></defs><rect x="16" y="16" width="794" height="464" rx="24" fill="#14140F" /><g clip-path="url(#lpl-card-c3)"><rect width="800" height="470" fill="#12613c" /><rect width="800" height="470" fill="url(#lpl-gl-lpl-bg-AIDL-7391-3306-c3)" /><rect width="800" height="112" fill="#14140F" /><rect y="112" width="800" height="12" fill="url(#lpl-hz-c3)" /><g><circle cx="64" cy="56" r="40" fill="#f5ecd2" /><g clip-path="url(#lpl-lg-c3)"><image :href="IMG.logo" x="28" y="20" width="72" height="72"></image></g></g><text x="122" y="54" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="32" fill="#f5ecd2" letter-spacing="1">{{ v.tx.k19 }}</text><text x="124" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#F5ECD2" letter-spacing="2">{{ v.tx.k20 }}</text><g><g clip-path="url(#lpl-ph-c3)"><svg x="40" y="148" width="150" height="188" viewBox="0 0 200 220"><rect x="0" y="0" width="200" height="220" fill="#e6dcff" /><path d="M46,92 Q40,38 100,30 Q160,38 154,92 L160,176 Q132,166 122,146 L78,146 Q68,166 40,176 Z" fill="#c9962e" /><rect x="82" y="128" width="36" height="44" rx="6" fill="#f3cfb3" /><path d="M100,40 C128,40 146,58 148,86 L148,116 Q148,140 124,146 L76,146 Q52,140 52,116 L52,86 C54,58 72,40 100,40 Z" fill="#f3cfb3" /><ellipse cx="53" cy="96" rx="6" ry="9" fill="#f3cfb3" /><ellipse cx="147" cy="96" rx="6" ry="9" fill="#f3cfb3" /><ellipse cx="68" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><ellipse cx="132" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><path d="M68,78 q11,-6 22,-1" stroke="#8a6420" stroke-width="4.4" fill="none" stroke-linecap="round" /><path d="M110,77 q11,-5 22,1" stroke="#8a6420" stroke-width="4.4" fill="none" stroke-linecap="round" /><ellipse cx="78" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="78" cy="93" r="4.2" fill="#3f7fbf" /><circle cx="78" cy="93" r="2" fill="#1b1410" /><circle cx="76.2" cy="91" r="1.3" fill="#fff" /><path d="M70.6,88.68 Q78,83.64 85.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><ellipse cx="122" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="122" cy="93" r="4.2" fill="#3f7fbf" /><circle cx="122" cy="93" r="2" fill="#1b1410" /><circle cx="120.2" cy="91" r="1.3" fill="#fff" /><path d="M114.6,88.68 Q122,83.64 129.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><path d="M97,98 Q94,110 100,114" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="2.5" stroke-linecap="round" /><path d="M84,124 Q100,132 116,124" fill="none" stroke="#8a5a4a" stroke-width="3" stroke-linecap="round" /><path d="M53,74 Q49,28 100,25 Q151,28 147,74 L147,56 Q100,32 53,56 Z" fill="#c9962e" /><path d="M88,26 Q84,38 90,46" stroke="rgba(0,0,0,0.16)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M96,30 Q118,32 136,48" stroke="rgba(255,255,255,0.22)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M62,42 Q78,34 88,30" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" fill="none" stroke-linecap="round" /><path d="M20,220 Q24,170 100,153 Q176,170 180,220 Z" fill="#1f6b4a" /><path d="M46,174 Q54,158 66,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M154,174 Q146,158 134,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M78,156 L100,151 L92,180 Z" fill="#fdfdfb" /><path d="M122,156 L100,151 L108,180 Z" fill="#fdfdfb" /><path d="M94,158 L106,158 L100,169 Z" fill="#1f6b4a" /><path d="M96,167 L104,167 L110,220 L100,227 L90,220 Z" fill="#1f6b4a" /><path d="M97,167 L103,167 L100,176 Z" fill="rgba(255,255,255,0.18)" /></svg></g><rect x="40" y="148" width="150" height="188" rx="10" fill="none" stroke="#f2f7f2" stroke-width="4" /></g><text x="220" y="168" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#f2f7f2" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k21 }}</text><text x="220" y="208" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="38" fill="#f2f7f2">{{ v.tx.k22 }}</text><text x="220" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#f2f7f2" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k23 }}</text><text x="220" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#f2f7f2">22/10/2026</text><text x="380" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#f2f7f2" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k24 }}</text><text x="380" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#f2f7f2">22/10/2027</text><text x="220" y="326" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#f2f7f2" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k25 }}</text><text x="220" y="356" font-family="Courier New, monospace" font-weight="700" font-size="26" fill="#f5ecd2" letter-spacing="1">AIDL-7391-3306</text><rect y="410" width="800" height="60" fill="#14140F" /><line x1="0" y1="440" x2="800" y2="440" stroke="#f5ecd2" stroke-width="3" stroke-dasharray="26 16" /></g><rect x="3" y="3" width="794" height="464" rx="24" fill="none" stroke="#14140F" stroke-width="6" /></svg></div></div>
 </div>
+<div aria-hidden="true" style="position: absolute; left: calc(50% - 270px); bottom: 246px; z-index: 6; width: 84px; height: 130px; animation: hcIn 1s cubic-bezier(.2,.9,.25,1.1) both">
+<div style="transform: scaleX(-1); filter: drop-shadow(0 8px 10px rgba(0,0,0,.35))"><svg width="84" height="130" viewBox="0 0 84 130" style="display: block; overflow: visible">
+<ellipse cx="42" cy="126" rx="26" ry="4" fill="rgba(20,20,15,.25)" />
+<g style="transform-origin: 34px 100px; "><rect x="29" y="92" width="10" height="30" rx="3" fill="#16233a" /><rect x="27" y="118" width="15" height="7" rx="3" fill="#14140f" /></g>
+<g style="transform-origin: 50px 100px; "><rect x="45" y="92" width="10" height="30" rx="3" fill="#16233a" /><rect x="43" y="118" width="15" height="7" rx="3" fill="#14140f" /></g>
+<rect x="22" y="52" width="40" height="46" rx="10" fill="#1f3a68" stroke="#14140f" stroke-width="3" />
+<rect x="22" y="88" width="40" height="6" fill="#14140f" /><rect x="38" y="88" width="8" height="6" fill="#ffd21f" />
+<path d="M30 56 L42 70 L54 56" fill="none" stroke="#f6f0dc" stroke-width="3" />
+<polygon points="50,64 54,66 53,70 50,72 47,70 46,66" fill="#ffd21f" stroke="#14140f" stroke-width="1" />
+<rect x="22" y="60" width="40" height="5" fill="#ffd21f" opacity=".9" />
+<g style="transform-origin: 60px 58px; animation: hcArm 3s linear infinite"><rect x="58" y="54" width="10" height="30" rx="5" fill="#1f3a68" stroke="#14140f" stroke-width="3" /><circle cx="63" cy="86" r="6" fill="#f1c9a5" stroke="#14140f" stroke-width="2.5" /></g>
+<rect x="16" y="54" width="10" height="30" rx="5" fill="#1f3a68" stroke="#14140f" stroke-width="3" /><circle cx="21" cy="86" r="6" fill="#f1c9a5" stroke="#14140f" stroke-width="2.5" />
+<circle cx="42" cy="36" r="15" fill="#f1c9a5" stroke="#14140f" stroke-width="3" />
+<circle cx="37" cy="37" r="2" fill="#14140f" /><circle cx="47" cy="37" r="2" fill="#14140f" /><path d="M36 44 Q42 47 48 44" fill="none" stroke="#14140f" stroke-width="2" stroke-linecap="round" />
+<path d="M25 26 Q42 8 59 26 Z" fill="#16233a" stroke="#14140f" stroke-width="3" /><rect x="23" y="24" width="38" height="7" rx="3" fill="#14140f" /><rect x="25" y="26" width="34" height="2" fill="#ffd21f" opacity=".8" />
+<circle cx="42" cy="17" r="3.5" fill="#ffd21f" stroke="#14140f" stroke-width="1.5" />
+</svg></div>
+<div style="position: absolute; left: 30px; bottom: 132px; padding: 8px 12px; border-radius: 12px; background: #fff; color: #14140f; border: 3px solid #14140f; box-shadow: 4px 4px 0 #14140f; font: 400 14px Bungee; white-space: nowrap; transform-origin: 0 100%; animation: hcAsk 3s linear infinite">{{ v.tx.k26 }}<span style="position: absolute; left: 10px; bottom: -10px; width: 14px; height: 14px; background: #fff; border-right: 3px solid #14140f; border-bottom: 3px solid #14140f; transform: rotate(45deg)"></span></div>
+<div style="position: absolute; left: 30px; bottom: 132px; padding: 8px 12px; border-radius: 12px; background: #2fb45a; color: #fff; border: 3px solid #14140f; box-shadow: 4px 4px 0 #14140f; font: 400 14px Bungee; white-space: nowrap; transform-origin: 0 100%; animation: hcOk 3s linear infinite">{{ v.tx.k27 }}<span style="position: absolute; left: 10px; bottom: -10px; width: 14px; height: 14px; background: #2fb45a; border-right: 3px solid #14140f; border-bottom: 3px solid #14140f; transform: rotate(45deg)"></span></div>
 </div>
-</section>
-
-<section class="lp-band lp-dark" id="admins">
-<div class="lp-wrap">
-<span class="lp-eb">▼ FOR ADMINS</span>
-<h2 class="lp-h2">Six steps. One message.</h2>
-<p class="lp-lede" style="color:#e9e0c4">Every step lives in the same Admin Center. Pick one to see what it looks like.</p>
-<div class="lp-stp">
-<div class="lp-stl" role="tablist">
-<button v-for="(d, i) in ADMIN" :key="i" type="button" class="lp-sbtn" role="tab" :aria-selected="i === adminStep" @click="adminStep = i"><span class="lp-n"><span>{{ i + 1 }}</span></span><span><b v-html="d.t"></b><small v-html="d.s"></small></span></button>
-</div>
-<div class="lp-pane"><div class="lp-det"><div class="lp-det-hd"><span class="lp-av" style="width:24px;height:24px;font-size:9px;border-radius:4px">AI</span>AIDL Admin Center<span class="lp-m">STEP {{ adminStep + 1 }} OF {{ ADMIN.length }}</span></div><div class="lp-det-body">
-<h4 v-html="adminCur.h"></h4><p class="lp-why" v-html="adminCur.w"></p><div v-html="adminCur.m"></div>
-<ul v-if="adminCur.f" class="lp-facts"><li v-for="x in adminCur.f" :key="x" v-html="x"></li></ul>
-</div></div></div>
-</div>
-</div>
-</section>
-
-<section class="lp-band" id="drivers">
-<div class="lp-wrap">
-<span class="lp-eb">▼ FOR YOUR TEAM</span>
-<h2 class="lp-h2">From Welcome to license.</h2>
-<p class="lp-lede">Each step is a private message that updates in place, with a progress bar — not a course portal, not a login.</p>
-<div class="lp-stp">
-<div class="lp-stl" role="tablist">
-<button v-for="(d, i) in USER" :key="i" type="button" class="lp-sbtn" role="tab" :aria-selected="i === userStep" @click="userStep = i"><span class="lp-n"><span>{{ i + 1 }}</span></span><span><b v-html="d.t"></b><small v-html="d.s"></small></span></button>
-</div>
-<div class="lp-pane"><div class="lp-det"><div class="lp-det-hd"><span class="lp-av" style="width:24px;height:24px;font-size:9px;border-radius:4px">AI</span>AIDL · <span class="lp-v-s">direct message</span><span class="lp-v-t">bot chat</span><span class="lp-v-g">direct message</span><span class="lp-m">STOP {{ userStep + 1 }} OF {{ USER.length }}</span></div><div class="lp-det-body">
-<h4 v-html="userCur.h"></h4><p class="lp-why" v-html="userCur.w"></p><div v-html="userCur.m"></div>
-<ul v-if="userCur.f" class="lp-facts"><li v-for="x in userCur.f" :key="x" v-html="x"></li></ul>
-</div></div></div>
-</div>
-</div>
-</section>
-
-<section class="lp-band" style="background:var(--cream-2)">
-<div class="lp-wrap">
-<span class="lp-eb">▼ AFTER THE LICENSE</span>
-<h2 class="lp-h2">The learning keeps arriving.</h2>
-<p class="lp-lede">The license is the start. Short learning cards follow on your plan’s schedule, and everyone keeps their own garage of what they’ve read.</p>
-<div class="lp-g3">
-<div class="lp-tile"><span class="lp-sign"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="13" rx="2"></rect><path d="M10.4 8.6 L15 11 L10.4 13.4 Z"></path><path d="M8 20.5 h8"></path></svg></span><h3>Learning cards</h3><p>The first card lands right after the license; the rest follow the plan, in each person’s own time zone.</p><ul><li>“Card 5 of 48” with topic, picture and company info</li><li>“Got it” turns into “Acknowledged · 22 Oct” — the admin sees it</li><li>One reminder after 7 days, never more</li></ul></div>
-<div class="lp-tile"><span class="lp-sign"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"></rect><path d="M8.6 4.5 V19.5"></path><path d="M11.4 9.2 h6.4"></path><path d="M11.4 12.6 h6.4"></path><path d="M11.4 16 h4.4"></path><path d="M6 9.2 h.01"></path><path d="M6 12.6 h.01"></path><path d="M6 16 h.01"></path></svg></span><h3>Your license</h3><p>Yours to keep and show, straight from the license card.</p><ul><li>Download it as an image</li><li>Share the link, or post it on LinkedIn</li><li>Change your avatar once, from the Menu</li></ul></div>
-<div class="lp-tile"><span class="lp-sign"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 V13"></path><path d="M12 13 L6 7"></path><path d="M12 13 L18 7"></path><path d="M6 7 h3.1"></path><path d="M6 7 v3.1"></path><path d="M18 7 h-3.1"></path><path d="M18 7 v3.1"></path></svg></span><h3>Request an app</h3><p>Name the app, the site, what it’s for and what data it would touch. AIDL answers before an admin has to.</p><ul><li>Already allowed? “Go ahead.”</li><li>Already requested? You’re added to that request</li><li>Otherwise it goes to an admin, and the answer comes back by message</li></ul></div>
-</div>
-</div>
-</section>
-
-<section class="lp-band" id="cards">
-<div class="lp-wrap">
-<span class="lp-eb">▼ THE CARDS</span>
-<h2 class="lp-h2">See the cards your team will get.</h2>
-<p class="lp-lede">{{ LIBRARY_SIZE }} short cards across {{ CARD_TOPICS.length }} topics. Pick a plan and your topics to preview what lands in Slack or Teams.</p>
-<div class="lp-pp" role="radiogroup" aria-label="Plan"><button v-for="p in PLANS" :key="p.key" type="button" role="radio" class="lp-pp-tab" :aria-checked="plan === p.key" @click="setPlan(p.key)"><b>{{ p.label }}</b><span class="lp-pp-n">{{ p.cards }} cards</span><span class="lp-pp-c">{{ p.cadence }}</span><span class="lp-pp-t">{{ p.topics }}</span></button></div>
-<div class="lp-tp-bar"><span class="lp-tp-lbl">{{ topicNote }}</span><template v-if="plan === 'basic'"><button type="button" class="lp-tp-act" @click="pickAllTopics">Pick all</button><button type="button" class="lp-tp-act" :disabled="!pickedTopics.length" @click="clearTopics">Clear</button></template></div>
-<div id="lp-topics" class="lp-tp" :class="{ 'lp-tp-locked': plan !== 'basic' }" role="group" aria-label="Card topics"><button v-for="t in CARD_TOPICS" :key="t.code" type="button" class="lp-tp-chip" :disabled="plan !== 'basic'" :aria-pressed="topicOn(t.title)" :title="t.covers" @click="toggleTopic(t.title)"><i aria-hidden="true">{{ topicOn(t.title) ? '✓' : '+' }}</i><span class="lp-tp-name">{{ t.title }}</span><span class="lp-tp-n">{{ t.count }}</span></button></div>
-<p class="lp-tp-swipe" aria-hidden="true">Swipe for all {{ CARD_TOPICS.length }} topics →</p>
-<p v-if="!previewCards.length" class="lp-tp-empty">Pick at least one topic to preview your cards.</p>
-<template v-else>
-<div class="lp-cg">
-<article v-for="c in visibleCards" :key="c.no" class="lp-xc">
-<div class="lp-xc-top"><span class="lp-xc-topic">{{ c.topic }}</span><span class="lp-xc-type">{{ c.type }}</span></div>
-<div class="lp-xc-body">
-<h3>{{ c.title }}</h3>
-<div class="lp-xc-veil">
-<div class="lp-xc-blur" aria-hidden="true"><span></span><span></span><span class="lp-short"></span><span></span><span></span><span class="lp-short"></span><span class="lp-do"></span></div>
-<span class="lp-xc-lock">🔒 Full card in Slack or Teams</span>
-</div>
-</div>
-<div class="lp-xc-foot">AIDL · Card {{ c.no }}</div>
-</article>
-</div>
-<div v-if="cardsShown < previewCards.length" class="lp-cg-more"><button type="button" class="lp-btn lp-ghost" @click="cardsShown += 6">Show more titles ({{ previewCards.length - cardsShown }} more) ↓</button></div>
 </template>
-<div class="lp-ap"><div class="lp-ap-b" aria-hidden="true"><span>✅ Approve</span><span>⏭ Skip</span><span>🔄 Swap</span></div><p><b>Nothing is sent until you approve.</b> Preview every card first, then approve it, skip it or swap it for another.</p></div>
-<div class="lp-xc-cta"><div><b>{{ planInfo.label }} · {{ planInfo.cards }} cards · {{ planInfo.cadence }}</b><span>{{ planLine }}</span></div><div class="lp-hcta"><a class="lp-btn lp-y" href="#start" @click.prevent="addTo(platform)"><span class="lp-v-s">Add to Slack →</span><span class="lp-v-t">Add to Teams →</span><span class="lp-v-g">Add to Google Workspace →</span></a><a class="lp-btn" href="#pricing">See plans</a></div></div>
+<div style="position: absolute; right: 20px; top: 60px; z-index: 6; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(20,20,15,.82)" role="group" aria-label="Preview time of day">
+<span style="padding: 0 8px; font: 700 10px 'JetBrains Mono', monospace; color: #b5ab8c">{{ v.tx.k28 }}</span>
+<template v-for="(b, bI) in v.todBtns" :key="bI"><button type="button" @click="b.pick" :aria-pressed="b.on" :style="`min-height: 32px; padding: 0 11px; border: 0; border-radius: 999px; cursor: pointer; font: 700 11px 'JetBrains Mono', monospace; background: ${b.bg}; color: ${b.fg}`">{{ b.label }}</button></template>
+</div>
+<template v-if="v.driving"><button type="button" @click="v.stopEngine" style="position: absolute; left: 20px; top: 60px; z-index: 6; min-height: 40px; padding: 0 14px 0 8px; display: flex; align-items: center; gap: 8px; border-radius: 999px; border: 2px solid #e5402b; background: rgba(20,20,15,.85); color: #f0e3bd; cursor: pointer; font: 700 11px 'JetBrains Mono', monospace"><span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 50%; background: #e5402b"></span>{{ v.tx.k29 }}</button></template>
+<template v-if="v.off">
+<div style="position: absolute; left: 0; right: 0; top: 52px; bottom: 230px; z-index: 1; background: rgba(8,8,6,.45); pointer-events: none"></div>
+<button type="button" @click="v.startEngine" style="position: absolute; left: 50%; bottom: 252px; z-index: 6; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 26px 10px 12px; border-radius: 999px; border: 3px solid #ffd21f; background: #14140f; color: #ffd21f; cursor: pointer; font: 400 18px Bungee, sans-serif; animation: pulseBtn 1.6s ease-in-out infinite">
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: #e5402b; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 9px 'JetBrains Mono'; line-height: 1.1; text-align: center; box-shadow: inset 0 -3px 0 rgba(0,0,0,.3)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8" stroke="#fff" stroke-width="3" stroke-linecap="round" /><path d="M7.5 6.5a7.5 7.5 0 1 0 9 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" /></svg></span>{{ v.tx.k32 }}</button>
+</template>
+<template v-if="v.starting">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 236px; z-index: 6; pointer-events: none; background: radial-gradient(ellipse at 50% 60%, rgba(255,210,31,.35), transparent 60%); animation: ignite 1.4s ease-out both"></div>
+<div role="status" style="position: absolute; left: 50%; bottom: 262px; z-index: 6; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: #14140f; color: #ffd21f; font: 400 16px Bungee, sans-serif">{{ v.tx.k33 }}</div>
+</template>
+<div style="position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; padding: 124px 24px 0; text-align: center">
+<p :dir="v.tdir" style="display: inline-block; margin: 0 0 18px; padding: 8px 14px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono', monospace; letter-spacing: .08em; animation: bob 2.4s ease-in-out infinite">{{ v.tx.k34 }}</p>
+<h1 :dir="v.tdir" style="margin: 0; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(36px, 5.4vw, 78px); line-height: 1; color: #e5402b; text-shadow: 4px 4px 0 #14140f; animation: skid 1.1s cubic-bezier(.2,.9,.25,1) both">{{ v.tx.k35 }}</h1>
+<p :dir="v.tdir" style="margin: 18px auto 0; max-width: 640px; font-size: 20px; line-height: 1.45; background: rgba(20,20,15,.88); color: #f6f0dc; padding: 12px 18px; border-radius: 10px; border: 2px solid #ffd21f; box-shadow: 4px 4px 0 #14140f; text-shadow: none; backdrop-filter: blur(4px)">{{ v.tx.k36 }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 24px">
+<a class="btn" href="#start" style="padding: 16px 26px; background: #ffd21f; border: 3px solid #14140f; box-shadow: 5px 5px 0 #14140f; text-decoration: none; font-family: Bungee, sans-serif; font-size: 17px">{{ v.tx.k37 }}</a>
+<a class="btn" href="#pricing" style="padding: 16px 26px; background: #14140f; color: #ffd21f; border: 3px solid #ffd21f; box-shadow: 5px 5px 0 #ffd21f; text-decoration: none; font-family: Bungee, sans-serif; font-size: 17px">{{ v.tx.k38 }}</a>
+</div>
+</div>
+
+<!-- cockpit: windscreen top -->
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 52px; z-index: 3; background: #14140f; border-radius: 0 0 50% 50% / 0 0 26px 26px">
+<div style="position: absolute; left: 5%; width: 32%; top: 10px; height: 40px; border-top: 3px solid #ffd21f; border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform: rotate(-3deg); opacity: .9"></div>
+<div style="position: absolute; right: 5%; width: 32%; top: 10px; height: 40px; border-top: 3px solid #ffd21f; border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform: rotate(3deg); opacity: .9"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 34px; z-index: 4; width: 170px; height: 50px; margin-left: -85px; box-sizing: border-box; padding: 5px; border-radius: 26px; background: #14140f; border: 3px solid #f6f0dc">
+<div :style="`position: relative; width: 100%; height: 100%; border-radius: 20px; overflow: hidden; background: linear-gradient(${v.env.skyTop} 0 50%, ${v.env.grass1} 50%)`">
+<div style="position: absolute; left: 30%; right: 30%; bottom: 0; height: 50%; background: #26261e; clip-path: polygon(0 100%, 100% 100%, 56% 0, 44% 0)"></div>
+<div style="position: absolute; left: 50%; bottom: 2px; width: 3px; height: 50%; margin-left: -1px; background: repeating-linear-gradient(#ffd21f 0 4px, transparent 4px 8px); animation: lane .4s linear infinite reverse"></div>
+</div></div>
+<div aria-hidden="true" style="position: absolute; left: 6px; bottom: 190px; z-index: 5; width: 132px; height: 92px">
+<span style="position: absolute; left: -4px; bottom: 6px; transform: rotate(18deg); transform-origin: 0 100%; width: 34px; height: 14px; border-radius: 4px; background: #14140f; border: 2px solid #3a3a30"></span>
+<div style="position: absolute; inset: 0; border-radius: 14px; background: linear-gradient(160deg, #2a2a22, #14140f 60%); border: 3px solid #f6f0dc; box-shadow: 0 8px 18px rgba(0,0,0,.45), inset 0 0 0 3px #ffd21f; padding: 9px; box-sizing: border-box">
+<div :style="`position: relative; width: 100%; height: 100%; border-radius: 14px; overflow: hidden; background: linear-gradient(${v.env.skyTop} 0 46%, ${v.env.grass1} 46%)`">
+<div style="position: absolute; left: 30%; top: 46%; width: 70%; height: 54%; background: #26261e; clip-path: polygon(0 100%, 100% 100%, 34% 0, 28% 0)"></div>
+<div style="position: absolute; left: 58%; top: 50%; width: 3px; height: 50%; margin-left: -1px; background: repeating-linear-gradient(#ffd21f 0 6px, transparent 6px 12px); animation: lane .4s linear infinite"></div>
+<div style="position: absolute; left: 56%; top: 52%; width: 30px; height: 18px; margin-left: -15px; transform-origin: 50% 0; animation: mirCar 7s 0s ease-in-out infinite"><span style="position: absolute; left: 4px; right: 4px; top: 0; height: 8px; border-radius: 6px 6px 0 0; background: #2c6fd1; border: 1.5px solid #14140f"></span><span style="position: absolute; left: 7px; right: 7px; top: 2px; height: 4px; background: #9fd4f2"></span><span style="position: absolute; left: 0; right: 0; top: 7px; height: 9px; border-radius: 3px; background: #2c6fd1; border: 1.5px solid #14140f"></span><span style="position: absolute; left: 3px; top: 9px; width: 6px; height: 4px; border-radius: 2px; background: #fff6c4; box-shadow: 0 0 6px 2px rgba(255,246,196,.8)"></span><span style="position: absolute; right: 3px; top: 9px; width: 6px; height: 4px; border-radius: 2px; background: #fff6c4; box-shadow: 0 0 6px 2px rgba(255,246,196,.8)"></span></div>
+<span style="position: absolute; top: -20%; bottom: -20%; left: 10%; width: 18%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent); transform: skewX(-24deg); animation: mirGlint 5s ease-in-out infinite"></span>
+<img :src="IMG.logo" alt="" style="position: absolute; left: 5px; top: 5px; width: 20px; height: 20px"><span style="position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font: 700 6px 'JetBrains Mono', monospace; letter-spacing: .04em; color: rgba(246,240,220,.85)">{{ v.tx.k39 }}</span>
+</div></div></div>
+<div aria-hidden="true" style="position: absolute; right: 6px; bottom: 190px; z-index: 5; width: 132px; height: 92px">
+<span style="position: absolute; right: -4px; bottom: 6px; transform: rotate(-18deg); transform-origin: 100% 100%; width: 34px; height: 14px; border-radius: 4px; background: #14140f; border: 2px solid #3a3a30"></span>
+<div style="position: absolute; inset: 0; border-radius: 14px; background: linear-gradient(160deg, #2a2a22, #14140f 60%); border: 3px solid #f6f0dc; box-shadow: 0 8px 18px rgba(0,0,0,.45), inset 0 0 0 3px #ffd21f; padding: 9px; box-sizing: border-box">
+<div :style="`position: relative; width: 100%; height: 100%; border-radius: 14px; overflow: hidden; background: linear-gradient(${v.env.skyTop} 0 46%, ${v.env.grass1} 46%)`">
+<div style="position: absolute; right: 30%; top: 46%; width: 70%; height: 54%; background: #26261e; clip-path: polygon(0 100%, 100% 100%, 72% 0, 66% 0)"></div>
+<div style="position: absolute; left: 42%; top: 50%; width: 3px; height: 50%; margin-left: -1px; background: repeating-linear-gradient(#ffd21f 0 6px, transparent 6px 12px); animation: lane .4s linear infinite"></div>
+<div style="position: absolute; left: 44%; top: 52%; width: 30px; height: 18px; margin-left: -15px; transform-origin: 50% 0; animation: mirCar 7s -3.5s ease-in-out infinite"><span style="position: absolute; left: 4px; right: 4px; top: 0; height: 8px; border-radius: 6px 6px 0 0; background: #e5402b; border: 1.5px solid #14140f"></span><span style="position: absolute; left: 7px; right: 7px; top: 2px; height: 4px; background: #9fd4f2"></span><span style="position: absolute; left: 0; right: 0; top: 7px; height: 9px; border-radius: 3px; background: #e5402b; border: 1.5px solid #14140f"></span><span style="position: absolute; left: 3px; top: 9px; width: 6px; height: 4px; border-radius: 2px; background: #fff6c4; box-shadow: 0 0 6px 2px rgba(255,246,196,.8)"></span><span style="position: absolute; right: 3px; top: 9px; width: 6px; height: 4px; border-radius: 2px; background: #fff6c4; box-shadow: 0 0 6px 2px rgba(255,246,196,.8)"></span></div>
+<span style="position: absolute; top: -20%; bottom: -20%; left: 10%; width: 18%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent); transform: skewX(-24deg); animation: mirGlint 5s ease-in-out infinite"></span>
+<img :src="IMG.logo" alt="" style="position: absolute; left: 5px; top: 5px; width: 20px; height: 20px"><span style="position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font: 700 6px 'JetBrains Mono', monospace; letter-spacing: .04em; color: rgba(246,240,220,.85)">{{ v.tx.k39 }}</span>
+</div></div></div>
+<!-- cockpit: dashboard (original layout) -->
+<div :style="`position: absolute; left: 0; right: 0; bottom: 0; height: 230px; z-index: 4; filter: ${v.dashFilter}; animation: ${v.dashAnim}; background: #1c1c16; border-top: 4px solid #f6f0dc; border-radius: 50% 50% 0 0 / 36px 36px 0 0`">
+<div style="position: absolute; left: calc(50% - 600px); right: calc(50% - 600px); top: 14px; bottom: 0">
+
+<div role="img" aria-label="Gear stick shifting through the gears" style="position: absolute; left: 44px; top: 20px; width: 122px; height: 118px; border: 2px solid #3a3a30; border-radius: 14px; background: linear-gradient(160deg, #2a2a22, #14140f 65%); box-shadow: 0 8px 16px rgba(0,0,0,.45), inset 0 1px 0 rgba(246,240,220,.12)">
+<span aria-hidden="true" style="position: absolute; inset: 4px; border: 1.5px dashed rgba(255,210,31,.4); border-radius: 10px; pointer-events: none"></span>
+<svg width="122" height="92" viewBox="0 0 122 92" aria-hidden="true" style="position: absolute; left: 0; top: 0"><path d="M26 22 V70 M61 22 V70 M96 22 V70 M26 46 H96" fill="none" stroke="#3a3a30" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M26 22 V70 M61 22 V70 M96 22 V70 M26 46 H96" fill="none" stroke="#0b0b08" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<g font-family="Bungee" font-size="10" fill="#f0e3bd" text-anchor="middle"><circle cx="26" cy="16" r="9" fill="#26261e" stroke="#6b6a5c" stroke-width="1.5" /><text x="26" y="20">1</text><circle cx="61" cy="16" r="9" fill="#26261e" stroke="#6b6a5c" stroke-width="1.5" /><text x="61" y="20">3</text><circle cx="96" cy="16" r="9" fill="#26261e" stroke="#6b6a5c" stroke-width="1.5" /><text x="96" y="20">5</text><circle cx="26" cy="76" r="9" fill="#26261e" stroke="#6b6a5c" stroke-width="1.5" /><text x="26" y="80">2</text><circle cx="61" cy="76" r="9" fill="#26261e" stroke="#6b6a5c" stroke-width="1.5" /><text x="61" y="80">4</text><circle cx="96" cy="76" r="9" fill="#26261e" stroke="#6b6a5c" stroke-width="1.5" /><text x="96" y="80">6</text></g>
+<g font-family="Bungee" font-size="10" fill="#14140f" text-anchor="middle"><g style="opacity: 0; animation: g1 14s steps(1) infinite"><circle cx="26" cy="16" r="9" fill="#ffd21f" stroke="#14140f" stroke-width="1.5" /><text x="26" y="20">1</text></g><g style="opacity: 0; animation: g2 14s steps(1) infinite"><circle cx="26" cy="76" r="9" fill="#ffd21f" stroke="#14140f" stroke-width="1.5" /><text x="26" y="80">2</text></g><g style="opacity: 0; animation: g3 14s steps(1) infinite"><circle cx="61" cy="16" r="9" fill="#ffd21f" stroke="#14140f" stroke-width="1.5" /><text x="61" y="20">3</text></g><g style="opacity: 0; animation: g4 14s steps(1) infinite"><circle cx="61" cy="76" r="9" fill="#ffd21f" stroke="#14140f" stroke-width="1.5" /><text x="61" y="80">4</text></g></g></svg>
+<span aria-hidden="true" style="position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; box-sizing: border-box; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6c4, #ffd21f 45%, #c99a00); border: 2px solid #14140f; box-shadow: 0 3px 0 #14140f, 0 0 14px rgba(255,210,31,.6); display: flex; align-items: center; justify-content: center; font: 400 8px Bungee, sans-serif; color: #14140f; left: 61px; top: 46px; animation: kgear 14s ease-in-out infinite">ai</span>
+<div style="position: absolute; left: 9px; right: 9px; bottom: 8px; height: 16px; line-height: 16px; border-radius: 5px; background: #0b0b08; border: 1px solid #3a3a30; box-sizing: border-box; line-height: 14px; white-space: nowrap; text-align: center; font: 700 9px/14px 'JetBrains Mono'; color: #ffd21f; text-shadow: 0 0 6px rgba(255,210,31,.6)"><span style="position: absolute; left: 0; right: 0; animation: g0 14s steps(1) infinite">{{ v.tx.k40 }}</span><span style="position: absolute; left: 0; right: 0; animation: g1 14s steps(1) infinite">{{ v.tx.k41 }}</span><span style="position: absolute; left: 0; right: 0; animation: g2 14s steps(1) infinite">{{ v.tx.k42 }}</span><span style="position: absolute; left: 0; right: 0; animation: g3 14s steps(1) infinite">{{ v.tx.k43 }}</span><span style="position: absolute; left: 0; right: 0; animation: g4 14s steps(1) infinite">{{ v.tx.k44 }}</span></div>
+</div>
+
+<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="position: absolute; left: 266px; top: 30px; animation: ablink 1s steps(1) infinite"><path d="M13 3 L5 10 L13 17 Z" fill="#2fb45a" /></svg>
+<div style="position: absolute; left: 196px; top: 70px"><svg width="96" height="78" viewBox="0 0 96 78" role="img" aria-label="% TO LICENSE gauge">
+<path d="M10 62 A38 38 0 1 1 86 62" fill="#14140f" stroke="#3a3a30" stroke-width="3" />
+<path d="M17 60 A32 32 0 1 1 79 60" fill="none" stroke="#f0e3bd" stroke-width="5" pathLength="100" stroke-dasharray="1 7.3" />
+<g style="transform-origin: 48px 56px; transform: rotate(120deg); animation: npct 14s linear infinite"><path d="M46.8 58 L48 24 L49.2 58 Z" fill="#e5402b" /></g>
+<circle cx="48" cy="56" r="5" fill="#ffd21f" />
+<text x="48" y="48" text-anchor="middle" font-family="Bungee" font-size="13" fill="#fff"></text>
+<text x="48" y="76" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="8" fill="#cfc6a8">{{ v.tx.k45 }}</text>
+</svg><span class="c-pct" style="position: absolute; left: 0; right: 0; top: 30px; text-align: center; font: 400 13px Bungee; color: #fff; --pct: 100"></span></div>
+
+<svg width="236" height="236" viewBox="0 0 236 236" role="img" aria-label="Steering wheel with the AIDL logo" :ref="v.setWheel" style="position: absolute; left: 300px; top: -18px; z-index: 2">
+<circle cx="118" cy="118" r="104" fill="none" stroke="#26261e" stroke-width="22" />
+<circle cx="118" cy="118" r="104" fill="none" stroke="#14140f" stroke-width="22" stroke-dasharray="2 6" opacity=".6" />
+<circle cx="118" cy="118" r="115" fill="none" stroke="#3a3a30" stroke-width="2" />
+<rect x="111" y="6" width="14" height="10" rx="3" fill="#ffd21f" />
+<path d="M18 124 Q60 112 82 118 M218 124 Q176 112 154 118" stroke="#26261e" stroke-width="22" stroke-linecap="round" fill="none" />
+<path d="M100 150 L104 230 M136 150 L132 230" stroke="#26261e" stroke-width="18" />
+<circle cx="44" cy="120" r="5" fill="#3a3a30" /><text x="60" y="124" font-family="JetBrains Mono" font-size="11" fill="#6b6a5c">+</text><circle cx="192" cy="120" r="5" fill="#3a3a30" /><text x="170" y="124" font-family="JetBrains Mono" font-size="11" fill="#6b6a5c">−</text>
+<circle cx="118" cy="118" r="44" fill="#1f1f18" stroke="#3a3a30" stroke-width="3" />
+<circle cx="118" cy="118" r="32" fill="#14140f" stroke="#ffd21f" stroke-width="4" />
+<image :href="IMG.logo" x="92" y="92" width="52" height="52" />
+</svg>
+
+<div style="position: absolute; left: 546px; top: 70px"><svg width="96" height="78" viewBox="0 0 96 78" role="img" aria-label="XP FUEL gauge">
+<path d="M10 62 A38 38 0 1 1 86 62" fill="#14140f" stroke="#3a3a30" stroke-width="3" />
+<path d="M17 60 A32 32 0 1 1 79 60" fill="none" stroke="#f0e3bd" stroke-width="5" pathLength="100" stroke-dasharray="1 7.3" />
+<g style="transform-origin: 48px 56px; transform: rotate(120deg); animation: nxp 14s linear infinite"><path d="M46.8 58 L48 24 L49.2 58 Z" fill="#e5402b" /></g>
+<circle cx="48" cy="56" r="5" fill="#ffd21f" />
+<text x="14" y="70" font-family="JetBrains Mono" font-size="8" font-weight="700" fill="#e5402b">E</text><text x="78" y="70" font-family="JetBrains Mono" font-size="8" font-weight="700" fill="#2fb45a">F</text>
+<text x="48" y="76" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="8" fill="#cfc6a8">{{ v.tx.k46 }}</text>
+</svg><span class="c-xp" style="position: absolute; left: 0; right: 0; top: 30px; text-align: center; font: 400 13px Bungee; color: #fff; --xp: 90"></span></div>
+<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="position: absolute; left: 556px; top: 30px; animation: ablink 1s .5s steps(1) infinite"><path d="M7 3 L15 10 L7 17 Z" fill="#2fb45a" /></svg>
+
+<div style="position: absolute; left: 672px; top: 16px; width: 336px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #1b2135; border: 2px solid #3a4566; font-family: 'JetBrains Mono', monospace; color: #c9d1e6; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 9px; font-weight: 700; letter-spacing: .1em"><span>{{ v.tx.k47 }}</span><span style="padding: 2px 7px; border-radius: 4px; background: #f6f0dc; color: #14140f">{{ v.tx.k48 }}</span></div>
+<div style="margin-top: 8px; font: 400 14px Bungee; color: #fff">{{ v.tx.k49 }}</div>
+<div style="margin-top: 3px; font-size: 10px; font-weight: 700">{{ v.tx.k50 }} <span style="color: #ffd21f">{{ v.tx.k51 }}</span></div>
+<div style="display: flex; gap: 4px; margin-top: 9px"><span style="flex: 1; height: 6px; border-radius: 3px; background: #2e3753; animation: kp1 14s linear infinite"></span><span style="flex: 1; height: 6px; border-radius: 3px; background: #2e3753; animation: kp2 14s linear infinite"></span><span style="flex: 1; height: 6px; border-radius: 3px; background: #2e3753; animation: kp3 14s linear infinite"></span><span style="flex: 1; height: 6px; border-radius: 3px; background: #2e3753; animation: kp4 14s linear infinite"></span><span style="flex: 1; height: 6px; border-radius: 3px; background: #2e3753; animation: kp5 14s linear infinite"></span><span style="flex: 1; height: 6px; border-radius: 3px; background: #2e3753; animation: kp6 14s linear infinite"></span></div>
+<div style="margin-top: 6px; font-size: 9px; font-weight: 700; letter-spacing: .06em"><span class="c-stp" style="--stp: 6"></span>{{ v.tx.k52 }} <span class="c-bdg" style="--bdg: 13"></span>{{ v.tx.k53 }}</div>
+<div style="display: flex; gap: 8px; margin-top: 9px"><span style="flex: 1; text-align: center; padding: 5px; border: 1.5px solid #3a4566; border-radius: 5px; font-size: 9px; font-weight: 700">{{ v.tx.k54 }}</span><span style="flex: 1; text-align: center; padding: 5px; border-radius: 5px; background: #ffd21f; color: #14140f; font-size: 9px; font-weight: 700">{{ v.tx.k55 }}</span></div>
+<span aria-hidden="true" style="position: absolute; right: 16px; top: 40px; padding: 4px 10px; border: 3px solid #2fb45a; border-radius: 6px; color: #2fb45a; font: 400 16px Bungee; transform: rotate(-10deg); background: rgba(27,33,53,.9); opacity: 0; animation: kdone 14s linear infinite">{{ v.tx.k56 }}</span>
+</div>
+
+<div style="position: absolute; left: 1037px; top: 22px; width: 121px; display: flex; flex-direction: column; gap: 9px">
+<div style="display: flex; align-items: center; gap: 9px; padding: 8px 10px; border: 2px solid #3a3a30; border-radius: 10px; background: #14140f"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5" fill="#f0e3bd" /><rect x="5" y="7" width="12" height="8" rx="1.5" fill="none" stroke="#14140f" stroke-width="1.6" /><path d="M5 11 H17" stroke="#14140f" stroke-width="1.6" /></svg><div><div style="font: 700 9px 'JetBrains Mono'; color: #ffd21f">{{ v.tx.k57 }}</div><div style="font-size: 11px; color: #f0e3bd">{{ v.tx.k58 }}</div></div></div>
+<div style="display: flex; align-items: center; gap: 9px; padding: 8px 10px; border: 2px solid #3a3a30; border-radius: 10px; background: #14140f"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5" fill="#f0e3bd" /><path d="M7 5 V13 H15 V17 M7 13 L5 17" fill="none" stroke="#14140f" stroke-width="1.8" /></svg><div><div style="font: 700 9px 'JetBrains Mono'; color: #ffd21f">{{ v.tx.k59 }}</div><div style="font-size: 11px; color: #f0e3bd">{{ v.tx.k60 }}</div></div></div>
+</div>
+
+</div>
 </div>
 </section>
 
-<section class="lp-band lp-dark" id="control">
-<div class="lp-wrap">
-<span class="lp-eb">▼ OVERSIGHT</span>
-<h2 class="lp-h2">Runs itself. Reports to you.</h2>
-<p class="lp-lede" style="color:#e9e0c4">Team changes are handled automatically, app requests arrive as one-tap decisions, and the Master admin hears about every change another admin makes.</p>
-<div class="lp-ov">
-<div class="lp-panel"><h3>When the team changes</h3><p>Channel membership is the switch. No spreadsheets to keep in sync.</p>
-<div class="lp-ev"><div>JOINS #AIDL</div><div>Set up automatically and sent their Welcome message.</div></div>
-<div class="lp-ev"><div>LEAVES OR REMOVED</div><div>License paused, future cards stop, Master admin notified.</div></div>
-<div class="lp-ev"><div>ADDED BACK</div><div>License returns; cards continue from where they stopped.</div></div>
-<div class="lp-ev"><div>PLAN IS FULL</div><div>Taken back out of the channel — both they and the Master admin are told why.</div></div>
-<div class="lp-ev"><div>OTHER ADMIN ACTS</div><div>Master admin gets a message: new admin, policy change, card approval, app decision.</div></div>
-</div>
-<div class="lp-panel"><h3>App requests, decided in Slack</h3><p>No ticket queue. The request arrives with everything needed to decide.</p>
-<div class="lp-flow">
-<div class="lp-fl"><span class="lp-k">1</span><div><b>Employee asks</b><span>App, website, what it’s for, and what data it would use.</span></div></div>
-<div class="lp-fl"><span class="lp-k">2</span><div><b>Admin decides</b><span>One message, three buttons.</span><div class="lp-outs"><div><b>APPROVE</b>Added to the allowed apps list</div><div><b>REJECT</b>With a reason the employee sees</div><div><b>ASK</b>A question goes back for more info</div></div></div></div>
-<div class="lp-fl"><span class="lp-k">3</span><div><b>Employee hears back</b><span>By message — including which data is allowed in the approved app.</span></div></div>
+<!-- TICKER -->
+<div style="background: #ffd21f; border-top: 4px solid #14140f; border-bottom: 4px solid #14140f; overflow: hidden; padding: 14px 0">
+<div aria-hidden="true" style="display: flex; gap: 48px; width: max-content; white-space: nowrap; font-family: Bungee, sans-serif; font-size: 22px; color: #14140f; animation: tick 22s linear infinite">
+<span>{{ v.tx.k61 }}</span><span style="color: #e5402b">●</span><span>{{ v.tx.k62 }}</span><span style="color: #e5402b">●</span><span>{{ v.tx.k63 }}</span><span style="color: #e5402b">●</span><span>{{ v.tx.k64 }}</span><span style="color: #e5402b">●</span>
+<span>{{ v.tx.k61 }}</span><span style="color: #e5402b">●</span><span>{{ v.tx.k62 }}</span><span style="color: #e5402b">●</span><span>{{ v.tx.k63 }}</span><span style="color: #e5402b">●</span><span>{{ v.tx.k64 }}</span><span style="color: #e5402b">●</span>
 </div>
 </div>
-</div>
-</div>
-</section>
 
-<section class="lp-band" id="compliance" style="background:var(--cream-2)">
-<div class="lp-wrap">
-<span class="lp-eb">▼ REGULATORY &amp; COMPLIANCE</span>
-<h2 class="lp-h2">Meet regulatory and compliance requirements.</h2>
-<p class="lp-lede">AI literacy is becoming a legal requirement. Every AIDL license is a dated, per-person record of what each employee learned and agreed to, ready to show an auditor.</p>
-<div class="lp-rc">
-<div class="lp-rcc"><span class="lp-rct">EU · IN FORCE</span><h3>EU AI Act, Article 4</h3><p>Organisations that deploy AI must make sure staff using it have sufficient AI literacy. Applies since 2&nbsp;Feb&nbsp;2025.</p></div>
-<div class="lp-rcc"><span class="lp-rct">ITALY · IN FORCE</span><h3>Law 132/2025</h3><p>Employers must tell workers when AI is used in their work. Decrees extend AI training across public bodies and the professions.</p></div>
-<div class="lp-rcc"><span class="lp-rct">TEXAS · ANNUAL</span><h3>HB 3512</h3><p>Public employees who use a computer for 25%+ of their work complete certified AI training every year.</p></div>
-<div class="lp-rcc"><span class="lp-rct">AUSTRALIA · 2026</span><h3>APS AI policy v2.0</h3><p>Foundational AI training becomes mandatory for all Australian Public Service staff.</p></div>
+<!-- HOW IT WORKS -->
+<section id="how" data-spy="how" style="padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px; margin-bottom: 48px">
+<div style="flex: 1 1 460px; min-width: 0">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k65 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 14px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(40px, 5.4vw, 72px); line-height: 1.02">{{ v.tx.k66 }} <span style="color: #e5402b">{{ v.tx.k67 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0; max-width: 560px; font-size: 20px; line-height: 1.55">{{ v.tx.k68 }}</p>
 </div>
-<div class="lp-rcp"><div><b>What auditors ask for, already on file</b><span>Policy version agreed · date of each employee’s agreement · lessons and assessments completed · renewal history · list of approved apps</span></div><RouterLink class="lp-btn lp-y" to="/ai-requirements">See all requirements →</RouterLink></div>
+<div class="ph-fit rv" role="img" aria-label="Top view of a driving school car: the admin in the instructor seat, the employee in the driver seat" style="flex: 0 1 440px; position: relative; width: 440px; max-width: 100%; height: 300px; border-radius: 18px; overflow: hidden; background: #a9cf88; border: 4px solid #14140f; box-shadow: 10px 10px 0 #14140f">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 60px; height: 180px; background: #26261e; border-top: 5px solid #f6f0dc; border-bottom: 5px solid #f6f0dc"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: -80px; top: 147px; height: 6px; background: repeating-linear-gradient(90deg, #ffd21f 0 40px, transparent 40px 80px); animation: roadL .6s linear infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: -60px; top: 10px; height: 40px; display: flex; gap: 60px; animation: roadL2 2.4s linear infinite"><span style="width: 36px; height: 36px; border-radius: 50%; background: #3f8f3a"></span><span style="width: 28px; height: 28px; margin-top: 6px; border-radius: 50%; background: #4c9a45"></span><span style="width: 36px; height: 36px; border-radius: 50%; background: #3f8f3a"></span><span style="width: 30px; height: 30px; margin-top: 4px; border-radius: 50%; background: #4c9a45"></span><span style="width: 36px; height: 36px; border-radius: 50%; background: #3f8f3a"></span><span style="width: 28px; height: 28px; margin-top: 6px; border-radius: 50%; background: #4c9a45"></span><span style="width: 36px; height: 36px; border-radius: 50%; background: #3f8f3a"></span></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: -60px; bottom: 10px; height: 40px; display: flex; gap: 70px; padding-left: 30px; animation: roadL2 2.4s linear infinite"><span style="width: 30px; height: 30px; border-radius: 50%; background: #4c9a45"></span><span style="width: 36px; height: 36px; border-radius: 50%; background: #3f8f3a"></span><span style="width: 30px; height: 30px; border-radius: 50%; background: #4c9a45"></span><span style="width: 36px; height: 36px; border-radius: 50%; background: #3f8f3a"></span><span style="width: 30px; height: 30px; border-radius: 50%; background: #4c9a45"></span><span style="width: 36px; height: 36px; border-radius: 50%; background: #3f8f3a"></span></div>
+<svg width="300" height="150" viewBox="0 0 300 150" aria-hidden="true" style="position: absolute; left: 66px; top: 75px; animation: carBob 1.2s ease-in-out infinite">
+<path d="M298 52 L380 20 L380 130 L298 98 Z" fill="rgba(255,246,196,.25)" />
+<rect x="34" y="4" width="34" height="14" rx="5" fill="#14140f" /><rect x="218" y="4" width="34" height="14" rx="5" fill="#14140f" /><rect x="34" y="132" width="34" height="14" rx="5" fill="#14140f" /><rect x="218" y="132" width="34" height="14" rx="5" fill="#14140f" />
+<rect x="6" y="14" width="288" height="122" rx="40" fill="#ffd21f" stroke="#14140f" stroke-width="5" />
+<path d="M196 26 Q236 30 244 75 Q236 120 196 124 Z" fill="#9fd4f2" stroke="#14140f" stroke-width="4" />
+<path d="M60 32 Q40 75 60 118 L74 112 Q62 75 74 38 Z" fill="#9fd4f2" stroke="#14140f" stroke-width="3" />
+<rect x="90" y="28" width="96" height="94" rx="12" fill="#26261e" />
+<rect x="118" y="34" width="56" height="38" rx="10" fill="#e5402b" /><rect x="104" y="36" width="16" height="34" rx="6" fill="#b8321f" />
+<rect x="118" y="78" width="56" height="38" rx="10" fill="#2c6fd1" /><rect x="104" y="80" width="16" height="34" rx="6" fill="#1f4f9a" />
+<circle cx="150" cy="53" r="13" fill="#f0c89a" stroke="#14140f" stroke-width="2" /><circle cx="150" cy="97" r="13" fill="#c98f5b" stroke="#14140f" stroke-width="2" />
+<circle cx="178" cy="97" r="10" fill="none" stroke="#14140f" stroke-width="4" />
+<rect x="264" y="30" width="18" height="10" rx="3" fill="#fff6c4" /><rect x="264" y="110" width="18" height="10" rx="3" fill="#fff6c4" />
+<rect x="10" y="30" width="8" height="12" rx="2" fill="#e5402b" /><rect x="10" y="108" width="8" height="12" rx="2" fill="#e5402b" />
+<rect x="18" y="62" width="26" height="26" rx="3" fill="#fff" stroke="#14140f" stroke-width="2" /><text x="31" y="83" text-anchor="middle" font-family="Bungee" font-size="20" fill="#e5402b">L</text>
+</svg>
+<div style="position: absolute; left: 14px; top: 64px; padding: 5px 10px; border-radius: 8px; background: #14140f; color: #f0e3bd; font: 700 10px 'JetBrains Mono', monospace; letter-spacing: .06em"><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e5402b; margin-right: 6px"></span>{{ v.tx.k69 }}</div>
+<div style="position: absolute; left: 14px; bottom: 64px; padding: 5px 10px; border-radius: 8px; background: #14140f; color: #f0e3bd; font: 700 10px 'JetBrains Mono', monospace; letter-spacing: .06em"><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2c6fd1; margin-right: 6px"></span>{{ v.tx.k70 }}</div>
+<div aria-hidden="true" style="position: absolute; left: 236px; top: 40px; padding: 6px 10px; border-radius: 10px 10px 10px 2px; background: #fff; border: 2px solid #14140f; font: 700 11px 'JetBrains Mono', monospace; white-space: nowrap; animation: bubA 6s ease-in-out infinite">{{ v.tx.k71 }}</div>
+<div aria-hidden="true" style="position: absolute; left: 236px; bottom: 40px; padding: 6px 10px; border-radius: 2px 10px 10px 10px; background: #fff; border: 2px solid #14140f; font: 700 11px 'JetBrains Mono', monospace; white-space: nowrap; animation: bubA 6s 3s ease-in-out infinite">{{ v.tx.k72 }}</div>
 </div>
-</section>
-
-<section class="lp-band">
-<div class="lp-wrap">
-<span class="lp-eb">▼ WHERE IT RUNS</span>
-<h2 class="lp-h2">Wherever your team already talks.</h2>
-<div class="lp-plat lp-three">
-<div class="lp-pl"><span class="lp-s lp-live">LIVE</span><h3 class="lp-pl-h"><span class="lp-pl-ic" aria-hidden="true" v-html="getPlatform('slack').icon"></span>Slack</h3><p>Block Kit messages in a dedicated #aidl channel and private DMs from the AIDL app. Admin Center pinned and updated in place.</p></div>
-<div class="lp-pl"><span class="lp-s lp-live">LIVE</span><h3 class="lp-pl-h"><span class="lp-pl-ic" aria-hidden="true" v-html="getPlatform('teams').icon"></span>Microsoft Teams</h3><p>The same admin and employee flow as Adaptive Cards in an AIDL team channel and bot chats. Follows light, dark and high-contrast themes; signs in with Microsoft Entra.</p></div>
-<div class="lp-pl"><span class="lp-s lp-soon">NEW</span><h3 class="lp-pl-h"><span class="lp-pl-ic" aria-hidden="true" v-html="getPlatform('gworkspace').icon"></span>Google Workspace</h3><p>The same admin and employee flow for teams that work in Google Workspace: sign in with your work Google account, and every step arrives in Gmail.</p></div>
 </div>
-<div class="lp-plat-cta"><SignUpMenu @pick="signUp" /><a class="lp-btn lp-ghost" href="#pricing">See plans</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 32px">
+<template v-for="(s, sI) in v.seats" :key="sI">
+<div class="route rv" style="display: flex; gap: 24px; padding: 32px; color: #14140f; background: #f6f0dc; border: 4px solid #14140f; box-shadow: 10px 10px 0 #14140f">
+<div aria-hidden="true" style="position: relative; flex: 0 0 6px; margin: 6px 0; border-radius: 3px; background: rgba(20,20,15,.12)">
+<div :style="`position: absolute; left: 0; right: 0; top: 0; height: 100%; border-radius: 3px; background: linear-gradient(${s.car}, #ffd21f); transform-origin: 50% 0; animation: railFill 9s cubic-bezier(.4,0,.2,1) infinite`"></div>
+<div style="position: absolute; left: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #fff6c4; box-shadow: 0 0 0 4px rgba(255,210,31,.35), 0 0 22px 6px rgba(255,210,31,.7); animation: railDot 9s cubic-bezier(.4,0,.2,1) infinite"></div>
 </div>
-</section>
-
-<!-- Companies pricing (design: "AIDL Pricing — Organizations & Hospitals.html", volume bands) -->
-<section class="lp-band" id="pricing">
-<div class="lp-wrap">
-<span class="lp-eb">▼ PRICING FOR COMPANIES</span>
-<h2 class="lp-h2">The more people you license, the less each one costs.</h2>
-<p class="lp-lede">One rate for everyone in your organization, set by how many people use AIDL. From 10 to 10,000 users, the price per person drops at every step. Admins are always free.</p>
-<VolumePricing audience="companies" plan-href="#start" policy-href="#policy" />
-</div>
-</section>
-
-<!-- "AI policy, built for you" (design: AIDL-new-content/"aidl – AI Driving License v5 (Companies & Hospitals).html", #policy) -->
-<section class="lp-pol" id="policy">
-<div class="lp-wrap lp-pol-in">
-<div>
-<span class="lp-eb">▼ AI POLICY, BUILT FOR YOU</span>
-<h2>Don’t have a policy? We build it for you.</h2>
-<p class="lp-pol-lede">No AI policy yet? Our team writes one for your company: which AI tools are allowed, what data never goes in, and who approves new tools. Then AIDL turns it into point-by-point agreements and a license for every employee.</p>
-<ol>
-<li><div><b>Tell us about you</b><span>A short questionnaire or a 30-minute call about how your employees use AI today.</span></div></li>
-<li><div><b>We draft your policy</b><span>Tailored to your industry, the laws where you operate and the AI tools your teams already use.</span></div></li>
-<li><div><b>You review and sign off</b><span>Your leaders comment and we revise until it’s approved.</span></div></li>
-<li><div><b>It goes live in AIDL</b><span>Every person agrees to it point by point and earns a verifiable license.</span></div></li>
+<div style="flex: 1; min-width: 0">
+<p :dir="v.tdir" style="margin: 0; font: 700 13px 'JetBrains Mono'; letter-spacing: .08em; color: #8a5a00">{{ s.tag }}</p>
+<h3 :dir="v.tdir" style="margin: 8px 0 10px; font-family: Bungee, sans-serif; font-weight: 400; font-size: 28px; line-height: 1.1">{{ s.title }}</h3>
+<p :dir="v.tdir" style="margin: 0 0 20px; font-size: 16px; line-height: 1.5">{{ s.body }}</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<template v-for="(st, stI) in s.steps" :key="stI">
+<li :dir="v.tdir" :style="`display: flex; align-items: center; gap: 12px; font-size: 16px; padding: 4px 8px; margin: -4px -8px; border-radius: 10px; animation: ${st.k}row 9s ease-in-out infinite`"><span :style="`flex: 0 0 34px; height: 34px; border-radius: 50%; background: #ffd21f; border: 2px solid #14140f; display: flex; align-items: center; justify-content: center; font: 700 13px 'JetBrains Mono'; animation: ${st.k} 9s ease-in-out infinite`">{{ st.n }}</span>{{ st.t }}</li>
+</template>
 </ol>
 </div>
-<form class="lp-polf" novalidate @submit.prevent="submitPolicy">
-<h3>Build my AI policy</h3>
-<div class="lp-pf2"><label for="lp-pol-name">YOUR NAME</label><input id="lp-pol-name" v-model.trim="pol.name" type="text" autocomplete="name" required :disabled="polLocked" /></div>
-<div class="lp-pf2"><label for="lp-pol-email">WORK EMAIL</label><input id="lp-pol-email" v-model.trim="pol.email" type="email" autocomplete="email" required :disabled="polLocked" /></div>
-<div class="lp-pf2"><label for="lp-pol-role">YOUR ROLE</label><select id="lp-pol-role" v-model="pol.role" :disabled="polLocked"><option v-for="r in POL_ROLES" :key="r">{{ r }}</option></select></div>
-<div class="lp-pf2"><label for="lp-pol-org">COMPANY</label><input id="lp-pol-org" v-model.trim="pol.company" type="text" autocomplete="organization" required :disabled="polLocked" /></div>
-<div class="lp-pf2"><label for="lp-pol-country">COUNTRY</label><input id="lp-pol-country" v-model.trim="pol.country" type="text" autocomplete="country-name" :disabled="polLocked" /></div>
-<div class="lp-pf2"><label for="lp-pol-size">EMPLOYEES</label><select id="lp-pol-size" v-model="pol.employees" :disabled="polLocked"><option v-for="n in POL_SIZES" :key="n">{{ n }}</option></select></div>
-<fieldset class="lp-full"><legend>WHAT DO YOU NEED?</legend><div class="lp-ck"><label v-for="n in POL_NEEDS" :key="n"><input v-model="pol.needs" type="checkbox" :value="n" :disabled="polLocked" /> {{ n }}</label></div></fieldset>
-<button class="lp-btn" type="submit" :disabled="polLocked">{{ polState === 'sending' ? 'Sending…' : 'Build my policy →' }}</button>
-<div v-if="polState === 'done'" class="lp-polok" role="status">Thanks — we’ve got your request. We’ll be in touch within two working days to start your policy.</div>
-<div v-else-if="polState === 'error'" class="lp-polerr" role="alert">{{ polMsg }}</div>
-</form>
+</div>
+</template>
+</div>
 </div>
 </section>
 
-<section class="lp-cta" id="start">
-<div class="lp-wrap">
-<h2 class="lp-h2">Your team, road-ready this week.</h2>
-<p class="lp-lede">Slack, Microsoft Teams or Google Workspace: approve your policy and starter cards, and press Start.</p>
-<div class="lp-hcta"><a class="lp-btn" href="#start" @click.prevent="addTo('slack')">Slack →</a><a class="lp-btn" href="#start" @click.prevent="addTo('teams')">Teams →</a><a class="lp-btn" href="#start" @click.prevent="addTo('gworkspace')">Google Workspace →</a><a class="lp-btn lp-ghost" href="#pricing">See plans</a></div>
-<form id="waitlist" class="lp-wl" novalidate @submit.prevent="submitWaitlist">
-<label for="lp-wl-email">Not a company? Join the waitlist</label>
-<div class="lp-wl-row"><input id="lp-wl-email" v-model.trim="wlEmail" type="email" placeholder="you@example.com" autocomplete="email" :disabled="wlState === 'sending' || wlState === 'done'" /><button type="submit" class="lp-btn" :disabled="wlState === 'sending' || wlState === 'done'">{{ wlState === 'sending' ? 'Joining…' : wlState === 'done' ? 'Joined ✓' : 'Join' }}</button></div>
-<p class="lp-wl-msg" :class="{ 'lp-err': wlState === 'error' }" role="status" aria-live="polite">{{ wlMsg }}</p>
-</form>
+<!-- ADMIN CENTER / FOR ADMINS -->
+<section id="admins" data-spy="admins" style="padding: 96px 24px; background: var(--pg2); border-top: 4px solid #14140f; transition: background .8s">
+<div style="max-width: 1200px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 36px">
+<div style="flex: 1 1 520px; min-width: 0">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k73 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 64px); line-height: 1.04">{{ v.tx.k74 }} <span style="color: #e5402b">{{ v.tx.k75 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0; max-width: 640px; font-size: 19px; line-height: 1.5">{{ v.tx.k76 }}</p>
+</div>
+<div class="rr" style="display: flex; gap: 12px">
+<div style="padding: 14px 16px; border: 3px solid #14140f; background: #fff; color: #14140f; text-align: center"><div style="font: 400 30px Bungee">{{ v.tx.k77 }}</div><div style="font: 700 10px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k78 }}</div></div>
+<div style="padding: 14px 16px; border: 3px solid #14140f; background: #fff; color: #14140f; text-align: center"><div style="font: 400 30px Bungee">13</div><div style="font: 700 10px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k79 }}</div></div>
+</div>
+</div>
+<div role="group" aria-label="Choose a platform" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px">
+<template v-for="(pb, pbI) in v.platBtns" :key="pbI"><button type="button" @click="pb.pick" :aria-pressed="pb.on" :style="`position: relative; overflow: hidden; display: flex; align-items: center; gap: 10px; padding: 12px 18px; cursor: pointer; border-radius: 12px; border: 3px solid #14140f; background: ${pb.bg}; color: ${pb.fg}; box-shadow: ${pb.sh}; font: 400 15px Bungee; transition: all .25s`"><img :src="pb.logo" alt="" width="22" height="22">{{ pb.t }}<span aria-hidden="true" :style="`position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: #ffd21f; transform-origin: 0 50%; transform: scaleX(0); animation: ${pb.bar}`"></span></button></template>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div class="rv" :key="v.plat.key" style="flex: 1 1 640px; min-width: 0; border: 4px solid #14140f; border-radius: 18px; overflow: hidden; box-shadow: 12px 12px 0 #14140f; background: #fff; color: #1d1c1d">
+<template v-if="v.plat.isS"><div style="display: flex; min-height: 560px; font-family: 'Segoe UI', Lato, Arial, sans-serif; animation: detIn .4s both">
+<div class="ph-hide" aria-hidden="true" style="flex: 0 0 200px; background: linear-gradient(#4a154b, #3f0e40); color: #e9d9ea; padding: 14px 10px; font-size: 13px">
+<div style="display: flex; align-items: center; gap: 6px; padding: 0 6px 10px; font-weight: 900; font-size: 16px; color: #fff">test-aidl <span style="font-size: 10px">▾</span></div>
+<div style="padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,.14); color: #fff; font-weight: 700; margin-bottom: 12px">⏳ 21 days left in trial</div>
+<div style="padding: 4px 6px; opacity: .85">🎧 Huddles</div><div style="padding: 4px 6px; opacity: .85">📇 Directories</div>
+<div style="padding: 12px 6px 4px; font-weight: 700; opacity: .7">Channels</div>
+<div style="padding: 3px 6px">🔒 aidl-driving-license</div><div style="padding: 3px 6px"># all-test-aidl</div><div style="padding: 3px 6px"># social</div>
+<div style="padding: 12px 6px 4px; font-weight: 700; opacity: .7">Apps</div>
+<div style="display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 6px; background: #f6f0f6; color: #3f0e40; font-weight: 800"><img :src="IMG.logo" alt="" width="16" height="16" style="border-radius: 50%">AI Driving License<span style="margin-left: auto; padding: 0 6px; border-radius: 8px; background: #3f0e40; color: #fff; font-size: 11px">2</span></div>
+<div style="display: flex; align-items: center; gap: 6px; padding: 5px 6px"><img :src="IMG.slack" alt="" width="14" height="14">Slack</div>
+<div style="padding: 5px 6px">📅 Google Calendar</div>
+</div>
+<div style="flex: 1 1 auto; min-width: 0; background: #fff; color: #1d1c1d; font-size: 13px">
+<div style="display: flex; align-items: center; gap: 8px; padding: 12px 18px 0; font-weight: 900; font-size: 16px">☆ <img :src="IMG.logo" alt="" width="20" height="20" style="border-radius: 50%">AI Driving License</div>
+<div style="display: flex; gap: 18px; padding: 8px 18px 0; border-bottom: 1px solid #e3e3e3; font-size: 13px"><span style="padding-bottom: 7px; border-bottom: 2px solid #611f69; font-weight: 700">🏠 Home</span><span style="color: #616061">Messages</span><span style="color: #616061">ⓘ About</span></div>
+<div style="padding: 14px 18px">
+<div aria-hidden="true" style="position: relative; overflow: hidden; max-width: 460px; height: 104px; border-radius: 6px; background: #152238; color: #fff; padding: 14px 18px; box-sizing: border-box"><img :src="IMG.logo" alt="" width="34" height="34" style="border-radius: 50%; vertical-align: middle"><span style="margin-left: 8px; font: 700 8px 'JetBrains Mono'; letter-spacing: .2em; opacity: .8">AIDL · ADMIN CENTER</span><div style="margin-top: 6px; font-size: 20px; font-weight: 600">AI Driving License</div><div style="font-size: 10px; opacity: .8">Safe, confident AI use for every team.</div><span style="position: absolute; right: 30px; top: 0; bottom: 0; width: 120px; background: #2b3a52; clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%)"></span><span style="position: absolute; right: 88px; top: 6px; bottom: 6px; width: 3px; background: repeating-linear-gradient(#ffd21f 0 10px, transparent 10px 20px)"></span><span style="position: absolute; right: 44px; top: 36px; width: 24px; height: 28px; border-radius: 3px; background: #fff; color: #e5402b; font: 900 16px Arial; display: flex; align-items: center; justify-content: center; transform: rotate(-8deg)">L</span></div>
+<div style="margin-top: 12px; font-weight: 900">Welcome back, Shivraj</div>
+<div style="margin-top: 4px">You’re managing AI Driving License for <b>test-aidl</b> as the master admin.</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 4px 20px; margin-top: 10px; align-items: start"><div><b>Organisation</b><br>test-aidl<br><b>Team</b><br>1 of 5 seats</div><div><b>Plan</b><br>Basic<br><b>Setup</b><br>●●●●● {{ v.aDone }} of 5 steps</div><span style="padding: 5px 10px; border: 1px solid #ccc; border-radius: 6px; font-weight: 700">⬆ Upgrade plan</span></div>
+<div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #e3e3e3; display: flex; justify-content: space-between; gap: 10px; align-items: center"><div><b>Needs your attention</b><br>📋 <b>104 awareness cards are waiting for approval.</b> They’re postponed until someone approves them.</div><span style="flex: 0 0 auto; padding: 5px 10px; border: 1px solid #ccc; border-radius: 6px; font-weight: 700">Review cards</span></div>
+<div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #e3e3e3"><b>Setup</b><div role="group" aria-label="Admin Center steps" style="display: flex; flex-direction: column; gap: 2px; margin-top: 6px"><template v-for="(as, asI) in v.asteps" :key="asI"><button type="button" @click="as.pick" :aria-pressed="as.on" :style="`display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 8px; border: 0; border-radius: 6px; background: ${as.sbg}; text-align: left; cursor: pointer; font: 400 13px Lato, Arial, sans-serif; color: #1d1c1d`"><span :style="`flex: 0 0 18px; height: 18px; border-radius: 4px; background: ${as.dot}; color: ${as.dotFg}; display: flex; align-items: center; justify-content: center; font: 700 11px Arial`">{{ as.mark }}</span><b style="font-weight: 700">{{ as.t }}</b><span style="color: #616061">· {{ as.s }}</span></button></template></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-weight: 700"><span style="padding: 5px 9px; border: 1px solid #ccc; border-radius: 6px">📌 Policy cards</span><span style="padding: 5px 9px; border: 1px solid #ccc; border-radius: 6px">👮 Admins</span><span style="padding: 5px 9px; border: 1px solid #ccc; border-radius: 6px">👥 Add people</span><span style="padding: 5px 9px; border: 1px solid #ccc; border-radius: 6px">📋 Card approval</span></div>
+</div></div></div></template>
+<template v-if="v.plat.isT"><div style="display: flex; min-height: 560px; font-family: 'Segoe UI', Arial, sans-serif; animation: detIn .4s both">
+<div class="ph-hide" aria-hidden="true" style="flex: 0 0 44px; background: #ebebeb; display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: 14px; font-size: 15px; color: #616161"><span>🔔</span><span style="color: #5b5fc7">💬</span><span>📅</span><span>📞</span><span>☁</span></div>
+<div class="ph-hide" aria-hidden="true" style="flex: 0 0 180px; background: #f5f5f5; border-right: 1px solid #e0e0e0; padding: 12px 10px; font-size: 12px; color: #424242">
+<div style="font-weight: 700; font-size: 16px; color: #242424; margin-bottom: 8px">Chat</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px"><span style="padding: 2px 7px; border: 1px solid #d1d1d1; border-radius: 10px">Unread</span><span style="padding: 2px 7px; border: 1px solid #d1d1d1; border-radius: 10px">Channels</span></div>
+<div style="padding: 3px 0">Copilot</div><div style="padding: 10px 0 3px; color: #616161">⌄ Teams and channels</div>
+<div style="display: flex; align-items: center; gap: 6px; padding: 3px 0"><span style="width: 14px; height: 14px; border-radius: 3px; background: #e3008c"></span>aidltest</div><div style="padding: 3px 0 3px 20px">General</div>
+<div style="display: flex; align-items: center; gap: 6px; padding: 3px 0"><span style="width: 14px; height: 14px; border-radius: 3px; background: #7f67e8"></span>AIDL</div>
+<div style="padding: 4px 8px 4px 20px; margin: 2px -4px; border-radius: 4px; background: #fff; font-style: italic; font-weight: 600">aidl dashboard</div><div style="padding: 3px 0 3px 20px; font-weight: 700">General</div>
+</div>
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; background: #fff">
+<div style="display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-bottom: 1px solid #e0e0e0; font-size: 13px; color: #424242"><span style="width: 24px; height: 24px; border-radius: 4px; background: #7f67e8; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700">A</span><b style="font-size: 16px; color: #242424">aidl dashboard</b><span>Conversation</span><span>Shared</span><span style="padding-bottom: 4px; border-bottom: 3px solid #5b5fc7; font-weight: 700; color: #242424">AIDL ⌄</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; background: #14140f; color: #fff; font-size: 12px"><span style="display: flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: .03em"><img :src="IMG.logo" alt="" width="24" height="24" style="border-radius: 50%">AI DRIVING LICENSE · aidltest</span><span style="text-decoration: underline">Admin Center</span></div>
+<div aria-hidden="true" style="height: 9px; background: repeating-linear-gradient(-45deg, #ffd21f 0 10px, #14140f 10px 20px)"></div>
+<div style="flex: 1; padding: 14px 18px 18px; background: #f6edd2; overflow: hidden">
+<div style="padding: 12px 14px; background: #fff; border: 2px solid #14140f; box-shadow: 5px 5px 0 #14140f; color: #14140f; font-size: 12px"><div style="font-weight: 800; font-size: 19px">AIDL Admin Center</div><div style="color: #3a372c">aidltest · signed in as Shivraj Choudhary · 👑 Master admin</div><div aria-hidden="true" style="display: flex; gap: 3px; margin: 6px 0"><span style="width: 14px; height: 14px; background: #1fa32a"></span><span style="width: 14px; height: 14px; background: #1fa32a"></span><span style="width: 14px; height: 14px; background: #1fa32a"></span><span style="width: 14px; height: 14px; background: #1fa32a"></span><span style="width: 14px; height: 14px; background: #1fa32a"></span></div><b>{{ v.aDone }} of 5 setup steps done</b><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px">📦 <b>Basic plan</b> · 104 awareness cards, 2 cards a week<span style="padding: 3px 8px; background: #ffd21f; border: 2px solid #14140f; font-weight: 700">⬆ Upgrade plan</span><span style="padding: 3px 8px; border: 2px solid #14140f; font-weight: 700">🖼 Change logo</span></div></div>
+<div role="group" aria-label="Admin Center steps"><template v-for="(as, asI) in v.asteps" :key="asI"><button type="button" @click="as.pick" :aria-pressed="as.on" :style="`display: block; width: 100%; margin-top: 10px; padding: 10px 14px; text-align: left; cursor: pointer; background: #fff; border: 2px solid #14140f; box-shadow: 5px 5px 0 ${as.tsh}; font: 400 13px 'Segoe UI', Arial, sans-serif; color: #14140f; transition: transform .2s; transform: ${as.tf}`"><span style="display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 15px"><span :style="`width: 18px; height: 18px; border-radius: 3px; background: ${as.dot}; color: ${as.dotFg}; display: flex; align-items: center; justify-content: center; font: 700 11px Arial`">{{ as.mark }}</span>{{ as.t }}</span><span style="display: block; margin-top: 3px; color: #3a372c">{{ as.s }}</span></button></template></div>
+</div></div></div></template>
+<template v-if="v.plat.isG"><div style="display: flex; min-height: 560px; background: #f6f8fc; font-family: Roboto, Arial, sans-serif; animation: detIn .4s both">
+<div aria-hidden="true" style="flex: 1 1 auto; min-width: 0; padding: 12px 14px; color: #202124; font-size: 13px">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px"><img :src="IMG.google" alt="" width="22" height="22"><b style="font-size: 18px; color: #5f6368">Gmail</b><span style="flex: 1; max-width: 340px; padding: 8px 14px; border-radius: 20px; background: #eaf1fb; color: #5f6368">🔍 Search mail</span></div>
+<div style="display: flex; gap: 12px"><div class="ph-hide" style="flex: 0 0 120px"><div style="padding: 10px 14px; border-radius: 14px; background: #c2e7ff; font-weight: 600; margin-bottom: 8px">✏ Compose</div><div style="padding: 5px 12px; border-radius: 0 14px 14px 0; background: #d3e3fd; font-weight: 700">Inbox</div><div style="padding: 5px 12px">AIDL</div><div style="padding: 5px 12px">Starred</div><div style="padding: 5px 12px">Sent</div></div>
+<div style="flex: 1; min-width: 0; background: #fff; border-radius: 12px; overflow: hidden"><div style="display: flex; gap: 10px; padding: 9px 12px; background: #f2f6fc; border-bottom: 1px solid #eee"><b style="flex: 0 0 90px">AIDL</b><span style="overflow: hidden; white-space: nowrap; text-overflow: ellipsis"><b>Admin Center update</b> · 2 of 3 licensed</span></div><div style="padding: 9px 12px; border-bottom: 1px solid #eee; color: #5f6368">Team · Weekly sync notes</div><div style="padding: 9px 12px; border-bottom: 1px solid #eee; color: #5f6368">Calendar · Q1 planning</div><div style="padding: 9px 12px; color: #5f6368">Finance · Invoice approved</div></div></div>
+</div>
+<div style="flex: 0 0 300px; display: flex; background: #fff; border-left: 1px solid #e0e0e0">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; color: #202124">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #444746; color: #fff; font-weight: 700; font-size: 17px; border-radius: 16px 16px 0 0">AIDL<span style="font-weight: 400">⋮ ✕</span></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #e0e0e0"><img :src="IMG.logo" alt="" width="44" height="44" style="border-radius: 50%"><div><div style="font-size: 15px">AIDL Admin Center</div><div style="font-size: 13px; color: #5f6368">aidrivinglicence.ai · Admin</div></div></div>
+<div style="padding: 10px 16px; border-bottom: 1px solid #e0e0e0; font-size: 14px">👋 <b>Hi Ashish</b>, here’s how aidrivinglicence.ai is doing.<div aria-hidden="true" style="display: flex; gap: 3px; margin: 8px 0 4px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #57bb8a"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #57bb8a"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #57bb8a"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #57bb8a"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #57bb8a"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #57bb8a"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #57bb8a"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #e1d8f2"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #e1d8f2"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #e1d8f2"></span></div><b>2 of 3</b> licensed<div style="margin-top: 6px; font-size: 12px; color: #5f6368">Your team</div><div style="font-size: 13px"><span style="color: #188038">✅ 2 licensed</span> 🚗 0 in progress ◻ 1 invited</div></div>
+<div style="padding: 6px 16px 10px; font-size: 14px; overflow: hidden">✅ Get your team started<div role="group" aria-label="Admin Center steps" style="margin-top: 4px"><template v-for="(as, asI) in v.asteps" :key="asI"><div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid #e0e0e0"><div style="flex: 1; min-width: 0"><div style="font-size: 11px; color: #5f6368; letter-spacing: .04em">STEP {{ as.n }}</div><div style="font-weight: 700; font-size: 14px; color: #202124">{{ as.t2 }}</div><div :style="`font-size: 13px; color: ${as.gc}`">{{ as.gst }}</div></div><button type="button" @click="as.pick" :aria-pressed="as.on" :style="`flex: 0 0 auto; padding: 6px 18px; border-radius: 18px; border: 1px solid ${as.gbd}; background: ${as.gbg}; color: #1a73e8; font: 500 13px 'Google Sans', Roboto, Arial, sans-serif; cursor: pointer`">View</button></div></template></div></div>
+</div>
+<div aria-hidden="true" style="flex: 0 0 40px; display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: 16px; background: #f6f8fc; font-size: 15px"><span>📅</span><span>💡</span><span>✔</span><span>👤</span><img :src="IMG.logo" alt="" width="26" height="26" style="border-radius: 50%; box-shadow: 0 0 0 3px #d3e3fd"></div>
+</div></div></template>
+</div>
+<div :key="v.aKey" role="region" aria-live="polite" aria-label="Admin step preview" style="flex: 1 1 340px; min-width: 0; padding: 20px; border-radius: 14px; border: 4px solid #14140f; box-shadow: 8px 8px 0 #14140f; background: #14140f; color: #f0e3bd; animation: detIn .45s cubic-bezier(.2,.9,.25,1) both">
+<div style="font: 700 11px 'JetBrains Mono'; letter-spacing: .12em; color: #ffd21f">STEP {{ v.apre.n }} OF 5</div>
+<h3 :dir="v.tdir" style="margin: 6px 0 8px; font-family: Bungee, sans-serif; font-weight: 400; font-size: 23px; line-height: 1.15; color: #f6f0dc">{{ v.apre.t }}</h3>
+<p :dir="v.tdir" style="margin: 0 0 14px; font-size: 15px; line-height: 1.5">{{ v.apre.body }}</p>
+<div style="padding: 14px; border-radius: 10px; background: #f6f0dc; color: #14140f">
+<div style="font-weight: 800; font-size: 15px; margin-bottom: 10px">{{ v.apre.box }}</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<template v-for="(rw, rwI) in v.apre.rows" :key="rwI"><div :style="`display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 8px; background: #fff; border: 1px solid #e2d9b8; font-size: 13px; animation: rowIn .45s calc(${rwI} * .09s) both`"><span>{{ rw.l }}</span><span :style="`flex: 0 0 auto; padding: 2px 8px; border-radius: 5px; background: ${rw.bg}; color: ${rw.fg}; font: 700 10px 'JetBrains Mono'`">{{ rw.r }}</span></div></template>
+</div>
+<div :style="`display: inline-block; margin-top: 12px; padding: 8px 14px; border-radius: 6px; background: ${v.plat.btn}; color: #fff; font-weight: 700; font-size: 13px; animation: pBtnG 2.6s ease-in-out infinite`">{{ v.apre.btn }}</div>
+</div>
+<ul style="list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.4"><template v-for="(nt, ntI) in v.apre.notes" :key="ntI"><li :dir="v.tdir" style="display: flex; gap: 8px"><span style="color: #2fb45a">✓</span>{{ nt }}</li></template></ul>
+</div>
+</div>
 </div>
 </section>
 
-<section class="lp-band lp-vf" id="licences">
-<div class="lp-wrap">
-<span class="lp-eb">▼ SAMPLE LICENSE</span>
-<h2 class="lp-h2">One license, your colours</h2>
-<p class="lp-lede">Every person who finishes the onboarding cards gets an AI Driving License with their name, your organization and a unique license number, valid for as long as your plan runs (the 7-day Trial, or a year on a paid plan).</p>
-<div class="lp-vf-grid">
-<div v-for="(c, i) in licenceSamples" :key="i" class="lp-vf-card" v-html="c"></div>
+<!-- ROAD DIVIDER -->
+<div aria-hidden="true" style="position: relative; height: 40px; background: #1c1c16; border-top: 2px solid rgba(246,240,220,.5); border-bottom: 2px solid rgba(246,240,220,.5); overflow: hidden">
+<div style="position: absolute; left: 0; right: -120px; top: 19px; height: 2px; background: repeating-linear-gradient(90deg, rgba(255,210,31,.8) 0 34px, transparent 34px 68px); animation: dashMove 1.2s linear infinite"></div>
+<div style="position: absolute; top: 9px; left: 0; width: 220px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, rgba(255,246,196,.95)); box-shadow: 0 0 10px rgba(255,246,196,.6); animation: streakR 2.6s linear infinite"></div>
+<div style="position: absolute; top: 9px; left: 0; width: 160px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, rgba(255,246,196,.8)); animation: streakR 2.6s -1.4s linear infinite"></div>
+<div style="position: absolute; top: 28px; left: 0; width: 200px; height: 3px; border-radius: 3px; background: linear-gradient(270deg, transparent, rgba(229,64,43,.95)); box-shadow: 0 0 10px rgba(229,64,43,.6); animation: streakL 3.1s linear infinite"></div>
+<div style="position: absolute; top: 28px; left: 0; width: 140px; height: 3px; border-radius: 3px; background: linear-gradient(270deg, transparent, rgba(229,64,43,.8)); animation: streakL 3.1s -1.9s linear infinite"></div>
 </div>
+
+<!-- FROM WELCOME TO LICENSE -->
+<section id="team" data-spy="team" style="padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k89 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 64px); line-height: 1.05">{{ v.tx.k90 }} <span style="color: #e5402b">{{ v.tx.k91 }}</span> {{ v.tx.k92 }}</h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 56px; max-width: 720px; font-size: 19px; line-height: 1.5">{{ v.tx.k93 }}</p>
+<div class="rv" style="position: relative; border-radius: 22px; background: #14140f; overflow: hidden; border: 4px solid #14140f; box-shadow: 10px 10px 0 #26261e">
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(rgba(240,227,189,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(240,227,189,.05) 1px, transparent 1px); background-size: 44px 44px"></div>
+<div style="position: absolute; left: 22px; top: 18px; display: flex; align-items: center; gap: 8px; font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .1em; color: #b5ab8c"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2fb45a; box-shadow: 0 0 8px #2fb45a"></span>{{ v.tx.k94 }}</div>
+<div style="position: relative; width: 1200px; max-width: 100%; height: 400px; margin: 0 auto; overflow: hidden">
+<div style="position: absolute; left: 50%; top: 0; width: 1200px; height: 400px; margin-left: -600px">
+<svg width="1200" height="400" viewBox="0 0 1200 400" aria-hidden="true" style="position: absolute; inset: 0">
+<path d="M100 140 L300 280 L500 140 L700 280 L900 140 L1100 280" fill="none" stroke="#2a2a22" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M100 140 L300 280 L500 140 L700 280 L900 140 L1100 280" fill="none" stroke="#ffd21f" stroke-width="2" stroke-dasharray="10 12" opacity=".45" style="animation: dashF 1.2s linear infinite" />
+<path d="M100 140 L300 280 L500 140 L700 280 L900 140 L1100 280" fill="none" stroke="#2fb45a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" style="stroke-dashoffset: 0; filter: drop-shadow(0 0 6px rgba(47,180,90,.8)); animation: satFill 12s linear infinite" />
+</svg>
+<div style="position: absolute; left: 100px; top: 140px; width: 0; height: 0"><span style="position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; background: #14140f; border: 3px solid #f0e3bd; display: flex; align-items: center; justify-content: center; animation: pin0 12s linear infinite"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#14140f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
+<div style="position: absolute; left: 10px; top: 48px; width: 180px; text-align: center; animation: lab0 12s linear infinite"><div style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #ffd21f">{{ v.tx.k95 }}</div><div style="margin-top: 4px; font-family: Bungee, sans-serif; font-size: 18px; color: #f6f0dc">{{ v.tx.k91 }}</div><div style="margin-top: 3px; font-size: 13px; line-height: 1.35; color: #b5ab8c">{{ v.tx.k96 }}</div></div>
+<div style="position: absolute; left: 300px; top: 280px; width: 0; height: 0"><span style="position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; background: #14140f; border: 3px solid #f0e3bd; display: flex; align-items: center; justify-content: center; animation: pin1 12s linear infinite"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#14140f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
+<div style="position: absolute; left: 210px; top: 306px; width: 180px; text-align: center; animation: lab1 12s linear infinite"><div style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #ffd21f">{{ v.tx.k97 }}</div><div style="margin-top: 4px; font-family: Bungee, sans-serif; font-size: 18px; color: #f6f0dc">{{ v.tx.k98 }}</div><div style="margin-top: 3px; font-size: 13px; line-height: 1.35; color: #b5ab8c">{{ v.tx.k99 }}</div></div>
+<div style="position: absolute; left: 500px; top: 140px; width: 0; height: 0"><span style="position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; background: #14140f; border: 3px solid #f0e3bd; display: flex; align-items: center; justify-content: center; animation: pin2 12s linear infinite"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#14140f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
+<div style="position: absolute; left: 410px; top: 48px; width: 180px; text-align: center; animation: lab2 12s linear infinite"><div style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #ffd21f">{{ v.tx.k100 }}</div><div style="margin-top: 4px; font-family: Bungee, sans-serif; font-size: 18px; color: #f6f0dc">{{ v.tx.k101 }}</div><div style="margin-top: 3px; font-size: 13px; line-height: 1.35; color: #b5ab8c">{{ v.tx.k102 }}</div></div>
+<div style="position: absolute; left: 700px; top: 280px; width: 0; height: 0"><span style="position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; background: #14140f; border: 3px solid #f0e3bd; display: flex; align-items: center; justify-content: center; animation: pin3 12s linear infinite"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#14140f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
+<div style="position: absolute; left: 610px; top: 306px; width: 180px; text-align: center; animation: lab3 12s linear infinite"><div style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #ffd21f">{{ v.tx.k103 }}</div><div style="margin-top: 4px; font-family: Bungee, sans-serif; font-size: 18px; color: #f6f0dc">{{ v.tx.k104 }}</div><div style="margin-top: 3px; font-size: 13px; line-height: 1.35; color: #b5ab8c">{{ v.tx.k105 }}</div></div>
+<div style="position: absolute; left: 900px; top: 140px; width: 0; height: 0"><span style="position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; background: #14140f; border: 3px solid #f0e3bd; display: flex; align-items: center; justify-content: center; animation: pin4 12s linear infinite"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#14140f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
+<div style="position: absolute; left: 810px; top: 48px; width: 180px; text-align: center; animation: lab4 12s linear infinite"><div style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #ffd21f">{{ v.tx.k106 }}</div><div style="margin-top: 4px; font-family: Bungee, sans-serif; font-size: 18px; color: #f6f0dc">{{ v.tx.k107 }}</div><div style="margin-top: 3px; font-size: 13px; line-height: 1.35; color: #b5ab8c">{{ v.tx.k108 }}</div></div>
+<div style="position: absolute; left: 1100px; top: 280px; width: 0; height: 0"><span style="position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; background: #14140f; border: 3px solid #f0e3bd; display: flex; align-items: center; justify-content: center; animation: pin5 12s linear infinite"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#14140f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
+<div style="position: absolute; left: 1010px; top: 306px; width: 180px; text-align: center; animation: lab5 12s linear infinite"><div style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #ffd21f">{{ v.tx.k109 }}</div><div style="margin-top: 4px; font-family: Bungee, sans-serif; font-size: 18px; color: #f6f0dc">{{ v.tx.k110 }}</div><div style="margin-top: 3px; font-size: 13px; line-height: 1.35; color: #b5ab8c">{{ v.tx.k111 }}</div></div>
+<template v-for="(h, hI) in v.stopBtns" :key="hI"><button type="button" @click="h.pick" :aria-pressed="h.on" :aria-label="h.label" :style="`position: absolute; left: ${h.x}px; top: ${h.y}px; width: 190px; height: 130px; padding: 0; border: 2px dashed ${h.ring}; border-radius: 18px; background: ${h.bg}; cursor: pointer; z-index: 3; transition: background .25s, border-color .25s`"></button></template>
+<span data-satcar="1" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 30px; height: 30px; offset-path: path('M100 140 L300 280 L500 140 L700 280 L900 140 L1100 280'); offset-rotate: auto; animation: satCar 12s linear infinite"><svg width="30" height="30" viewBox="0 0 30 30" style="filter: drop-shadow(0 0 8px rgba(255,210,31,.9))"><path d="M27 15 L5 4 L10 15 L5 26 Z" fill="#ffd21f" stroke="#14140f" stroke-width="2" stroke-linejoin="round" /></svg></span>
+</div>
+</div>
+<div style="position: relative; padding: 0 22px 8px; font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .1em; color: #b5ab8c; text-align: center">{{ v.tx.k112 }}</div>
+<div :key="v.det.n" role="region" aria-live="polite" aria-label="Stop details" style="position: relative; margin: 10px 22px 22px; display: flex; flex-wrap: wrap; gap: 22px; padding: 24px; border-radius: 16px; background: #1f1f18; border: 2px solid #3a3a30; animation: detIn .45s cubic-bezier(.2,.9,.25,1) both">
+<div style="flex: 1 1 380px; min-width: 0; color: #f0e3bd">
+<div style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #ffd21f">STOP {{ v.det.n }} · {{ v.det.kick }}</div>
+<h3 :dir="v.tdir" style="margin: 6px 0 10px; font-family: Bungee, sans-serif; font-weight: 400; font-size: 30px; color: #f6f0dc">{{ v.det.t }}</h3>
+<p :dir="v.tdir" style="margin: 0 0 16px; font-size: 17px; line-height: 1.55; color: #e6dcbc">{{ v.det.body }}</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px">
+<template v-for="(pt, ptI) in v.det.pts" :key="ptI"><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45"><span style="flex: 0 0 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: #2fb45a; color: #14140f; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span>{{ pt }}</li></template>
+</ul>
+</div>
+<div aria-label="Preview of the message the employee sees" style="flex: 0 1 340px; min-width: 260px; align-self: flex-start; padding: 16px; border-radius: 14px; background: #f6f0dc; color: #14140f">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px"><img :src="IMG.logo" alt="" width="34" height="34" style="flex: none; width: 34px; height: 34px"><div><div style="font-weight: 700; font-size: 14px">AIDL <span style="padding: 1px 5px; border-radius: 4px; background: #e6dcbc; font: 700 9px 'JetBrains Mono'">{{ v.tx.k113 }}</span></div><div style="font: 500 11px 'JetBrains Mono'; color: #6b6553">{{ v.tx.k114 }}</div></div></div>
+<div style="height: 6px; border-radius: 3px; background: #e6dcbc; overflow: hidden; margin-bottom: 12px"><div :style="`height: 100%; width: ${v.det.prog}%; background: #2fb45a; transition: width .5s`"></div></div>
+<div style="font-weight: 700; font-size: 16px; margin-bottom: 6px">{{ v.det.msgT }}</div>
+<div style="font-size: 14px; line-height: 1.5; color: #3a372c; margin-bottom: 14px">{{ v.det.msg }}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 8px 14px; border-radius: 8px; background: #2fb45a; color: #fff; font-weight: 700; font-size: 13px">{{ v.det.btn }}</span><span style="padding: 8px 14px; border-radius: 8px; border: 2px solid #c9bc95; font-weight: 700; font-size: 13px">{{ v.det.btn2 }}</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- AI JUNCTION -->
+<section style="padding: 96px 24px 80px; background: var(--pg2); transition: background .8s">
+<div style="max-width: 1200px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px; margin-bottom: 44px">
+<div style="flex: 1 1 480px; min-width: 0">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k115 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 14px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(40px, 5.4vw, 72px); line-height: 1.02">{{ v.tx.k116 }} <span style="color: #e5402b">{{ v.tx.k117 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0; max-width: 560px; font-size: 20px; line-height: 1.55">{{ v.tx.k118 }}</p>
+</div>
+<div class="ph-fit rv" style="flex: 0 1 420px; position: relative; width: 420px; max-width: 100%; height: 400px">
+<svg width="420" height="400" viewBox="0 0 420 400" aria-hidden="true" style="position: absolute; inset: 0"><path d="M80 70 L210 150" fill="none" stroke="#26261e" stroke-width="30" stroke-linecap="round" /><path d="M340 70 L210 150" fill="none" stroke="#26261e" stroke-width="30" stroke-linecap="round" /><path d="M210 320 L210 150" fill="none" stroke="#26261e" stroke-width="30" stroke-linecap="round" /><path d="M80 70 L210 150" fill="none" stroke="#ffd21f" stroke-width="2.5" stroke-dasharray="9 9" style="animation: dashF 1s linear infinite" /><path d="M340 70 L210 150" fill="none" stroke="#ffd21f" stroke-width="2.5" stroke-dasharray="9 9" style="animation: dashF 1s linear infinite" /><path d="M210 320 L210 150" fill="none" stroke="#ffd21f" stroke-width="2.5" stroke-dasharray="9 9" style="animation: dashF 1s linear infinite" /><circle cx="210" cy="150" r="56" fill="none" stroke="#26261e" stroke-width="30" /><circle cx="210" cy="150" r="56" fill="none" stroke="#f6f0dc" stroke-width="2" stroke-dasharray="7 7" style="transform-origin: 210px 150px; animation: spinR 8s linear infinite" /></svg>
+<span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 26px; height: 14px; offset-path: path('M80 70 L210 150'); offset-rotate: auto; animation: flowP 3.2s 0.0s ease-in-out infinite"><svg width="26" height="14" viewBox="0 0 26 14"><rect x="1" y="1" width="24" height="12" rx="4" fill="#e01e5a" stroke="#14140f" stroke-width="1.5" /><rect x="14" y="3" width="5" height="8" rx="1.5" fill="#9fd4f2" /><rect x="5" y="3" width="4" height="8" rx="1.5" fill="#9fd4f2" opacity=".7" /><rect x="23" y="2.5" width="2" height="2.5" fill="#fff6c4" /><rect x="23" y="9" width="2" height="2.5" fill="#fff6c4" /></svg></span><span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 26px; height: 14px; offset-path: path('M340 70 L210 150'); offset-rotate: auto; animation: flowP 3.2s 1.1s ease-in-out infinite"><svg width="26" height="14" viewBox="0 0 26 14"><rect x="1" y="1" width="24" height="12" rx="4" fill="#5059c9" stroke="#14140f" stroke-width="1.5" /><rect x="14" y="3" width="5" height="8" rx="1.5" fill="#9fd4f2" /><rect x="5" y="3" width="4" height="8" rx="1.5" fill="#9fd4f2" opacity=".7" /><rect x="23" y="2.5" width="2" height="2.5" fill="#fff6c4" /><rect x="23" y="9" width="2" height="2.5" fill="#fff6c4" /></svg></span><span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 26px; height: 14px; offset-path: path('M210 320 L210 150'); offset-rotate: auto; animation: flowP 3.2s 2.2s ease-in-out infinite"><svg width="26" height="14" viewBox="0 0 26 14"><rect x="1" y="1" width="24" height="12" rx="4" fill="#4285f4" stroke="#14140f" stroke-width="1.5" /><rect x="14" y="3" width="5" height="8" rx="1.5" fill="#9fd4f2" /><rect x="5" y="3" width="4" height="8" rx="1.5" fill="#9fd4f2" opacity=".7" /><rect x="23" y="2.5" width="2" height="2.5" fill="#fff6c4" /><rect x="23" y="9" width="2" height="2.5" fill="#fff6c4" /></svg></span><span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 26px; height: 14px; offset-path: path('M210 150 L80 70'); offset-rotate: auto; animation: flowP 3.2s 1.6s ease-in-out infinite"><svg width="26" height="14" viewBox="0 0 26 14"><rect x="1" y="1" width="24" height="12" rx="4" fill="#2fb45a" stroke="#14140f" stroke-width="1.5" /><rect x="14" y="3" width="5" height="8" rx="1.5" fill="#9fd4f2" /><rect x="5" y="3" width="4" height="8" rx="1.5" fill="#9fd4f2" opacity=".7" /><rect x="23" y="2.5" width="2" height="2.5" fill="#fff6c4" /><rect x="23" y="9" width="2" height="2.5" fill="#fff6c4" /></svg></span><span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 26px; height: 14px; offset-path: path('M210 150 L340 70'); offset-rotate: auto; animation: flowP 3.2s 2.7s ease-in-out infinite"><svg width="26" height="14" viewBox="0 0 26 14"><rect x="1" y="1" width="24" height="12" rx="4" fill="#2fb45a" stroke="#14140f" stroke-width="1.5" /><rect x="14" y="3" width="5" height="8" rx="1.5" fill="#9fd4f2" /><rect x="5" y="3" width="4" height="8" rx="1.5" fill="#9fd4f2" opacity=".7" /><rect x="23" y="2.5" width="2" height="2.5" fill="#fff6c4" /><rect x="23" y="9" width="2" height="2.5" fill="#fff6c4" /></svg></span><span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 26px; height: 14px; offset-path: path('M210 150 L210 320'); offset-rotate: auto; animation: flowP 3.2s 3.8000000000000003s ease-in-out infinite"><svg width="26" height="14" viewBox="0 0 26 14"><rect x="1" y="1" width="24" height="12" rx="4" fill="#2fb45a" stroke="#14140f" stroke-width="1.5" /><rect x="14" y="3" width="5" height="8" rx="1.5" fill="#9fd4f2" /><rect x="5" y="3" width="4" height="8" rx="1.5" fill="#9fd4f2" opacity=".7" /><rect x="23" y="2.5" width="2" height="2.5" fill="#fff6c4" /><rect x="23" y="9" width="2" height="2.5" fill="#fff6c4" /></svg></span><div role="img" aria-label="Traffic light at the AIDL roundabout" style="position: absolute; left: 286px; top: 150px; display: flex; flex-direction: column; gap: 3px; padding: 4px; border-radius: 6px; background: #14140f"><span style="width: 9px; height: 9px; border-radius: 50%; animation: red 4.5s steps(1) infinite"></span><span style="width: 9px; height: 9px; border-radius: 50%; animation: amb 4.5s steps(1) infinite"></span><span style="width: 9px; height: 9px; border-radius: 50%; animation: grn 4.5s steps(1) infinite"></span></div>
+<div aria-hidden="true" style="position: absolute; left: 210px; top: 150px; width: 0; height: 0">
+<span style="position: absolute; left: -40px; top: -40px; width: 80px; height: 80px; border-radius: 50%; background: #14140f; border: 4px solid #ffd21f; box-shadow: 0 0 0 4px #14140f, 0 0 22px rgba(255,210,31,.45); display: flex; align-items: center; justify-content: center; overflow: hidden"><img :src="IMG.logo" alt="AIDL" width="72" height="72" style="width: 72px; height: 72px; object-fit: contain; border-radius: 50%"></span>
+</div>
+<div style="position: absolute; left: 38px; top: 8px; width: 84px; text-align: center; animation: bobT 4s 0s ease-in-out infinite">
+<div style="width: 70px; height: 70px; margin: 0 auto; border-radius: 14px; background: #fff; border: 4px solid #2b8a46; outline: 3px solid #fff; box-shadow: 0 6px 0 #14140f; display: flex; align-items: center; justify-content: center"><img :src="IMG.slack" alt="Slack" style="width: 44px; height: 44px; object-fit: contain"></div>
+<div style="margin-top: 8px; font: 700 11px 'JetBrains Mono', monospace; color: #14140f">{{ v.tx.k119 }}</div></div><div style="position: absolute; left: 298px; top: 8px; width: 84px; text-align: center; animation: bobT 4s 0.6s ease-in-out infinite">
+<div style="width: 70px; height: 70px; margin: 0 auto; border-radius: 14px; background: #fff; border: 4px solid #2b8a46; outline: 3px solid #fff; box-shadow: 0 6px 0 #14140f; display: flex; align-items: center; justify-content: center"><img :src="IMG.teams" alt="Teams" style="width: 44px; height: 44px; object-fit: contain"></div>
+<div style="margin-top: 8px; font: 700 11px 'JetBrains Mono', monospace; color: #14140f">{{ v.tx.k120 }}</div></div><div style="position: absolute; left: 140px; top: 290px; width: 140px; white-space: nowrap; text-align: center; animation: bobT 4s 1.2s ease-in-out infinite">
+<div style="width: 70px; height: 70px; margin: 0 auto; border-radius: 14px; background: #fff; border: 4px solid #2b8a46; outline: 3px solid #fff; box-shadow: 0 6px 0 #14140f; display: flex; align-items: center; justify-content: center"><img :src="IMG.google" alt="Google Workspace" style="width: 44px; height: 44px; object-fit: contain"></div>
+<div style="margin-top: 8px; font: 700 11px 'JetBrains Mono', monospace; color: #14140f">{{ v.tx.k121 }}</div></div>
+</div>
+</div>
+<div class="rv" style="position: relative; padding: 40px 36px 36px; border: 4px solid #14140f; border-radius: 18px; background: #14140f; color: #f0e3bd; box-shadow: 10px 10px 0 #14140f">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px"><span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 2px solid #ffd21f; border-radius: 999px; font: 700 12px 'JetBrains Mono'; color: #ffd21f"><span style="width: 24px; height: 24px; border-radius: 7px; background: #fff; display: flex; align-items: center; justify-content: center"><img :src="IMG.slack" alt="" style="width: 16px; height: 16px"></span>{{ v.tx.k119 }}</span><span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 2px solid #ffd21f; border-radius: 999px; font: 700 12px 'JetBrains Mono'; color: #ffd21f"><span style="width: 24px; height: 24px; border-radius: 7px; background: #fff; display: flex; align-items: center; justify-content: center"><img :src="IMG.teams" alt="" style="width: 16px; height: 16px"></span>{{ v.tx.k122 }}</span><span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 2px solid #ffd21f; border-radius: 999px; font: 700 12px 'JetBrains Mono'; color: #ffd21f"><span style="width: 24px; height: 24px; border-radius: 7px; background: #fff; display: flex; align-items: center; justify-content: center"><img :src="IMG.google" alt="" style="width: 16px; height: 16px"></span>{{ v.tx.k121 }}</span></div>
+<div style="position: relative; height: 26px; margin: 0 16% 26px">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 11px; height: 4px; background: repeating-linear-gradient(90deg, #ffd21f 0 18px, transparent 18px 34px); opacity: .45"></div>
+<div aria-hidden="true" style="position: absolute; top: 3px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #ffd21f; box-shadow: 0 0 18px 4px rgba(255,210,31,.7); animation: packet 6s cubic-bezier(.6,0,.4,1) infinite"></div>
+<span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; border: 3px solid #ffd21f; box-sizing: border-box; animation: hitA 6s infinite"></span>
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; border: 3px solid #ffd21f; box-sizing: border-box; animation: hitB 6s infinite"></span>
+<span aria-hidden="true" style="position: absolute; left: 100%; top: 0; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; border: 3px solid #2fb45a; box-sizing: border-box; animation: hitC 6s infinite"></span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px; text-align: center">
+<div><div style="font: 700 12px 'JetBrains Mono'; color: #b5ab8c; letter-spacing: .1em">{{ v.tx.k123 }}</div><div style="margin: 8px 0 6px; font-family: Bungee, sans-serif; font-size: 22px; color: #ffd21f">{{ v.tx.k124 }}</div><p :dir="v.tdir" style="margin: 0; font-size: 16px; line-height: 1.5">{{ v.tx.k125 }}</p></div>
+<div><div style="font: 700 12px 'JetBrains Mono'; color: #b5ab8c; letter-spacing: .1em">{{ v.tx.k126 }}</div><div style="margin: 8px 0 6px; font-family: Bungee, sans-serif; font-size: 22px; color: #ffd21f">{{ v.tx.k127 }}</div><p :dir="v.tdir" style="margin: 0; font-size: 16px; line-height: 1.5">{{ v.tx.k128 }}</p></div>
+<div><div style="font: 700 12px 'JetBrains Mono'; color: #b5ab8c; letter-spacing: .1em">{{ v.tx.k129 }}</div><div style="margin: 8px 0 6px; font-family: Bungee, sans-serif; font-size: 22px; color: #ffd21f">{{ v.tx.k130 }}</div><p :dir="v.tdir" style="margin: 0; font-size: 16px; line-height: 1.5">{{ v.tx.k131 }}</p></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; margin-top: 40px">
+<template v-for="(d, dI) in v.decide" :key="dI">
+<div :style="`--c: ${d.col}; display: flex; flex-direction: column; gap: 16px; padding: 22px; color: #14140f; background: #fff; border: 4px solid #14140f; border-radius: 14px; box-shadow: 6px 6px 0 #14140f; animation: cardOn 6s ${d.dl}s ease-in-out infinite`">
+<div style="display: flex; gap: 16px; align-items: flex-start">
+<span :style="`flex: 0 0 42px; height: 42px; border-radius: 50%; background: ${d.col}; border: 4px solid #14140f; box-shadow: 0 0 22px ${d.col}; animation: litOn 6s ${d.dl}s steps(1) infinite`"></span>
+<div><div style="font-family: Bungee, sans-serif; font-size: 22px">{{ d.k }}</div><p :dir="v.tdir" style="margin: 6px 0 0; font-size: 16px; line-height: 1.4">{{ d.v }}</p></div>
+</div>
+<div aria-hidden="true" style="position: relative; height: 24px; border-radius: 6px; background: #26261e; overflow: hidden">
+<div style="position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: repeating-linear-gradient(90deg, #ffd21f 0 12px, transparent 12px 24px)"></div>
+<div :style="`position: absolute; left: 72%; top: 0; bottom: 0; width: 4px; background: ${d.line}`"></div>
+<svg width="30" height="16" viewBox="0 0 26 14" :style="`position: absolute; top: 4px; left: -12%; animation: ${d.car} 6s ${d.dl}s ease-in-out infinite`"><rect x="1" y="1" width="24" height="12" rx="4" fill="#f6f0dc" stroke="#14140f" stroke-width="1.5" /><rect x="14" y="3" width="5" height="8" rx="1.5" fill="#9fd4f2" /><rect x="23" y="2.5" width="2" height="2.5" fill="#fff6c4" /><rect x="23" y="9" width="2" height="2.5" fill="#fff6c4" /><rect x="1" y="2.5" width="1.5" height="2.5" fill="#e5402b" /><rect x="1" y="9" width="1.5" height="2.5" fill="#e5402b" /></svg>
+</div>
+</div>
+</template>
+</div>
+</div>
+</section>
+
+<!-- AVATAR SHORT -->
+<section style="padding: 96px 24px; background: var(--pg2); border-top: 4px solid #14140f; transition: background .8s">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 64px">
+<div style="flex: 1 1 380px; min-width: 0">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k132 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 14px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(40px, 5.4vw, 72px); line-height: 1.02">{{ v.tx.k133 }} <span style="color: #e5402b">{{ v.tx.k134 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 28px; max-width: 520px; font-size: 20px; line-height: 1.55">{{ v.tx.k135 }}</p>
+<ol class="rv" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<li :dir="v.tdir" style="display: flex; align-items: center; gap: 12px; font-size: 17px"><span style="flex: 0 0 34px; height: 34px; border-radius: 50%; background: #ffd21f; color: #14140f; border: 2px solid #14140f; display: flex; align-items: center; justify-content: center; font: 700 13px 'JetBrains Mono'">01</span>{{ v.tx.k136 }}</li>
+<li :dir="v.tdir" style="display: flex; align-items: center; gap: 12px; font-size: 17px"><span style="flex: 0 0 34px; height: 34px; border-radius: 50%; background: #ffd21f; color: #14140f; border: 2px solid #14140f; display: flex; align-items: center; justify-content: center; font: 700 13px 'JetBrains Mono'">02</span>{{ v.tx.k137 }}</li>
+<li :dir="v.tdir" style="display: flex; align-items: center; gap: 12px; font-size: 17px"><span style="flex: 0 0 34px; height: 34px; border-radius: 50%; background: #ffd21f; color: #14140f; border: 2px solid #14140f; display: flex; align-items: center; justify-content: center; font: 700 13px 'JetBrains Mono'">03</span>{{ v.tx.k138 }}</li>
+</ol>
+</div>
+<div style="flex: 0 1 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px; margin: 0 auto">
+<div class="rr" role="img" aria-label="Short clip of the real avatar picker: an employee scrolls the ready-made faces, picks one, confirms, and it lands on the license" style="width: 360px; max-width: 100%; box-sizing: border-box; padding: 18px; border-radius: 18px; background: #f6edd2; color: #14140f; border: 4px solid #14140f; box-shadow: 10px 10px 0 #14140f; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font: 400 15px Bungee">{{ v.tx.k139 }}</span><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 6px; border: 2px solid #14140f; display: flex; align-items: center; justify-content: center; font-size: 14px">✕</span></div>
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="position: relative; flex: 0 0 88px; height: 88px; border-radius: 50%; border: 3px solid #14140f; background: #fff; box-shadow: 0 0 0 4px #ffd21f"><span :style="`position: absolute; inset: 0; border-radius: 50%; background: url(${IMG.faces}) -88px 0px / 704px 440px no-repeat; opacity: 0; animation: pSlot 16s 0s linear infinite both`"></span><span :style="`position: absolute; inset: 0; border-radius: 50%; background: url(${IMG.faces}) -88px -88px / 704px 440px no-repeat; opacity: 0; animation: pSlot 16s 4s linear infinite both`"></span><span :style="`position: absolute; inset: 0; border-radius: 50%; background: url(${IMG.faces}) 0px -176px / 704px 440px no-repeat; opacity: 0; animation: pSlot 16s 8s linear infinite both`"></span><span :style="`position: absolute; inset: 0; border-radius: 50%; background: url(${IMG.faces}) -264px -264px / 704px 440px no-repeat; opacity: 0; animation: pSlot 16s 12s linear infinite both`"></span></div>
+<div style="flex: 1; min-width: 0"><div style="font: 700 10px 'JetBrains Mono', monospace; letter-spacing: .1em; color: #6b6553">{{ v.tx.k140 }}</div><div style="margin: 4px 0 8px; font-size: 13px; line-height: 1.35">{{ v.tx.k141 }}</div>
+<div style="display: inline-flex; border: 2px solid #14140f; border-radius: 8px; overflow: hidden; font: 400 10px Bungee"><span style="padding: 5px 9px; background: #ffd21f">{{ v.tx.k142 }}</span><span style="padding: 5px 9px">{{ v.tx.k143 }}</span></div></div></div>
+<div style="position: relative; height: 236px; overflow: hidden; border-radius: 10px; -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent)">
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 4px 2px; animation: avScroll 40s linear infinite"><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) 0px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -64px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -128px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -192px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -256px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -320px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -384px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -448px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) 0px -64px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -64px -64px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -128px -64px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -192px -64px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -256px -64px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -320px -64px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -384px -64px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -448px -64px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) 0px -128px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -64px -128px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -128px -128px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -192px -128px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -256px -128px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -320px -128px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -384px -128px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -448px -128px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) 0px -192px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -64px -192px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -128px -192px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -192px -192px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -256px -192px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -320px -192px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -384px -192px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -448px -192px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) 0px -256px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -64px -256px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -128px -256px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -192px -256px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -256px -256px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) 0px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -64px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) 0px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -64px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -128px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -192px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -256px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -320px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -384px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -448px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) 0px -64px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -64px -64px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -128px -64px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -192px -64px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -256px -64px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -320px -64px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -384px -64px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -448px -64px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) 0px -128px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -64px -128px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -128px -128px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -192px -128px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -256px -128px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -320px -128px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -384px -128px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -448px -128px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) 0px -192px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -64px -192px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -128px -192px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -192px -192px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -256px -192px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -320px -192px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -384px -192px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -448px -192px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) 0px -256px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -64px -256px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -128px -256px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -192px -256px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -256px -256px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) 0px 0px / 512px 320px no-repeat`"></span></span><span style="display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 10px; background: #f1e2bd; border: 2px solid #14140f"><span :style="`width: 64px; height: 64px; border-radius: 50%; background: url(${IMG.faces}) -64px 0px / 512px 320px no-repeat`"></span></span></div></div>
+<div style="display: flex; gap: 10px; justify-content: flex-end; padding-top: 10px; border-top: 2px dashed #b5ab8c"><span style="padding: 9px 14px; border: 2px solid #14140f; border-radius: 8px; font: 400 12px Bungee">{{ v.tx.k144 }}</span><span style="padding: 9px 14px; border: 2px solid #14140f; border-radius: 8px; background: #e5402b; color: #fff; font: 400 12px Bungee; animation: pBtn 4s linear infinite">{{ v.tx.k145 }}</span></div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .12em">{{ v.tx.k146 }}</div>
+<div style="position: relative; width: 360px; max-width: 80vw; aspect-ratio: 813 / 483">
+<div style="position: absolute; inset: 0; opacity: 0; filter: drop-shadow(0 16px 22px rgba(0,0,0,.35)); animation: pLic 16s 0s cubic-bezier(.2,.9,.25,1) infinite both"><svg viewBox="0 0 813 483" width="100%" style="display: block; direction: ltr" role="img" aria-label="AI Driving License for Your Name, AIDL-4417-0932"><defs><clipPath id="lpl-card-c0-p"><rect x="3" y="3" width="794" height="464" rx="24" /></clipPath><clipPath id="lpl-ph-c0-p"><rect x="40" y="148" width="150" height="188" rx="10" /></clipPath><clipPath id="lpl-lg-c0-p"><circle cx="64" cy="56" r="36" /></clipPath><pattern id="lpl-hz-c0-p" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#14140F" /></pattern><pattern id="lpl-gl-lpl-bg-AIDL-4417-0932-c0-p" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="9" cy="9" r="7" fill="none" stroke="#e8eef7" stroke-opacity=".06" stroke-width="1" /></pattern></defs><rect x="16" y="16" width="794" height="464" rx="24" fill="#14140F" /><g clip-path="url(#lpl-card-c0-p)"><rect width="800" height="470" fill="#16233a" /><rect width="800" height="470" fill="url(#lpl-gl-lpl-bg-AIDL-4417-0932-c0-p)" /><rect width="800" height="112" fill="#14140F" /><rect y="112" width="800" height="12" fill="url(#lpl-hz-c0-p)" /><g><circle cx="64" cy="56" r="40" fill="#ffcc00" /><g clip-path="url(#lpl-lg-c0-p)"><image :href="IMG.logo" x="28" y="20" width="72" height="72"></image></g></g><text x="122" y="54" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="32" fill="#ffcc00" letter-spacing="1">{{ v.tx.k19 }}</text><text x="124" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#F5ECD2" letter-spacing="2">{{ v.tx.k20 }}</text><g><g clip-path="url(#lpl-ph-c0-p)"><svg x="40" y="148" width="150" height="188" viewBox="0 0 200 220"><rect x="0" y="0" width="200" height="220" fill="#cfd6de" /><ellipse cx="100" cy="62" rx="44" ry="27" fill="#8a3b24" /><circle cx="100" cy="38" r="13" fill="#8a3b24" /><path d="M92.2,38 Q100,28.9 107.8,38" stroke="rgba(0,0,0,0.16)" stroke-width="1.4" fill="none" /><path d="M93.5,43.2 Q100,35.4 106.5,43.2" stroke="rgba(0,0,0,0.16)" stroke-width="1.2" fill="none" /><rect x="82" y="128" width="36" height="44" rx="6" fill="#e0a978" /><path d="M100,40 C128,40 146,58 148,86 L148,116 Q148,140 124,146 L76,146 Q52,140 52,116 L52,86 C54,58 72,40 100,40 Z" fill="#e0a978" /><ellipse cx="53" cy="96" rx="6" ry="9" fill="#e0a978" /><ellipse cx="147" cy="96" rx="6" ry="9" fill="#e0a978" /><ellipse cx="68" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><ellipse cx="132" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><path d="M68,78 q11,-6 22,-1" stroke="#3a2c22" stroke-width="4.4" fill="none" stroke-linecap="round" /><path d="M110,77 q11,-5 22,1" stroke="#3a2c22" stroke-width="4.4" fill="none" stroke-linecap="round" /><path d="M70,94 q8,-10 16,0" stroke="#1b1410" stroke-width="3.2" fill="none" stroke-linecap="round" /><path d="M114,94 q8,-10 16,0" stroke="#1b1410" stroke-width="3.2" fill="none" stroke-linecap="round" /><path d="M97,98 Q94,110 100,114" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="2.5" stroke-linecap="round" /><path d="M84,124 Q100,132 116,124" fill="none" stroke="#8a5a4a" stroke-width="3" stroke-linecap="round" /><path d="M84,116 Q100,108 116,116 Q100,122 84,116 Z" fill="#8a3b24" /><path d="M54,80 Q50,38 100,34 Q150,38 146,80 L146,64 Q100,40 54,64 Z" fill="#8a3b24" /><path d="M62,87 Q78,75 94,87 Q94,105 78,107 Q62,105 62,87 Z" fill="rgba(30,40,60,0.55)" stroke="#1b1410" stroke-width="2.5" /><path d="M106,87 Q122,75 138,87 Q138,105 122,107 Q106,105 106,87 Z" fill="rgba(30,40,60,0.55)" stroke="#1b1410" stroke-width="2.5" /><path d="M94,85 L106,85" stroke="#1b1410" stroke-width="2.5" /><path d="M20,220 Q24,170 100,153 Q176,170 180,220 Z" fill="#14140f" /><path d="M56,160 L68,220 L44,220 Q42,188 56,160 Z" fill="rgba(0,0,0,0.18)" /><path d="M144,160 L132,220 L156,220 Q158,188 144,160 Z" fill="rgba(0,0,0,0.18)" /><ellipse cx="100" cy="154" rx="22" ry="8" fill="#2a2a26" /><path d="M100,155 L100,220" fill="none" stroke="#2a2a26" stroke-width="3" /><circle cx="100" cy="173" r="1.8" fill="#c9c2a8" /><circle cx="100" cy="188" r="1.8" fill="#c9c2a8" /><circle cx="100" cy="203" r="1.8" fill="#c9c2a8" /><rect x="42" y="210" width="14" height="8" rx="3" fill="#2a2a26" /><rect x="144" y="210" width="14" height="8" rx="3" fill="#2a2a26" /></svg></g><rect x="40" y="148" width="150" height="188" rx="10" fill="none" stroke="#e8eef7" stroke-width="4" /></g><text x="220" y="168" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#e8eef7" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k21 }}</text><text x="220" y="208" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="38" fill="#e8eef7">{{ v.tx.k22 }}</text><text x="220" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#e8eef7" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k23 }}</text><text x="220" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#e8eef7">22/10/2026</text><text x="380" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#e8eef7" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k24 }}</text><text x="380" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#e8eef7">22/10/2027</text><text x="220" y="326" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#e8eef7" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k25 }}</text><text x="220" y="356" font-family="Courier New, monospace" font-weight="700" font-size="26" fill="#ffcc00" letter-spacing="1">AIDL-4417-0932</text><rect y="410" width="800" height="60" fill="#14140F" /><line x1="0" y1="440" x2="800" y2="440" stroke="#ffcc00" stroke-width="3" stroke-dasharray="26 16" /></g><rect x="3" y="3" width="794" height="464" rx="24" fill="none" stroke="#14140F" stroke-width="6" /></svg></div>
+<div style="position: absolute; inset: 0; opacity: 0; filter: drop-shadow(0 16px 22px rgba(0,0,0,.35)); animation: pLic 16s 4s cubic-bezier(.2,.9,.25,1) infinite both"><svg viewBox="0 0 813 483" width="100%" style="display: block; direction: ltr" role="img" aria-label="AI Driving License for Your Name, AIDL-5120-1187"><defs><clipPath id="lpl-card-c1-p"><rect x="3" y="3" width="794" height="464" rx="24" /></clipPath><clipPath id="lpl-ph-c1-p"><rect x="40" y="148" width="150" height="188" rx="10" /></clipPath><clipPath id="lpl-lg-c1-p"><circle cx="64" cy="56" r="36" /></clipPath><pattern id="lpl-hz-c1-p" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#14140F" /></pattern><linearGradient id="lpl-bg-AIDL-5120-1187-c1-p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f6f2" /><stop offset="0.5" stop-color="#d9d7cd" /><stop offset="1" stop-color="#f2f0e9" /></linearGradient><pattern id="lpl-gl-lpl-bg-AIDL-5120-1187-c1-p" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="9" cy="9" r="7" fill="none" stroke="#14140f" stroke-opacity=".06" stroke-width="1" /></pattern></defs><rect x="16" y="16" width="794" height="464" rx="24" fill="#14140F" /><g clip-path="url(#lpl-card-c1-p)"><rect width="800" height="470" fill="url(#lpl-bg-AIDL-5120-1187-c1-p)" /><rect width="800" height="470" fill="url(#lpl-gl-lpl-bg-AIDL-5120-1187-c1-p)" /><rect width="800" height="112" fill="#14140F" /><rect y="112" width="800" height="12" fill="url(#lpl-hz-c1-p)" /><g><circle cx="64" cy="56" r="40" fill="#e23a2e" /><g clip-path="url(#lpl-lg-c1-p)"><image :href="IMG.logo" x="28" y="20" width="72" height="72"></image></g></g><text x="122" y="54" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="32" fill="#e23a2e" letter-spacing="1">{{ v.tx.k19 }}</text><text x="124" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#F5ECD2" letter-spacing="2">{{ v.tx.k20 }}</text><g><g clip-path="url(#lpl-ph-c1-p)"><svg x="40" y="148" width="150" height="188" viewBox="0 0 200 220"><rect x="0" y="0" width="200" height="220" fill="#bfe3f0" /><rect x="82" y="128" width="36" height="44" rx="6" fill="#e0a978" /><path d="M100,40 C128,40 146,58 148,86 L148,116 Q148,140 124,146 L76,146 Q52,140 52,116 L52,86 C54,58 72,40 100,40 Z" fill="#e0a978" /><ellipse cx="53" cy="96" rx="6" ry="9" fill="#e0a978" /><ellipse cx="147" cy="96" rx="6" ry="9" fill="#e0a978" /><ellipse cx="68" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><ellipse cx="132" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><path d="M68,78 q11,-6 22,-1" stroke="#3a2c22" stroke-width="4.4" fill="none" stroke-linecap="round" /><path d="M110,77 q11,-5 22,1" stroke="#3a2c22" stroke-width="4.4" fill="none" stroke-linecap="round" /><ellipse cx="78" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="78" cy="93" r="4.2" fill="#5b3a24" /><circle cx="78" cy="93" r="2" fill="#1b1410" /><circle cx="76.2" cy="91" r="1.3" fill="#fff" /><path d="M70.6,88.68 Q78,83.64 85.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><ellipse cx="122" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="122" cy="93" r="4.2" fill="#5b3a24" /><circle cx="122" cy="93" r="2" fill="#1b1410" /><circle cx="120.2" cy="91" r="1.3" fill="#fff" /><path d="M114.6,88.68 Q122,83.64 129.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><path d="M97,98 Q94,110 100,114" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="2.5" stroke-linecap="round" /><path d="M84,124 Q100,132 116,124" fill="none" stroke="#8a5a4a" stroke-width="3" stroke-linecap="round" /><path d="M53,74 Q49,28 100,25 Q151,28 147,74 L147,56 Q100,32 53,56 Z" fill="#3b2417" /><path d="M88,26 Q84,38 90,46" stroke="rgba(0,0,0,0.16)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M96,30 Q118,32 136,48" stroke="rgba(255,255,255,0.22)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M62,42 Q78,34 88,30" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" fill="none" stroke-linecap="round" /><path d="M20,220 Q24,170 100,153 Q176,170 180,220 Z" fill="#1f2b47" /><path d="M46,174 Q54,158 66,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M154,174 Q146,158 134,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M78,156 L100,151 L92,180 Z" fill="#fdfdfb" /><path d="M122,156 L100,151 L108,180 Z" fill="#fdfdfb" /><path d="M94,158 L106,158 L100,169 Z" fill="#1f2b47" /><path d="M96,167 L104,167 L110,220 L100,227 L90,220 Z" fill="#1f2b47" /><path d="M97,167 L103,167 L100,176 Z" fill="rgba(255,255,255,0.18)" /></svg></g><rect x="40" y="148" width="150" height="188" rx="10" fill="none" stroke="#14140f" stroke-width="4" /></g><text x="220" y="168" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#14140f" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k21 }}</text><text x="220" y="208" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="38" fill="#14140f">{{ v.tx.k22 }}</text><text x="220" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#14140f" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k23 }}</text><text x="220" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#14140f">22/10/2026</text><text x="380" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#14140f" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k24 }}</text><text x="380" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#14140f">22/10/2027</text><text x="220" y="326" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#14140f" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k25 }}</text><text x="220" y="356" font-family="Courier New, monospace" font-weight="700" font-size="26" fill="#c62f24" letter-spacing="1">AIDL-5120-1187</text><rect y="410" width="800" height="60" fill="#14140F" /><line x1="0" y1="440" x2="800" y2="440" stroke="#e23a2e" stroke-width="3" stroke-dasharray="26 16" /></g><rect x="3" y="3" width="794" height="464" rx="24" fill="none" stroke="#14140F" stroke-width="6" /></svg></div>
+<div style="position: absolute; inset: 0; opacity: 0; filter: drop-shadow(0 16px 22px rgba(0,0,0,.35)); animation: pLic 16s 8s cubic-bezier(.2,.9,.25,1) infinite both"><svg viewBox="0 0 813 483" width="100%" style="display: block; direction: ltr" role="img" aria-label="AI Driving License for Your Name, AIDL-6083-2245"><defs><clipPath id="lpl-card-c2-p"><rect x="3" y="3" width="794" height="464" rx="24" /></clipPath><clipPath id="lpl-ph-c2-p"><rect x="40" y="148" width="150" height="188" rx="10" /></clipPath><clipPath id="lpl-lg-c2-p"><circle cx="64" cy="56" r="36" /></clipPath><pattern id="lpl-hz-c2-p" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#14140F" /></pattern><linearGradient id="lpl-bg-AIDL-6083-2245-c2-p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9d00" /><stop offset="0.5" stop-color="#e23a2e" /><stop offset="1" stop-color="#7a1f2b" /></linearGradient><pattern id="lpl-gl-lpl-bg-AIDL-6083-2245-c2-p" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="9" cy="9" r="7" fill="none" stroke="#fff4dd" stroke-opacity=".06" stroke-width="1" /></pattern></defs><rect x="16" y="16" width="794" height="464" rx="24" fill="#14140F" /><g clip-path="url(#lpl-card-c2-p)"><rect width="800" height="470" fill="url(#lpl-bg-AIDL-6083-2245-c2-p)" /><rect width="800" height="470" fill="url(#lpl-gl-lpl-bg-AIDL-6083-2245-c2-p)" /><rect width="800" height="112" fill="#14140F" /><rect y="112" width="800" height="12" fill="url(#lpl-hz-c2-p)" /><g><circle cx="64" cy="56" r="40" fill="#ff9d00" /><g clip-path="url(#lpl-lg-c2-p)"><image :href="IMG.logo" x="28" y="20" width="72" height="72"></image></g></g><text x="122" y="54" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="32" fill="#ff9d00" letter-spacing="1">{{ v.tx.k19 }}</text><text x="124" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#F5ECD2" letter-spacing="2">{{ v.tx.k20 }}</text><g><g clip-path="url(#lpl-ph-c2-p)"><svg x="40" y="148" width="150" height="188" viewBox="0 0 200 220"><rect x="0" y="0" width="200" height="220" fill="#ffd9c2" /><path d="M46,92 Q40,38 100,30 Q160,38 154,92 L160,176 Q132,166 122,146 L78,146 Q68,166 40,176 Z" fill="#1a1210" /><rect x="82" y="128" width="36" height="44" rx="6" fill="#8d5524" /><path d="M100,40 C128,40 146,58 148,86 L148,116 Q148,140 124,146 L76,146 Q52,140 52,116 L52,86 C54,58 72,40 100,40 Z" fill="#8d5524" /><ellipse cx="53" cy="96" rx="6" ry="9" fill="#8d5524" /><ellipse cx="147" cy="96" rx="6" ry="9" fill="#8d5524" /><ellipse cx="68" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><ellipse cx="132" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><path d="M68,78 q11,-6 22,-1" stroke="#1a1210" stroke-width="4.4" fill="none" stroke-linecap="round" /><path d="M110,77 q11,-5 22,1" stroke="#1a1210" stroke-width="4.4" fill="none" stroke-linecap="round" /><ellipse cx="78" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="78" cy="93" r="4.2" fill="#2b1a10" /><circle cx="78" cy="93" r="2" fill="#1b1410" /><circle cx="76.2" cy="91" r="1.3" fill="#fff" /><path d="M70.6,88.68 Q78,83.64 85.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><ellipse cx="122" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="122" cy="93" r="4.2" fill="#2b1a10" /><circle cx="122" cy="93" r="2" fill="#1b1410" /><circle cx="120.2" cy="91" r="1.3" fill="#fff" /><path d="M114.6,88.68 Q122,83.64 129.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><path d="M97,98 Q94,110 100,114" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="2.5" stroke-linecap="round" /><path d="M84,124 Q100,132 116,124" fill="none" stroke="#8a5a4a" stroke-width="3" stroke-linecap="round" /><path d="M53,74 Q49,28 100,25 Q151,28 147,74 L147,56 Q100,32 53,56 Z" fill="#1a1210" /><path d="M88,26 Q84,38 90,46" stroke="rgba(0,0,0,0.16)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M96,30 Q118,32 136,48" stroke="rgba(255,255,255,0.22)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M62,42 Q78,34 88,30" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" fill="none" stroke-linecap="round" /><path d="M20,220 Q24,170 100,153 Q176,170 180,220 Z" fill="#7a1f3d" /><path d="M46,174 Q54,158 66,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M154,174 Q146,158 134,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M78,156 L100,151 L92,180 Z" fill="#fdfdfb" /><path d="M122,156 L100,151 L108,180 Z" fill="#fdfdfb" /><path d="M94,158 L106,158 L100,169 Z" fill="#7a1f3d" /><path d="M96,167 L104,167 L110,220 L100,227 L90,220 Z" fill="#7a1f3d" /><path d="M97,167 L103,167 L100,176 Z" fill="rgba(255,255,255,0.18)" /></svg></g><rect x="40" y="148" width="150" height="188" rx="10" fill="none" stroke="#fff4dd" stroke-width="4" /></g><text x="220" y="168" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff4dd" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k21 }}</text><text x="220" y="208" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="38" fill="#fff4dd">{{ v.tx.k22 }}</text><text x="220" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff4dd" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k23 }}</text><text x="220" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#fff4dd">22/10/2026</text><text x="380" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff4dd" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k24 }}</text><text x="380" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#fff4dd">22/10/2027</text><text x="220" y="326" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff4dd" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k25 }}</text><text x="220" y="356" font-family="Courier New, monospace" font-weight="700" font-size="26" fill="#fff4dd" letter-spacing="1">AIDL-6083-2245</text><rect y="410" width="800" height="60" fill="#14140F" /><line x1="0" y1="440" x2="800" y2="440" stroke="#ff9d00" stroke-width="3" stroke-dasharray="26 16" /></g><rect x="3" y="3" width="794" height="464" rx="24" fill="none" stroke="#14140F" stroke-width="6" /></svg></div>
+<div style="position: absolute; inset: 0; opacity: 0; filter: drop-shadow(0 16px 22px rgba(0,0,0,.35)); animation: pLic 16s 12s cubic-bezier(.2,.9,.25,1) infinite both"><svg viewBox="0 0 813 483" width="100%" style="display: block; direction: ltr" role="img" aria-label="AI Driving License for Your Name, AIDL-7391-3306"><defs><clipPath id="lpl-card-c3-p"><rect x="3" y="3" width="794" height="464" rx="24" /></clipPath><clipPath id="lpl-ph-c3-p"><rect x="40" y="148" width="150" height="188" rx="10" /></clipPath><clipPath id="lpl-lg-c3-p"><circle cx="64" cy="56" r="36" /></clipPath><pattern id="lpl-hz-c3-p" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#14140F" /></pattern><pattern id="lpl-gl-lpl-bg-AIDL-7391-3306-c3-p" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="9" cy="9" r="7" fill="none" stroke="#f2f7f2" stroke-opacity=".06" stroke-width="1" /></pattern></defs><rect x="16" y="16" width="794" height="464" rx="24" fill="#14140F" /><g clip-path="url(#lpl-card-c3-p)"><rect width="800" height="470" fill="#12613c" /><rect width="800" height="470" fill="url(#lpl-gl-lpl-bg-AIDL-7391-3306-c3-p)" /><rect width="800" height="112" fill="#14140F" /><rect y="112" width="800" height="12" fill="url(#lpl-hz-c3-p)" /><g><circle cx="64" cy="56" r="40" fill="#f5ecd2" /><g clip-path="url(#lpl-lg-c3-p)"><image :href="IMG.logo" x="28" y="20" width="72" height="72"></image></g></g><text x="122" y="54" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="32" fill="#f5ecd2" letter-spacing="1">{{ v.tx.k19 }}</text><text x="124" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#F5ECD2" letter-spacing="2">{{ v.tx.k20 }}</text><g><g clip-path="url(#lpl-ph-c3-p)"><svg x="40" y="148" width="150" height="188" viewBox="0 0 200 220"><rect x="0" y="0" width="200" height="220" fill="#e6dcff" /><path d="M46,92 Q40,38 100,30 Q160,38 154,92 L160,176 Q132,166 122,146 L78,146 Q68,166 40,176 Z" fill="#c9962e" /><rect x="82" y="128" width="36" height="44" rx="6" fill="#f3cfb3" /><path d="M100,40 C128,40 146,58 148,86 L148,116 Q148,140 124,146 L76,146 Q52,140 52,116 L52,86 C54,58 72,40 100,40 Z" fill="#f3cfb3" /><ellipse cx="53" cy="96" rx="6" ry="9" fill="#f3cfb3" /><ellipse cx="147" cy="96" rx="6" ry="9" fill="#f3cfb3" /><ellipse cx="68" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><ellipse cx="132" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><path d="M68,78 q11,-6 22,-1" stroke="#8a6420" stroke-width="4.4" fill="none" stroke-linecap="round" /><path d="M110,77 q11,-5 22,1" stroke="#8a6420" stroke-width="4.4" fill="none" stroke-linecap="round" /><ellipse cx="78" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="78" cy="93" r="4.2" fill="#3f7fbf" /><circle cx="78" cy="93" r="2" fill="#1b1410" /><circle cx="76.2" cy="91" r="1.3" fill="#fff" /><path d="M70.6,88.68 Q78,83.64 85.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><ellipse cx="122" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="122" cy="93" r="4.2" fill="#3f7fbf" /><circle cx="122" cy="93" r="2" fill="#1b1410" /><circle cx="120.2" cy="91" r="1.3" fill="#fff" /><path d="M114.6,88.68 Q122,83.64 129.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><path d="M97,98 Q94,110 100,114" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="2.5" stroke-linecap="round" /><path d="M84,124 Q100,132 116,124" fill="none" stroke="#8a5a4a" stroke-width="3" stroke-linecap="round" /><path d="M53,74 Q49,28 100,25 Q151,28 147,74 L147,56 Q100,32 53,56 Z" fill="#c9962e" /><path d="M88,26 Q84,38 90,46" stroke="rgba(0,0,0,0.16)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M96,30 Q118,32 136,48" stroke="rgba(255,255,255,0.22)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M62,42 Q78,34 88,30" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" fill="none" stroke-linecap="round" /><path d="M20,220 Q24,170 100,153 Q176,170 180,220 Z" fill="#1f6b4a" /><path d="M46,174 Q54,158 66,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M154,174 Q146,158 134,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M78,156 L100,151 L92,180 Z" fill="#fdfdfb" /><path d="M122,156 L100,151 L108,180 Z" fill="#fdfdfb" /><path d="M94,158 L106,158 L100,169 Z" fill="#1f6b4a" /><path d="M96,167 L104,167 L110,220 L100,227 L90,220 Z" fill="#1f6b4a" /><path d="M97,167 L103,167 L100,176 Z" fill="rgba(255,255,255,0.18)" /></svg></g><rect x="40" y="148" width="150" height="188" rx="10" fill="none" stroke="#f2f7f2" stroke-width="4" /></g><text x="220" y="168" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#f2f7f2" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k21 }}</text><text x="220" y="208" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="38" fill="#f2f7f2">{{ v.tx.k22 }}</text><text x="220" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#f2f7f2" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k23 }}</text><text x="220" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#f2f7f2">22/10/2026</text><text x="380" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#f2f7f2" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k24 }}</text><text x="380" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#f2f7f2">22/10/2027</text><text x="220" y="326" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#f2f7f2" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k25 }}</text><text x="220" y="356" font-family="Courier New, monospace" font-weight="700" font-size="26" fill="#f5ecd2" letter-spacing="1">AIDL-7391-3306</text><rect y="410" width="800" height="60" fill="#14140F" /><line x1="0" y1="440" x2="800" y2="440" stroke="#f5ecd2" stroke-width="3" stroke-dasharray="26 16" /></g><rect x="3" y="3" width="794" height="464" rx="24" fill="none" stroke="#14140F" stroke-width="6" /></svg></div>
+</div>
+<div style="position: relative; height: 20px; width: 260px; font: 700 12px 'JetBrains Mono', monospace; letter-spacing: .08em; text-align: center">
+<span style="position: absolute; inset: 0; opacity: 0; animation: pSlot 16s 0s linear infinite both">{{ v.tx.k147 }}</span>
+<span style="position: absolute; inset: 0; opacity: 0; animation: pSlot 16s 4s linear infinite both">{{ v.tx.k148 }}</span>
+<span style="position: absolute; inset: 0; opacity: 0; animation: pSlot 16s 8s linear infinite both">{{ v.tx.k149 }}</span>
+<span style="position: absolute; inset: 0; opacity: 0; animation: pSlot 16s 12s linear infinite both">{{ v.tx.k150 }}</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- AFTER THE LICENSE -->
+<section data-spy="team" style="padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k151 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 64px); line-height: 1.04">{{ v.tx.k152 }} <span style="color: #e5402b">{{ v.tx.k153 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 40px; max-width: 720px; font-size: 19px; line-height: 1.5">{{ v.tx.k154 }}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 24px">
+
+<div class="tilt rl" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #fff; color: #14140f; border: 4px solid #14140f; box-shadow: 8px 8px 0 #14140f">
+<div style="font: 400 22px Bungee">{{ v.tx.k155 }}</div>
+<div aria-hidden="true" style="position: relative; height: 170px">
+<div style="position: absolute; inset: 14px 18px 0; border-radius: 12px; background: #e6dcbc; transform: rotate(4deg)"></div>
+<div style="position: absolute; inset: 0 8px 12px; padding: 14px; border-radius: 12px; background: #14140f; color: #f0e3bd; animation: cardIn 6s ease-in-out infinite">
+<div style="display: flex; justify-content: space-between; font: 700 10px 'JetBrains Mono'; letter-spacing: .08em; color: #ffd21f"><span>{{ v.tx.k156 }}</span><span>{{ v.tx.k157 }}</span></div>
+<div style="margin-top: 8px; font: 400 16px Bungee; color: #fff">{{ v.tx.k158 }}</div>
+<div style="margin-top: 6px; height: 6px; width: 80%; border-radius: 3px; background: #3a3a30"></div><div style="margin-top: 5px; height: 6px; width: 60%; border-radius: 3px; background: #3a3a30"></div>
+<div style="position: absolute; left: 14px; bottom: 12px; height: 30px">
+<span style="position: absolute; left: 0; top: 0; white-space: nowrap; padding: 6px 12px; border-radius: 6px; background: #2fb45a; color: #fff; font-weight: 700; font-size: 13px; animation: gotA 6s ease-in-out infinite">{{ v.tx.k159 }}</span>
+<span style="position: absolute; left: 0; top: 0; white-space: nowrap; padding: 6px 12px; border-radius: 6px; border: 2px solid #2fb45a; color: #2fb45a; font-weight: 700; font-size: 13px; opacity: 0; animation: gotB 6s ease-in-out infinite">{{ v.tx.k160 }}</span>
+</div>
+</div>
+</div>
+<p :dir="v.tdir" style="margin: 0; font-size: 15px; line-height: 1.5">{{ v.tx.k161 }}</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; font-size: 14px; line-height: 1.4"><li>{{ v.tx.k162 }}</li><li>{{ v.tx.k163 }}</li><li>{{ v.tx.k164 }}</li></ul>
+</div>
+
+<div class="tilt rv" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #14140f; color: #f0e3bd; border: 4px solid #14140f; box-shadow: 8px 8px 0 #e5402b">
+<div style="font: 400 22px Bungee; color: #f6f0dc">{{ v.tx.k165 }}</div>
+<div aria-hidden="true" style="position: relative; height: 170px; display: flex; align-items: center; justify-content: center">
+<div style="width: 250px; animation: licFloat 4s ease-in-out infinite; filter: drop-shadow(0 14px 18px rgba(0,0,0,.5))"><svg viewBox="0 0 813 483" width="100%" style="display: block; direction: ltr" role="img" aria-label="AI Driving License for Your Name, AIDL-6083-2245"><defs><clipPath id="lpl-card-c2-a"><rect x="3" y="3" width="794" height="464" rx="24" /></clipPath><clipPath id="lpl-ph-c2-a"><rect x="40" y="148" width="150" height="188" rx="10" /></clipPath><clipPath id="lpl-lg-c2-a"><circle cx="64" cy="56" r="36" /></clipPath><pattern id="lpl-hz-c2-a" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#14140F" /></pattern><linearGradient id="lpl-bg-AIDL-6083-2245-c2-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9d00" /><stop offset="0.5" stop-color="#e23a2e" /><stop offset="1" stop-color="#7a1f2b" /></linearGradient><pattern id="lpl-gl-lpl-bg-AIDL-6083-2245-c2-a" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="9" cy="9" r="7" fill="none" stroke="#fff4dd" stroke-opacity=".06" stroke-width="1" /></pattern></defs><rect x="16" y="16" width="794" height="464" rx="24" fill="#14140F" /><g clip-path="url(#lpl-card-c2-a)"><rect width="800" height="470" fill="url(#lpl-bg-AIDL-6083-2245-c2-a)" /><rect width="800" height="470" fill="url(#lpl-gl-lpl-bg-AIDL-6083-2245-c2-a)" /><rect width="800" height="112" fill="#14140F" /><rect y="112" width="800" height="12" fill="url(#lpl-hz-c2-a)" /><g><circle cx="64" cy="56" r="40" fill="#ff9d00" /><g clip-path="url(#lpl-lg-c2-a)"><image :href="IMG.logo" x="28" y="20" width="72" height="72"></image></g></g><text x="122" y="54" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="32" fill="#ff9d00" letter-spacing="1">{{ v.tx.k19 }}</text><text x="124" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#F5ECD2" letter-spacing="2">{{ v.tx.k20 }}</text><g><g clip-path="url(#lpl-ph-c2-a)"><svg x="40" y="148" width="150" height="188" viewBox="0 0 200 220"><rect x="0" y="0" width="200" height="220" fill="#ffd9c2" /><path d="M46,92 Q40,38 100,30 Q160,38 154,92 L160,176 Q132,166 122,146 L78,146 Q68,166 40,176 Z" fill="#1a1210" /><rect x="82" y="128" width="36" height="44" rx="6" fill="#8d5524" /><path d="M100,40 C128,40 146,58 148,86 L148,116 Q148,140 124,146 L76,146 Q52,140 52,116 L52,86 C54,58 72,40 100,40 Z" fill="#8d5524" /><ellipse cx="53" cy="96" rx="6" ry="9" fill="#8d5524" /><ellipse cx="147" cy="96" rx="6" ry="9" fill="#8d5524" /><ellipse cx="68" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><ellipse cx="132" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity="0.14" /><path d="M68,78 q11,-6 22,-1" stroke="#1a1210" stroke-width="4.4" fill="none" stroke-linecap="round" /><path d="M110,77 q11,-5 22,1" stroke="#1a1210" stroke-width="4.4" fill="none" stroke-linecap="round" /><ellipse cx="78" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="78" cy="93" r="4.2" fill="#2b1a10" /><circle cx="78" cy="93" r="2" fill="#1b1410" /><circle cx="76.2" cy="91" r="1.3" fill="#fff" /><path d="M70.6,88.68 Q78,83.64 85.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><ellipse cx="122" cy="93" rx="7.4" ry="7.2" fill="#fff" stroke="rgba(0,0,0,0.15)" stroke-width="1" /><circle cx="122" cy="93" r="4.2" fill="#2b1a10" /><circle cx="122" cy="93" r="2" fill="#1b1410" /><circle cx="120.2" cy="91" r="1.3" fill="#fff" /><path d="M114.6,88.68 Q122,83.64 129.4,88.68" fill="none" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round" /><path d="M97,98 Q94,110 100,114" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="2.5" stroke-linecap="round" /><path d="M84,124 Q100,132 116,124" fill="none" stroke="#8a5a4a" stroke-width="3" stroke-linecap="round" /><path d="M53,74 Q49,28 100,25 Q151,28 147,74 L147,56 Q100,32 53,56 Z" fill="#1a1210" /><path d="M88,26 Q84,38 90,46" stroke="rgba(0,0,0,0.16)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M96,30 Q118,32 136,48" stroke="rgba(255,255,255,0.22)" stroke-width="1.8" fill="none" stroke-linecap="round" /><path d="M62,42 Q78,34 88,30" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" fill="none" stroke-linecap="round" /><path d="M20,220 Q24,170 100,153 Q176,170 180,220 Z" fill="#7a1f3d" /><path d="M46,174 Q54,158 66,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M154,174 Q146,158 134,155" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round" /><path d="M78,156 L100,151 L92,180 Z" fill="#fdfdfb" /><path d="M122,156 L100,151 L108,180 Z" fill="#fdfdfb" /><path d="M94,158 L106,158 L100,169 Z" fill="#7a1f3d" /><path d="M96,167 L104,167 L110,220 L100,227 L90,220 Z" fill="#7a1f3d" /><path d="M97,167 L103,167 L100,176 Z" fill="rgba(255,255,255,0.18)" /></svg></g><rect x="40" y="148" width="150" height="188" rx="10" fill="none" stroke="#fff4dd" stroke-width="4" /></g><text x="220" y="168" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff4dd" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k21 }}</text><text x="220" y="208" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="38" fill="#fff4dd">{{ v.tx.k22 }}</text><text x="220" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff4dd" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k23 }}</text><text x="220" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#fff4dd">22/10/2026</text><text x="380" y="252" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff4dd" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k24 }}</text><text x="380" y="280" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#fff4dd">22/10/2027</text><text x="220" y="326" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff4dd" fill-opacity=".62" letter-spacing="1.2">{{ v.tx.k25 }}</text><text x="220" y="356" font-family="Courier New, monospace" font-weight="700" font-size="26" fill="#fff4dd" letter-spacing="1">AIDL-6083-2245</text><rect y="410" width="800" height="60" fill="#14140F" /><line x1="0" y1="440" x2="800" y2="440" stroke="#ff9d00" stroke-width="3" stroke-dasharray="26 16" /></g><rect x="3" y="3" width="794" height="464" rx="24" fill="none" stroke="#14140F" stroke-width="6" /></svg></div>
+<span style="position: absolute; right: 4px; top: 6px; padding: 5px 9px; border-radius: 999px; background: #0a66c2; color: #fff; font: 700 11px 'JetBrains Mono'; animation: popTag 4s ease-in-out infinite">{{ v.tx.k166 }}</span>
+<span style="position: absolute; left: 4px; bottom: 4px; padding: 5px 9px; border-radius: 999px; background: #ffd21f; color: #14140f; font: 700 11px 'JetBrains Mono'; animation: popTag 4s 2s ease-in-out infinite">{{ v.tx.k167 }}</span>
+</div>
+<p :dir="v.tdir" style="margin: 0; font-size: 15px; line-height: 1.5">{{ v.tx.k168 }}</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; font-size: 14px; line-height: 1.4"><li>{{ v.tx.k169 }}</li><li>{{ v.tx.k170 }}</li><li>{{ v.tx.k171 }}</li></ul>
+</div>
+
+<div class="tilt rr" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #fff; color: #14140f; border: 4px solid #14140f; box-shadow: 8px 8px 0 #14140f">
+<div style="font: 400 22px Bungee">{{ v.tx.k172 }}</div>
+<div aria-hidden="true" style="position: relative; height: 170px; display: flex; flex-direction: column; gap: 8px; justify-content: flex-end">
+<div style="align-self: flex-end; max-width: 85%; padding: 9px 12px; border-radius: 14px 14px 2px 14px; background: #2c6fd1; color: #fff; font-size: 13px; line-height: 1.35; animation: bub1 8s ease-in-out infinite">{{ v.tx.k173 }}</div>
+<div style="align-self: flex-start; display: flex; gap: 6px; align-items: center; padding: 8px 12px; border-radius: 14px 14px 14px 2px; background: #f2f2f2; animation: bub2 8s ease-in-out infinite"><span style="width: 6px; height: 6px; border-radius: 50%; background: #999; animation: typing 1s infinite"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: #999; animation: typing 1s .2s infinite"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: #999; animation: typing 1s .4s infinite"></span></div>
+<div style="align-self: flex-start; max-width: 85%; padding: 9px 12px; border-radius: 14px 14px 14px 2px; background: #14140f; color: #f0e3bd; font-size: 13px; line-height: 1.35; animation: bub3 8s ease-in-out infinite"><b style="color: #2fb45a">{{ v.tx.k174 }}</b> {{ v.tx.k175 }}</div>
+</div>
+<p :dir="v.tdir" style="margin: 0; font-size: 15px; line-height: 1.5">{{ v.tx.k176 }}</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; font-size: 14px; line-height: 1.4"><li>{{ v.tx.k177 }}</li><li>{{ v.tx.k178 }}</li><li>{{ v.tx.k179 }}</li></ul>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- LICENSE BENEFITS (SHORT) -->
+<section id="benefits" aria-labelledby="ben-h" style="padding: 96px 24px; background: #14140f; color: #f6f0dc; border-top: 4px solid #14140f">
+<div style="max-width: 1200px; margin: 0 auto">
+<p :dir="v.tdir" class="rv" style="margin: 0; display: inline-block; padding: 6px 12px; background: #ffd21f; color: #14140f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k295 }}</p>
+<h2 :dir="v.tdir" id="ben-h" class="rl" style="margin: 16px 0 14px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 64px); line-height: 1.04">{{ v.tx.k296 }}<span style="color: #ffd21f">{{ v.tx.k297 }}</span></h2>
+<p :dir="v.tdir" class="rv" style="margin: 0 0 32px; max-width: 600px; font-size: 20px; line-height: 1.55">{{ v.tx.k298 }}</p>
+<div aria-hidden="true" style="position: relative; height: 44px; margin-bottom: 20px; border-radius: 10px; overflow: hidden; background: #2b2b22"><div style="position: absolute; left: 0; right: 0; top: 20px; height: 4px; background: repeating-linear-gradient(90deg, #ffd21f 0 26px, transparent 26px 52px)"></div><svg viewBox="0 0 80 34" width="80" height="34" style="position: absolute; top: 4px; left: 42%; animation: benCar 12s linear infinite"><path d="M4 25v-8l12-3 9-10h24l11 10 14 3v8z" fill="#e5402b" stroke="#14140f" stroke-width="2.5" stroke-linejoin="round" /><path d="M22 14l6-7h8v7zM40 7h8l7 7H40z" fill="#bfe3f7" /><circle cx="20" cy="26" r="6.500" fill="#14140f" stroke="#f6f0dc" stroke-width="2" /><circle cx="59" cy="26" r="6.500" fill="#14140f" stroke="#f6f0dc" stroke-width="2" /></svg></div>
+<ol class="bnGrid" style="list-style: none; margin: 0; padding: 0">
+<li class="tilt" style="display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #f6f0dc; color: #14140f; border: 3px solid #f6f0dc">
+<div style="height: 168px; display: flex; align-items: center; justify-content: center; background: #a9d18e"><div style="width: 190px; border: 3px solid #14140f; border-radius: 12px; overflow: hidden; background: #f6f0dc; box-shadow: 5px 5px 0 #14140f; transform: rotate(-3deg)"><div style="display: flex; align-items: center; gap: 7px; padding: 6px 9px; background: #14140f; color: #ffd21f; font: 400 10px Bungee, sans-serif"><img :src="IMG.logo" alt="" width="20" height="20">AI Driving License</div><div style="display: flex; align-items: center; gap: 10px; padding: 10px"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true" style="flex: none; border: 2px solid #14140f; border-radius: 8px; background: #7ec3ee"><path d="M6 48c0-11 8-16 18-16s18 5 18 16z" fill="#2c6fd1" /><circle cx="24" cy="21" r="10" fill="#c68a5a" /><path d="M13 20c0-9 5-13 11-13s11 4 11 13c-4-5-7-6-11-6s-7 1-11 6z" fill="#14140f" /></svg><div><b style="font-size: 13px">{{ v.tx.k299 }}</b><br><span style="display: inline-block; margin-top: 4px; padding: 1px 8px; border: 2px solid #1d7a3a; border-radius: 5px; color: #1d7a3a; font: 400 12px Bungee, sans-serif">{{ v.tx.k300 }}</span></div></div></div></div>
+<div style="display: flex; gap: 12px; padding: 18px 18px 22px"><span aria-hidden="true" style="flex: 0 0 34px; height: 34px; border-radius: 50%; background: #ffd21f; border: 2px solid #14140f; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono'">1</span><div><h3 :dir="v.tdir" style="margin: 4px 0 6px; font: 400 19px/1.2 Bungee, sans-serif">{{ v.tx.k301 }}</h3><p :dir="v.tdir" style="margin: 0; font-size: 16px; line-height: 1.45">{{ v.tx.k302 }}</p></div></div>
+</li>
+<li class="tilt" style="display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #f6f0dc; color: #14140f; border: 3px solid #f6f0dc">
+<div style="height: 168px; display: flex; align-items: center; justify-content: center; background: #ffd21f"><div style="display: flex; align-items: center; gap: 9px"><span style="position: relative; display: flex; padding: 8px; border-radius: 12px; background: #fff; border: 3px solid #14140f"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path d="M10 16h24l-3 26H13z" fill="#fff" stroke="#14140f" stroke-width="2.5" /><path d="M11.500 25h21l-1 9h-19z" fill="#2fb45a" stroke="#14140f" stroke-width="2" /><path d="M8 12h28v5H8z" fill="#14140f" /></svg></span><span style="position: relative; display: flex; padding: 12px; border-radius: 12px; background: #fff; border: 3px solid #1d7a3a"><svg viewBox="0 0 48 48" width="54" height="54" aria-hidden="true"><path d="M10 34v-6a14 14 0 0 1 28 0v6" fill="none" stroke="#14140f" stroke-width="4" /><rect x="6" y="30" width="9" height="13" rx="4" fill="#e5402b" stroke="#14140f" stroke-width="2.5" /><rect x="33" y="30" width="9" height="13" rx="4" fill="#e5402b" stroke="#14140f" stroke-width="2.5" /></svg><b aria-hidden="true" style="position: absolute; right: -11px; top: -11px; width: 24px; height: 24px; border-radius: 50%; background: #2fb45a; border: 2px solid #14140f; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #14140f; font-size: 13px">✓</b></span><span style="position: relative; display: flex; padding: 8px; border-radius: 12px; background: #fff; border: 3px solid #14140f"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path d="M9 9h28v32H9z" fill="#4aa3df" stroke="#14140f" stroke-width="2.5" /><path d="M15 9v32M21 18h10M21 24h10" stroke="#14140f" stroke-width="2.5" /></svg></span></div></div>
+<div style="display: flex; gap: 12px; padding: 18px 18px 22px"><span aria-hidden="true" style="flex: 0 0 34px; height: 34px; border-radius: 50%; background: #ffd21f; border: 2px solid #14140f; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono'">2</span><div><h3 :dir="v.tdir" style="margin: 4px 0 6px; font: 400 19px/1.2 Bungee, sans-serif">{{ v.tx.k303 }}</h3><p :dir="v.tdir" style="margin: 0; font-size: 16px; line-height: 1.45">{{ v.tx.k304 }}</p></div></div>
+</li>
+<li class="tilt" style="display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #f6f0dc; color: #14140f; border: 3px solid #f6f0dc">
+<div style="height: 168px; display: flex; align-items: center; justify-content: center; background: #bfe3f7"><div style="display: flex; align-items: center; gap: 14px"><svg viewBox="0 0 46 112" width="44" height="107" aria-hidden="true"><rect x="2" y="2" width="42" height="108" rx="12" fill="#14140f" /><circle cx="23" cy="22" r="13" fill="#5a2019" /><circle cx="23" cy="56" r="13" fill="#5c4610" /><circle cx="23" cy="90" r="13" fill="#3ee07a" /></svg><div style="padding: 12px 14px; border: 3px dashed #14140f; border-radius: 10px; background: #fff; animation: benCode 6s ease both infinite alternate"><span style="display: block; font-weight: 700; font-size: 13px">{{ v.tx.k305 }}</span><b style="font: 700 21px 'JetBrains Mono', monospace">SAVE20</b></div></div></div>
+<div style="display: flex; gap: 12px; padding: 18px 18px 22px"><span aria-hidden="true" style="flex: 0 0 34px; height: 34px; border-radius: 50%; background: #ffd21f; border: 2px solid #14140f; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono'">3</span><div><h3 :dir="v.tdir" style="margin: 4px 0 6px; font: 400 19px/1.2 Bungee, sans-serif">{{ v.tx.k306 }}</h3><p :dir="v.tdir" style="margin: 0; font-size: 16px; line-height: 1.45">{{ v.tx.k307 }}</p></div></div>
+</li>
+<li class="tilt" style="display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #f6f0dc; color: #14140f; border: 3px solid #f6f0dc">
+<div style="height: 168px; display: flex; align-items: center; justify-content: center; background: #f3b6a6"><div style="display: flex; align-items: center; gap: 14px"><svg viewBox="0 0 80 90" width="84" height="94" aria-hidden="true" style="animation: benHead 2.4s ease-in-out infinite; transform-origin: 50% 90%"><path d="M8 90c0-20 14-28 32-28s32 8 32 28z" fill="#2fb45a" stroke="#14140f" stroke-width="3" /><circle cx="40" cy="38" r="22" fill="#e2ae84" stroke="#14140f" stroke-width="3" /><path d="M17 37C15 16 28 9 40 9s25 7 23 28c-6-10-13-13-23-13s-17 3-23 13z" fill="#14140f" /><path d="M29 38q3-4 6 0M45 38q3-4 6 0" fill="none" stroke="#14140f" stroke-width="3" stroke-linecap="round" /><path d="M29 46q11 13 22 0z" fill="#fff" stroke="#14140f" stroke-width="2.5" stroke-linejoin="round" /></svg><span style="padding: 9px 12px; border-radius: 10px; background: #14140f; color: #ffd21f; max-width: 104px; font: 400 15px/1.2 Bungee, sans-serif">{{ v.tx.k310 }}</span></div></div>
+<div style="display: flex; gap: 12px; padding: 18px 18px 22px"><span aria-hidden="true" style="flex: 0 0 34px; height: 34px; border-radius: 50%; background: #ffd21f; border: 2px solid #14140f; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono'">4</span><div><h3 :dir="v.tdir" style="margin: 4px 0 6px; font: 400 19px/1.2 Bungee, sans-serif">{{ v.tx.k308 }}</h3><p :dir="v.tdir" style="margin: 0; font-size: 16px; line-height: 1.45">{{ v.tx.k309 }}</p></div></div>
+</li>
+</ol>
+</div>
+</section>
+
+<!-- THE CARDS -->
+<section id="cards" data-spy="cards" style="padding: 96px 24px; background: var(--sun); color: #14140f; transition: background .8s; border-top: 4px solid #14140f; border-bottom: 4px solid #14140f">
+<div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k180 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 64px); line-height: 1.05">{{ v.tx.k181 }}</h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 36px; max-width: 720px; font-size: 19px; line-height: 1.5">{{ v.tx.k182 }}</p>
+<div class="rv" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px">
+<div style="display: flex; align-items: baseline; gap: 12px"><span style="font: 400 44px Bungee, sans-serif; line-height: 1">655</span><span style="font: 700 13px 'JetBrains Mono', monospace; letter-spacing: .1em">{{ v.tx.k183 }}</span></div>
+<span style="font: 700 12px 'JetBrains Mono', monospace; color: #5a4a10">{{ v.tx.k184 }}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; margin: 0 -24px 44px; padding: 6px 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)">
+<div class="marq" style="display: flex; gap: 14px; width: max-content; animation: marqL 70s linear infinite">
+<template v-for="(t, tI) in v.topics" :key="tI"><span style="flex: 0 0 auto; display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border-radius: 14px; background: #14140f; color: #f6f0dc; font-size: 15px; font-weight: 700; white-space: nowrap; box-shadow: 0 8px 18px -10px rgba(20,20,15,.6)"><span style="min-width: 40px; height: 40px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: #ffd21f; color: #14140f; display: inline-flex; align-items: center; justify-content: center; font: 400 15px Bungee, sans-serif">{{ t.n }}</span>{{ t.name }}<span style="font: 700 10px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #b5ab8c">{{ v.tx.k185 }}</span></span></template>
+<template v-for="(t, tI) in v.topics" :key="tI"><span style="flex: 0 0 auto; display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border-radius: 14px; background: #14140f; color: #f6f0dc; font-size: 15px; font-weight: 700; white-space: nowrap; box-shadow: 0 8px 18px -10px rgba(20,20,15,.6)"><span style="min-width: 40px; height: 40px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: #ffd21f; color: #14140f; display: inline-flex; align-items: center; justify-content: center; font: 400 15px Bungee, sans-serif">{{ t.n }}</span>{{ t.name }}<span style="font: 700 10px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #b5ab8c">{{ v.tx.k185 }}</span></span></template>
+</div>
+<div class="marq" style="display: flex; gap: 14px; width: max-content; animation: marqR 80s linear infinite">
+<template v-for="(t, tI) in v.topicsRev" :key="tI"><span style="flex: 0 0 auto; display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border-radius: 14px; background: #14140f; color: #f6f0dc; font-size: 15px; font-weight: 700; white-space: nowrap; box-shadow: 0 8px 18px -10px rgba(20,20,15,.6)"><span style="min-width: 40px; height: 40px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: #ffd21f; color: #14140f; display: inline-flex; align-items: center; justify-content: center; font: 400 15px Bungee, sans-serif">{{ t.n }}</span>{{ t.name }}<span style="font: 700 10px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #b5ab8c">{{ v.tx.k185 }}</span></span></template>
+<template v-for="(t, tI) in v.topicsRev" :key="tI"><span style="flex: 0 0 auto; display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border-radius: 14px; background: #14140f; color: #f6f0dc; font-size: 15px; font-weight: 700; white-space: nowrap; box-shadow: 0 8px 18px -10px rgba(20,20,15,.6)"><span style="min-width: 40px; height: 40px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: #ffd21f; color: #14140f; display: inline-flex; align-items: center; justify-content: center; font: 400 15px Bungee, sans-serif">{{ t.n }}</span>{{ t.name }}<span style="font: 700 10px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #b5ab8c">{{ v.tx.k185 }}</span></span></template>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 24px">
+<template v-for="(c, cI) in v.cards" :key="cI">
+<article :class="`tilt ${c.anim}`" style="background: #14140f; color: #f0e3bd; border: 4px solid #14140f; border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: 700 12px 'JetBrains Mono'; letter-spacing: .08em; color: #ffd21f">{{ c.topic }}</span>
+<span style="align-self: flex-start; padding: 4px 10px; border: 2px solid #ffd21f; border-radius: 999px; font: 700 11px 'JetBrains Mono'">{{ c.type }}</span>
+<h3 :dir="v.tdir" style="margin: 6px 0 0; font-family: Bungee, sans-serif; font-weight: 400; font-size: 24px; line-height: 1.15; color: #fff">{{ c.title }}</h3>
+<span style="margin-top: auto; font: 500 13px 'JetBrains Mono'; color: #c9bc95">Full card in Slack or Teams · {{ c.no }}</span>
+</article>
+</template>
+</div>
+<div class="rv" style="margin-top: 44px; display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<div style="flex: 1.2 1 440px; min-width: 0; padding: 24px; border-radius: 18px; background: #14140f; color: #f0e3bd; border: 4px solid #14140f">
+<div style="font: 700 12px 'JetBrains Mono'; letter-spacing: .12em; color: #ffd21f; margin-bottom: 12px">{{ v.tx.k186 }}</div>
+<div class="ph-one" role="group" aria-label="Card plans" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px">
+<template v-for="(cp, cpI) in v.cplans" :key="cpI"><button type="button" @click="cp.pick" :aria-pressed="cp.on" :style="`padding: 12px; text-align: left; cursor: pointer; border-radius: 12px; border: 3px solid ${cp.bd}; background: ${cp.bg}; color: ${cp.fg}; transition: all .25s`"><div style="font: 400 17px Bungee">{{ cp.t }}</div><div style="font-size: 13px; margin-top: 2px">{{ cp.c }}</div><div style="font: 700 10px 'JetBrains Mono'; letter-spacing: .08em; margin-top: 6px; opacity: .8">{{ cp.tag }}</div></button></template>
+</div>
+<div :key="v.cpKey" style="margin-top: 18px; animation: detIn .45s both">
+<div style="font-size: 15px; line-height: 1.5"><b style="color: #ffd21f">{{ v.cpre2.head }}</b> {{ v.cpre2.v }}</div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px">
+<template v-for="(dy, dyI) in v.cpre2.days" :key="dyI"><div style="position: relative; height: 86px; border-radius: 10px; background: #1f1f18; border: 2px solid #3a3a30; overflow: hidden"><div style="padding: 6px; font: 700 10px 'JetBrains Mono'; color: #b5ab8c">{{ dy.d }}</div><div :style="`position: absolute; left: 8px; right: 8px; bottom: 8px; height: 40px; border-radius: 6px; background: #ffd21f; opacity: ${dy.op}; animation: ${dy.anim}`"></div></div></template>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 18px; background: #fff; color: #14140f; border: 4px solid #14140f; box-shadow: 8px 8px 0 #14140f">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font: 700 12px 'JetBrains Mono'; letter-spacing: .12em">{{ v.tx.k187 }}</span><span style="font: 700 11px 'JetBrains Mono'; color: #6b6553">{{ v.tx.k188 }}</span></div>
+<p :dir="v.tdir" style="margin: 0 0 4px; font-size: 14px; line-height: 1.45">{{ v.tx.k189 }}</p>
+<div aria-hidden="true" style="position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 2px solid #e6dcbc; background: #f6f0dc; animation: rowA 9s ease-in-out infinite">
+<span style="flex: 0 0 40px; height: 48px; border-radius: 6px; background: #14140f; color: #ffd21f; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 700 9px 'JetBrains Mono'; gap: 2px"><span style="opacity: .7">{{ v.tx.k190 }}</span>014</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font: 700 9px 'JetBrains Mono'; letter-spacing: .08em; color: #6b6553; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ v.tx.k191 }}</span><span style="font-weight: 700; font-size: 15px"><span style="display: block">{{ v.tx.k192 }}</span></span></span>
+<span style="flex: 0 0 auto; padding: 5px 10px; border-radius: 999px; background: #2fb45a; color: #fff; font: 700 11px 'JetBrains Mono'; animation: badgeA 9s ease-in-out infinite">{{ v.tx.k193 }}</span>
+</div>
+<div aria-hidden="true" style="position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 2px solid #e6dcbc; background: #f6f0dc; animation: rowB 9s ease-in-out infinite">
+<span style="flex: 0 0 40px; height: 48px; border-radius: 6px; background: #14140f; color: #ffd21f; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 700 9px 'JetBrains Mono'; gap: 2px"><span style="opacity: .7">{{ v.tx.k190 }}</span>029</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font: 700 9px 'JetBrains Mono'; letter-spacing: .08em; color: #6b6553; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ v.tx.k194 }}</span><span style="font-weight: 700; font-size: 15px"><span style="display: block">{{ v.tx.k158 }}</span></span></span>
+<span style="flex: 0 0 auto; padding: 5px 10px; border-radius: 999px; background: #ffd21f; color: #14140f; font: 700 11px 'JetBrains Mono'; animation: badgeB 9s ease-in-out infinite">{{ v.tx.k195 }}</span>
+</div>
+<div aria-hidden="true" style="position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 2px solid #e6dcbc; background: #f6f0dc; animation: rowC 9s ease-in-out infinite">
+<span style="flex: 0 0 40px; height: 48px; border-radius: 6px; background: #14140f; color: #ffd21f; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 700 9px 'JetBrains Mono'; gap: 2px"><span style="opacity: .7">{{ v.tx.k190 }}</span><span style="position: relative; display: inline-block; width: 34px; height: 14px; overflow: hidden; vertical-align: bottom"><span style="position: absolute; left: 0; animation: swapOut 9s ease-in-out infinite">051</span><span style="position: absolute; left: 0; animation: swapIn 9s ease-in-out infinite">052</span></span></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font: 700 9px 'JetBrains Mono'; letter-spacing: .08em; color: #6b6553; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ v.tx.k196 }}</span><span style="font-weight: 700; font-size: 15px"><span style="position: relative; display: block; height: 20px; overflow: hidden"><span style="position: absolute; inset: 0; animation: swapOut 9s ease-in-out infinite">{{ v.tx.k197 }}</span><span style="position: absolute; inset: 0; animation: swapIn 9s ease-in-out infinite">{{ v.tx.k198 }}</span></span></span></span>
+<span style="flex: 0 0 auto; padding: 5px 10px; border-radius: 999px; background: #e5402b; color: #fff; font: 700 11px 'JetBrains Mono'; animation: badgeC 9s ease-in-out infinite">{{ v.tx.k199 }}</span>
+</div>
+<div aria-hidden="true" style="display: flex; gap: 8px; margin-top: 4px; font: 700 12px 'JetBrains Mono'"><span style="padding: 8px 12px; border-radius: 8px; background: #2fb45a; color: #fff; animation: btnA 9s infinite">{{ v.tx.k200 }}</span><span style="padding: 8px 12px; border-radius: 8px; background: #ffd21f; animation: btnB 9s infinite">{{ v.tx.k201 }}</span><span style="padding: 8px 12px; border-radius: 8px; background: #e5402b; color: #fff; animation: btnC 9s infinite">{{ v.tx.k202 }}</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- OVERSIGHT: night drive -->
+<section id="oversight" data-spy="oversight" style="position: relative; overflow: hidden; padding: 110px 24px; background: #14140f; color: #f0e3bd">
+<div aria-hidden="true" style="position: absolute; bottom: -20%; left: 0; width: 60%; height: 140%; transform-origin: 50% 100%; background: radial-gradient(ellipse at 50% 100%, rgba(255,226,120,.16), transparent 62%); animation: sweep 7s ease-in-out infinite alternate"></div>
+<div aria-hidden="true" style="position: absolute; bottom: -20%; right: 0; width: 60%; height: 140%; transform-origin: 50% 100%; background: radial-gradient(ellipse at 50% 100%, rgba(255,226,120,.16), transparent 62%); animation: sweep 7s ease-in-out infinite alternate-reverse"></div>
+<div aria-hidden="true" style="position: absolute; top: 18%; left: 0; width: 160px; height: 3px; background: linear-gradient(90deg, transparent, #e5402b); animation: streak 3.2s linear infinite"></div>
+<div aria-hidden="true" style="position: absolute; top: 52%; left: 0; width: 200px; height: 3px; background: linear-gradient(90deg, transparent, #fff6c4); animation: streak 2.4s linear infinite; animation-delay: -1s"></div>
+<div aria-hidden="true" style="position: absolute; top: 80%; left: 0; width: 140px; height: 3px; background: linear-gradient(90deg, transparent, #e5402b); animation: streak 4s linear infinite; animation-delay: -2.2s"></div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #ffd21f; color: #14140f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k203 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 64px); line-height: 1.05; color: #ffd21f">{{ v.tx.k204 }}</h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 44px; max-width: 760px; font-size: 19px; line-height: 1.5">{{ v.tx.k205 }}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 18px">
+<template v-for="(e, eI) in v.events" :key="eI">
+<div :style="`--c: ${e.dot}; position: relative; overflow: hidden; padding: 22px; border: 2px solid #4a4a3c; border-radius: 12px; background: rgba(38,38,30,.85); animation: evOn 10s calc(${eI} * 2s) ease-in-out infinite`">
+<span aria-hidden="true" :style="`position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: ${e.dot}; transform-origin: 0 50%; opacity: 0; animation: evBar 10s calc(${eI} * 2s) ease-out infinite`"></span>
+<span style="display: inline-flex; align-items: center; gap: 8px; font: 700 12px 'JetBrains Mono'; color: #ffd21f; letter-spacing: .06em"><span :style="`position: relative; width: 10px; height: 10px; border-radius: 50%; background: ${e.dot}; box-shadow: 0 0 10px ${e.dot}`"><span aria-hidden="true" :style="`position: absolute; inset: 0; border-radius: 50%; background: ${e.dot}; opacity: 0; animation: evPing 10s calc(${eI} * 2s) ease-out infinite`"></span></span>{{ e.k }}</span>
+<p :dir="v.tdir" style="margin: 12px 0 0; font-size: 16px; line-height: 1.45">{{ e.v }}</p>
+</div>
+</template>
+</div>
+</div>
+</section>
+
+<!-- COMPLIANCE -->
+<section id="compliance" data-spy="compliance" style="padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k206 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.05">{{ v.tx.k207 }}</h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 44px; max-width: 760px; font-size: 19px; line-height: 1.5">{{ v.tx.k208 }}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 28px">
+<template v-for="(l, lI) in v.laws" :key="lI">
+<div class="lawSign" :style="`animation-delay: calc(.4s + ${lI} * .2s); display: flex; flex-direction: column; align-items: center`">
+<div :style="`position: relative; overflow: hidden; width: 100%; box-sizing: border-box; padding: 24px; background: #2b6b3a; color: #fff; border: 5px solid #fff; outline: 4px solid #2b6b3a; border-radius: 14px; animation: signLit 8s calc(${lI} * .9s) ease-in-out infinite`">
+<span aria-hidden="true" :style="`position: absolute; top: -30%; bottom: -30%; left: 0; width: 45%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transform: translateX(-160%) skewX(-18deg); animation: signGlint 8s calc(${lI} * .9s) ease-in-out infinite`"></span>
+<span style="font: 700 12px 'JetBrains Mono'; letter-spacing: .08em; color: #ffd21f">{{ l.tag }}</span>
+<h3 :dir="v.tdir" style="margin: 10px 0; font-family: Bungee, sans-serif; font-weight: 400; font-size: 22px; line-height: 1.15">{{ l.name }}</h3>
+<p :dir="v.tdir" style="margin: 0; font-size: 15px; line-height: 1.45">{{ l.body }}</p>
+</div>
+<div aria-hidden="true" style="width: 12px; height: 46px; background: #8b8b80"></div>
+</div>
+</template>
+</div>
+<div aria-hidden="true" class="lawRoad" style="position: relative; height: 76px; margin: 0 -24px; background: #1c1c16; border-top: 4px solid #8b8b80; border-radius: 6px; overflow: hidden">
+<div style="position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: rgba(246,240,220,.55)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: rgba(246,240,220,.55)"></div>
+<div style="position: absolute; left: 0; right: -136px; top: 36px; height: 3px; background: repeating-linear-gradient(90deg, rgba(255,210,31,.85) 0 34px, transparent 34px 68px); animation: dashMove .8s linear infinite"></div>
+<div style="position: absolute; top: 20px; left: 0; width: 240px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, rgba(255,246,196,.95)); box-shadow: 0 0 12px rgba(255,246,196,.7); animation: streakR 2s linear infinite"></div>
+<div style="position: absolute; top: 20px; left: 0; width: 160px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, rgba(255,246,196,.8)); animation: streakR 2s -1.1s linear infinite"></div>
+<div style="position: absolute; top: 52px; left: 0; width: 240px; height: 3px; border-radius: 3px; background: linear-gradient(270deg, transparent, rgba(229,64,43,.95)); box-shadow: 0 0 12px rgba(229,64,43,.7); animation: streakL 2.4s linear infinite"></div>
+<div style="position: absolute; top: 52px; left: 0; width: 150px; height: 3px; border-radius: 3px; background: linear-gradient(270deg, transparent, rgba(229,64,43,.8)); animation: streakL 2.4s -1.3s linear infinite"></div>
+</div>
+<div class="rv" style="max-width: 1200px; margin: 40px auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 22px 32px; padding: 26px 28px; border-radius: 18px; background: #14140f; color: #f0e3bd; border: 4px solid #14140f; box-shadow: 10px 10px 0 #2b6b3a">
+<div style="flex: 1 1 280px; min-width: 0">
+<div style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #ffd21f">{{ v.tx.k209 }}</div>
+<h3 :dir="v.tdir" style="margin: 8px 0 0; font-family: Bungee, sans-serif; font-weight: 400; font-size: 26px; line-height: 1.15; color: #f6f0dc">{{ v.tx.k210 }}</h3>
+</div>
+<ul style="flex: 2 1 520px; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px"><li :dir="v.tdir" style="display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #f6f0dc; color: #14140f; border: 2px solid #14140f; font-size: 15px; font-weight: 600; animation: lawSignUp .7s calc(1.2s + 0 * .12s) cubic-bezier(.2,.9,.3,1.2) both"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #2fb45a; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span>{{ v.tx.k211 }}</li><li :dir="v.tdir" style="display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #f6f0dc; color: #14140f; border: 2px solid #14140f; font-size: 15px; font-weight: 600; animation: lawSignUp .7s calc(1.2s + 1 * .12s) cubic-bezier(.2,.9,.3,1.2) both"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #2fb45a; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span>{{ v.tx.k212 }}</li><li :dir="v.tdir" style="display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #f6f0dc; color: #14140f; border: 2px solid #14140f; font-size: 15px; font-weight: 600; animation: lawSignUp .7s calc(1.2s + 2 * .12s) cubic-bezier(.2,.9,.3,1.2) both"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #2fb45a; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span>{{ v.tx.k213 }}</li><li :dir="v.tdir" style="display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #f6f0dc; color: #14140f; border: 2px solid #14140f; font-size: 15px; font-weight: 600; animation: lawSignUp .7s calc(1.2s + 3 * .12s) cubic-bezier(.2,.9,.3,1.2) both"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #2fb45a; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span>{{ v.tx.k214 }}</li><li :dir="v.tdir" style="display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #f6f0dc; color: #14140f; border: 2px solid #14140f; font-size: 15px; font-weight: 600; animation: lawSignUp .7s calc(1.2s + 4 * .12s) cubic-bezier(.2,.9,.3,1.2) both"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #2fb45a; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span>{{ v.tx.k215 }}</li></ul>
+<a class="btn" href="/ai-requirements" style="flex: 0 0 auto; padding: 14px 22px; background: #ffd21f; color: #14140f; border: 3px solid #ffd21f; text-decoration: none; font: 400 15px Bungee">{{ v.tx.k216 }}</a>
+</div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" data-spy="pricing" style="padding: 96px 24px; background: var(--pg2); border-top: 4px solid #14140f; transition: background .8s">
+<div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k217 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(32px, 4.4vw, 58px); line-height: 1.05">{{ v.tx.k218 }}</h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 44px; max-width: 780px; font-size: 19px; line-height: 1.5">{{ v.tx.k219 }}</p>
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 40px; padding: 26px; border-radius: 20px; background: #14140f; color: #f0e3bd; border: 4px solid #14140f; box-shadow: 10px 10px 0 #e5402b">
+<div style="flex: 1.3 1 460px; min-width: 0">
+<div style="font: 700 12px 'JetBrains Mono'; letter-spacing: .12em; color: #ffd21f">{{ v.tx.k220 }}</div>
+<div style="margin: 8px 0 14px; font: 400 22px Bungee; color: #f6f0dc">{{ v.tx.k221 }}</div>
+<div role="group" aria-label="Number of users" style="display: flex; flex-wrap: wrap; gap: 8px">
+<template v-for="(pc, pcI) in v.pchips" :key="pcI"><button type="button" @click="pc.pick" :aria-pressed="pc.on" :style="`min-width: 64px; padding: 10px 12px; cursor: pointer; border-radius: 10px; border: 2px solid ${pc.bd}; background: ${pc.bg}; color: ${pc.fg}; font: 700 14px 'JetBrains Mono'; transition: all .2s`">{{ pc.t }}</button></template>
+</div>
+<p :key="v.pcalc.key" style="margin: 16px 0 0; font-size: 15px; line-height: 1.5; animation: detIn .4s both">{{ v.pcalc.note }}</p>
+</div>
+<div class="ph-col" :key="v.pcalc.key" style="flex: 1 1 380px; min-width: 0; display: flex; gap: 16px; align-items: center; animation: detIn .45s cubic-bezier(.2,.9,.25,1) both">
+<div aria-hidden="true" style="flex: 0 0 130px; text-align: center">
+<svg width="130" height="90" viewBox="0 0 130 90"><path d="M12 80 A53 53 0 0 1 118 80" fill="none" stroke="#3a3a30" stroke-width="12" stroke-linecap="round" /><path d="M12 80 A53 53 0 0 1 118 80" fill="none" stroke="#2fb45a" stroke-width="12" stroke-linecap="round" pathLength="100" :stroke-dasharray="`${v.pcalc.arc} 100`" style="transition: stroke-dasharray .6s" /><g :style="`transform-origin: 65px 80px; transform: rotate(${v.pcalc.deg}deg); transition: transform .7s cubic-bezier(.3,1.4,.5,1)`"><path d="M63 80 L65 34 L67 80 Z" fill="#e5402b" /></g><circle cx="65" cy="80" r="6" fill="#ffd21f" /></svg>
+<div style="font: 400 20px Bungee; color: #ffd21f; margin-top: -4px">{{ v.pcalc.users }}</div><div style="font: 700 9px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k223 }}</div>
+</div>
+<div style="flex: 1; min-width: 0">
+<div style="font: 700 11px 'JetBrains Mono'; letter-spacing: .1em; color: #b5ab8c">{{ v.tx.k224 }}</div>
+<div style="font: 400 26px Bungee; color: #f6f0dc">{{ v.pcalc.band }}</div>
+<div style="font-size: 13px; margin-bottom: 12px">{{ v.pcalc.range }}</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+<div style="padding: 12px; border-radius: 12px; background: #ffd21f; color: #14140f"><div style="font: 700 10px 'JetBrains Mono'">{{ v.tx.k225 }}</div><div style="font: 400 24px Bungee">{{ v.pcalc.b }}</div><div style="font-size: 11px">{{ v.tx.k226 }}</div><div style="margin-top: 6px; font-size: 12px; font-weight: 700"><b style="font-size: 15px">{{ v.pcalc.bt }}</b> {{ v.pcalc.per }}</div></div>
+<div style="padding: 12px; border-radius: 12px; background: #f6f0dc; color: #14140f"><div style="font: 700 10px 'JetBrains Mono'">{{ v.tx.k227 }}</div><div style="font: 400 24px Bungee">{{ v.pcalc.a }}</div><div style="font-size: 11px">{{ v.tx.k226 }}</div><div style="margin-top: 6px; font-size: 12px; font-weight: 700"><b style="font-size: 15px">{{ v.pcalc.at }}</b> {{ v.pcalc.per }}</div></div>
+</div>
+</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px; align-items: stretch">
+<template v-for="(pl, plI) in v.plans" :key="plI">
+<div :class="`tilt ${pl.anim}`" :style="`position: relative; padding: 32px; background: ${pl.bg}; color: ${pl.fg}; border: 4px solid #14140f; box-shadow: 8px 8px 0 #14140f; display: flex; flex-direction: column; gap: 10px`">
+<span aria-hidden="true" :style="`position: absolute; inset: -12px; border: 3px solid #e5402b; pointer-events: none; opacity: 0; animation: plFrame 9s calc(${plI} * 3s) ease-in-out infinite`"></span><span aria-hidden="true" :style="`position: absolute; left: 0; right: 0; top: 0; height: 5px; background: #e5402b; transform-origin: 0 50%; opacity: 0; pointer-events: none; animation: plBar 9s calc(${plI} * 3s) ease-out infinite`"></span>
+<template v-if="pl.popular"><span style="position: absolute; top: -18px; right: 20px; padding: 6px 12px; background: #e5402b; color: #fff; font: 700 12px 'JetBrains Mono'; border: 3px solid #14140f">{{ v.tx.k228 }}</span><div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none"><div style="position: absolute; top: -20%; bottom: -20%; left: 0; width: 30%; background: linear-gradient(90deg, transparent, rgba(255,210,31,.22), transparent); animation: shine 3.5s ease-in-out infinite"></div></div></template>
+<span style="font: 700 13px 'JetBrains Mono'; letter-spacing: .08em">{{ pl.kicker }}</span>
+<span style="font-family: Bungee, sans-serif; font-size: 52px; line-height: 1">{{ pl.price }}</span>
+<span style="font: 500 14px 'JetBrains Mono'">{{ pl.unit }}</span>
+<ul style="margin: 12px 0 20px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 16px; line-height: 1.35">
+<template v-for="(it, itI) in pl.items" :key="itI"><li :dir="v.tdir" style="display: flex; gap: 10px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex: 0 0 18px; margin-top: 2px"><path class="tk" pathLength="1" d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" /></svg>{{ it }}</li></template>
+</ul>
+<a class="btn" href="#start" :style="`margin-top: auto; text-align: center; padding: 14px; background: ${pl.btnBg}; color: ${pl.btnFg}; border: 3px solid #14140f; text-decoration: none; font-family: Bungee, sans-serif; font-size: 16px`">{{ pl.cta }}</a>
+</div>
+</template>
+</div>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px">
+<div class="fcard" style="position: relative; overflow: hidden; padding: 20px 20px 20px 26px; border-radius: 14px; background: #fff; color: #14140f; border: 3px solid #14140f; animation: fSpot 8s 0s ease-in-out infinite; transition: transform .25s, box-shadow .25s">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #e6dcbc"><span style="position: absolute; inset: 0; background: #2fb45a; transform-origin: 50% 100%; animation: fBar 8s 0s ease-in-out infinite"></span></span>
+<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,210,31,.28), transparent); transform: skewX(-18deg); animation: fShine 8s 0s ease-in-out infinite"></span>
+<div aria-hidden="true" style="height: 44px; margin-bottom: 10px; display: flex; align-items: center"><svg width="54" height="40" viewBox="0 0 54 40"><path d="M5 34 A22 22 0 0 1 49 34" fill="none" stroke="#e6dcbc" stroke-width="6" stroke-linecap="round" /><path d="M5 34 A22 22 0 0 1 27 12" fill="none" stroke="#2fb45a" stroke-width="6" stroke-linecap="round" /><path d="M36 6 L44 14" stroke="#e5402b" stroke-width="3" stroke-dasharray="3 3" /><g style="transform-origin: 27px 34px; animation: fNeedle 3s ease-in-out infinite"><path d="M27 34 L27 14" stroke="#14140f" stroke-width="3.5" stroke-linecap="round" /></g><circle cx="27" cy="34" r="4.5" fill="#14140f" /></svg></div>
+<div style="font: 400 17px Bungee">{{ v.tx.k229 }}</div><p :dir="v.tdir" style="margin: 8px 0 0; font-size: 14px; line-height: 1.5">{{ v.tx.k230 }}</p></div><div class="fcard" style="position: relative; overflow: hidden; padding: 20px 20px 20px 26px; border-radius: 14px; background: #fff; color: #14140f; border: 3px solid #14140f; animation: fSpot 8s 2s ease-in-out infinite; transition: transform .25s, box-shadow .25s">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #e6dcbc"><span style="position: absolute; inset: 0; background: #ffd21f; transform-origin: 50% 100%; animation: fBar 8s 2s ease-in-out infinite"></span></span>
+<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,210,31,.28), transparent); transform: skewX(-18deg); animation: fShine 8s 2s ease-in-out infinite"></span>
+<div aria-hidden="true" style="height: 44px; margin-bottom: 10px; display: flex; align-items: center"><svg width="54" height="40" viewBox="0 0 54 40"><g><rect x="4" y="10" width="13" height="20" rx="3" fill="#ffd21f" stroke="#14140f" stroke-width="2.5" style="animation: none" /><circle cx="10.5" cy="6" r="3" fill="#2fb45a" style="animation: fDot 1.2s ease-in-out infinite" /></g><g><rect x="21" y="10" width="13" height="20" rx="3" fill="#e6dcbc" stroke="#14140f" stroke-width="2.5" style="animation: fSeat 3s ease-in-out infinite" /><circle cx="27.5" cy="6" r="3" fill="#e5402b" style="animation: fSeat 3s ease-in-out infinite" /></g><g><rect x="38" y="10" width="13" height="20" rx="3" fill="#ffd21f" stroke="#14140f" stroke-width="2.5" style="animation: none" /><circle cx="44.5" cy="6" r="3" fill="#2fb45a" style="animation: fDot 1.2s ease-in-out infinite" /></g><path d="M2 34 H52" stroke="#14140f" stroke-width="3" stroke-linecap="round" /></svg></div>
+<div style="font: 400 17px Bungee">{{ v.tx.k231 }}</div><p :dir="v.tdir" style="margin: 8px 0 0; font-size: 14px; line-height: 1.5">{{ v.tx.k232 }}</p></div><div class="fcard" style="position: relative; overflow: hidden; padding: 20px 20px 20px 26px; border-radius: 14px; background: #fff; color: #14140f; border: 3px solid #14140f; animation: fSpot 8s 4s ease-in-out infinite; transition: transform .25s, box-shadow .25s">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #e6dcbc"><span style="position: absolute; inset: 0; background: #2c6fd1; transform-origin: 50% 100%; animation: fBar 8s 4s ease-in-out infinite"></span></span>
+<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,210,31,.28), transparent); transform: skewX(-18deg); animation: fShine 8s 4s ease-in-out infinite"></span>
+<div aria-hidden="true" style="height: 44px; margin-bottom: 10px; display: flex; align-items: center"><svg width="54" height="40" viewBox="0 0 54 40"><circle cx="12" cy="20" r="8" fill="none" stroke="#14140f" stroke-width="3.5" /><path d="M20 20 H38 M32 20 V26 M37 20 V25" stroke="#14140f" stroke-width="3.5" stroke-linecap="round" /><g style="transform-origin: 40px 6px; animation: fSwing 2.4s ease-in-out infinite"><path d="M40 6 L40 12" stroke="#14140f" stroke-width="2" /><rect x="30" y="12" width="21" height="12" rx="3" fill="#2c6fd1" stroke="#14140f" stroke-width="2" /><text x="40.5" y="21" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="7" fill="#fff">{{ v.tx.k233 }}</text></g></svg></div>
+<div style="font: 400 17px Bungee">{{ v.tx.k234 }}</div><p :dir="v.tdir" style="margin: 8px 0 0; font-size: 14px; line-height: 1.5">{{ v.tx.k235 }}</p></div><div class="fcard" style="position: relative; overflow: hidden; padding: 20px 20px 20px 26px; border-radius: 14px; background: #fff; color: #14140f; border: 3px solid #14140f; animation: fSpot 8s 6s ease-in-out infinite; transition: transform .25s, box-shadow .25s">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #e6dcbc"><span style="position: absolute; inset: 0; background: #e5402b; transform-origin: 50% 100%; animation: fBar 8s 6s ease-in-out infinite"></span></span>
+<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,210,31,.28), transparent); transform: skewX(-18deg); animation: fShine 8s 6s ease-in-out infinite"></span>
+<div aria-hidden="true" style="height: 44px; margin-bottom: 10px; display: flex; align-items: center"><svg width="54" height="40" viewBox="0 0 54 40" style="overflow: hidden"><rect x="8" y="2" width="38" height="10" rx="3" fill="#14140f" /><g style="animation: fPrint 3s ease-in-out infinite"><path d="M14 10 H40 V34 L36 31 L32 34 L28 31 L24 34 L20 31 L16 34 L14 32 Z" fill="#fff" stroke="#14140f" stroke-width="2" /><path d="M18 16 H34 M18 21 H30 M18 26 H32" stroke="#e5402b" stroke-width="2.2" stroke-linecap="round" /></g></svg></div>
+<div style="font: 400 17px Bungee">{{ v.tx.k236 }}</div><p :dir="v.tdir" style="margin: 8px 0 0; font-size: 14px; line-height: 1.5">{{ v.tx.k237 }}</p></div>
+</div>
+<p :dir="v.tdir" style="margin: 14px 0 0; font: 700 11px 'JetBrains Mono'; letter-spacing: .08em; opacity: .75">{{ v.tx.k238 }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px"><a class="btn" href="#policy" style="padding: 12px 18px; background: #f6f0dc; color: #14140f; border: 3px solid #14140f; box-shadow: 4px 4px 0 #14140f; text-decoration: none; font: 400 15px Bungee">{{ v.tx.k239 }}</a><a class="btn" href="mailto:billing@aidrivinglicence.ai" data-chat style="padding: 12px 18px; background: #14140f; color: #ffd21f; border: 3px solid #14140f; box-shadow: 4px 4px 0 #e5402b; text-decoration: none; font: 400 15px Bungee">{{ v.tx.k240 }}</a></div>
+</div>
+</section>
+
+<!-- AI POLICY, BUILT FOR YOU -->
+<section id="policy" data-spy="policy" style="padding: 96px 24px; background: var(--sun); color: #14140f; border-top: 4px solid #14140f; transition: background .8s">
+<div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k241 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 16px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(34px, 4.8vw, 62px); line-height: 1.05">{{ v.tx.k242 }} <span style="color: #e5402b">{{ v.tx.k243 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 40px; max-width: 800px; font-size: 19px; line-height: 1.5">{{ v.tx.k244 }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="position: relative; flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-left: 34px">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 10px; bottom: 10px; width: 18px; border-radius: 9px; background: #14140f"><div style="position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: repeating-linear-gradient(180deg, #ffd21f 0 10px, transparent 10px 18px)"></div><span style="position: absolute; left: -5px; top: calc(11% - 4px); width: 28px; height: 8px; background: #f6f0dc; border: 2px solid #14140f; border-radius: 2px"></span><span style="position: absolute; left: -5px; top: calc(37% - 4px); width: 28px; height: 8px; background: #f6f0dc; border: 2px solid #14140f; border-radius: 2px"></span><span style="position: absolute; left: -5px; top: calc(63% - 4px); width: 28px; height: 8px; background: #f6f0dc; border: 2px solid #14140f; border-radius: 2px"></span><span style="position: absolute; left: -5px; top: calc(88% - 4px); width: 28px; height: 8px; background: #f6f0dc; border: 2px solid #14140f; border-radius: 2px"></span><svg width="26" height="34" viewBox="0 0 26 34" style="position: absolute; left: -4px; top: 0; z-index: 1; filter: drop-shadow(0 3px 0 rgba(0,0,0,.3)); animation: polCar2 12s ease-in-out infinite"><rect x="2" y="3" width="22" height="28" rx="7" fill="#e5402b" stroke="#14140f" stroke-width="2" /><rect x="6" y="8" width="14" height="7" rx="2" fill="#8fb4cf" /><rect x="5" y="0" width="4" height="4" fill="#ffd21f" /><rect x="17" y="0" width="4" height="4" fill="#ffd21f" /></svg></div>
+<div style="position: relative; overflow: hidden; padding: 18px 56px 18px 64px; border-radius: 14px; background: #fff; color: #14140f; border: 3px solid #14140f; animation: polS0 12s linear infinite"><span aria-hidden="true" style="position: absolute; right: 14px; top: 50%; margin-top: -16px; width: 32px; height: 32px; border-radius: 50%; background: #2fb45a; color: #fff; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 700 16px 'Space Grotesk'; animation: polK0 12s linear infinite">✓</span><span aria-hidden="true" style="position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: #ffd21f; transform-origin: 0 50%; animation: polB0 12s linear infinite"></span><span style="position: absolute; left: 16px; top: 16px; width: 36px; height: 36px; border-radius: 50%; background: #ffd21f; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 400 15px Bungee">1</span><div style="font: 400 17px Bungee">{{ v.tx.k245 }}</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45">{{ v.tx.k246 }}</div></div><div style="position: relative; overflow: hidden; padding: 18px 56px 18px 64px; border-radius: 14px; background: #fff; color: #14140f; border: 3px solid #14140f; animation: polS1 12s linear infinite"><span aria-hidden="true" style="position: absolute; right: 14px; top: 50%; margin-top: -16px; width: 32px; height: 32px; border-radius: 50%; background: #2fb45a; color: #fff; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 700 16px 'Space Grotesk'; animation: polK1 12s linear infinite">✓</span><span aria-hidden="true" style="position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: #ffd21f; transform-origin: 0 50%; animation: polB1 12s linear infinite"></span><span style="position: absolute; left: 16px; top: 16px; width: 36px; height: 36px; border-radius: 50%; background: #ffd21f; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 400 15px Bungee">2</span><div style="font: 400 17px Bungee">{{ v.tx.k247 }}</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45">{{ v.tx.k248 }}</div></div><div style="position: relative; overflow: hidden; padding: 18px 56px 18px 64px; border-radius: 14px; background: #fff; color: #14140f; border: 3px solid #14140f; animation: polS2 12s linear infinite"><span aria-hidden="true" style="position: absolute; right: 14px; top: 50%; margin-top: -16px; width: 32px; height: 32px; border-radius: 50%; background: #2fb45a; color: #fff; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 700 16px 'Space Grotesk'; animation: polK2 12s linear infinite">✓</span><span aria-hidden="true" style="position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: #ffd21f; transform-origin: 0 50%; animation: polB2 12s linear infinite"></span><span style="position: absolute; left: 16px; top: 16px; width: 36px; height: 36px; border-radius: 50%; background: #ffd21f; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 400 15px Bungee">3</span><div style="font: 400 17px Bungee">{{ v.tx.k249 }}</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45">{{ v.tx.k250 }}</div></div><div style="position: relative; overflow: hidden; padding: 18px 56px 18px 64px; border-radius: 14px; background: #fff; color: #14140f; border: 3px solid #14140f; animation: polS3 12s linear infinite"><span aria-hidden="true" style="position: absolute; right: 14px; top: 50%; margin-top: -16px; width: 32px; height: 32px; border-radius: 50%; background: #2fb45a; color: #fff; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 700 16px 'Space Grotesk'; animation: polK3 12s linear infinite">✓</span><span aria-hidden="true" style="position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: #ffd21f; transform-origin: 0 50%; animation: polB3 12s linear infinite"></span><span style="position: absolute; left: 16px; top: 16px; width: 36px; height: 36px; border-radius: 50%; background: #ffd21f; border: 3px solid #14140f; display: flex; align-items: center; justify-content: center; font: 400 15px Bungee">4</span><div style="font: 400 17px Bungee">{{ v.tx.k251 }}</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45">{{ v.tx.k252 }}</div></div>
+</div>
+<PolicyForm kind="company" :t="t" :dir="v.tdir" style="flex: 1 1 420px; min-width: 0" />
+</div>
+</div>
+</section>
+
+<!-- CTA: the drive continues -->
+<section id="start" data-spy="start" style="position: relative; overflow: hidden; min-height: 680px; padding: 90px 24px 120px; text-align: center; background: #14140f; color: #14140f; border-top: 4px solid #14140f; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<canvas :ref="v.setCanvas2" role="img" aria-label="The same live drive as the top of the page, lit for your local time of day" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,20,15,.15), rgba(20,20,15,0) 40%, rgba(20,20,15,.35))"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 52%; width: min(70%, 760px); height: 30px; transform: translateX(-50%); background: conic-gradient(#fff 0 25%, #14140f 0 50%, #fff 0 75%, #14140f 0) 0 0 / 30px 30px; border: 3px solid #14140f; box-shadow: 0 8px 18px rgba(0,0,0,.35)"></div>
+<div aria-hidden="true" style="position: absolute; left: calc(50% - min(35%, 380px) - 6px); top: 52%; width: 8px; height: 46%; background: #14140f"></div>
+<div aria-hidden="true" style="position: absolute; right: calc(50% - min(35%, 380px) - 6px); top: 52%; width: 8px; height: 46%; background: #14140f"></div>
+<div aria-hidden="true" style="position: absolute; top: 34px; left: 6%; width: 70px; height: 48px; background: conic-gradient(#fff 0 25%, #14140f 0 50%, #fff 0 75%, #14140f 0) 0 0 / 24px 24px; border: 3px solid #14140f; transform-origin: 0 50%; animation: wave 1.2s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; top: 34px; right: 6%; width: 70px; height: 48px; background: conic-gradient(#fff 0 25%, #14140f 0 50%, #fff 0 75%, #14140f 0) 0 0 / 24px 24px; border: 3px solid #14140f; transform-origin: 100% 50%; animation: wave 1.2s ease-in-out infinite; animation-delay: -.6s"></div>
+<div class="rv" style="position: relative; z-index: 2; max-width: 860px; padding: 34px 32px 30px; border-radius: 22px; background: var(--sun); border: 4px solid #14140f; box-shadow: 10px 10px 0 #14140f; transform: translateY(-70px)">
+<h2 :dir="v.tdir" style="margin: 0 0 14px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(34px, 5vw, 64px); line-height: 1.05">{{ v.tx.k271 }}</h2>
+<p :dir="v.tdir" style="margin: 0 auto 26px; max-width: 640px; font-size: 19px; line-height: 1.5">{{ v.tx.k272 }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
+<a class="btn" href="#start" data-signup="slack" style="padding: 16px 26px; background: #14140f; color: #ffd21f; border: 3px solid #14140f; box-shadow: 5px 5px 0 #e5402b; text-decoration: none; font-family: Bungee, sans-serif; font-size: 17px">{{ v.tx.k273 }}</a>
+<a class="btn" href="#start" data-signup="teams" style="padding: 16px 26px; background: #14140f; color: #ffd21f; border: 3px solid #14140f; box-shadow: 5px 5px 0 #e5402b; text-decoration: none; font-family: Bungee, sans-serif; font-size: 17px">{{ v.tx.k274 }}</a>
+<a class="btn" href="#start" data-signup="gworkspace" style="padding: 16px 26px; background: #14140f; color: #ffd21f; border: 3px solid #14140f; box-shadow: 5px 5px 0 #e5402b; text-decoration: none; font-family: Bungee, sans-serif; font-size: 17px">{{ v.tx.k275 }}</a>
+<a class="btn" href="#pricing" style="padding: 16px 26px; background: #f6f0dc; border: 3px solid #14140f; text-decoration: none; font-family: Bungee, sans-serif; font-size: 17px">{{ v.tx.k38 }}</a>
+</div>
+<WaitlistForm :t="t" :dir="v.tdir" />
+<template v-if="v.off"><div style="margin-top: 18px"><button type="button" @click="v.startEngine" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; background: #14140f; color: #ffd21f; border: 3px solid #14140f; cursor: pointer; font: 700 13px 'JetBrains Mono', monospace; letter-spacing: .08em">{{ v.tx.k279 }}</button></div></template>
 </div>
 </section>
 
 <SiteFooter audience="companies" />
+
+<!-- scroll progress road -->
+<div aria-hidden="true" style="position: fixed; left: 0; right: 0; bottom: 0; height: 30px; background: #26261e; border-top: 3px solid #ffd21f; z-index: 20; overflow: hidden">
+<div style="position: absolute; left: 0; right: 0; top: 13px; height: 3px; background: repeating-linear-gradient(90deg, #ffd21f 0 22px, transparent 22px 44px); opacity: .6"></div>
+<div style="position: absolute; right: 8px; top: 5px; width: 18px; height: 18px; background: conic-gradient(#fff 0 25%, #000 0 50%, #fff 0 75%, #000 0) 0 0 / 9px 9px"></div>
+<svg class="roadcar" width="60" height="28" viewBox="0 0 60 28" style="position: absolute; top: 0; left: 0">
+<path d="M52 13 L60 8 L60 20 Z" fill="#fff6c4" opacity=".8" />
+<path d="M4 18 Q4 11 11 11 L17 11 L23 4 L37 4 L44 11 L50 12 Q53 14 53 18 L53 21 L4 21 Z" fill="#ffd21f" stroke="#14140f" stroke-width="1.5" />
+<path d="M25 6 L36 6 L40.5 11 L20 11 Z" fill="#9fd4f2" stroke="#14140f" />
+<g style="transform-origin: 14px 21px; animation: spin .5s linear infinite"><circle cx="14" cy="21" r="5" fill="#14140f" /><rect x="13.3" y="17" width="1.4" height="8" fill="#ffd21f" /></g>
+<g style="transform-origin: 42px 21px; animation: spin .5s linear infinite"><circle cx="42" cy="21" r="5" fill="#14140f" /><rect x="41.3" y="17" width="1.4" height="8" fill="#ffd21f" /></g>
+</svg>
+</div>
 </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, reactive, watch, onMounted, onBeforeUnmount } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
-import SignUpMenu from '../components/SignUpMenu.vue'
-import DriveHero from '../components/DriveHero.vue'
+import { useRoute } from 'vue-router'
 import SiteNav from '../components/SiteNav.vue'
 import SiteFooter from '../components/SiteFooter.vue'
-import VolumePricing from '../components/VolumePricing.vue'
-import {
-  addToPlatform, getPlatform, isChatPlatform, loadSavedPlatform, savePlatform,
-  type ChatPlatformId, type PlatformId,
-} from '../lib/platforms'
-import aidlLogo from '../assets/images/aidl-logo-licence.png'
-import licenceAvatar from '../assets/images/licence-avatar.svg'
-import licenceAvatar2 from '../assets/images/licence-avatar-2.svg'
-import licenceAvatar3 from '../assets/images/licence-avatar-3.svg'
-import { PRESETS, ARABIC_PRESETS, buildAvatarLayers, type AvatarConfig, type ShapeNode } from '../lib/avatar-parts'
-import { licenceSvg } from '../lib/licenceSvg'
-import { CARD_TOPICS, LIBRARY_SIZE, PLANS, STARTER_CARDS, type PlanKey } from '../lib/landingCards'
-import { joinWaitlist } from '../lib/waitlistApi'
-import { sendPolicyRequest } from '../lib/policyRequestApi'
+import { IMG } from '../site/images'
+import PolicyForm from '../site/forms/PolicyForm.vue'
+import WaitlistForm from '../site/forms/WaitlistForm.vue'
+import { useDesignPage } from '../site/page'
+import { useSitePage } from '../site/useSitePage'
+import Page from '../site/home/logic.js'
+import en from '../site/home/en.json'
+import css from '../site/home/page.css?inline'
+import '../site/site.css'
 
-type Platform = ChatPlatformId
-
-// "AI policy, built for you" — the "Build my AI policy" form (#policy).
-const POL_ROLES = ['CEO / founder', 'CIO / CTO', 'CISO / IT security', 'Legal / compliance', 'HR / people', 'Operations', 'Other']
-const POL_SIZES = ['Under 50', '50–249', '250–999', '1,000–4,999', '5,000+']
-const POL_NEEDS = ['A new AI policy', 'A review of our current policy', 'AIDL licenses for our employees']
-const pol = reactive({ name: '', email: '', role: POL_ROLES[0]!, company: '', country: '', employees: POL_SIZES[0]!, needs: [POL_NEEDS[0]!] })
-const polState = ref<'idle' | 'sending' | 'done' | 'error'>('idle')
-const polMsg = ref('')
-const polLocked = computed(() => polState.value === 'sending' || polState.value === 'done')
-
-async function submitPolicy() {
-  if (!pol.name || !pol.company) {
-    polState.value = 'error'
-    polMsg.value = 'Please fill in your name and company.'
-    return
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pol.email)) {
-    polState.value = 'error'
-    polMsg.value = 'Please enter a valid work email.'
-    return
-  }
-  polState.value = 'sending'
-  try {
-    await sendPolicyRequest({ ...pol, needs: [...pol.needs] })
-    polState.value = 'done'
-  } catch (e) {
-    polState.value = 'error'
-    polMsg.value = e instanceof Error ? e.message : 'Could not send your request. Please try again later.'
-  }
-}
-
-// "Not a company? Join the waitlist" box (bottom CTA) — individuals only;
-// the old individual pages stay on /classic but aren't linked from here.
-const wlEmail = ref('')
-const wlState = ref<'idle' | 'sending' | 'done' | 'error'>('idle')
-const wlMsg = ref('')
-
-async function submitWaitlist() {
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(wlEmail.value)) {
-    wlState.value = 'error'
-    wlMsg.value = 'Please enter a valid email address.'
-    return
-  }
-  wlState.value = 'sending'
-  wlMsg.value = ''
-  try {
-    await joinWaitlist(wlEmail.value)
-    wlState.value = 'done'
-    wlMsg.value = "You're on the list — we'll email you when personal licenses open."
-  } catch (e) {
-    wlState.value = 'error'
-    wlMsg.value = e instanceof Error ? e.message : 'Could not join the waitlist. Please try again later.'
-  }
-}
-
-// Sample licenses in the license designs (LicenseIssuedModal) other than
-// Road Sign, each with a different avatar (above the footer).
-const svgNode = (n: ShapeNode): string =>
-  `<${n.tag}${Object.entries(n.attrs ?? {}).map(([k, v]) => ` ${k}="${v}"`).join('')}>${(n.children ?? []).map(svgNode).join('')}</${n.tag}>`
-const presetAvatar = (p: AvatarConfig) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220">${buildAvatarLayers(p).map(svgNode).join('')}</svg>`)
-const owenAvatar = presetAvatar(PRESETS.find(p => p.name === 'Owen')!)
-// On the Arabic page the samples wear Arabic-world avatar presets instead: the Gulf, the Levant and North Africa.
-const arabicAvatars = ['Omar', 'Rana', 'Amine', 'Tilelli']
-  .map(n => ARABIC_PRESETS.find(p => p.name === n))
-  .filter((p): p is AvatarConfig & { name: string } => !!p)
-  .map(presetAvatar)
-const licenceStyles = [
-  { bg: '#16233a', ink: '#e8eef7', accent: '#ffcc00', numColor: '#ffcc00', number: 'AIDL-4417-0932', avatar: owenAvatar },
-  { bg: ['#f7f6f2', '#d9d7cd', '#f2f0e9'], ink: '#14140f', accent: '#e23a2e', numColor: '#c62f24', number: 'AIDL-5120-1187', avatar: licenceAvatar },
-  { bg: ['#ff9d00', '#e23a2e', '#7a1f2b'], ink: '#fff4dd', accent: '#ff9d00', numColor: '#fff4dd', number: 'AIDL-6083-2245', avatar: licenceAvatar2 },
-  { bg: '#12613c', ink: '#f2f7f2', accent: '#f5ecd2', numColor: '#f5ecd2', number: 'AIDL-7391-3306', avatar: licenceAvatar3 },
-]
-// The home page's Arabic switch (public/i18n/aidl-i18n.js) marks <html data-aidl-lang="ar">. It skips
-// SVG, so the sample licenses are redrawn in Arabic here when the page switches.
-const pageArabic = ref(false)
-const readLang = () => { pageArabic.value = document.documentElement.getAttribute('data-aidl-lang') === 'ar' }
-let langWatch: MutationObserver | null = null
-onMounted(() => {
-  readLang()
-  langWatch = new MutationObserver(readLang)
-  langWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-aidl-lang'] })
-})
-onBeforeUnmount(() => langWatch?.disconnect())
-const licenceSamples = computed(() => licenceStyles.map((t, i) => licenceSvg({
-  ...(pageArabic.value ? { name: 'اسمك', org: 'اسم مؤسستك', lang: 'ar' as const } : { name: 'Your Name', org: 'YOUR ORG NAME' }),
-  issued: '22/10/2026', expires: '22/10/2027', logo: aidlLogo, ...t,
-  ...(pageArabic.value && arabicAvatars[i] ? { avatar: arabicAvatars[i] } : {}),
-})))
-
-// "See the cards" — a plan switch (Trial / Basic / Advanced), the 15 real
-// topics and blurred previews of real card titles, like /plans in the product.
-const plan = ref<PlanKey>('basic')
-const pickedTopics = ref<string[]>(['Data Protection & Confidentiality', 'Output Verification & Model Limits', 'AI-Enabled Security Threats'])
-const cardsShown = ref(6)
-const planInfo = computed(() => PLANS.find(p => p.key === plan.value)!)
-// Trial: a card with each license, then two a week for its 7 days: the first 3 starter cards.
-const TRIAL_CARDS = STARTER_CARDS.slice(0, 3)
-const STARTER_TOPICS = [...new Set(TRIAL_CARDS.map(c => c.topic))]
-
-interface ShownCard { no: string; title: string; type: string; topic: string }
-
-// Trial is the fixed starter set; Basic uses the picked topics; Advanced all of them.
-function topicOn(topic: string) {
-  if (plan.value === 'trial') return STARTER_TOPICS.includes(topic)
-  if (plan.value === 'enterprise') return true
-  return pickedTopics.value.includes(topic)
-}
-
-// Trial shows its 3 cards; otherwise titles are taken in turn from each topic.
-const previewCards = computed<ShownCard[]>(() => {
-  if (plan.value === 'trial') return TRIAL_CARDS
-  const topics = CARD_TOPICS.filter(t => topicOn(t.title))
-  const out: ShownCard[] = []
-  const most = Math.max(0, ...topics.map(t => t.cards.length))
-  for (let i = 0; i < most; i++) {
-    for (const t of topics) {
-      const c = t.cards[i]
-      if (c) out.push({ ...c, topic: t.title })
-    }
-  }
-  return out
-})
-const visibleCards = computed(() => previewCards.value.slice(0, cardsShown.value))
-
-const topicNote = computed(() => {
-  if (plan.value === 'trial') return `Trial sends 3 starter cards in its 7 days · ${STARTER_TOPICS.length} topics`
-  if (plan.value === 'enterprise') return `All ${CARD_TOPICS.length} topics included`
-  return `${pickedTopics.value.length} of ${CARD_TOPICS.length} topics picked`
-})
-const planLine = computed(() => {
-  if (plan.value === 'trial') return 'The first 3 starter cards, two a week while your 7-day Trial lasts. Pick your own topics on Basic.'
-  if (plan.value === 'enterprise') return `The starter set plus cards from all ${CARD_TOPICS.length} topics, on the days and time you choose.`
-  return 'The starter set plus cards from the topics you pick, every Monday and Thursday.'
-})
-
-function setPlan(p: PlanKey) {
-  plan.value = p
-  cardsShown.value = 6
-}
-function toggleTopic(topic: string) {
-  if (plan.value !== 'basic') return
-  const i = pickedTopics.value.indexOf(topic)
-  if (i >= 0) pickedTopics.value.splice(i, 1)
-  else pickedTopics.value.push(topic)
-  cardsShown.value = 6
-}
-function pickAllTopics() {
-  pickedTopics.value = CARD_TOPICS.map(t => t.title)
-  cardsShown.value = 6
-}
-function clearTopics() {
-  pickedTopics.value = []
-  cardsShown.value = 6
-}
-
-// Navbar platform picker. `target` is any platform (what "Add" signs in to);
-// `platform` is the chat app whose look the page previews (.lp-pf-* classes
-// and the .lp-v-s / .lp-v-t / .lp-v-g text spans). Picking a learning
-// platform keeps the last chat preview.
-const PLATFORM_KEY = 'aidl-v2-pf'
-const platform = ref<Platform>('slack')
-try {
-  const saved = localStorage.getItem(PLATFORM_KEY)
-  if (saved === 'teams' || saved === 'gchat') platform.value = saved
-} catch (e) {}
-
-function setPlatform(p: Platform) {
-  platform.value = p
-  try { localStorage.setItem(PLATFORM_KEY, p) } catch (e) {}
-}
-
-const target = ref<PlatformId>(loadSavedPlatform(platform.value))
-if (isChatPlatform(target.value)) platform.value = target.value
-watch(target, (id) => {
-  savePlatform(id)
-  if (isChatPlatform(id)) setPlatform(id)
-  else if (id === 'gworkspace') setPlatform('gchat') // preview the page in its Google look
-})
-
-// "Add to …" — the navbar picker, the "Where it runs" cards and the bottom
-// CTA all use the same organization sign-in (lib/platforms.ts).
-// The Hospitals page's "Get your staff licensed" comes here with ?for=hospital; anyone else is a company.
+// The page's data is in src/site/home/logic.js, its texts in en.json and tr/<language>.json.
+const { v, t, ready } = useDesignPage(Page, { title: "AI Driving License: your AI policy, agreed and licensed", en, css, load: import.meta.glob('../site/home/tr/*.json') })
 const route = useRoute()
-const signupKind = computed(() => (route.query.for === 'hospital' ? 'hospital' : 'company'))
-function addTo(p: PlatformId) {
-  // 'gchat' is only the Google look of the page; the sign-up is Google Workspace's.
-  return addToPlatform(p === 'gchat' ? 'gworkspace' : p, signupKind.value)
-}
-
-// "Sign up ▾" in the navbar: remember the platform (the page previews it), then sign up there.
-function signUp(p: PlatformId) {
-  target.value = p
-  return addTo(p)
-}
-
-const heroSteps = [
-  { title: 'AI policy', note: 'Approved · v1', state: 'done' },
-  { title: 'Add admins', note: '2 admins', state: 'done' },
-  { title: 'Add team', note: '3 free seats', state: 'now', action: 'Add people' },
-  { title: 'Approve cards', note: '3 starter cards waiting', state: 'lock' },
-  { title: 'Start', note: 'Needs starter cards approved', state: 'lock' },
-  { title: 'Licenses & cards', note: '', state: 'lock' },
-]
-
-// Steppers: t/s = tab title/subtitle, h/w = heading/why, m = mock message
-// markup, f = facts. All static HTML, rendered with v-html.
-interface Step { t: string; s: string; h: string; w: string; m: string; f?: string[] }
-
-function B(t: string, p?: number) {
-  return '<span class="lp-sb' + (p ? ' lp-pri' : '') + '">' + t + '</span>'
-}
-// LinkedIn's official "in" logo (blue square, white "in"), for the Share on LinkedIn button
-const LI = '<svg class="lp-li" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>'
-// One row of the "Add a policy card" picker: emoji, topic, point no., status, Choose/Edit.
-// Topic names and icons are the product's own (backend api/data/ai_policy_bank.json), word for word.
-function PC(e: string, t: string, n: number, sub: string, sent?: number) {
-  return '<div class="lp-pc"><span><b>' + e + ' ' + t + '</b> <i>&middot; point ' + n + '</i><small>' + sub + '</small></span>' + B(sent ? 'Edit' : 'Choose', sent ? 0 : 1) + '</div>'
-}
-
-const ADMIN: Step[] = [
-{t:'AI policy',s:'One policy card at a time',h:'Build your AI policy one card at a time',w:'14 short topics, about a minute each. Each topic is one short card your team agrees to &mdash; send as many as you like, in any order.',
- m:'<div class="lp-card"><p class="lp-ct">Add a policy card</p><div class="lp-aupb"><div class="lp-aupb-r"><b>AI POLICY</b><span>2 OF 14 SENT</span></div><div class="lp-aupb-r"><span>PICK ONE TOPIC &middot; ABOUT 1 MINUTE</span><span class="lp-aupb-org">NORTHWIND</span></div><div class="lp-aupb-bar lp-aupb-14">'+Array.from({length:14},(_,i)=>i===4||i===7?'<i class="lp-on"></i>':'<i></i>').join('')+'</div></div><div class="lp-pcl">'+PC('&#128101;','Who this policy covers',1,'3 questions')+PC('&#128241;','Personal accounts &amp; phones',5,'<span class="lp-ok">&#10003;</span> Sent &middot; 1 agreed',1)+'<p class="lp-cs" style="margin:8px 0 0">+ 12 more topics &middot; Approved AI tools, AI note-takers, AI agents&hellip;</p></div><div class="lp-btns" style="margin-top:12px">'+B('&#128228; Upload your own AUP instead')+B('&#127963;&#65039; Your regulators')+'</div></div><div class="lp-card"><p class="lp-ct">&#9989; 1 &middot; Your AI policy <span style="font-weight:400;color:#616061">&middot; 2 of 14 policy cards approved</span></p><div class="lp-row">&#9989; &#128241; <span><b>Personal accounts &amp; phones</b> <span style="color:#616061">&middot; approved &middot; goes out when you start</span></span></div><div class="lp-row">&#9989; &#128269; <span><b>Check before you send</b> <span style="color:#616061">&middot; approved &middot; goes out when you start</span></span></div><p class="lp-cs" style="margin:8px 0 10px">9 of 9 AI apps approved</p><div class="lp-btns">'+B('&#128204; Add a policy card',1)+B('&#128228; Upload your own AUP')+B('&#127963;&#65039; Your regulators')+B('&#128196; View policy')+B('&#129302; AI apps')+B('&#128187; IT apps')+'</div></div>',
- f:['Choose a topic to write its card; Edit any card you already sent','Already have a policy? Upload your own AUP instead','Your regulators shows the rules that apply to your company','AI apps and IT apps lists show what is allowed or blocked, and what data each may use']},
-{t:'Add admins',s:'Optional &middot; scoped rights',h:'Co-admins with only the keys they need',w:'Pick a person and tick what they may do. They join the channel and get their own Admin Center showing only those rights.',
- m:'<div class="lp-card"><p class="lp-ct">Add another admin &middot; Dan Okafor</p><p class="lp-cs">Permissions (optional)</p><div class="lp-perms"><span class="lp-perm lp-on"><b>Approve Apps</b> &mdash; change the AI / IT app lists</span><span class="lp-perm lp-on"><b>Access Cards</b> &mdash; view and send reference cards</span><span class="lp-perm"><b>Request New Cards</b> &mdash; request new awareness cards for review</span><span class="lp-perm"><b>Manage admins</b> &mdash; add, edit and remove admins</span><span class="lp-perm"><b>Manage plan &amp; billing</b> &mdash; upgrade the plan</span><span class="lp-perm lp-on"><b>Approve cards</b> &mdash; approve the cards sent to the team</span></div><p class="lp-cs" style="margin:10px 0 0">You can only give the permissions you have yourself. &middot; 5 of 50 admin seats used</p><div class="lp-btns" style="margin-top:12px">'+B('Send Admin Invite',1)+'</div></div>',
- f:['Edit or Remove next to any admin','A removed admin is taken out of AIDL completely','The Master admin can never be removed']},
-{t:'Add team',s:'Invite up to your seats',h:'Bring people into #aidl',w:'AIDL lists Slack people not yet in the channel. Select some or all &mdash; never more than your free seats.',
- m:'<div class="lp-card"><p class="lp-ct">Add your team</p><p class="lp-cs">Pick the people who should earn an AI license</p><div class="lp-row"><span class="lp-chip">&#9989; Select all people (4)</span></div><div class="lp-row"><span class="lp-chip lp-on">Aisha Khan</span></div><div class="lp-row"><span class="lp-chip lp-on">Marcus Webb</span></div><div class="lp-row"><span class="lp-chip lp-on">Lena Fischer</span></div><div class="lp-row"><span class="lp-chip">Sam Ortiz</span></div><p class="lp-cs" style="margin:10px 0 0">3 seats left on your Trial plan (2 of 5 used)</p><div class="lp-btns" style="margin-top:10px">'+B('Add people',1)+'</div></div>',
- f:['Each person gets an AIDL account and a private Welcome message','If AIDL can&rsquo;t message someone, you get a private warning','Plan full? Anyone added to the channel is taken out again, and told why']},
-{t:'Approve cards',s:'Nothing goes out unapproved',h:'You decide every card that reaches the team',w:'Start with the 3 onboarding cards, then work through the awareness cards month by month. Preview every card exactly as your team will see it.',
- m:'<div class="lp-card"><p class="lp-ct">Onboarding cards</p><div class="lp-row">AI Acceptable Use Policy<span class="lp-r"><span class="lp-st-tag lp-g">APPROVED</span></span></div><div class="lp-row">Traffic Light Check<span class="lp-r"><span class="lp-st-tag lp-g">APPROVED</span></span></div><div class="lp-row">The Highway Code<span class="lp-r">'+B('Preview')+' '+B('Approve',1)+'</span></div></div><div class="lp-card"><p class="lp-ct">Awareness cards &middot; Month 2 of 12</p><p class="lp-cs">Cards 9&ndash;16 &middot; each card: Preview, Approve, Skip or Swap</p><div class="lp-btns">'+B('Approve month 2',1)+B('&larr; Month 1')+B('Month 3 &rarr;')+'</div></div>',
- f:['Approve all, a month, or card by card &mdash; Preview, Approve, Skip or Swap','A late approval never blocks the team: the next approved card goes instead','Approvers are warned before approved cards run out','See most and least read, and % who tapped Got it']},
-{t:'Start',s:'One button for everyone',h:'Press Start, and everyone gets their Welcome',w:'Unlocks once your team is added and the 3 onboarding cards are approved. People who join later start automatically.',
- m:'<div class="lp-card"><p class="lp-ct">Ready to start</p><p class="lp-cs">12 people in #aidl</p><div class="lp-btns">'+B('Start for 12',1)+'</div></div><div class="lp-card"><p class="lp-ct">Progress</p><div class="lp-row">Agreed to the policy<span class="lp-r">8 of 12</span></div><div class="lp-bar2"><i style="width:67%"></i></div><div class="lp-row">Licensed<span class="lp-r">5 of 12</span></div><div class="lp-bar2"><i style="width:42%"></i></div><div class="lp-btns" style="margin-top:10px">'+B('Remind people who haven&rsquo;t finished')+'</div></div>',
- f:['A reminder re-sends each person the exact card they&rsquo;re stuck on','Changed the policy? Approve the new version, then Send new version so everyone agrees again']},
-{t:'Licenses &amp; cards',s:'Coverage you can prove',h:'Who is licensed, who has read what',w:'Licensed counts, people waiting for a seat, and this month&rsquo;s card reads &mdash; in the same message.',
- m:'<div class="lp-card"><div class="lp-row"><b>Cards acknowledged this month</b><span class="lp-r"><b style="color:#1d1c1d;font-size:15px">81%</b></span></div><div class="lp-row">Licensed<span class="lp-r"><span class="lp-st-tag lp-g">9 of 12</span></span></div><div class="lp-row">Waiting for a seat<span class="lp-r"><span class="lp-st-tag lp-a">1</span></span></div><div class="lp-row">Last week<span class="lp-r">24 sent &middot; 20 acknowledged</span></div><div class="lp-btns" style="margin-top:10px">'+B('View team progress',1)+B('Export coverage')+B('Acknowledgement alerts')+'</div></div><div class="lp-card"><p class="lp-ct">Overdue &middot; reminded 3+ days ago</p><div class="lp-row">Sam Ortiz &middot; Card 7<span class="lp-r">'+B('Remind')+'</span></div><div class="lp-row">Lena Fischer &middot; Card 6<span class="lp-r">&#9989; Reminded by an admin</span></div></div>',
- f:['Export coverage as CSV &mdash; a copy also arrives by message','Remind tells the person the admin asked','Alerts: none, one a day, or every Got it &mdash; plus late-person alerts']}
-];
-const USER: Step[] = [
-{t:'Welcome',s:'About 10 minutes',h:'&ldquo;Hi Your Name, welcome to your AI Driving License&rdquo;',w:'A private message with the three steps ahead. If the admin hasn&rsquo;t started yet, it says the first card arrives soon.',
- m:'<div class="lp-card"><p class="lp-ct">Welcome to your AI Driving License</p><p class="lp-cs">About 10 minutes &middot; 3 cards</p><div class="lp-row">1 &middot; AI policy</div><div class="lp-row">2 &middot; Traffic Light</div><div class="lp-row">3 &middot; Highway Code</div><div class="lp-btns" style="margin-top:10px">'+B('Let&rsquo;s go',1)+'</div></div>'},
-{t:'AI policy',s:'Card 1 of 3 &middot; 14 points',h:'Agree to the policy, point by point',w:'Each point is a picture in the same message, with a progress bar. One tap per point.',
- m:'<div class="lp-card"><p class="lp-ct">Card 1 of 3 &middot; AI policy</p><p class="lp-cs">Point 3 of 14 &middot; Approved AI tools</p><div class="lp-bar2"><i style="width:21%"></i></div><div class="lp-btns" style="margin-top:10px">'+B('I agree to point 3',1)+'</div></div><div class="lp-card"><p class="lp-ct"><span class="lp-ok">&#10003;</span> I agreed to all 14 points</p><p class="lp-cs" style="margin:0">Card turns green &middot; AGREED</p></div>'},
-{t:'Traffic Light',s:'Card 2 of 3',h:'What&rsquo;s safe to share with AI',w:'Three colours, one decision before every prompt.',
- m:'<div class="lp-card"><p class="lp-ct">Card 2 of 3 &middot; Traffic Light</p><div class="lp-tl" style="margin:8px 0 12px"><div class="lp-g"><b>Green</b>Safe to share</div><div class="lp-a"><b>Amber</b>Be careful</div><div class="lp-r"><b>Red</b>Never share with AI</div></div><div class="lp-btns">'+B('Got it. Next: The Highway Code &rarr;',1)+'</div></div>'},
-{t:'Highway Code',s:'Card 3 of 3 &middot; 5 rules',h:'The five everyday rules',w:'The rules every new driver follows when using AI at work.',
- m:'<div class="lp-card"><p class="lp-ct">Card 3 of 3 &middot; Highway Code</p><p class="lp-cs">5 everyday rules for using AI</p><div class="lp-bar2"><i style="width:100%"></i></div><div class="lp-btns" style="margin-top:10px">'+B('Got it. Get my license',1)+'</div></div><div class="lp-card"><p class="lp-ct">Your next card is on its way</p><p class="lp-cs" style="margin:0">Shown if the admin hasn&rsquo;t approved the next card yet &mdash; it arrives by itself.</p></div>'},
-{t:'Avatar',s:'One quick step',h:'Create your avatar',w:'It goes on your license. Make it from the Welcome message or after the cards &mdash; your license arrives as soon as it&rsquo;s saved.',
- m:'<div class="lp-card" style="display:flex;gap:14px;align-items:center"><img class="lp-lic-av" style="flex:none" src="'+licenceAvatar+'" alt="" /><div><p class="lp-ct">Create my avatar</p><p class="lp-cs">Shown on your license</p><div class="lp-btns">'+B('Create my avatar',1)+'</div></div></div><div class="lp-card"><p class="lp-ct">Almost there</p><p class="lp-cs" style="margin:0">No free seat? The license is issued as soon as one opens.</p></div>'},
-{t:'License',s:'Valid for your plan: 7 days on Trial, 1 year paid',h:'&ldquo;You&rsquo;re road-ready!&rdquo;',w:'Name, avatar, license number, company and logo &mdash; ready to download or post. The same message says when your next card arrives.',
- m:'<div class="lp-card"><p class="lp-ct">&#127881; You&rsquo;re road-ready, Your Name!</p><p class="lp-cs">All three cards done and the policy agreed &middot; <b style="color:#1a7f37">ISSUED</b> &middot; valid till <b>22 October 2027</b></p><div class="lp-lic-img">'+licenceSvg({name:'Your Name',org:'YOUR ORG NAME',number:'AIDL-4417-0932',issued:'22/10/2026',expires:'22/10/2027',logo:aidlLogo,avatar:licenceAvatar})+'</div><div class="lp-row" style="margin-top:10px">&#9989; Northwind AUP agreed &middot; &#9989; Traffic Light Check &middot; &#9989; The Highway Code</div><p class="lp-cs" style="margin:6px 0 0">&#128467;&#65039; Your next card arrives <b>Tuesday, 27 October</b>.</p><div class="lp-btns" style="margin-top:12px">'+B('Download license',1)+B(LI+'Share on LinkedIn')+B('☰ Menu')+'</div></div>'}
-];
-
-const adminStep = ref(0)
-const userStep = ref(0)
-const adminCur = computed(() => ADMIN[adminStep.value]!)
-const userCur = computed(() => USER[userStep.value]!)
+const { onClick } = useSitePage(() => (route.query.for === 'hospital' ? 'hospital' : 'company'))
 </script>
-
-<style>
-/* Landing page — "AI Driving License v2" design. Every class is prefixed
-   lp- so the global portal / classic-site stylesheets can't leak in. */
-.lp-root{--cream:#f5ecd2;--cream-2:#f0e3bd;--cream-3:#e6d8a8;--asphalt:#14140f;--asphalt-2:#1f1e16;--yellow:#ffcc00;--amber:#ff9d00;--red:#e23a2e;--green:#2ec866;--green-ink:#0d6b38;--sky:#6fb3e0;--ink:#14140f;--muted:#5f5843;--line:#d8c98f}
-:where(.lp-root),:where(.lp-root) *,:where(.lp-root) *::before,:where(.lp-root) *::after{box-sizing:border-box}
-.lp-root{min-height:100vh;background:var(--cream);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif}
-.lp-root{overflow-x:clip}
-:where(.lp-root) a{color:var(--ink)}
-:where(.lp-root) a:hover{color:var(--red)}
-.lp-wrap{max-width:1320px;margin:0 auto;padding:0 48px}
-.lp-d{font-family:"Bungee",sans-serif;font-weight:400;letter-spacing:.01em}
-.lp-m{font-family:"JetBrains Mono",monospace}
-.lp-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;background:var(--ink);color:var(--cream);border:3px solid var(--ink);font-family:"Bungee",sans-serif;font-size:14px;text-decoration:none;box-shadow:4px 4px 0 var(--yellow);transition:transform .12s,box-shadow .12s;cursor:pointer}
-.lp-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--yellow);color:var(--cream)}
-.lp-btn.lp-y{background:var(--yellow);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
-.lp-btn.lp-y:hover{box-shadow:6px 6px 0 var(--ink);color:var(--ink)}
-.lp-btn.lp-ghost{background:transparent;color:var(--ink);box-shadow:none}
-.lp-btn.lp-ghost:hover{background:var(--cream-2)}
-.lp-eb{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.16em;background:var(--ink);color:var(--yellow);padding:6px 11px;margin-bottom:18px}
-.lp-h2{font-family:"Bungee",sans-serif;font-weight:400;font-size:clamp(34px,4.6vw,60px);line-height:1;margin:0 0 16px;text-wrap:balance}
-.lp-lede{font-size:19px;line-height:1.55;max-width:62ch;margin:0;text-wrap:pretty}
-.lp-band{padding:110px 0;border-bottom:4px solid var(--ink)}
-.lp-band.lp-dark{background:var(--asphalt);color:var(--cream)}
-.lp-band.lp-dark .lp-eb{background:var(--yellow);color:var(--ink)}
-.lp-band.lp-dark a{color:var(--yellow)}
-/* NAV */
-.lp-nav{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:3px solid var(--ink)}
-.lp-nav-in{display:flex;align-items:center;gap:30px;height:74px}
-.lp-brand{display:flex;align-items:center;gap:11px;font-family:"Bungee",sans-serif;font-size:20px;text-decoration:none;color:var(--ink)}
-.lp-bm{width:46px;height:46px;display:block;object-fit:contain;flex:none}
-.lp-nl{display:flex;gap:26px}
-.lp-nl a{text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
-.lp-nl a.lp-active{color:var(--red);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
-.lp-ncta{margin-left:auto;display:flex;gap:12px;align-items:center}
-.lp-ncta .lp-btn{padding:9px 14px;font-size:12px;gap:8px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
-.lp-ncta .lp-btn:hover{box-shadow:5px 5px 0 var(--ink)}
-.lp-burger{display:none;flex:none;width:44px;height:44px;padding:0;background:var(--yellow);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-.lp-burger i{display:block;width:20px;height:3px;background:var(--ink);transition:transform .15s,opacity .15s}
-.lp-burger.lp-open{background:var(--ink)}
-.lp-burger.lp-open i{background:var(--yellow)}
-.lp-burger.lp-open i:nth-child(1){transform:translateY(8px) rotate(45deg)}
-.lp-burger.lp-open i:nth-child(2){opacity:0}
-.lp-burger.lp-open i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-.lp-mnav{position:absolute;left:0;right:0;top:100%;background:var(--cream);border-top:3px solid var(--ink);border-bottom:4px solid var(--ink);box-shadow:0 8px 0 rgba(20,20,15,.15);max-height:calc(100vh - 74px);overflow-y:auto}
-.lp-mnav .lp-wrap{display:flex;flex-direction:column;padding-top:8px;padding-bottom:12px}
-.lp-mnav a{display:block;padding:14px 0;font-family:"Bungee",sans-serif;font-size:17px;text-decoration:none;border-bottom:2px dashed var(--line)}
-.lp-mnav a:last-child{border-bottom:0}
-.lp-mnav a.lp-active{color:var(--red)}
-.lp-mnav a.lp-active::before{content:"▶ ";font-size:12px;vertical-align:2px}
-@media(min-width:1241px){.lp-mnav{display:none!important}}
-@media(max-width:1240px){.lp-nl{display:none}.lp-burger{display:flex}}
-@media(min-width:1241px) and (max-width:1400px){.lp-nav-in{gap:22px}.lp-nl{gap:18px}.lp-nl a{font-size:14px}}
-/* Schools / Hospitals landing pages: two small buttons in the bar, inside the menu on smaller screens */
-.lp-seg{display:flex;gap:8px;flex:none}
-.lp-seg-btn{display:inline-flex;align-items:center;padding:7px 12px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font-family:"Bungee",sans-serif;font-size:11px;letter-spacing:.02em;text-decoration:none;cursor:pointer;justify-content:center;white-space:nowrap;transition:transform .12s,box-shadow .12s}
-.lp-seg-btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink);background:var(--yellow);color:var(--ink)}
-.lp-mseg{display:flex;gap:10px;padding:14px 0 4px}
-.lp-mnav .lp-mseg .lp-seg-btn{flex:1;text-align:center;padding:12px;font-size:14px;border-bottom:2px solid var(--ink)}
-@media(min-width:1241px) and (max-width:1400px){.lp-seg{gap:6px}.lp-seg-btn{padding:6px 9px;font-size:10px}}
-@media(max-width:1240px){.lp-seg{display:none}}
-/* HERO / WINDSHIELD */
-.lp-hero{position:relative;height:880px;overflow:hidden;background:linear-gradient(180deg,#98c8eb 0%,#c8e0f0 45%,#e9d398 60%,#c98c4a 75%,#4a3a25 100%);border-bottom:6px solid var(--ink)}
-.lp-sun{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#ffdd55 0%,#ff9d00 60%,transparent 70%);filter:blur(2px)}
-.lp-cloud{position:absolute;background:var(--cream);border:3px solid var(--ink);border-radius:40px;animation:lp-drift 40s linear infinite alternate}
-.lp-cloud.lp-c1{width:120px;height:40px;top:80px;left:12%}
-.lp-cloud.lp-c2{width:90px;height:30px;top:140px;left:70%;animation-duration:52s}
-.lp-cloud.lp-c3{width:160px;height:44px;top:60px;left:60%;animation-duration:64s}
-@keyframes lp-drift{to{transform:translateX(60px)}}
-.lp-mtn{position:absolute;bottom:38%;width:0;height:0;border-style:solid}
-.lp-mtn.lp-m1{left:8%;border-width:0 90px 80px 90px;border-color:transparent transparent #6e5a3a transparent}
-.lp-mtn.lp-m2{left:22%;border-width:0 120px 110px 120px;border-color:transparent transparent #5a4830 transparent}
-.lp-mtn.lp-m3{right:12%;border-width:0 140px 130px 140px;border-color:transparent transparent #6e5a3a transparent}
-.lp-road{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;height:55%;background:var(--asphalt);clip-path:polygon(38% 0,62% 0,100% 100%,0% 100%)}
-.lp-road-dash{position:absolute;left:0;right:0;bottom:0;height:55%;pointer-events:none}
-.lp-road-dash svg{width:100%;height:100%;overflow:visible}
-.lp-dash-stroke{stroke:#f6f1de;stroke-width:14;stroke-dasharray:36 44;stroke-linecap:square;fill:none;animation:lp-dashmove 1.8s linear infinite}
-@keyframes lp-dashmove{from{stroke-dashoffset:0}to{stroke-dashoffset:-80}}
-.lp-road-sign{position:absolute;display:flex;flex-direction:column;align-items:center}
-.lp-road-sign .lp-post{width:5px;background:#6b5b3e;height:60px}
-.lp-road-sign .lp-plate{background:var(--yellow);color:var(--ink);border:4px solid var(--ink);padding:10px 14px;font-family:"Bungee",sans-serif;font-size:13px;box-shadow:4px 4px 0 rgba(0,0,0,.4);text-align:center;line-height:1.05}
-.lp-road-sign .lp-plate.lp-diamond{width:100px;height:100px;transform:rotate(45deg);display:grid;place-items:center;padding:0}
-.lp-road-sign .lp-plate.lp-diamond>span{display:block;transform:rotate(-45deg);font-size:11px}
-.lp-road-sign .lp-plate.lp-round{border-radius:50%;width:84px;height:84px;display:grid;place-items:center;padding:0}
-.lp-road-sign .lp-plate.lp-green{background:var(--green)}
-.lp-road-sign .lp-plate.lp-red{background:var(--red);color:var(--cream)}
-.lp-road-sign .lp-plate.lp-white{background:var(--cream)}
-.lp-rs-1{left:6%;bottom:30%}
-.lp-rs-1 .lp-post{height:80px}
-.lp-rs-2{right:7%;bottom:26%}
-.lp-rs-2 .lp-post{height:100px}
-.lp-rs-3{left:16%;bottom:18%}
-.lp-rs-3 .lp-post{height:110px}
-.lp-rs-4{right:18%;bottom:14%}
-.lp-rs-4 .lp-post{height:130px}
-.lp-hero-headline{position:absolute;left:50%;top:48px;transform:translateX(-50%);text-align:center;z-index:9;width:min(1100px,92%)}
-.lp-hero-eyebrow{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--ink);color:var(--yellow);padding:8px 18px;font-family:"Bungee",sans-serif;font-size:13px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--red);margin-bottom:22px}
-.lp-hero-eyebrow .lp-blink{width:10px;height:10px;border-radius:50%;background:var(--red);animation:lp-blink 1s steps(2) infinite}
-@keyframes lp-blink{50%{opacity:.15}}
-.lp-hero-title{font-family:"Bungee",sans-serif;font-weight:400;font-size:clamp(56px,9vw,132px);line-height:.92;color:var(--ink);text-shadow:6px 6px 0 var(--yellow);margin:0}
-.lp-hero-title .lp-l2{display:block;color:var(--red);text-shadow:6px 6px 0 var(--ink)}
-.lp-hero-sub{margin-top:24px;font-size:19px;line-height:1.5;max-width:640px;color:var(--ink);font-weight:500;background:rgba(245,236,210,.82);padding:10px 18px;border:2px solid var(--ink);display:inline-block;text-wrap:pretty}
-.lp-dashboard{position:absolute;left:0;right:0;bottom:0;height:280px;z-index:8}
-.lp-dash-bg{position:absolute;inset:0;background:linear-gradient(180deg,#2a2820 0%,#14140f 60%,#0a0a07 100%);clip-path:polygon(0 30%,12% 12%,88% 12%,100% 30%,100% 100%,0 100%);border-top:4px solid var(--ink)}
-.lp-dash-inner{position:absolute;inset:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:70px 80px 30px;color:var(--cream)}
-.lp-gauge-cluster{display:flex;gap:30px;align-items:center}
-.lp-gauge{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#1e1c16,#0a0a07 70%);border:4px solid #3a3528;position:relative;box-shadow:inset 0 0 18px rgba(0,0,0,.7)}
-.lp-gauge .lp-tick{position:absolute;left:50%;top:6px;width:2px;height:8px;background:var(--cream-2);opacity:.6;transform-origin:50% 49px}
-.lp-gauge .lp-needle{position:absolute;left:50%;bottom:50%;width:3px;height:42px;background:var(--red);transform-origin:50% 100%;transform:translateX(-50%) rotate(35deg);border-radius:2px;animation:lp-needle 3.2s ease-in-out infinite alternate}
-.lp-gauge.lp-lvl .lp-needle{background:var(--green);animation-duration:4.4s}
-@keyframes lp-needle{from{transform:translateX(-50%) rotate(-40deg)}to{transform:translateX(-50%) rotate(55deg)}}
-.lp-gauge .lp-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink)}
-.lp-gauge .lp-label{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--cream-2);white-space:nowrap}
-.lp-wheel{width:320px;height:320px;border-radius:50%;border:22px solid var(--yellow);background:radial-gradient(circle at 50% 50%,transparent 0 70px,var(--ink) 71px 75px,transparent 76px);position:relative;box-shadow:0 -10px 30px rgba(0,0,0,.5),0 0 0 4px var(--ink),inset 0 0 0 4px var(--ink),inset 0 0 22px rgba(0,0,0,.45);margin-top:-120px;animation:lp-steer 6s ease-in-out infinite}
-.lp-wheel-stitch{position:absolute;inset:-12px;border-radius:50%;border:2px dashed rgba(20,20,15,.45);pointer-events:none}
-@keyframes lp-steer{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-.lp-wheel::before,.lp-wheel::after{content:"";position:absolute;left:50%;top:50%;background:var(--cream);border:3px solid var(--ink);transform:translate(-50%,-50%);border-radius:8px;box-shadow:0 3px 0 rgba(0,0,0,.35)}
-.lp-wheel::before{width:20px;height:204px}
-.lp-wheel::after{width:204px;height:20px}
-.lp-wheel-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:116px;height:116px;border-radius:50%;background:var(--ink);border:3px solid var(--cream);display:grid;place-items:center;box-shadow:0 0 0 3px var(--ink),0 6px 14px rgba(0,0,0,.5);z-index:2}
-.lp-wheel-hub-inner{width:94px;height:94px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center;overflow:hidden}
-.lp-wheel-hub-inner img{width:100%;height:100%;object-fit:contain;display:block;transform:scale(1.12)}
-.lp-infotainment{background:#0a0a07;border:3px solid #3a3528;border-radius:10px;padding:16px 18px;color:var(--green);font-family:"JetBrains Mono",monospace;width:290px;margin-inline-start:auto;box-shadow:inset 0 0 20px rgba(0,0,0,.8)}
-.lp-infotainment .lp-row{display:flex;justify-content:space-between;font-size:11px;color:var(--cream-2)}
-.lp-infotainment .lp-big{font-family:"Bungee",sans-serif;color:var(--yellow);font-size:20px;margin:6px 0 8px}
-.lp-infotainment .lp-bar{height:8px;background:#2a2820;border-radius:4px;overflow:hidden;margin-top:10px}
-.lp-infotainment .lp-bar>i{display:block;height:100%;width:33%;background:var(--green);animation:lp-fill 6s ease-in-out infinite alternate}
-@keyframes lp-fill{to{width:83%}}
-.lp-hcta{display:flex;gap:14px;flex-wrap:wrap}
-.lp-acp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
-.lp-hstats{display:flex;border:3px solid var(--ink);background:var(--cream);box-shadow:5px 5px 0 var(--ink);width:fit-content;max-width:100%;flex-wrap:wrap;margin-top:26px}
-.lp-hstats div{padding:12px 18px;border-right:3px solid var(--ink)}
-.lp-hstats div:last-child{border-right:0}
-.lp-hstats b{display:block;font-family:"Bungee",sans-serif;font-weight:400;font-size:24px;line-height:1}
-.lp-hstats span{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;color:var(--muted)}
-@media(max-width:1000px){.lp-rs-3,.lp-rs-4{display:none}.lp-dash-inner{grid-template-columns:1fr auto 1fr;padding:70px 24px 30px}.lp-infotainment{width:220px}.lp-wheel{width:200px;height:200px;margin-top:-60px}.lp-acp{grid-template-columns:1fr}}
-@media(max-width:640px){.lp-hero{height:820px}.lp-rs-1,.lp-rs-2,.lp-infotainment,.lp-gauge-cluster{display:none}.lp-dash-inner{grid-template-columns:1fr;justify-items:center}.lp-wheel{margin:-15px auto 0}.lp-hero-sub{font-size:16px}}
-/* SLACK WINDOW MOCK */
-.lp-win{background:#fff;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);display:grid;grid-template-columns:150px minmax(0,1fr);min-height:520px;font-size:13.5px;color:#1d1c1d}
-.lp-win-sb{background:#3f0e40;color:#cfc3cf;padding:14px 0;font-size:13px}
-.lp-win-sb .lp-ws{color:#fff;font-weight:700;padding:0 14px 12px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:10px}
-.lp-win-sb .lp-ch{padding:4px 14px}
-.lp-win-sb .lp-ch.lp-on{background:#1164a3;color:#fff;font-weight:700}
-.lp-win-sb .lp-sec{padding:12px 14px 4px;font-size:11px;opacity:.7}
-.lp-win-main{display:flex;flex-direction:column;min-width:0}
-.lp-win-top{border-bottom:1px solid #e2e2e2;padding:11px 16px;font-weight:800;display:flex;align-items:center;gap:8px}
-.lp-win-top small{font-weight:400;color:#616061;font-size:12px}
-.lp-win-top .lp-pin{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;background:#fff6cc;border:1px solid #e8d16a;padding:2px 6px;color:#5c4b00}
-.lp-msg{padding:16px;display:flex;gap:10px}
-.lp-av{width:36px;height:36px;flex:none;border-radius:6px;background:var(--yellow);border:2px solid var(--ink);display:grid;place-items:center;font-family:"Bungee",sans-serif;font-size:12px;color:var(--ink)}
-.lp-mh{display:flex;gap:7px;align-items:center;margin-bottom:6px}
-.lp-mh strong{font-weight:800}
-.lp-app{font-size:9.5px;font-weight:700;background:#e8e8e8;color:#616061;padding:1px 4px;border-radius:2px}
-.lp-mt{font-size:11.5px;color:#616061}
-.lp-ac{border:1px solid #e2e2e2;border-radius:8px;overflow:hidden}
-.lp-ac-hd{background:var(--asphalt);color:var(--cream);padding:12px 14px;display:flex;align-items:center;gap:10px}
-.lp-ac-hd .lp-d{font-size:14px;color:var(--yellow)}
-.lp-ac-hd .lp-m{font-size:10px;letter-spacing:.08em;margin-left:auto;opacity:.8}
-.lp-ac-plan{padding:10px 14px;background:#fafafa;border-bottom:1px solid #eee;font-size:12px;color:#454245;display:flex;gap:14px;flex-wrap:wrap}
-.lp-ac-plan b{color:#1d1c1d}
-.lp-prog{padding:10px 14px 4px}
-.lp-prog .lp-bar{height:8px;background:#eee;border-radius:4px;overflow:hidden}
-.lp-prog .lp-bar i{display:block;height:100%;background:var(--green);width:33%}
-.lp-prog .lp-lb{font-size:11.5px;color:#616061;margin-top:6px}
-.lp-steps{padding:4px 14px 12px}
-.lp-st{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f1f1f1}
-.lp-st:last-child{border-bottom:0}
-.lp-st .lp-dot{width:20px;height:20px;flex:none;border-radius:50%;border:2px solid #c9c9c9;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff}
-.lp-st.lp-done .lp-dot{background:var(--green-ink);border-color:var(--green-ink)}
-.lp-st.lp-now .lp-dot{border-color:#1264a3;background:#fff;color:#1264a3}
-.lp-st.lp-lock{color:#9b9b9b}
-.lp-st .lp-tx{flex:1;min-width:0}
-.lp-st .lp-tx small{display:block;font-size:11.5px;color:#616061}
-.lp-sb{font-size:12px;font-weight:700;padding:5px 10px;border-radius:4px;border:1px solid rgba(29,28,29,.3);background:#fff;color:#1d1c1d;white-space:nowrap}
-.lp-sb.lp-pri{background:#007a5a;border-color:#007a5a;color:#fff}
-.lp-sb .lp-li{width:14px;height:14px;vertical-align:-2px;margin-inline-end:6px}
-/* MARQUEE */
-.lp-mq{background:var(--yellow);border-bottom:4px solid var(--ink);overflow:hidden;white-space:nowrap}
-.lp-mq-t{display:inline-flex;gap:36px;padding:15px 0;animation:lp-mq 38s linear infinite;font-family:"Bungee",sans-serif;font-size:17px}
-.lp-mq-t i{font-style:normal;color:var(--red)}
-@keyframes lp-mq{to{transform:translateX(-50%)}}
-/* TWO SIDES */
-.lp-sides{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:52px}
-.lp-side{border:3px solid var(--ink);background:var(--cream-2);box-shadow:7px 7px 0 var(--ink);padding:30px}
-.lp-side.lp-k{background:var(--asphalt);color:var(--cream);box-shadow:7px 7px 0 var(--yellow)}
-.lp-side .lp-tag{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--muted)}
-.lp-side.lp-k .lp-tag{color:var(--yellow)}
-.lp-side h3{font-family:"Bungee",sans-serif;font-weight:400;font-size:28px;line-height:1.05;margin:8px 0 12px}
-.lp-side p{font-size:16px;line-height:1.55;margin:0 0 18px;text-wrap:pretty}
-.lp-side ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
-.lp-side li{counter-increment:s;display:flex;gap:12px;align-items:baseline;font-size:15px}
-.lp-side li::before{content:counter(s,decimal-leading-zero);font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);padding:1px 5px;flex:none}
-/* STEPPERS */
-.lp-stp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;margin-top:52px;align-items:start}
-.lp-stl{display:grid;gap:10px}
-.lp-sbtn{all:unset;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:center;border:3px solid var(--ink);background:var(--cream);padding:12px 16px 12px 12px;transition:transform .12s,box-shadow .12s}
-.lp-sbtn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
-.lp-sbtn .lp-n{width:56px;height:56px;display:grid;place-items:center;font-family:"Bungee",sans-serif;font-size:20px;background:var(--cream-2);border:3px solid var(--ink);transform:rotate(45deg) scale(.74)}
-.lp-sbtn .lp-n span{transform:rotate(-45deg)}
-.lp-sbtn b{font-family:"Bungee",sans-serif;font-weight:400;font-size:17px;display:block}
-.lp-sbtn small{font-size:13.5px;color:var(--muted)}
-.lp-sbtn[aria-selected="true"]{background:var(--yellow);box-shadow:6px 6px 0 var(--ink);transform:translate(-3px,-3px)}
-.lp-sbtn[aria-selected="true"] .lp-n{background:var(--ink);color:var(--yellow)}
-.lp-dark .lp-sbtn{background:var(--asphalt-2);border-color:var(--cream);color:var(--cream)}
-.lp-dark .lp-sbtn small{color:#cfc49c}
-.lp-dark .lp-sbtn .lp-n{background:var(--asphalt);border-color:var(--cream)}
-.lp-dark .lp-sbtn:hover{box-shadow:4px 4px 0 var(--yellow)}
-.lp-dark .lp-sbtn[aria-selected="true"]{background:var(--yellow);color:var(--ink);border-color:var(--ink);box-shadow:6px 6px 0 var(--cream)}
-.lp-dark .lp-sbtn[aria-selected="true"] small{color:var(--ink)}
-.lp-dark .lp-sbtn[aria-selected="true"] .lp-n{background:var(--ink);color:var(--yellow);border-color:var(--ink)}
-.lp-pane{position:sticky;top:100px}
-.lp-det{border:3px solid var(--ink);background:#fff;box-shadow:10px 10px 0 var(--ink);color:#1d1c1d}
-.lp-dark .lp-det{box-shadow:10px 10px 0 var(--yellow)}
-.lp-det-hd{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid #e2e2e2;font-weight:800;font-size:14px}
-.lp-det-hd .lp-m{margin-left:auto;font-size:10px;letter-spacing:.1em;color:#616061;font-weight:400}
-.lp-det-body{padding:18px}
-.lp-det-body h4{font-family:"Bungee",sans-serif;font-weight:400;font-size:19px;margin:0 0 6px;color:var(--ink)}
-.lp-det-body .lp-why{font-size:14.5px;line-height:1.5;color:#3a3a3a;margin:0 0 14px;text-wrap:pretty}
-.lp-card{border:1px solid #e2e2e2;border-radius:8px;padding:14px;background:#fff}
-.lp-card+.lp-card{margin-top:10px}
-.lp-ct{font-weight:800;font-size:14px;margin:0 0 4px}
-.lp-cs{font-size:12.5px;color:#616061;margin:0 0 10px}
-.lp-btns{display:flex;gap:7px;flex-wrap:wrap}
-.lp-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #f2f2f2;font-size:13px}
-.lp-row:last-child{border-bottom:0}
-.lp-row .lp-r{margin-left:auto;font-size:12px;color:#616061}
-.lp-chips{display:flex;gap:6px;flex-wrap:wrap}
-.lp-chip{font-size:12px;border:1px solid #cfcfcf;border-radius:4px;padding:4px 8px;display:flex;gap:6px;align-items:center}
-.lp-chip.lp-on{border-color:#007a5a;background:#eaf6f1;color:#00573f;font-weight:700}
-.lp-chip.lp-on::before{content:"";width:9px;height:5px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg) translateY(-2px)}
-/* Add-admin permissions: checkbox list like the Slack "Add another admin" modal */
-.lp-perms{display:grid;gap:7px}
-.lp-perm{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.35}
-.lp-perm::before{content:"";flex:none;width:12px;height:12px;margin-top:1px;border:1.5px solid #8d8d8d;border-radius:3px;background:#fff}
-.lp-perm.lp-on::before{border-color:#1264a3;background:#1264a3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.5l4.5-5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E") center/10px no-repeat}
-.lp-root.lp-pf-teams .lp-perm.lp-on::before{border-color:#5b5fc7;background-color:#5b5fc7}
-.lp-bar2{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin:6px 0 2px}
-.lp-bar2 i{display:block;height:100%;background:var(--green)}
-.lp-ok{color:#00573f;font-weight:700}
-.lp-no{color:#b3261e;font-weight:700}
-.lp-st-tag{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:3px;background:#f1f1f1;color:#454245}
-.lp-st-tag.lp-g{background:#eaf6f1;color:#00573f}
-.lp-st-tag.lp-a{background:#fff4d6;color:#7a5600}
-.lp-st-tag.lp-r{background:#fdecea;color:#8f1d16}
-.lp-facts{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:7px}
-.lp-facts li{font-size:13.5px;line-height:1.45;display:flex;gap:9px;color:#3a3a3a}
-.lp-facts li::before{content:"";width:8px;height:8px;margin-top:6px;flex:none;background:var(--yellow);border:2px solid var(--ink)}
-.lp-tl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.lp-tl div{border-radius:6px;padding:10px;font-size:12.5px;line-height:1.35}
-.lp-tl b{display:block;font-size:13px;margin-bottom:3px}
-.lp-tl .lp-g{background:#e5f6ec;border:1px solid #9fd7b5}
-.lp-tl .lp-a{background:#fff4d6;border:1px solid #ebcd7a}
-.lp-tl .lp-r{background:#fdecea;border:1px solid #ebaaa4}
-/* mini license */
-.lp-lic-av{width:62px;height:62px;border-radius:50%;border:3px solid #f0c14b;background:#3a3020;display:block;object-fit:cover;font-family:"Bungee",sans-serif;font-size:20px;color:#ffcc00}
-.lp-lic-img svg{display:block;width:100%;max-width:300px;height:auto}
-/* Admin step 1: the AI policy builder popup header */
-.lp-aupb{background:#1d1c16;border-radius:8px;padding:12px 14px;color:#f5ecd2;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em}
-.lp-aupb-r{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.lp-aupb-r+.lp-aupb-r{margin:6px 0 10px}
-.lp-aupb-r b{font-family:"Bungee",sans-serif;font-weight:400;font-size:17px;letter-spacing:0;color:#ffcc00}
-.lp-aupb-org{color:#ffcc00}
-.lp-aupb-bar{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px}
-.lp-aupb-bar i{height:6px;background:#3d3b30}
-.lp-aupb-bar i.lp-on{background:#ffcc00}
-.lp-aupb-bar i.lp-cur{box-shadow:0 0 0 1.5px #f5ecd2}
-.lp-perm small{display:block;color:#616061;font-size:11.5px}
-.lp-aupb-bar.lp-aupb-14{grid-template-columns:repeat(14,minmax(0,1fr))}
-/* Admin step 1: "Add a policy card" topic list */
-.lp-pcl{margin-top:10px}
-.lp-pc{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:13px}
-.lp-pc>span{flex:1;min-width:0}
-.lp-pc i{color:#616061;font-size:12px}
-.lp-pc small{display:block;font-size:12px;color:#616061}
-.lp-pc .lp-sb{min-width:64px;text-align:center}
-/* AFTER LICENSE */
-.lp-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
-.lp-tile{border:3px solid var(--ink);background:var(--cream);box-shadow:6px 6px 0 var(--ink);padding:26px;display:flex;flex-direction:column;gap:12px}
-.lp-tile .lp-sign{width:58px;height:58px;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center}
-.lp-tile h3{font-family:"Bungee",sans-serif;font-weight:400;font-size:22px;line-height:1.1;margin:0}
-.lp-tile p{margin:0;font-size:15.5px;line-height:1.55;text-wrap:pretty}
-.lp-tile ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:7px;border-top:2px dashed var(--line);padding-top:12px}
-.lp-tile li{font-size:14px;line-height:1.45;display:flex;gap:9px}
-.lp-tile li::before{content:"\203A";font-weight:700;color:var(--red)}
-/* OVERSIGHT */
-.lp-ov{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:52px}
-.lp-panel{border:3px solid var(--cream);padding:26px;background:var(--asphalt-2)}
-.lp-panel h3{font-family:"Bungee",sans-serif;font-weight:400;font-size:21px;margin:0 0 4px;color:var(--yellow)}
-.lp-panel>p{margin:0 0 18px;font-size:15px;color:#d9d0b3;line-height:1.5}
-.lp-ev{display:grid;grid-template-columns:150px minmax(0,1fr);border-top:2px solid #3a3828}
-.lp-ev>div{padding:13px 0;font-size:14.5px;line-height:1.45}
-.lp-ev>div:first-child{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.08em;color:var(--yellow);padding-right:14px}
-.lp-ev>div:last-child{color:#efe7cc}
-.lp-flow{display:grid;gap:10px}
-.lp-fl{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
-.lp-fl .lp-k{width:34px;height:34px;border:2px solid var(--cream);display:grid;place-items:center;font-family:"Bungee",sans-serif;font-size:13px;background:var(--asphalt)}
-.lp-fl b{display:block;font-size:15px;color:#fff;margin-bottom:2px}
-.lp-fl span{font-size:13.5px;color:#d9d0b3;line-height:1.45}
-.lp-outs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
-.lp-outs div{border:2px solid var(--cream);padding:8px;font-size:12.5px;line-height:1.35;color:#efe7cc}
-.lp-outs b{display:block;font-family:"Bungee",sans-serif;font-weight:400;font-size:12px;color:var(--yellow);margin-bottom:3px}
-/* "AI policy, built for you" (#policy) */
-.lp-pol{background:var(--cream-2);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);padding:96px 0}
-.lp-pol-in{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
-.lp-pol h2{font:400 clamp(32px,4.2vw,54px)/1 "Bungee",sans-serif;margin:0 0 16px;text-wrap:balance}
-.lp-pol .lp-pol-lede{font-size:18px;line-height:1.55;max-width:56ch;margin:0 0 22px}
-.lp-pol ol{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:lp-ps}
-.lp-pol ol li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;border:3px solid var(--ink);background:var(--cream);padding:12px 14px;box-shadow:4px 4px 0 var(--ink)}
-.lp-pol ol li::before{counter-increment:lp-ps;content:counter(lp-ps);width:40px;height:40px;display:grid;place-items:center;background:var(--yellow);border:3px solid var(--ink);font:400 18px "Bungee",sans-serif}
-.lp-pol ol b{display:block;font-size:16px}
-.lp-pol ol span{font-size:14.5px;line-height:1.45}
-.lp-polf{border:3px solid var(--ink);background:var(--cream);padding:26px;box-shadow:10px 10px 0 var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.lp-polf h3{grid-column:1/-1;margin:0;font:400 20px "Bungee",sans-serif}
-.lp-polf .lp-pf2{display:flex;flex-direction:column;gap:5px}
-.lp-polf .lp-full{grid-column:1/-1}
-.lp-polf label,.lp-polf legend{font:500 11px "JetBrains Mono",monospace;letter-spacing:.1em}
-.lp-polf input[type=text],.lp-polf input[type=email],.lp-polf select{font:500 15px "Space Grotesk",sans-serif;padding:11px 12px;border:2px solid var(--ink);background:#fff;width:100%;box-sizing:border-box;color:var(--ink)}
-.lp-polf fieldset{border:0;padding:0;margin:0}
-.lp-polf .lp-ck{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}
-.lp-polf .lp-ck label{font:500 14px "Space Grotesk",sans-serif;letter-spacing:0;display:flex;gap:8px;align-items:center}
-.lp-polf .lp-ck input{width:18px;height:18px;accent-color:#14140f}
-.lp-polf button{justify-self:start;font-family:"Bungee",sans-serif}
-.lp-polf button:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
-.lp-polf input:focus,.lp-polf select:focus{outline:3px solid var(--red);outline-offset:2px}
-.lp-polok,.lp-polerr{grid-column:1/-1;border:3px solid var(--ink);padding:12px 14px;font-weight:600}
-.lp-polok{background:var(--green)}
-.lp-polerr{background:#ffd9d4}
-@media(max-width:1000px){.lp-pol-in{grid-template-columns:1fr}}
-@media(max-width:640px){.lp-pol{padding:72px 0}.lp-polf{grid-template-columns:1fr}}
-/* PLATFORMS + CTA */
-.lp-plat{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px}
-.lp-pl{border:3px solid var(--ink);padding:28px;background:var(--cream-2);box-shadow:7px 7px 0 var(--ink)}
-.lp-pl .lp-s{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;padding:4px 9px;border:2px solid var(--ink);margin-bottom:12px}
-.lp-pl .lp-s.lp-live{background:var(--green);}
-.lp-pl .lp-s.lp-soon{background:var(--yellow)}
-.lp-pl h3{font-family:"Bungee",sans-serif;font-weight:400;font-size:28px;margin:0 0 10px}
-.lp-pl-h{display:flex;align-items:center;gap:12px}
-.lp-pl-ic{flex:none;display:inline-flex;width:34px;height:34px}
-.lp-pl-ic svg{width:100%;height:100%}
-.lp-pl p{font-size:16px;line-height:1.55;margin:0;text-wrap:pretty}
-/* THE CARDS — plan switch, topic picker, blurred card previews */
-.lp-pp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
-.lp-pp-tab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:16px 18px;border:3px solid var(--ink);background:var(--cream);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s}
-.lp-pp-tab b{font-family:"Bungee",sans-serif;font-weight:400;font-size:20px;line-height:1.1}
-.lp-pp-n{font-weight:700;font-size:16px}
-.lp-pp-c,.lp-pp-t{font-size:14px;color:var(--muted)}
-.lp-pp-t{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
-.lp-pp-tab:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
-.lp-pp-tab[aria-checked="true"]{background:var(--ink);color:var(--cream);box-shadow:4px 4px 0 var(--yellow)}
-.lp-pp-tab[aria-checked="true"] b{color:var(--yellow)}
-.lp-pp-tab[aria-checked="true"] .lp-pp-c,.lp-pp-tab[aria-checked="true"] .lp-pp-t{color:#cfc49c}
-.lp-tp-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:32px}
-.lp-tp-lbl{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-right:auto}
-.lp-tp-act{all:unset;cursor:pointer;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}
-.lp-tp-act:hover{color:var(--red)}
-.lp-tp-act:disabled{opacity:.4;cursor:default;color:inherit}
-.lp-tp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin-top:14px}
-.lp-tp-chip{all:unset;box-sizing:border-box;cursor:pointer;display:flex;width:100%;min-height:48px;align-items:center;gap:8px;padding:9px 14px;border:3px solid var(--ink);background:var(--cream);font-weight:600;font-size:14px;line-height:1.2;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s,opacity .12s}
-.lp-tp-chip i{font-style:normal;font-family:"JetBrains Mono",monospace;font-weight:700;width:18px;height:18px;display:grid;place-items:center;border:2px solid var(--ink);font-size:11px;flex:none}
-.lp-tp-name{flex:1}
-.lp-tp-n{flex:none;font-family:"JetBrains Mono",monospace;font-size:11px;padding:2px 6px;border:2px solid var(--ink);background:var(--cream-2)}
-.lp-tp-chip:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
-.lp-tp-chip[aria-pressed="true"]{background:var(--yellow)}
-.lp-tp-chip[aria-pressed="true"] i{background:var(--ink);color:var(--yellow)}
-.lp-tp-locked .lp-tp-chip{cursor:default}
-.lp-tp-locked .lp-tp-chip:hover{transform:none;box-shadow:3px 3px 0 var(--ink)}
-.lp-tp-locked .lp-tp-chip[aria-pressed="false"]{opacity:.45}
-.lp-tp-chip:focus-visible,.lp-tp-act:focus-visible,.lp-pp-tab:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.lp-tp-swipe{display:none}
-@media(max-width:640px){
-.lp-tp{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:max-content;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 20px;margin:12px -20px 0;padding:2px 20px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.lp-tp::-webkit-scrollbar{display:none}
-.lp-tp-chip{width:auto;min-height:0;padding:8px 11px;gap:6px;font-size:13px;border-width:2px;box-shadow:2px 2px 0 var(--ink);scroll-snap-align:start}
-.lp-tp-chip:hover,.lp-tp-locked .lp-tp-chip:hover{transform:none;box-shadow:2px 2px 0 var(--ink)}
-.lp-tp-chip i{width:15px;height:15px;font-size:9px;border-width:2px}
-.lp-tp-name{flex:none;white-space:nowrap}
-.lp-tp-n{padding:0 4px;font-size:10px;border-width:1.5px}
-.lp-tp-swipe{display:block;margin:6px 0 0;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-}
-.lp-tp-empty{margin:36px 0 0;padding:28px;border:3px dashed var(--ink);text-align:center;font-weight:600}
-.lp-cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:24px;margin-top:36px}
-.lp-xc{border:3px solid var(--ink);background:#fffdf6;box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column}
-.lp-xc-top{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--ink);color:var(--yellow);padding:9px 14px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
-.lp-xc-topic{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.lp-xc-type{flex:none;background:var(--yellow);color:var(--ink);padding:2px 7px}
-.lp-xc-body{padding:18px 18px 16px;flex:1;display:flex;flex-direction:column}
-.lp-xc h3{font-family:"Bungee",sans-serif;font-weight:400;font-size:21px;line-height:1.1;margin:0}
-.lp-xc-veil{position:relative;margin-top:16px;flex:1;display:flex;flex-direction:column;justify-content:center}
-.lp-xc-blur{display:flex;flex-direction:column;gap:9px;filter:blur(3px);opacity:.75;user-select:none}
-.lp-xc-blur span{display:block;height:11px;background:var(--muted);border-radius:2px}
-.lp-xc-blur span.lp-short{width:60%}
-.lp-xc-blur span.lp-do{height:40px;margin-top:6px;background:var(--cream-3)}
-.lp-xc-lock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 16px);width:max-content;text-align:center;line-height:1.3;background:var(--ink);color:var(--cream);font-family:"Bungee",sans-serif;font-size:12px;padding:8px 12px;box-shadow:3px 3px 0 var(--yellow)}
-.lp-xc-foot{border-top:2px dashed var(--line);padding:9px 18px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted)}
-.lp-cg-more{margin-top:28px;text-align:center}
-.lp-ap{margin-top:32px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;border:3px solid var(--ink);background:var(--yellow);padding:16px 20px;box-shadow:5px 5px 0 var(--ink)}
-.lp-ap-b{display:flex;gap:8px;flex-wrap:wrap}
-.lp-ap-b span{font-family:"Bungee",sans-serif;font-size:12px;background:var(--cream);border:2px solid var(--ink);padding:6px 10px}
-.lp-ap p{margin:0;font-size:15px;line-height:1.5;flex:1 1 320px}
-.lp-xc-cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--cream);padding:22px 26px}
-.lp-xc-cta b{display:block;color:var(--yellow);font-family:"Bungee",sans-serif;font-weight:400;font-size:16px;margin-bottom:6px}
-.lp-xc-cta>div:first-child>span{font-size:15px;line-height:1.5}
-.lp-xc-cta>div:first-child{flex:1 1 380px}
-.lp-xc-cta .lp-hcta{margin:0;display:flex;gap:12px;flex-wrap:wrap}
-.lp-xc-cta .lp-btn:not(.lp-y){background:var(--cream);color:var(--ink);border-color:var(--cream)}
-@media(max-width:1000px){.lp-cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.lp-pp{grid-template-columns:1fr;gap:10px;margin-top:28px}.lp-pp-tab{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:12px 14px;box-shadow:3px 3px 0 var(--ink)}.lp-pp-tab b{font-size:16px;min-width:108px}.lp-pp-n{font-size:14px}.lp-pp-c{font-size:13px}.lp-pp-c::before{content:"· "}.lp-pp-t{display:none}.lp-cg{grid-template-columns:minmax(0,1fr);gap:20px}.lp-tp-chip{font-size:13px;padding:8px 11px}.lp-ap{padding:14px 16px}.lp-xc-cta{padding:18px}.lp-xc-cta>div:first-child{flex-basis:100%}.lp-xc-cta .lp-hcta{flex-direction:column;align-items:stretch;width:100%}.lp-xc-cta .lp-btn{justify-content:center}.lp-xc h3{font-size:19px}}
-/* REGULATORY & COMPLIANCE */
-.lp-rc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
-@media(max-width:1000px){.lp-rc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.lp-rc{grid-template-columns:1fr;margin-top:32px}}
-.lp-rcc{border:3px solid var(--ink);background:var(--cream);padding:20px;box-shadow:5px 5px 0 var(--ink)}
-.lp-rcc h3{margin:12px 0 8px;font-size:20px}.lp-rcc p{margin:0;font-size:15px;line-height:1.5;text-wrap:pretty}
-.lp-rct{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;background:var(--red);color:var(--cream);padding:4px 8px;border:2px solid var(--ink)}
-.lp-rcp{margin-top:26px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--cream);padding:22px 26px}
-.lp-rcp b{display:block;color:var(--yellow);font-family:"Bungee",sans-serif;font-weight:400;font-size:16px;margin-bottom:6px}.lp-rcp span{font-size:15px;line-height:1.5}.lp-rcp>div{flex:1 1 380px}
-@media(max-width:560px){.lp-rcp{padding:18px}.lp-rcp>div{flex-basis:100%}}
-.lp-cta{background:var(--yellow);text-align:center;padding:100px 0;border-bottom:4px solid var(--ink)}
-.lp-cta .lp-h2{font-size:clamp(38px,5.4vw,72px)}
-.lp-cta .lp-lede{margin:0 auto 30px}
-.lp-cta .lp-hcta{justify-content:center;margin:0}
-.lp-wl{max-width:460px;margin:48px auto 0;padding-top:26px;border-top:2px dashed rgba(20,20,15,.35)}
-.lp-wl label{display:block;font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
-.lp-wl-row{display:flex;gap:10px}
-.lp-wl input{flex:1;min-width:0;padding:11px 14px;font:inherit;font-size:15px;color:var(--ink);background:var(--cream);border:3px solid var(--ink);border-radius:0;outline:none}
-.lp-wl input:focus-visible{box-shadow:3px 3px 0 var(--ink)}
-.lp-wl input:disabled{opacity:.7}
-.lp-wl .lp-btn{padding:11px 20px;box-shadow:3px 3px 0 var(--cream);flex:none}
-.lp-wl .lp-btn:disabled{opacity:.7;cursor:default;transform:none}
-.lp-wl-msg{min-height:1.4em;margin:12px 0 0;font-size:14px;font-weight:600}
-.lp-wl-msg.lp-err{color:#a3150b}
-.lp-vf{background:var(--cream-2)}
-.lp-vf-grid{margin:36px auto 0;max-width:860px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.lp-vf-card svg{display:block;width:100%;height:auto}
-@media(max-width:760px){.lp-vf-grid{grid-template-columns:minmax(0,1fr);gap:24px}}
-.lp-foot{background:var(--asphalt);color:#cfc49c;padding:56px 0 0;font-size:14px;border-top:6px solid var(--yellow)}
-.lp-foot-in{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.8fr);gap:36px 48px;padding-bottom:40px}
-.lp-foot a{color:var(--cream);text-decoration:none}
-.lp-foot a:hover{color:var(--yellow)}
-.lp-foot a.lp-active{color:var(--red)}
-.lp-foot .lp-brand{color:var(--cream);width:fit-content}
-.lp-foot-tag{margin:16px 0 22px;max-width:38ch;line-height:1.6}
-.lp-foot-col h3{margin:0 0 12px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow)}
-.lp-foot-col a{display:block;width:fit-content;padding:5px 0}
-.lp-soc{display:flex;flex-wrap:wrap;gap:12px}
-.lp-soc a{width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--cream);color:var(--cream);box-shadow:3px 3px 0 var(--yellow);transition:transform .15s,box-shadow .15s,background-color .15s,color .15s}
-.lp-soc a:hover,.lp-soc a:focus-visible{background:var(--yellow);border-color:var(--yellow);color:var(--ink);transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--cream)}
-.lp-soc svg{width:20px;height:20px;display:block}
-.lp-foot-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1px solid #3a3726;padding:20px 0 26px;font-size:13px}
-@media(max-width:860px){.lp-foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}.lp-foot-about{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.lp-soc a{transition:none}.lp-soc a:hover,.lp-soc a:focus-visible{transform:none}}
-.lp-v-t{display:none}
-.lp-root.lp-pf-teams .lp-v-s{display:none}
-.lp-root.lp-pf-teams .lp-v-t{display:inline}
-.lp-pf{display:inline-flex;border:3px solid var(--ink);background:var(--cream);box-shadow:3px 3px 0 var(--ink)}
-.lp-pf button{all:unset;cursor:pointer;font-family:"Bungee",sans-serif;font-size:12px;padding:8px 13px;display:flex;align-items:center;gap:7px}
-.lp-pf button+button{border-left:3px solid var(--ink)}
-.lp-pf button[aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
-.lp-pf i{width:10px;height:10px;border:2px solid currentColor;border-radius:2px}
-.lp-pf button:first-child i{background:#4a154b}
-.lp-pf button:nth-child(2) i{background:#5b5fc7}
-.lp-pf button:nth-child(3) i{background:#00ac47}
-/* Google Chat theme for the switch (.lp-pf-gchat on .lp-root) */
-.lp-v-g{display:none}
-.lp-root.lp-pf-gchat .lp-v-s{display:none}
-.lp-root.lp-pf-gchat .lp-v-g{display:inline}
-.lp-root.lp-pf-gchat .lp-perm.lp-on::before{border-color:#0b57d0;background-color:#0b57d0}
-.lp-root.lp-pf-gchat .lp-win-sb{background:#f6f8fc;color:#444746}
-.lp-root.lp-pf-gchat .lp-win-sb .lp-ws{color:#1f1f1f;border-bottom-color:#e0e3e7}
-.lp-root.lp-pf-gchat .lp-win-sb .lp-ch.lp-on{background:#d3e3fd;color:#041e49;font-weight:700;border-radius:0 16px 16px 0}
-.lp-root.lp-pf-gchat .lp-win,.lp-root.lp-pf-gchat .lp-det{font-family:Roboto,Arial,system-ui,sans-serif}
-.lp-root.lp-pf-gchat .lp-win-top .lp-pin{background:#e6f4ea;border-color:#a8dab5;color:#137333}
-.lp-root.lp-pf-gchat .lp-av{border-radius:50%}
-.lp-root.lp-pf-gchat .lp-ac,.lp-root.lp-pf-gchat .lp-card{border-radius:12px;box-shadow:0 1px 3px rgba(60,64,67,.15)}
-.lp-root.lp-pf-gchat .lp-ac-hd{border-top:5px solid #00ac47}
-.lp-root.lp-pf-gchat .lp-sb{border-radius:18px;border-color:#c4c7c5}
-.lp-root.lp-pf-gchat .lp-sb.lp-pri{background:#0b57d0;border-color:#0b57d0}
-.lp-root.lp-pf-gchat .lp-prog .lp-bar i,.lp-root.lp-pf-gchat .lp-bar2 i{background:#00ac47}
-.lp-root.lp-pf-gchat .lp-chip.lp-on{border-color:#0b57d0;background:#d3e3fd;color:#041e49}
-.lp-root.lp-pf-gchat .lp-st.lp-now .lp-dot{border-color:#00ac47;color:#00ac47}
-.lp-root.lp-pf-gchat .lp-msg{background:#f2f2f2}
-.lp-hero .lp-pf{margin-bottom:22px}
-.lp-root.lp-pf-teams .lp-win-sb{background:#ebebf5;color:#424242}
-.lp-root.lp-pf-teams .lp-win-sb .lp-ws{color:#242424;border-bottom-color:#d6d6e4}
-.lp-root.lp-pf-teams .lp-win-sb .lp-ch.lp-on{background:#fff;color:#4f52b2;font-weight:700;box-shadow:inset 3px 0 0 #5b5fc7}
-.lp-root.lp-pf-teams .lp-win,.lp-root.lp-pf-teams .lp-det{font-family:"Segoe UI",system-ui,sans-serif}
-.lp-root.lp-pf-teams .lp-win-top .lp-pin{background:#eef0ff;border-color:#c5c8f2;color:#3d3f8f}
-.lp-root.lp-pf-teams .lp-av{border-radius:50%}
-.lp-root.lp-pf-teams .lp-ac,.lp-root.lp-pf-teams .lp-card{border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
-.lp-root.lp-pf-teams .lp-ac-hd{border-top:5px solid #5b5fc7}
-.lp-root.lp-pf-teams .lp-sb{border-radius:4px;border-color:#d1d1d1}
-.lp-root.lp-pf-teams .lp-sb.lp-pri{background:#5b5fc7;border-color:#5b5fc7}
-.lp-root.lp-pf-teams .lp-prog .lp-bar i,.lp-root.lp-pf-teams .lp-bar2 i{background:#5b5fc7}
-.lp-root.lp-pf-teams .lp-chip.lp-on{border-color:#5b5fc7;background:#eef0ff;color:#3d3f8f}
-.lp-root.lp-pf-teams .lp-st.lp-now .lp-dot{border-color:#5b5fc7;color:#5b5fc7}
-.lp-root.lp-pf-teams .lp-msg{background:#f5f5f5}
-.lp-pl .lp-s.lp-live{background:var(--green)}
-@media(max-width:1060px){.lp-hero-in,.lp-stp,.lp-ov,.lp-sides,.lp-plat{grid-template-columns:1fr}.lp-g3{grid-template-columns:1fr}.lp-pane{position:static}.lp-nl{display:none}.lp-burger{display:flex}}
-@media(max-width:640px){.lp-wrap{padding:0 20px}.lp-hero-in{padding:56px 20px 130px}.lp-win{grid-template-columns:1fr}.lp-win-sb{display:none}.lp-band{padding:76px 0}.lp-ev{grid-template-columns:1fr}.lp-ev>div:first-child{padding-bottom:0}.lp-outs{grid-template-columns:1fr}.lp-ncta .lp-ghost{display:none}}
-.lp-root [id]{scroll-margin-top:80px}
-
-/* Tablets: steps sit above the detail pane, so lay them out 2-up */
-@media(max-width:1060px){
-.lp-stl{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-/* Dashboard gauges: shrink where they'd touch the wheel; one gauge on small tablets */
-@media(max-width:860px),(min-width:1001px) and (max-width:1140px){
-.lp-gauge-cluster{zoom:.78;gap:22px}
-}
-@media(max-width:720px){
-.lp-gauge.lp-lvl{display:none}
-}
-@media(max-width:760px){
-.lp-infotainment{width:180px;padding:12px 14px}
-.lp-infotainment .lp-big{font-size:16px}
-}
-@media(max-width:690px){
-.lp-infotainment{width:156px;padding:10px 12px}
-.lp-infotainment .lp-row{font-size:9.5px}
-.lp-infotainment .lp-big{font-size:14px}
-}
-@media(min-width:1001px) and (max-width:1100px){
-.lp-infotainment{width:240px}
-}
-
-/* Phones / small tablets */
-@media(max-width:640px){
-.lp-mtn{bottom:40%}
-.lp-mtn.lp-m2{border-width:0 120px 95px 120px}
-.lp-mtn.lp-m3{border-width:0 140px 100px}
-.lp-nav-in{height:64px;gap:10px}
-.lp-burger{width:38px;height:38px;border-width:2px;box-shadow:2px 2px 0 var(--ink);gap:4px}
-.lp-burger i{width:18px;height:2px}
-.lp-burger.lp-open i:nth-child(1){transform:translateY(6px) rotate(45deg)}
-.lp-burger.lp-open i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-.lp-mnav{max-height:calc(100vh - 64px)}
-.lp-nav .lp-bm,.lp-foot .lp-bm{width:40px;height:40px}
-.lp-ncta{gap:8px}
-.lp-ncta .lp-pf{border-width:2px;box-shadow:2px 2px 0 var(--ink)}
-.lp-ncta .lp-pf button{font-size:10px;padding:6px 7px;gap:5px}
-.lp-ncta .lp-pf button+button{border-left-width:2px}
-.lp-ncta .lp-pf i{width:8px;height:8px}
-.lp-ncta .lp-btn{padding:7px 10px;font-size:10px;gap:6px;border-width:2px;box-shadow:3px 3px 0 var(--ink)}
-.lp-root [id]{scroll-margin-top:70px}
-.lp-hero{height:680px}
-.lp-cloud.lp-c2,.lp-cloud.lp-c3{display:none}
-.lp-cloud.lp-c1{top:10px;left:-40px}
-.lp-hero-headline{top:44px}
-.lp-hero-title{font-size:clamp(40px,12.5vw,64px);text-shadow:4px 4px 0 var(--yellow)}
-.lp-hero-title .lp-l2{text-shadow:4px 4px 0 var(--ink)}
-.lp-hero-eyebrow{font-size:11px;padding:7px 12px;margin-bottom:16px}
-.lp-hero-sub{margin-top:18px;font-size:15px;padding:9px 14px}
-.lp-hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
-.lp-hstats div{padding:10px 12px}
-.lp-hstats b{font-size:19px}
-.lp-hstats span{font-size:9.5px;letter-spacing:.06em}
-.lp-win,.lp-det{box-shadow:6px 6px 0 var(--ink)}
-.lp-dark .lp-det{box-shadow:6px 6px 0 var(--yellow)}
-.lp-win-top{flex-wrap:wrap;row-gap:6px}
-.lp-win-top .lp-pin{margin-left:0}
-.lp-msg{padding:12px;gap:8px}
-.lp-stp{margin-top:32px;gap:24px}
-.lp-stl{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.lp-sbtn{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:8px 10px 8px 8px}
-.lp-sbtn .lp-n{width:34px;height:34px;font-size:14px;border-width:2px}
-.lp-sbtn b{font-size:13px;line-height:1.15}
-.lp-sbtn small{display:none}
-.lp-sbtn[aria-selected="true"],.lp-dark .lp-sbtn[aria-selected="true"]{box-shadow:4px 4px 0 var(--ink);transform:translate(-2px,-2px)}
-.lp-dark .lp-sbtn[aria-selected="true"]{box-shadow:4px 4px 0 var(--cream)}
-.lp-det-body{padding:14px}
-.lp-tl{grid-template-columns:1fr}
-.lp-sides,.lp-g3,.lp-ov,.lp-plat{margin-top:32px;gap:22px}
-.lp-side,.lp-tile,.lp-panel,.lp-pl{padding:22px}
-.lp-side,.lp-pl{box-shadow:5px 5px 0 var(--ink)}
-.lp-side.lp-k{box-shadow:5px 5px 0 var(--yellow)}
-.lp-side h3,.lp-pl h3{font-size:23px}
-.lp-cta{padding:72px 0}
-.lp-cta .lp-hcta{flex-direction:column;align-items:stretch;max-width:300px;margin:0 auto}
-.lp-cta .lp-hcta .lp-btn{justify-content:center}
-.lp-foot{padding:40px 0 0}
-.lp-foot-in{gap:28px 20px;padding-bottom:32px}
-.lp-foot-bot{flex-direction:column;padding:18px 0 22px}
-}
-@media(max-width:480px){
-.lp-nav .lp-brand span{display:none}
-.lp-msg>.lp-av{display:none}
-.lp-det-hd{flex-wrap:wrap;row-gap:4px}
-.lp-ac-plan{gap:6px 12px}
-}
-@media(max-width:360px){
-.lp-tp{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px;scroll-padding:0 14px}
-.lp-wrap{padding:0 14px}
-.lp-nav .lp-bm,.lp-foot .lp-bm{width:36px;height:36px}
-.lp-ncta .lp-pf i,.lp-arr{display:none}
-.lp-hstats b{font-size:16px}
-}
-@media(max-width:340px){
-.lp-stl{grid-template-columns:1fr}
-}
-
-/* Mobile hero: road + wheel, then gauge card and Admin Center card stacked (aidl-design mobile mock).
-   Headline and dashboard flow, so the hero grows with however many lines the headline wraps to;
-   the scenery is anchored from the bottom, --lp-scene px above it is the horizon (just under the text box). */
-@media(max-width:640px){
-.lp-hero{--lp-wheel-y:0px;--lp-scene:648px;height:auto;background:linear-gradient(0deg,#2a2218 0,#2a2218 calc(var(--lp-scene) - 270px),#7a5a32 calc(var(--lp-scene) - 190px),#c98c4a calc(var(--lp-scene) - 100px),#e2b26a calc(var(--lp-scene) - 30px),#efe0b0 calc(var(--lp-scene) + 40px),#c8e0f0 calc(var(--lp-scene) + 160px),#98c8eb 100%)}
-.lp-sun{top:auto;bottom:calc(var(--lp-scene) - 60px);transform:translateX(-50%);width:180px;height:180px;opacity:.75}
-.lp-mtn{bottom:calc(var(--lp-scene) - 62px)}
-.lp-mtn.lp-m1{left:calc(19% - 52px);border-width:0 52px 48px}
-.lp-mtn.lp-m2{display:none}
-.lp-mtn.lp-m3{right:calc(19% - 52px);border-width:0 52px 48px}
-.lp-road{height:var(--lp-scene);clip-path:polygon(48% 0,52% 0,100% 192px,100% 100%,0 100%,0 192px)}
-.lp-road-dash{height:220px;bottom:calc(var(--lp-scene) - 220px)}
-.lp-hero-headline{position:relative;left:auto;top:auto;transform:none;width:auto;margin:0 auto;padding:44px 16px 0}
-.lp-rs-1,.lp-rs-2{display:flex;zoom:.55;bottom:calc((var(--lp-scene) - 117px) / .55)}
-.lp-rs-1{left:3%}
-.lp-rs-2{right:3%}
-.lp-dashboard{position:relative;top:auto;bottom:auto;height:auto;margin-top:36px}
-.lp-dash-bg{top:72px;clip-path:polygon(0 56px,12% 0,88% 0,100% 56px,100% 100%,0 100%)}
-.lp-dash-inner{position:relative;inset:auto;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:0 16px 20px}
-.lp-wheel{order:-1;width:250px;height:250px;zoom:.71;align-self:center;margin:0 auto 6px;top:calc(var(--lp-wheel-y) / .71)}
-.lp-wheel::before{width:20px;height:175px}
-.lp-wheel::after{width:180px;height:20px}
-.lp-gauge-cluster{display:flex;zoom:1;justify-content:center;gap:clamp(28px,12vw,64px);padding:16px 12px 38px;background:#14130e;border:2px solid #3a3528;border-radius:16px}
-.lp-gauge{width:96px;height:96px;border-width:3px}
-.lp-gauge .lp-tick{transform-origin:50% 42px}
-.lp-gauge .lp-needle{height:36px}
-.lp-gauge.lp-lvl{display:block}
-.lp-gauge .lp-label{bottom:-28px;font-size:12px;letter-spacing:.06em;color:var(--cream)}
-.lp-infotainment{display:block;width:auto;margin:0;padding:16px 18px;border:2px solid #3a3528;border-radius:16px;background:#14130e}
-.lp-infotainment .lp-row{font-size:12.5px;letter-spacing:.05em;color:var(--cream)}
-.lp-infotainment .lp-row:first-child{padding-bottom:10px;border-bottom:1px solid #4a4434}
-.lp-infotainment .lp-row:first-child span:last-child{color:var(--green)}
-.lp-infotainment .lp-big{font-size:22px;margin:10px 0 4px}
-.lp-infotainment .lp-bar{height:10px;margin-top:12px}
-}
-@media(max-width:360px){
-.lp-rs-1,.lp-rs-2{zoom:.46;bottom:calc((var(--lp-scene) - 100px) / .46)}
-.lp-rs-1{left:1.5%}
-.lp-rs-2{right:1.5%}
-}
-
-/* Schools / Hospitals: navbar links with a NEW tag, and their sections (design: aidl-signup.html) */
-.lp-nl .lp-sch,.lp-mnav .lp-sch{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;color:inherit;cursor:pointer;font:600 15px "Space Grotesk",system-ui,sans-serif;white-space:nowrap}
-.lp-nl .lp-sch:hover{color:var(--red)}
-.lp-nl .lp-sch.lp-active{color:var(--red);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
-.lp-sch i{font-style:normal;font:700 10px "JetBrains Mono",monospace;letter-spacing:.1em;background:var(--red);color:var(--cream);padding:2px 5px;border:2px solid var(--ink)}
-.lp-mnav .lp-sch{display:flex;width:100%;padding:14px 0;font-family:"Bungee",sans-serif;font-size:17px;border-bottom:2px dashed var(--line);text-align:left}
-.lp-mnav .lp-sch.lp-active{color:var(--red)}
-
-/* "Where it runs" (design: aidl-signup.html): three platform cards, then Sign up ▾ + See plans */
-.lp-plat.lp-three{grid-template-columns:repeat(3,1fr)}
-.lp-plat-cta{margin-top:30px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-@media(max-width:1000px){.lp-plat.lp-three{grid-template-columns:1fr}}
-@media(max-width:640px){.lp-plat-cta>*{flex:1 1 100%}.lp-plat-cta .lp-btn{justify-content:center}.lp-plat-cta .su{display:block}.lp-plat-cta .su-btn{width:100%;justify-content:center}}
-/* Hover effects (only with a mouse): cards lift, section headings get a yellow underline */
-.lp-tile,.lp-side,.lp-rcc,.lp-pl{transition:transform .18s ease,box-shadow .18s ease}
-.lp-pl-ic svg{transition:transform .18s ease}
-.lp-h2{position:relative}
-.lp-h2::after{content:"";position:absolute;left:0;bottom:-10px;width:0;height:6px;background:var(--yellow);transition:width .3s ease}
-.lp-cta .lp-h2::after{display:none} /* centred, on yellow */
-@media (hover:hover){
-  .lp-tile:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
-  .lp-side:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--ink)}
-  .lp-side.lp-k:hover{box-shadow:10px 10px 0 var(--yellow)}
-  .lp-rcc:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
-  .lp-pl:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--ink)}
-  .lp-pl:hover .lp-pl-ic svg{transform:scale(1.12)}
-  .lp-h2:hover::after{width:96px}
-}
-@media (prefers-reduced-motion:reduce){
-  .lp-tile,.lp-side,.lp-rcc,.lp-pl,.lp-pl-ic svg,.lp-h2::after{transition:none}
-  .lp-tile:hover,.lp-side:hover,.lp-rcc:hover,.lp-pl:hover,.lp-pl:hover .lp-pl-ic svg{transform:none}
-}
-</style>

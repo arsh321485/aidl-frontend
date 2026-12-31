@@ -6,6 +6,9 @@ vi.mock('vue-router', () => ({
   useRoute: () => ({ query: page.query }),
   useRouter: () => ({ replace: page.replace }),
 }))
+// The site's header and footer need the real router; this spec is about the rewards.
+vi.mock('../components/SiteNav.vue', () => ({ default: { render: () => null } }))
+vi.mock('../components/SiteFooter.vue', () => ({ default: { render: () => null } }))
 
 import RewardsView from './RewardsView.vue'
 

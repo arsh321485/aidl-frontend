@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
+import { currentHash, siteNavHeight } from '../lib/siteNav'
 // The landing page loads with the app; every other page is its own file,
 // downloaded only when someone opens it.
 const ClassicHomeView = () => import('../views/ClassicHomeView.vue')
@@ -24,6 +25,11 @@ const SupportView = () => import('../views/SupportView.vue')
 const SchoolsView = () => import('../views/SchoolsView.vue')
 const HospitalsView = () => import('../views/HospitalsView.vue')
 const PartnersView = () => import('../views/PartnersView.vue')
+const ContactView = () => import('../views/ContactView.vue')
+const ExperienceView = () => import('../views/ExperienceView.vue')
+
+// Site pages that always open at the top.
+const TOP_PAGES = new Set(['privacy', 'terms', 'support', 'brand-kit', 'team', 'ai-requirements', 'schools', 'hospitals', 'partners', 'contact', 'experience', 'rewards'])
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -33,8 +39,8 @@ const router = createRouter({
   scrollBehavior(to, _from, savedPosition) {
     if (savedPosition) return savedPosition
     // Land just below the sticky SiteNav (its height changes with screen width).
-    if (to.hash) return { el: to.hash, top: (document.querySelector<HTMLElement>('.sn-top')?.offsetHeight ?? 80) + 6 }
-    if (to.name === 'privacy' || to.name === 'terms' || to.name === 'support' || to.name === 'brand-kit' || to.name === 'team' || to.name === 'ai-requirements' || to.name === 'schools' || to.name === 'hospitals' || to.name === 'partners') return { top: 0 }
+    if (to.hash) return { el: currentHash(to.path, to.hash), top: siteNavHeight() + 6 }
+    if (TOP_PAGES.has(String(to.name))) return { top: 0 }
     return false
   },
   routes: [
@@ -216,6 +222,20 @@ const router = createRouter({
       path: '/partners',
       name: 'partners',
       component: PartnersView,
+      meta: { public: true },
+    },
+    {
+      // "Contact" in the top nav: book a call, policy help, partners.
+      path: '/contact',
+      name: 'contact',
+      component: ContactView,
+      meta: { public: true },
+    },
+    {
+      // "Drive the car": try AIDL on the website, no sign-up. Nothing is saved.
+      path: '/experience',
+      name: 'experience',
+      component: ExperienceView,
       meta: { public: true },
     },
     {

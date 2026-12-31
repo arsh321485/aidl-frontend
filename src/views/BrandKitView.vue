@@ -1,382 +1,168 @@
 <template>
-<SitePageShell :page="NAV">
-<div class="bk">
+<div class="dp" :class="{ 'dp-wait': !ready }" @click="onClick" style="font-family: 'Space Grotesk', system-ui, sans-serif; color: #14140f; background: #f0e3bd; overflow-x: clip">
+<SiteNav audience="companies" :page="NAV" />
 
-<!-- Hero: the badge on the site's sky-and-road scene -->
-<header class="bk-band bk-hero" id="top">
-  <div class="bk-wrap">
-    <div>
-      <div class="bk-chip bk-mono">FOR AUTHORISED AIDL PARTNERS</div>
-      <h1>Brand kit for partners</h1>
-      <div class="bk-note"><p>How to use the aidrivinglicence.ai logo, colours and name on your own AIDL pages, proposals, ads and social posts. Follow these rules whenever you sell or promote AIDL, so every partner page looks like the real thing.</p></div>
-      <div class="bk-meta bk-mono"><span>VERSION 1.0</span><span>DECEMBER 2026</span><span>ALL PARTNERS</span></div>
-      <div class="bk-hero-cta"><a class="bk-btn bk-pri" :href="KIT_ZIP" download>Download full kit</a><a class="bk-btn" href="#download" @click.prevent="jump('download')">See all logo files</a></div>
-    </div>
-    <div class="bk-badge-big"><img :src="LOGO" alt="AIDL Driving Licence badge logo" /></div>
-  </div>
-  <svg class="bk-road" viewBox="0 0 1100 150" preserveAspectRatio="none" aria-hidden="true"><path d="M380 0H720L1100 150H0Z" fill="#2b2b26" /><path d="M380 0H720L1100 150H0Z" fill="none" stroke="#14140F" stroke-width="4" /><path d="M550 6V150" stroke="#F5ECD2" stroke-width="6" stroke-dasharray="18 16" /></svg>
-</header>
-
-<!-- The logo -->
-<section class="bk-band" id="logo"><div class="bk-wrap">
-  <h2>The logo</h2>
-  <p class="bk-lede">The AIDL logo is the yellow licence badge: an "ai" monogram above the words DRIVING LICENCE, inside a black ring, with a hard black drop shadow. On the site header it sits beside the AIDL name in Bungee. Always use the supplied files. Never redraw, retype or rebuild it.</p>
-  <div class="bk-grid">
-    <div v-for="v in VERSIONS" :key="v.n" class="bk-tile"><div class="bk-pv" :style="{ background: v.bg }"><img :src="v.src" :alt="v.alt" :style="{ width: v.w }" /></div><div class="bk-tx"><b>{{ v.n }}</b>{{ v.u }}</div></div>
-  </div>
-  <div class="bk-two" style="margin-top:30px">
-    <div class="bk-box"><h3>Which version to use</h3><ul class="bk-rules">
-      <li><b>Badge</b>: the default. Use it on its own wherever it has room to be seen, at its minimum size or larger.</li>
-      <li><b>Header lockup</b> (badge + AIDL): for navigation bars, footers, email signatures and wide spaces.</li>
-      <li>Use the dark lockup on ink or dark backgrounds, and the light lockup on cream, white or light backgrounds.</li>
-      <li>Keep the drop shadow: it is part of the badge. Only below 48 px, use the <b>flat badge</b> (no shadow) so the edge stays clean.</li>
-    </ul></div>
-    <div class="bk-box"><h3>Backgrounds</h3><ul class="bk-rules">
-      <li>Best on ink #14140F, cream #F5ECD2 or white.</li>
-      <li>On photos and scenes, place the badge over a calm area, like the sky on the AIDL site.</li>
-    </ul><ul class="bk-rules bk-no" style="margin-top:12px">
-      <li>Not on licence yellow or other yellows: the badge disappears.</li>
-      <li>Not on busy patterns, or on red or green, which carry meaning on the site.</li>
-    </ul></div>
-  </div>
-</div></section>
-
-<!-- Clear space and minimum size -->
-<section class="bk-band" id="space"><div class="bk-wrap">
-  <h2>Clear space and minimum size</h2>
-  <p class="bk-lede">Keep other text, graphics and page edges away from the logo. The unit <b>X</b> is one quarter of the badge's diameter.</p>
-  <div class="bk-two">
-    <div class="bk-fig" role="img" aria-label="Clear space diagram: X equals a quarter of the badge diameter, keep X on all sides">
-      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="280" height="280" fill="none" stroke="#E23A2E" stroke-width="2" stroke-dasharray="7 5" /><image :href="LOGO" x="66" y="66" width="168" height="168" /><g fill="#E23A2E" opacity=".25"><rect x="10" y="10" width="56" height="280" /><rect x="234" y="10" width="56" height="280" /></g><path d="M66 250h42" stroke="#14140F" stroke-width="2" /><g font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#14140F" text-anchor="middle"><text x="38" y="155">X</text><text x="262" y="155">X</text><text x="150" y="40">X</text><text x="87" y="268">X</text></g></svg>
-    </div>
-    <div>
-      <ul class="bk-rules">
-        <li>Leave at least <b>1X</b> of clear space on every side of the badge or lockup.</li>
-        <li>In the lockup, the gap between the badge and AIDL stays as supplied.</li>
-        <li>Resize proportionally from a corner. Never resize one side only.</li>
-      </ul>
-      <table class="bk-stack" style="margin-top:20px">
-        <thead><tr><th>VERSION</th><th>SCREEN MINIMUM</th><th>PRINT MINIMUM</th></tr></thead>
-        <tbody>
-          <tr><td data-l="VERSION">Badge</td><td data-l="SCREEN MINIMUM">32 px wide</td><td data-l="PRINT MINIMUM">12 mm wide</td></tr>
-          <tr><td data-l="VERSION">Header lockup</td><td data-l="SCREEN MINIMUM">110 px wide</td><td data-l="PRINT MINIMUM">30 mm wide</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div></section>
-
-<!-- Colour -->
-<section class="bk-band" id="colour"><div class="bk-wrap">
-  <h2>Colour</h2>
-  <p class="bk-lede">These are the colours used across aidrivinglicence.ai. Ink and cream carry most of the page. Licence yellow is for buttons, highlights and headline shadows. Road red and valid green are for signs and status only.</p>
-  <div class="bk-grid">
-    <div v-for="s in SWATCHES" :key="s.hex" class="bk-sw">
-      <div class="bk-c" :style="{ background: s.hex, color: s.fg }">{{ s.n }}</div>
-      <dl>
-        <dt>HEX</dt><dd>{{ s.hex }}<button type="button" class="bk-copy" @click="copy(s.hex)">{{ copied[s.hex] || 'Copy' }}</button></dd>
-        <dt>RGB</dt><dd>{{ s.rgb }}</dd>
-        <dt>CMYK</dt><dd>{{ s.cmyk }}</dd>
-        <dt>Use</dt><dd class="bk-wrapdd">{{ s.u }}</dd>
-      </dl>
-    </div>
-  </div>
-  <p class="bk-small" style="margin-top:18px">The badge's own yellow (#FFDE59) and monogram ink (#1A1A2E) are fixed in the logo file. Don't recreate the badge with the interface yellow. CMYK values are starting conversions; ask your printer for a proof.</p>
-</div></section>
-
-<!-- Typography -->
-<section class="bk-band" id="type"><div class="bk-wrap">
-  <h2>Typography</h2>
-  <p class="bk-lede">Partner pages for AIDL use the same three free Google Fonts as aidrivinglicence.ai.</p>
-  <div class="bk-two">
-    <div class="bk-type">
-      <div class="bk-s"><span style="font:400 40px/1.05 Bungee,sans-serif;text-shadow:4px 4px 0 #FFCC00">LICENCE TO DRIVE AI</span><small>Bungee · headlines, buttons</small></div>
-      <div class="bk-s"><span style="font:400 17px/1.6 'Space Grotesk',sans-serif">Write your AI policy, get every employee to agree to it, and issue each one a verifiable AI Driving Licence.</span><small>Space Grotesk · body</small></div>
-      <div class="bk-s"><span class="bk-mono" style="font-size:14px">NOW LIVE IN SLACK · TEAMS · GOOGLE WORKSPACE</span><small>JetBrains Mono · labels, chips</small></div>
-    </div>
-    <div class="bk-box"><h3>Text rules</h3><ul class="bk-rules">
-      <li>Bungee only for short headlines and buttons, never for paragraphs.</li>
-      <li>Headline shadows are hard and offset (no blur): ink text with a yellow shadow, or red text with an ink shadow.</li>
-      <li>Body text 16 px or larger on screen, 9 pt or larger in print.</li>
-      <li>Fallbacks if fonts can't load: Arial Black for headlines, Arial for body.</li>
-    </ul></div>
-  </div>
-</div></section>
-
-<!-- Co-branding -->
-<section class="bk-band" id="cobrand"><div class="bk-wrap">
-  <h2>Co-branding with your logo</h2>
-  <p class="bk-lede">On your pages, your logo and the AIDL badge appear side by side as equals, separated by a divider. Never merge them into one symbol.</p>
-  <div class="bk-two">
-    <div class="bk-fig" role="img" aria-label="Partner logo, divider, AIDL lockup">
-      <svg viewBox="0 0 520 120" xmlns="http://www.w3.org/2000/svg"><rect width="520" height="120" fill="#FFFFFF" /><circle cx="58" cy="60" r="26" fill="#cfc4a6" /><text x="96" y="68" font-family="Space Grotesk,Arial" font-weight="700" font-size="22" fill="#8a8068">Your Company</text><line x1="268" y1="26" x2="268" y2="94" stroke="#14140F" stroke-width="2" /><image :href="LOGO" x="296" y="30" width="60" height="60" /><text x="366" y="74" font-family="Bungee,Arial Black" font-size="34" fill="#14140F">AIDL</text></svg>
-    </div>
-    <ul class="bk-rules">
-      <li>Your logo on the left, a 2 px ink divider, then the AIDL badge or header lockup.</li>
-      <li>Match the visual height of both logos, with at least 1X between each logo and the divider.</li>
-      <li>Say who is selling, for example "AIDL, offered by Your Company".</li>
-      <li>Link the AIDL logo to <b>https://aidrivinglicence.ai</b> wherever the format allows.</li>
-      <li>Don't put the AIDL badge inside your logo, or your logo inside the badge.</li>
-    </ul>
-  </div>
-</div></section>
-
-<!-- Misuse -->
-<section class="bk-band" id="misuse"><div class="bk-wrap">
-  <h2>Misuse: don't do this</h2>
-  <p class="bk-lede">Each of these breaks the logo and will need correcting before your page is approved.</p>
-  <div class="bk-grid">
-    <div v-for="d in DONTS" :key="d.t" class="bk-tile bk-dont">
-      <div class="bk-pv">
-        <div v-if="d.bg" class="bk-fill" :style="{ background: d.bg }"></div>
-        <div v-if="d.kind === 'crop'" class="bk-crop"><img :src="LOGO" alt="" style="width:130px;margin:-15px 0 0 -15px" /></div>
-        <div v-else-if="d.kind === 'retype'" class="bk-retype"><img :src="LOGO" alt="" style="width:60px" /><span>AI Driving License</span></div>
-        <img v-else :src="LOGO" alt="" class="bk-rel" :style="{ width: '120px', ...d.style }" />
-      </div>
-      <div class="bk-tx"><b>{{ d.t }}</b></div>
-    </div>
-  </div>
-</div></section>
-
-<!-- Naming and claims -->
-<section class="bk-band" id="naming"><div class="bk-wrap">
-  <h2>Naming and claims</h2>
-  <div class="bk-two">
-    <div>
-      <table class="bk-stack">
-        <thead><tr><th>WRITE</th><th>NOT</th></tr></thead>
-        <tbody>
-          <tr v-for="r in NAMING" :key="r[0]"><td data-l="WRITE">{{ r[0] }}</td><td data-l="NOT">{{ r[1] }}</td></tr>
-        </tbody>
-      </table>
-      <p class="bk-small" style="margin-top:14px">Use the spelling "licence" in every country, to match the logo and the domain. Older logo files reading DRIVING LICENSE are withdrawn: replace them with the files on this page.</p>
-    </div>
-    <div class="bk-box"><h3>What partners must not claim</h3><ul class="bk-rules bk-no">
-      <li>That the AI Driving Licence is a government, legal or regulatory licence, or a motor-vehicle driving licence.</li>
-      <li>Platforms other than those AIDL supports: Slack, Microsoft Teams and Google Workspace.</li>
-      <li>Prices, plans, discounts, accreditations or customer results that aren't in your partner agreement or confirmed by AIDL in writing.</li>
-      <li>Ownership of the AIDL name, or domains, handles or app names containing "aidrivinglicence" or "AIDL".</li>
-    </ul></div>
-  </div>
-</div></section>
-
-<!-- Approval -->
-<section class="bk-band" id="approval"><div class="bk-wrap">
-  <h2>Approval before you publish</h2>
-  <div class="bk-two">
-    <p class="bk-lede" style="margin:0">Send every new partner page, ad campaign or printed piece that uses the AIDL brand to your AIDL partner manager before it goes live. Allow three working days for review. Once approved, small text edits don't need a new review if they follow this kit.</p>
-    <div class="bk-box"><h3>Pre-publish checklist</h3><ul class="bk-rules">
-      <li>Logo from this page's downloads (DRIVING LICENCE spelling), right version for the background</li>
-      <li>Clear space of 1X, at or above minimum size</li>
-      <li>Site colours and fonts</li>
-      <li>"AI Driving Licence" and "aidrivinglicence.ai" spelled correctly</li>
-      <li>No unapproved claims, prices or platforms</li>
-    </ul></div>
-  </div>
-</div></section>
-
-<!-- Downloads -->
-<section class="bk-band bk-dl" id="download"><div class="bk-wrap">
-  <h2>Download logos</h2>
-  <p class="bk-lede">Vector SVG for web and print, and transparent high-resolution PNG for slides and documents. All text in the files is outlined, so no fonts are needed.</p>
-  <div class="bk-kit"><div><h3>Full brand kit (.zip)</h3><p>Every logo in SVG and PNG, plus a README with colours, fonts and rules</p></div><a class="bk-btn bk-pri" :href="KIT_ZIP" download>Download full kit</a></div>
-  <div class="bk-grid">
-    <div v-for="v in DOWNLOADS" :key="v.id" class="bk-tile">
-      <div class="bk-pv" :class="{ 'bk-chk': !v.bg }" :style="v.bg ? { background: v.bg } : undefined"><img :src="svg(v.id)" alt="" :style="{ width: v.id.startsWith('badge') ? '130px' : 'min(100%,240px)' }" /></div>
-      <div class="bk-tx"><b>{{ v.name }}</b>{{ v.use }}<div class="bk-btns"><a class="bk-btn" :href="svg(v.id)" download>SVG</a><a class="bk-btn" :href="png(v.id, v.px)" download>PNG {{ v.px }} px</a></div></div>
-    </div>
-  </div>
-</div></section>
-
+<!-- HERO -->
+<section style="position: relative; overflow: hidden; padding: 80px 24px; background: #14140f; color: #f0e3bd">
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(circle at 75% 50%, rgba(255,210,31,.16), transparent 45%)"></div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 60px">
+<div style="flex: 1.2 1 480px; min-width: 0">
+<p :dir="v.tdir" style="margin: 0; display: inline-block; padding: 8px 14px; background: #ffd21f; color: #14140f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k18 }}</p>
+<h1 :dir="v.tdir" style="margin: 20px 0 16px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(44px, 6vw, 84px); line-height: .98; color: #f6f0dc; animation: skid 1.1s cubic-bezier(.2,.9,.25,1) both">{{ v.tx.k19 }} <span style="color: #ffd21f; text-shadow: 5px 5px 0 #e5402b">{{ v.tx.k20 }}</span></h1>
+<p :dir="v.tdir" style="margin: 0 0 20px; font-size: 19px; line-height: 1.55">{{ v.tx.k21 }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; font: 700 11px 'JetBrains Mono'; letter-spacing: .1em"><span style="padding: 6px 12px; border: 2px solid #ffd21f; color: #ffd21f">{{ v.tx.k22 }}</span><span style="padding: 6px 12px; border: 2px solid #3a3a30">{{ v.tx.k23 }}</span><span style="padding: 6px 12px; border: 2px solid #3a3a30">{{ v.tx.k24 }}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px"><a class="btn" href="#download" style="padding: 16px 26px; background: #ffd21f; color: #14140f; border: 3px solid #14140f; box-shadow: 5px 5px 0 #e5402b; text-decoration: none; font: 400 17px Bungee">{{ v.tx.k26 }}</a></div>
 </div>
-</SitePageShell>
+<div aria-hidden="true" style="flex: 1 1 360px; position: relative; height: 400px; display: flex; align-items: center; justify-content: center">
+<svg width="400" height="400" viewBox="0 0 400 400" style="position: absolute; animation: spin 24s linear infinite"><defs><path id="ring" d="M200 200 m-170 0 a170 170 0 1 1 340 0 a170 170 0 1 1 -340 0" /></defs><text font-family="JetBrains Mono" font-weight="700" font-size="15" letter-spacing="6" fill="#ffd21f"><textPath href="#ring">{{ v.tx.k27 }} </textPath></text></svg>
+<div style="position: absolute; width: 280px; height: 280px; border-radius: 50%; border: 3px dashed #3a3a30; animation: spinR 30s linear infinite reverse"></div>
+<img :src="IMG.ring" alt="" width="230" height="230" style="position: relative; width: 230px; height: 230px; animation: badgeDrop 1.2s cubic-bezier(.2,.9,.25,1.3) both, bobT 4s 1.2s ease-in-out infinite">
+</div>
+</div>
+</section>
+<section id="logo" data-spy="logo" style="padding: 90px 24px; background: #f6f0dc; color: #14140f; border-top: 4px solid #14140f"><div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k28 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 14px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; color: inherit">{{ v.tx.k29 }} <span style="color: #e5402b">{{ v.tx.k30 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 34px; max-width: 780px; font-size: 18px; line-height: 1.55">{{ v.tx.k31 }}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 18px">
+<div class="tilt" style="padding: 22px; border-radius: 18px; background: #fff; border: 3px solid #14140f"><div style="height: 180px; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0 / 20px 20px; border-radius: 10px"><img :src="IMG.ring" alt="AIDL badge" width="140" height="140" style="animation: bobT 3s ease-in-out infinite"></div><div style="margin-top: 12px; font: 400 18px Bungee">{{ v.tx.k32 }}</div><div style="font-size: 14px">{{ v.tx.k33 }}</div></div>
+<div class="tilt" style="padding: 22px; border-radius: 18px; background: #fff; border: 3px solid #14140f"><div style="height: 180px; display: flex; align-items: center; justify-content: center; background: #14140f; border-radius: 10px; padding: 16px"><img :src="IMG.lockupDark" alt="AIDL header lockup for dark backgrounds" style="max-width: 100%; max-height: 110px"></div><div style="margin-top: 12px; font: 400 18px Bungee">{{ v.tx.k34 }}</div><div style="font-size: 14px">{{ v.tx.k35 }}</div></div>
+<div class="tilt" style="padding: 22px; border-radius: 18px; background: #fff; border: 3px solid #14140f"><div style="height: 180px; display: flex; align-items: center; justify-content: center; background: #f5ecd2; border-radius: 10px; padding: 16px"><img :src="IMG.lockupLight" alt="AIDL header lockup for light backgrounds" style="max-width: 100%; max-height: 110px"></div><div style="margin-top: 12px; font: 400 18px Bungee">{{ v.tx.k36 }}</div><div style="font-size: 14px">{{ v.tx.k37 }}</div></div>
+</div>
+<div style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 420px; min-width: 0; padding: 24px; border-radius: 18px; background: #14140f; color: #f0e3bd"><div style="font: 400 19px Bungee; color: #ffd21f; margin-bottom: 12px">{{ v.tx.k38 }}</div><ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px"><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #2fb45a; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span><span><b>{{ v.tx.k32 }}</b>{{ v.tx.k39 }}</span></li><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #2fb45a; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span><span><b>{{ v.tx.k40 }}</b> {{ v.tx.k41 }}</span></li><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #2fb45a; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span><span>{{ v.tx.k42 }}</span></li><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #2fb45a; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span><span>{{ v.tx.k43 }}</span></li></ul></div>
+<div style="flex: 1 1 420px; min-width: 0"><div style="font: 400 19px Bungee; margin-bottom: 12px">{{ v.tx.k44 }}</div>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px">
+<div style="position: relative; height: 104px; border-radius: 12px; border: 3px solid #14140f; background: #14140f; display: flex; align-items: center; justify-content: center; animation: detIn .5s 0.00s both"><img :src="IMG.ring" alt="" width="58" height="58" style=""><span style="position: absolute; right: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; background: #2fb45a; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 13px 'JetBrains Mono'; animation: stampIn .5s 0.40s cubic-bezier(.2,.9,.25,1.4) both">✓</span><span style="position: absolute; left: 8px; bottom: 6px; font: 700 9px 'JetBrains Mono'; color: #f0e3bd">{{ v.tx.k45 }}</span></div><div style="position: relative; height: 104px; border-radius: 12px; border: 3px solid #14140f; background: #f5ecd2; display: flex; align-items: center; justify-content: center; animation: detIn .5s 0.08s both"><img :src="IMG.ring" alt="" width="58" height="58" style=""><span style="position: absolute; right: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; background: #2fb45a; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 13px 'JetBrains Mono'; animation: stampIn .5s 0.50s cubic-bezier(.2,.9,.25,1.4) both">✓</span><span style="position: absolute; left: 8px; bottom: 6px; font: 700 9px 'JetBrains Mono'; color: #14140f">{{ v.tx.k46 }}</span></div><div style="position: relative; height: 104px; border-radius: 12px; border: 3px solid #14140f; background: #fff; display: flex; align-items: center; justify-content: center; animation: detIn .5s 0.16s both"><img :src="IMG.ring" alt="" width="58" height="58" style=""><span style="position: absolute; right: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; background: #2fb45a; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 13px 'JetBrains Mono'; animation: stampIn .5s 0.60s cubic-bezier(.2,.9,.25,1.4) both">✓</span><span style="position: absolute; left: 8px; bottom: 6px; font: 700 9px 'JetBrains Mono'; color: #14140f">{{ v.tx.k47 }}</span></div><div style="position: relative; height: 104px; border-radius: 12px; border: 3px solid #14140f; background: #ffcc00; display: flex; align-items: center; justify-content: center; animation: detIn .5s 0.24s both"><img :src="IMG.ring" alt="" width="58" height="58" style=""><span style="position: absolute; right: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; background: #e5402b; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 13px 'JetBrains Mono'; animation: stampIn .5s 0.70s cubic-bezier(.2,.9,.25,1.4) both">✕</span><span style="position: absolute; left: 8px; bottom: 6px; font: 700 9px 'JetBrains Mono'; color: #14140f">{{ v.tx.k48 }}</span></div><div style="position: relative; height: 104px; border-radius: 12px; border: 3px solid #14140f; background: repeating-linear-gradient(45deg,#e5402b 0 8px,#2fb45a 8px 16px,#2c6fd1 16px 24px); display: flex; align-items: center; justify-content: center; animation: detIn .5s 0.32s both"><img :src="IMG.ring" alt="" width="58" height="58" style=""><span style="position: absolute; right: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; background: #e5402b; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 13px 'JetBrains Mono'; animation: stampIn .5s 0.80s cubic-bezier(.2,.9,.25,1.4) both">✕</span><span style="position: absolute; left: 8px; bottom: 6px; font: 700 9px 'JetBrains Mono'; color: #fff">{{ v.tx.k49 }}</span></div><div style="position: relative; height: 104px; border-radius: 12px; border: 3px solid #14140f; background: #e23a2e; display: flex; align-items: center; justify-content: center; animation: detIn .5s 0.40s both"><img :src="IMG.ring" alt="" width="58" height="58" style=""><span style="position: absolute; right: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; background: #e5402b; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 13px 'JetBrains Mono'; animation: stampIn .5s 0.90s cubic-bezier(.2,.9,.25,1.4) both">✕</span><span style="position: absolute; left: 8px; bottom: 6px; font: 700 9px 'JetBrains Mono'; color: #fff">{{ v.tx.k50 }}</span></div>
+</div>
+<p :dir="v.tdir" style="margin: 12px 0 0; font-size: 14px; line-height: 1.5">{{ v.tx.k51 }}</p>
+</div>
+</div>
+</div></section>
+<section id="space" data-spy="space" style="padding: 90px 24px; background: #f0e3bd; color: #14140f; border-top: 4px solid #14140f"><div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k52 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 14px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; color: inherit">{{ v.tx.k53 }} <span style="color: #e5402b">{{ v.tx.k54 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 34px; max-width: 780px; font-size: 18px; line-height: 1.55">{{ v.tx.k55 }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 30px; align-items: center">
+<div aria-hidden="true" style="flex: 0 0 auto; margin: 0 auto; position: relative; width: 320px; height: 320px; border-radius: 18px; background: #fff; border: 3px solid #14140f">
+<div style="position: absolute; inset: 40px; border: 3px dashed #e5402b; border-radius: 8px; animation: zonePulse 3s ease-in-out infinite"></div>
+<img :src="IMG.ring" alt="" width="160" height="160" style="position: absolute; left: 80px; top: 80px">
+<span style="position: absolute; left: 50%; top: 8px; transform: translateX(-50%); font: 400 18px Bungee; color: #e5402b; animation: xIn .6s .2s both">X</span>
+<span style="position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); font: 400 18px Bungee; color: #e5402b; animation: xIn .6s .35s both">X</span>
+<span style="position: absolute; top: 50%; left: 12px; transform: translateY(-50%); font: 400 18px Bungee; color: #e5402b; animation: xIn .6s .5s both">X</span>
+<span style="position: absolute; top: 50%; right: 12px; transform: translateY(-50%); font: 400 18px Bungee; color: #e5402b; animation: xIn .6s .65s both">X</span>
+</div>
+<div style="flex: 1 1 460px; min-width: 0">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px"><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #2b8a46; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span><span>{{ v.tx.k56 }}</span></li><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #2b8a46; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span><span>{{ v.tx.k57 }}</span></li><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #2b8a46; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span><span>{{ v.tx.k58 }}</span></li></ul>
+<div style="margin-top: 20px; border: 3px solid #14140f; border-radius: 14px; overflow: hidden; background: #fff">
+<div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr; background: #14140f; color: #ffd21f; font: 700 11px 'JetBrains Mono'; letter-spacing: .1em"><span style="padding: 10px 14px">{{ v.tx.k59 }}</span><span style="padding: 10px 14px">{{ v.tx.k60 }}</span><span style="padding: 10px 14px">{{ v.tx.k61 }}</span></div>
+<div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr; border-top: 2px solid #e6dcbc; font-size: 15px"><span style="padding: 12px 14px; font-weight: 700">{{ v.tx.k32 }}</span><span style="padding: 12px 14px">{{ v.tx.k62 }}</span><span style="padding: 12px 14px">{{ v.tx.k63 }}</span></div>
+<div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr; border-top: 2px solid #e6dcbc; font-size: 15px"><span style="padding: 12px 14px; font-weight: 700">{{ v.tx.k40 }}</span><span style="padding: 12px 14px">{{ v.tx.k64 }}</span><span style="padding: 12px 14px">{{ v.tx.k65 }}</span></div>
+</div>
+</div>
+</div>
+</div></section>
+<section id="colour" data-spy="colour" style="padding: 90px 24px; background: #14140f; color: #f0e3bd; border-top: 4px solid #14140f"><div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #ffd21f; color: #14140f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k66 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 14px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; color: #f6f0dc">{{ v.tx.k67 }} <span style="color: #ffd21f">{{ v.tx.k68 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 34px; max-width: 780px; font-size: 18px; line-height: 1.55">{{ v.tx.k69 }}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px">
+<template v-for="(sw, swI) in v.swatches" :key="swI"><button type="button" @click="sw.copy" :aria-label="`Copy ${sw.n} HEX ${sw.hex}`" class="swatch" :style="`display: flex; flex-direction: column; padding: 0; text-align: left; cursor: pointer; border-radius: 18px; border: 3px solid #f0e3bd; background: #1f1f18; color: #f0e3bd; overflow: hidden; animation: dealIn .6s calc(${swI} * .08s) both`">
+<span :style="`position: relative; height: 120px; background: ${sw.hex}; overflow: hidden`"><span :style="`position: absolute; inset: 0; background: ${sw.hex}; transform-origin: 0 100%; animation: swFill 1s calc(${swI} * .1s) cubic-bezier(.2,.9,.25,1) both`"></span><span :style="`position: absolute; right: 12px; top: 12px; padding: 5px 10px; border-radius: 999px; background: #14140f; color: #ffd21f; font: 700 11px 'JetBrains Mono'; opacity: ${sw.op}; transition: opacity .25s`">{{ sw.tag }}</span></span>
+<span style="padding: 16px 18px; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 13px"><b style="grid-column: 1 / -1; font: 400 19px Bungee; color: #f6f0dc">{{ sw.n }}</b><span style="font: 700 10px 'JetBrains Mono'; color: #b5ab8c">HEX</span><span style="font: 700 14px 'JetBrains Mono'">{{ sw.hex }}</span><span style="font: 700 10px 'JetBrains Mono'; color: #b5ab8c">RGB</span><span>{{ sw.rgb }}</span><span style="font: 700 10px 'JetBrains Mono'; color: #b5ab8c">{{ v.tx.k70 }}</span><span>{{ sw.cmyk }}</span><span style="font: 700 10px 'JetBrains Mono'; color: #b5ab8c">{{ v.tx.k71 }}</span><span>{{ sw.use }}</span></span>
+</button></template>
+</div>
+<p :dir="v.tdir" style="margin: 20px 0 0; font-size: 14px; line-height: 1.5; color: #cfc6a8">{{ v.tx.k72 }}</p>
+</div></section>
+<section id="type" data-spy="type" style="padding: 90px 24px; background: #f6f0dc; color: #14140f; border-top: 4px solid #14140f"><div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k73 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 14px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; color: inherit">{{ v.tx.k74 }} <span style="color: #e5402b">{{ v.tx.k75 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 34px; max-width: 780px; font-size: 18px; line-height: 1.55">{{ v.tx.k76 }}</p>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="rl" style="padding: 26px; border-radius: 18px; background: #fff; border: 3px solid #14140f"><div style="font: 400 clamp(30px, 4vw, 52px) Bungee; color: #e5402b; text-shadow: 4px 4px 0 #14140f; overflow: hidden; white-space: nowrap; animation: typeOn 2.4s steps(19) both">{{ v.tx.k77 }}</div><div style="margin-top: 10px; font: 700 12px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k78 }}</div></div>
+<div class="rv" style="padding: 26px; border-radius: 18px; background: #fff; border: 3px solid #14140f"><div style="font: 500 22px 'Space Grotesk'; line-height: 1.45">{{ v.tx.k79 }}</div><div style="margin-top: 10px; font: 700 12px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k80 }}</div></div>
+<div class="rr" style="padding: 26px; border-radius: 18px; background: #14140f; color: #ffd21f; border: 3px solid #14140f"><div style="font: 700 18px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k81 }}<span style="animation: ablink 1s steps(1) infinite">▌</span></div><div style="margin-top: 10px; font: 700 12px 'JetBrains Mono'; letter-spacing: .1em; color: #b5ab8c">{{ v.tx.k82 }}</div></div>
+</div>
+<div style="margin-top: 22px; padding: 22px; border-radius: 18px; background: #ffd21f; border: 3px solid #14140f"><div style="font: 400 18px Bungee; margin-bottom: 10px">{{ v.tx.k83 }}</div><ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px"><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #14140f; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span><span>{{ v.tx.k84 }}</span></li><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #14140f; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span><span>{{ v.tx.k85 }}</span></li><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #14140f; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span><span>{{ v.tx.k86 }}</span></li><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #14140f; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span><span>{{ v.tx.k87 }}</span></li></ul></div>
+</div></section>
+<section id="cobrand" data-spy="cobrand" style="padding: 90px 24px; background: #f0e3bd; color: #14140f; border-top: 4px solid #14140f"><div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k88 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 14px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; color: inherit">{{ v.tx.k89 }} <span style="color: #e5402b">{{ v.tx.k90 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 34px; max-width: 780px; font-size: 18px; line-height: 1.55">{{ v.tx.k91 }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center">
+<div aria-hidden="true" style="flex: 1 1 420px; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 30px; height: 220px; border-radius: 18px; background: #fff; border: 3px solid #14140f">
+<div style="display: flex; align-items: center; gap: 10px; animation: slideL 1s .2s cubic-bezier(.2,.9,.25,1) both"><span style="width: 64px; height: 64px; border-radius: 14px; background: #2c6fd1"></span><span style="font: 700 22px 'Space Grotesk'">{{ v.tx.k92 }}</span></div>
+<span style="width: 3px; height: 100px; background: #14140f; transform-origin: 50% 50%; animation: divGrow .6s .8s both"></span>
+<img :src="IMG.ring" alt="" width="96" height="96" style="animation: slideR 1s .2s cubic-bezier(.2,.9,.25,1) both">
+</div>
+<div style="flex: 1 1 420px; min-width: 0"><ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px"><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #2b8a46; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span><span>{{ v.tx.k93 }}</span></li><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #2b8a46; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span><span>{{ v.tx.k94 }}</span></li><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #2b8a46; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span><span>{{ v.tx.k95 }}</span></li><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #2b8a46; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span><span>{{ v.tx.k96 }}</span></li><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #2b8a46; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✓</span><span>{{ v.tx.k97 }}</span></li></ul></div>
+</div>
+</div></section>
+<section id="misuse" data-spy="misuse" style="padding: 90px 24px; background: #f6f0dc; color: #14140f; border-top: 4px solid #14140f"><div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k98 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 14px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; color: inherit">{{ v.tx.k99 }} <span style="color: #e5402b">{{ v.tx.k100 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 34px; max-width: 780px; font-size: 18px; line-height: 1.55">{{ v.tx.k101 }}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px"><div class="tilt" style="padding: 14px; border-radius: 16px; background: #fff; border: 3px solid #14140f; animation: dealIn .6s 0.00s both"><div style="position: relative; height: 130px; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f5ecd2"><img :src="IMG.ring" alt="" width="84" height="84" style="transform: scaleX(1.5)"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none"><svg width="120" height="120" viewBox="0 0 120 120" style="animation: noStamp 4s 0.60s ease-in-out infinite both"><circle cx="60" cy="60" r="52" fill="none" stroke="#e5402b" stroke-width="8" /><path d="M24 96 L96 24" stroke="#e5402b" stroke-width="8" /></svg></span></div><div style="margin-top: 10px; font-weight: 700; font-size: 14px">{{ v.tx.k102 }}</div></div><div class="tilt" style="padding: 14px; border-radius: 16px; background: #fff; border: 3px solid #14140f; animation: dealIn .6s 0.07s both"><div style="position: relative; height: 130px; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f5ecd2"><img :src="IMG.ring" alt="" width="84" height="84" style="transform: rotate(-24deg)"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none"><svg width="120" height="120" viewBox="0 0 120 120" style="animation: noStamp 4s 0.75s ease-in-out infinite both"><circle cx="60" cy="60" r="52" fill="none" stroke="#e5402b" stroke-width="8" /><path d="M24 96 L96 24" stroke="#e5402b" stroke-width="8" /></svg></span></div><div style="margin-top: 10px; font-weight: 700; font-size: 14px">{{ v.tx.k103 }}</div></div><div class="tilt" style="padding: 14px; border-radius: 16px; background: #fff; border: 3px solid #14140f; animation: dealIn .6s 0.14s both"><div style="position: relative; height: 130px; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f5ecd2"><img :src="IMG.ring" alt="" width="84" height="84" style="filter: hue-rotate(160deg) saturate(1.6)"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none"><svg width="120" height="120" viewBox="0 0 120 120" style="animation: noStamp 4s 0.90s ease-in-out infinite both"><circle cx="60" cy="60" r="52" fill="none" stroke="#e5402b" stroke-width="8" /><path d="M24 96 L96 24" stroke="#e5402b" stroke-width="8" /></svg></span></div><div style="margin-top: 10px; font-weight: 700; font-size: 14px">{{ v.tx.k104 }}</div></div><div class="tilt" style="padding: 14px; border-radius: 16px; background: #fff; border: 3px solid #14140f; animation: dealIn .6s 0.21s both"><div style="position: relative; height: 130px; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f5ecd2"><img :src="IMG.ring" alt="" width="84" height="84" style="filter: drop-shadow(0 0 14px #ff3bd4) blur(1px)"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none"><svg width="120" height="120" viewBox="0 0 120 120" style="animation: noStamp 4s 1.05s ease-in-out infinite both"><circle cx="60" cy="60" r="52" fill="none" stroke="#e5402b" stroke-width="8" /><path d="M24 96 L96 24" stroke="#e5402b" stroke-width="8" /></svg></span></div><div style="margin-top: 10px; font-weight: 700; font-size: 14px">{{ v.tx.k105 }}</div></div><div class="tilt" style="padding: 14px; border-radius: 16px; background: #fff; border: 3px solid #14140f; animation: dealIn .6s 0.28s both"><div style="position: relative; height: 130px; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #ffcc00"><img :src="IMG.ring" alt="" width="84" height="84" style=""><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none"><svg width="120" height="120" viewBox="0 0 120 120" style="animation: noStamp 4s 1.20s ease-in-out infinite both"><circle cx="60" cy="60" r="52" fill="none" stroke="#e5402b" stroke-width="8" /><path d="M24 96 L96 24" stroke="#e5402b" stroke-width="8" /></svg></span></div><div style="margin-top: 10px; font-weight: 700; font-size: 14px">{{ v.tx.k106 }}</div></div><div class="tilt" style="padding: 14px; border-radius: 16px; background: #fff; border: 3px solid #14140f; animation: dealIn .6s 0.35s both"><div style="position: relative; height: 130px; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(45deg,#e5402b 0 8px,#2fb45a 8px 16px,#2c6fd1 16px 24px)"><img :src="IMG.ring" alt="" width="84" height="84" style=""><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none"><svg width="120" height="120" viewBox="0 0 120 120" style="animation: noStamp 4s 1.35s ease-in-out infinite both"><circle cx="60" cy="60" r="52" fill="none" stroke="#e5402b" stroke-width="8" /><path d="M24 96 L96 24" stroke="#e5402b" stroke-width="8" /></svg></span></div><div style="margin-top: 10px; font-weight: 700; font-size: 14px">{{ v.tx.k107 }}</div></div><div class="tilt" style="padding: 14px; border-radius: 16px; background: #fff; border: 3px solid #14140f; animation: dealIn .6s 0.42s both"><div style="position: relative; height: 130px; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f5ecd2"><img :src="IMG.ring" alt="" width="84" height="84" style="transform: translate(40px, 34px) scale(1.4)"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none"><svg width="120" height="120" viewBox="0 0 120 120" style="animation: noStamp 4s 1.50s ease-in-out infinite both"><circle cx="60" cy="60" r="52" fill="none" stroke="#e5402b" stroke-width="8" /><path d="M24 96 L96 24" stroke="#e5402b" stroke-width="8" /></svg></span></div><div style="margin-top: 10px; font-weight: 700; font-size: 14px">{{ v.tx.k108 }}</div></div><div class="tilt" style="padding: 14px; border-radius: 16px; background: #fff; border: 3px solid #14140f; animation: dealIn .6s 0.49s both"><div style="position: relative; height: 130px; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f5ecd2"><span style="font: italic 700 20px Georgia, serif; color: #14140f">AI Driving License</span><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none"><svg width="120" height="120" viewBox="0 0 120 120" style="animation: noStamp 4s 1.65s ease-in-out infinite both"><circle cx="60" cy="60" r="52" fill="none" stroke="#e5402b" stroke-width="8" /><path d="M24 96 L96 24" stroke="#e5402b" stroke-width="8" /></svg></span></div><div style="margin-top: 10px; font-weight: 700; font-size: 14px">{{ v.tx.k109 }}</div></div></div>
+</div></section>
+<section id="naming" data-spy="naming" style="padding: 90px 24px; background: #14140f; color: #f0e3bd; border-top: 4px solid #14140f"><div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #ffd21f; color: #14140f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k110 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 14px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; color: #f6f0dc">{{ v.tx.k111 }} <span style="color: #ffd21f">{{ v.tx.k112 }}</span></h2>
+<div class="rv" style="margin-top: 26px; border: 3px solid #f0e3bd; border-radius: 16px; overflow: hidden"><div style="display: grid; grid-template-columns: 1fr 1.4fr; background: #ffd21f; color: #14140f; font: 700 12px 'JetBrains Mono'; letter-spacing: .1em"><span style="padding: 12px 16px">{{ v.tx.k113 }}</span><span style="padding: 12px 16px">{{ v.tx.k114 }}</span></div><div style="display: grid; grid-template-columns: 1fr 1.4fr; border-top: 2px solid #3a3a30; font-size: 15px"><span style="padding: 14px 16px; font-weight: 700; color: #2fb45a">✓ aidrivinglicence.ai</span><span style="position: relative; padding: 14px 16px; color: #b5ab8c">AIDrivingLicence.ai, aidrivinglicense.ai, AI-Driving-License<span aria-hidden="true" style="position: absolute; left: 16px; right: 16px; top: 50%; height: 2px; background: #e5402b; transform-origin: 0 50%; animation: strike .7s 0.4s cubic-bezier(.2,.9,.25,1) both"></span></span></div><div style="display: grid; grid-template-columns: 1fr 1.4fr; border-top: 2px solid #3a3a30; font-size: 15px"><span style="padding: 14px 16px; font-weight: 700; color: #2fb45a">{{ v.tx.k115 }}</span><span style="position: relative; padding: 14px 16px; color: #b5ab8c">AI Driver’s License, AI Drivers License<span aria-hidden="true" style="position: absolute; left: 16px; right: 16px; top: 50%; height: 2px; background: #e5402b; transform-origin: 0 50%; animation: strike .7s 0.6s cubic-bezier(.2,.9,.25,1) both"></span></span></div><div style="display: grid; grid-template-columns: 1fr 1.4fr; border-top: 2px solid #3a3a30; font-size: 15px"><span style="padding: 14px 16px; font-weight: 700; color: #2fb45a">✓ AIDL</span><span style="position: relative; padding: 14px 16px; color: #b5ab8c">A.I.D.L., Aidl, AiDL<span aria-hidden="true" style="position: absolute; left: 16px; right: 16px; top: 50%; height: 2px; background: #e5402b; transform-origin: 0 50%; animation: strike .7s 0.8s cubic-bezier(.2,.9,.25,1) both"></span></span></div><div style="display: grid; grid-template-columns: 1fr 1.4fr; border-top: 2px solid #3a3a30; font-size: 15px"><span style="padding: 14px 16px; font-weight: 700; color: #2fb45a">{{ v.tx.k116 }}</span><span style="position: relative; padding: 14px 16px; color: #b5ab8c">{{ v.tx.k117 }}<span aria-hidden="true" style="position: absolute; left: 16px; right: 16px; top: 50%; height: 2px; background: #e5402b; transform-origin: 0 50%; animation: strike .7s 1.0s cubic-bezier(.2,.9,.25,1) both"></span></span></div></div>
+<p :dir="v.tdir" style="margin: 18px 0 30px; font-size: 15px; line-height: 1.55">{{ v.tx.k118 }}</p>
+<div style="padding: 24px; border-radius: 18px; background: #e5402b; color: #fff"><div style="font: 400 19px Bungee; margin-bottom: 12px">{{ v.tx.k119 }}</div><ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px"><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #14140f; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✕</span><span>{{ v.tx.k120 }}</span></li><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #14140f; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✕</span><span>{{ v.tx.k121 }}</span></li><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #14140f; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✕</span><span>{{ v.tx.k122 }}</span></li><li :dir="v.tdir" style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><span style="flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #14140f; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 11px 'JetBrains Mono'">✕</span><span>{{ v.tx.k123 }}</span></li></ul></div>
+</div></section>
+<section id="approval" data-spy="approval" style="padding: 90px 24px; background: #ffd21f; color: #14140f; border-top: 4px solid #14140f"><div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k124 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 14px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; color: inherit">{{ v.tx.k125 }} <span style="color: #e5402b">{{ v.tx.k126 }}</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; margin-top: 10px">
+<div style="flex: 1 1 420px; min-width: 0">
+<p class="rv" :dir="v.tdir" style="margin: 0 0 22px; font-size: 18px; line-height: 1.55">{{ v.tx.k127 }}</p>
+<div aria-hidden="true" style="position: relative; display: flex; justify-content: space-between; padding: 0 6px">
+<div style="position: absolute; left: 24px; right: 24px; top: 22px; height: 6px; background: #14140f; border-radius: 3px"><div style="height: 100%; background: #2fb45a; border-radius: 3px; transform-origin: 0 50%; animation: kitFill 6s ease-in-out infinite"></div></div>
+<div style="position: relative; text-align: center"><div style="width: 50px; height: 50px; margin: 0 auto; border-radius: 50%; background: #14140f; color: #ffd21f; display: flex; align-items: center; justify-content: center; font: 400 15px Bungee; border: 3px solid #14140f">↑</div><div style="margin-top: 8px; font: 700 11px 'JetBrains Mono'">{{ v.tx.k128 }}</div></div><div style="position: relative; text-align: center"><div style="width: 50px; height: 50px; margin: 0 auto; border-radius: 50%; background: #14140f; color: #ffd21f; display: flex; align-items: center; justify-content: center; font: 400 15px Bungee; border: 3px solid #14140f">1</div><div style="margin-top: 8px; font: 700 11px 'JetBrains Mono'">{{ v.tx.k129 }}</div></div><div style="position: relative; text-align: center"><div style="width: 50px; height: 50px; margin: 0 auto; border-radius: 50%; background: #14140f; color: #ffd21f; display: flex; align-items: center; justify-content: center; font: 400 15px Bungee; border: 3px solid #14140f">2</div><div style="margin-top: 8px; font: 700 11px 'JetBrains Mono'">{{ v.tx.k130 }}</div></div><div style="position: relative; text-align: center"><div style="width: 50px; height: 50px; margin: 0 auto; border-radius: 50%; background: #14140f; color: #ffd21f; display: flex; align-items: center; justify-content: center; font: 400 15px Bungee; border: 3px solid #14140f">3</div><div style="margin-top: 8px; font: 700 11px 'JetBrains Mono'">{{ v.tx.k131 }}</div></div><div style="position: relative; text-align: center"><div style="width: 50px; height: 50px; margin: 0 auto; border-radius: 50%; background: #14140f; color: #ffd21f; display: flex; align-items: center; justify-content: center; font: 400 15px Bungee; border: 3px solid #14140f">✓</div><div style="margin-top: 8px; font: 700 11px 'JetBrains Mono'">{{ v.tx.k132 }}</div></div>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0"><div style="font: 400 19px Bungee; margin-bottom: 12px">{{ v.tx.k133 }}</div><ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px"><li :dir="v.tdir" style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #fff; border: 2px solid #14140f; font-size: 15px; line-height: 1.45"><span style="position: relative; flex: 0 0 24px; height: 24px; border-radius: 6px; border: 3px solid #14140f; background: #fff"><span style="position: absolute; inset: -3px; border-radius: 6px; background: #2fb45a; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono'; animation: tickOn 10s 0.0s steps(1) infinite">✓</span></span>{{ v.tx.k134 }}</li><li :dir="v.tdir" style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #fff; border: 2px solid #14140f; font-size: 15px; line-height: 1.45"><span style="position: relative; flex: 0 0 24px; height: 24px; border-radius: 6px; border: 3px solid #14140f; background: #fff"><span style="position: absolute; inset: -3px; border-radius: 6px; background: #2fb45a; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono'; animation: tickOn 10s 1.2s steps(1) infinite">✓</span></span>{{ v.tx.k135 }}</li><li :dir="v.tdir" style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #fff; border: 2px solid #14140f; font-size: 15px; line-height: 1.45"><span style="position: relative; flex: 0 0 24px; height: 24px; border-radius: 6px; border: 3px solid #14140f; background: #fff"><span style="position: absolute; inset: -3px; border-radius: 6px; background: #2fb45a; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono'; animation: tickOn 10s 2.4s steps(1) infinite">✓</span></span>{{ v.tx.k136 }}</li><li :dir="v.tdir" style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #fff; border: 2px solid #14140f; font-size: 15px; line-height: 1.45"><span style="position: relative; flex: 0 0 24px; height: 24px; border-radius: 6px; border: 3px solid #14140f; background: #fff"><span style="position: absolute; inset: -3px; border-radius: 6px; background: #2fb45a; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono'; animation: tickOn 10s 3.6s steps(1) infinite">✓</span></span>{{ v.tx.k137 }}</li><li :dir="v.tdir" style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #fff; border: 2px solid #14140f; font-size: 15px; line-height: 1.45"><span style="position: relative; flex: 0 0 24px; height: 24px; border-radius: 6px; border: 3px solid #14140f; background: #fff"><span style="position: absolute; inset: -3px; border-radius: 6px; background: #2fb45a; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono'; animation: tickOn 10s 4.8s steps(1) infinite">✓</span></span>{{ v.tx.k138 }}</li></ul></div>
+</div>
+</div></section>
+<section id="download" data-spy="download" style="padding: 90px 24px; background: #f6f0dc; color: #14140f; border-top: 4px solid #14140f"><div style="max-width: 1200px; margin: 0 auto">
+<p class="rv" :dir="v.tdir" style="margin: 0; display: inline-block; padding: 6px 12px; background: #14140f; color: #ffd21f; font: 700 13px 'JetBrains Mono'; letter-spacing: .1em">{{ v.tx.k139 }}</p>
+<h2 class="rl" :dir="v.tdir" style="margin: 14px 0 12px; font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; color: inherit">{{ v.tx.k140 }} <span style="color: #e5402b">{{ v.tx.k141 }}</span></h2>
+<p class="rv" :dir="v.tdir" style="margin: 0 0 26px; max-width: 780px; font-size: 18px; line-height: 1.55">{{ v.tx.k142 }}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px"><div class="tilt" style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 18px; background: #fff; border: 3px solid #14140f; animation: dealIn .6s 0.0s both"><div style="height: 130px; border-radius: 10px; background: #f5ecd2; display: flex; align-items: center; justify-content: center; padding: 12px"><img :src="IMG.ring" alt="Badge" style="max-width: 100%; max-height: 100px"></div><div style="font: 400 17px Bungee">{{ v.tx.k32 }}</div><div style="font-size: 14px; flex: 1">{{ v.tx.k146 }}</div><div style="display: flex; gap: 8px"><a class="btn" href="/brand/logos/aidl-logo-badge.svg" download style="flex: 1; text-align: center; padding: 10px; background: #14140f; color: #ffd21f; text-decoration: none; font: 700 13px 'JetBrains Mono'">SVG</a><a class="btn" href="/brand/logos/aidl-logo-badge-2048px.png" download style="flex: 1; text-align: center; padding: 10px; background: #ffd21f; color: #14140f; border: 2px solid #14140f; text-decoration: none; font: 700 13px 'JetBrains Mono'">PNG 2048 PX</a></div></div><div class="tilt" style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 18px; background: #fff; border: 3px solid #14140f; animation: dealIn .6s 0.1s both"><div style="height: 130px; border-radius: 10px; background: #f5ecd2; display: flex; align-items: center; justify-content: center; padding: 12px"><img :src="IMG.logo" alt="Badge, flat" style="max-width: 100%; max-height: 100px"></div><div style="font: 400 17px Bungee">{{ v.tx.k147 }}</div><div style="font-size: 14px; flex: 1">{{ v.tx.k148 }}</div><div style="display: flex; gap: 8px"><a class="btn" href="/brand/logos/aidl-logo-badge-flat.svg" download style="flex: 1; text-align: center; padding: 10px; background: #14140f; color: #ffd21f; text-decoration: none; font: 700 13px 'JetBrains Mono'">SVG</a><a class="btn" href="/brand/logos/aidl-logo-badge-flat-1024px.png" download style="flex: 1; text-align: center; padding: 10px; background: #ffd21f; color: #14140f; border: 2px solid #14140f; text-decoration: none; font: 700 13px 'JetBrains Mono'">PNG 1024 PX</a></div></div><div class="tilt" style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 18px; background: #fff; border: 3px solid #14140f; animation: dealIn .6s 0.2s both"><div style="height: 130px; border-radius: 10px; background: #14140f; display: flex; align-items: center; justify-content: center; padding: 12px"><img :src="IMG.lockupDark" alt="Header lockup, dark" style="max-width: 100%; max-height: 100px"></div><div style="font: 400 17px Bungee">{{ v.tx.k34 }}</div><div style="font-size: 14px; flex: 1">{{ v.tx.k149 }}</div><div style="display: flex; gap: 8px"><a class="btn" :href="IMG.lockupDark" download style="flex: 1; text-align: center; padding: 10px; background: #14140f; color: #ffd21f; text-decoration: none; font: 700 13px 'JetBrains Mono'">SVG</a><a class="btn" href="/brand/logos/aidl-logo-lockup-dark-3000px.png" download style="flex: 1; text-align: center; padding: 10px; background: #ffd21f; color: #14140f; border: 2px solid #14140f; text-decoration: none; font: 700 13px 'JetBrains Mono'">PNG 3000 PX</a></div></div><div class="tilt" style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 18px; background: #fff; border: 3px solid #14140f; animation: dealIn .6s 0.3s both"><div style="height: 130px; border-radius: 10px; background: #f5ecd2; display: flex; align-items: center; justify-content: center; padding: 12px"><img :src="IMG.lockupLight" alt="Header lockup, light" style="max-width: 100%; max-height: 100px"></div><div style="font: 400 17px Bungee">{{ v.tx.k36 }}</div><div style="font-size: 14px; flex: 1">{{ v.tx.k150 }}</div><div style="display: flex; gap: 8px"><a class="btn" :href="IMG.lockupLight" download style="flex: 1; text-align: center; padding: 10px; background: #14140f; color: #ffd21f; text-decoration: none; font: 700 13px 'JetBrains Mono'">SVG</a><a class="btn" href="/brand/logos/aidl-logo-lockup-light-3000px.png" download style="flex: 1; text-align: center; padding: 10px; background: #ffd21f; color: #14140f; border: 2px solid #14140f; text-decoration: none; font: 700 13px 'JetBrains Mono'">PNG 3000 PX</a></div></div></div>
+</div></section>
+<SiteFooter audience="companies" />
+</div>
 </template>
 
 <script setup lang="ts">
-// /brand-kit — partner brand kit: logo rules and official logo downloads.
-// Built from Sir's handoff "aidl-brand-kit/index.html" (v1.0, Dec 2026); files in public/brand/.
-// Nav and footer come from SitePageShell; row 2 of the nav lists this page's sections.
-import { reactive } from 'vue'
-import SitePageShell from '../components/SitePageShell.vue'
-import { useLandingPage } from '../lib/landingPage'
-import { scrollToSpot, type Spot } from '../lib/siteNav'
+import SiteNav from '../components/SiteNav.vue'
+import SiteFooter from '../components/SiteFooter.vue'
+import { IMG } from '../site/images'
+import { useDesignPage } from '../site/page'
+import { useSitePage } from '../site/useSitePage'
+import Page from '../site/brand-kit/logic.js'
+import en from '../site/brand-kit/en.json'
+import css from '../site/brand-kit/page.css?inline'
+import '../site/site.css'
 
-useLandingPage('AIDL Brand Kit for Partners | aidrivinglicence.ai')
+// The page's data is in src/site/brand-kit/logic.js, its texts in en.json and tr/<language>.json.
+const { v, ready } = useDesignPage(Page, { title: "AIDL brand kit", en, css, load: import.meta.glob('../site/brand-kit/tr/*.json') })
+const { onClick } = useSitePage()
 
-const BASE = '/brand/'
-const LOGO = BASE + 'logos/aidl-logo-badge.svg'
-const KIT_ZIP = BASE + 'aidl-brand-kit-v1.0.zip'
-const svg = (id: string) => `${BASE}logos/aidl-logo-${id}.svg`
-const png = (id: string, px: number) => `${BASE}logos/aidl-logo-${id}-${px}px.png`
-
-const sec = (list: [string, string][]): Spot[] => list.map(([id, label]) => ({ id, label, path: '/brand-kit' }))
 const NAV = {
   label: 'Brand kit',
   tag: 'BRAND KIT',
-  sections: sec([['logo', 'Logo'], ['space', 'Space and size'], ['colour', 'Colour'], ['type', 'Type'], ['cobrand', 'Co-branding'], ['misuse', 'Misuse'], ['naming', 'Naming and claims'], ['approval', 'Approval'], ['download', 'Download logos']]),
+  sections: [
+    { label: 'Logo', path: '/brand-kit', id: 'logo' },
+    { label: 'Space and size', path: '/brand-kit', id: 'space' },
+    { label: 'Colour', path: '/brand-kit', id: 'colour' },
+    { label: 'Type', path: '/brand-kit', id: 'type' },
+    { label: 'Co-branding', path: '/brand-kit', id: 'cobrand' },
+    { label: 'Misuse', path: '/brand-kit', id: 'misuse' },
+    { label: 'Naming and claims', path: '/brand-kit', id: 'naming' },
+    { label: 'Approval', path: '/brand-kit', id: 'approval' },
+    { label: 'Download logos', path: '/brand-kit', id: 'download' },
+  ],
 }
-
-function jump(id: string) {
-  scrollToSpot(id)
-}
-
-const VERSIONS = [
-  { n: 'Badge', u: 'Default logo. Transparent background.', bg: '#F5ECD2', src: LOGO, alt: 'AIDL badge', w: '130px' },
-  { n: 'Header lockup, dark', u: 'Badge + AIDL in cream, for ink and dark backgrounds.', bg: '#14140F', src: svg('lockup-dark'), alt: 'AIDL logo lockup, dark', w: 'min(100%,250px)' },
-  { n: 'Header lockup, light', u: 'Badge + AIDL in ink, for cream and light backgrounds.', bg: '#FFFFFF', src: svg('lockup-light'), alt: 'AIDL logo lockup, light', w: 'min(100%,250px)' },
-]
-
-const SWATCHES = [
-  { n: 'Ink', hex: '#14140F', rgb: '20 20 15', cmyk: '0 0 25 92', u: 'Text, top bars, borders, shadows.', fg: '#F5ECD2' },
-  { n: 'Cream', hex: '#F5ECD2', rgb: '245 236 210', cmyk: '0 4 14 4', u: 'Main page background.', fg: '#14140F' },
-  { n: 'Licence yellow', hex: '#FFCC00', rgb: '255 204 0', cmyk: '0 20 100 0', u: 'Buttons, highlights, headline shadows.', fg: '#14140F' },
-  { n: 'Road red', hex: '#E23A2E', rgb: '226 58 46', cmyk: '0 74 80 11', u: 'Warnings, stop signs, accents.', fg: '#FFFFFF' },
-  { n: 'Valid green', hex: '#2EC866', rgb: '46 200 102', cmyk: '77 0 49 22', u: 'Valid status, start signs.', fg: '#14140F' },
-  { n: 'Sand', hex: '#F0E3BD', rgb: '240 227 189', cmyk: '0 5 21 6', u: 'Panels and secondary areas.', fg: '#14140F' },
-]
-
-// "Copy" on a colour: shows "Copied" (or "Select" if the browser blocks it) for 1.5 s.
-const copied = reactive<Record<string, string>>({})
-async function copy(hex: string) {
-  try {
-    await navigator.clipboard.writeText(hex)
-    copied[hex] = 'Copied'
-  } catch {
-    copied[hex] = 'Select'
-  }
-  setTimeout(() => { delete copied[hex] }, 1500)
-}
-
-const DONTS: { t: string; kind?: 'crop' | 'retype'; bg?: string; style?: Record<string, string> }[] = [
-  { t: 'Don’t stretch or squash', style: { transform: 'scale(1.5,.75)' } },
-  { t: 'Don’t rotate or tilt', style: { transform: 'rotate(-25deg)' } },
-  { t: 'Don’t recolour', style: { filter: 'hue-rotate(160deg) saturate(1.6)' } },
-  { t: 'Don’t add glows, blur or soft shadows', style: { filter: 'drop-shadow(0 0 14px #ff3bd4) blur(.6px)' } },
-  { t: 'Don’t place on yellow', bg: '#FFCC00' },
-  { t: 'Don’t place on busy backgrounds', bg: 'repeating-linear-gradient(45deg,#ff7ab0 0 12px,#55c8ff 12px 24px)' },
-  { t: 'Don’t crop the badge', kind: 'crop' },
-  { t: 'Don’t retype the name in another font', kind: 'retype' },
-]
-
-const NAMING: [string, string][] = [
-  ['aidrivinglicence.ai', 'AIDrivingLicence.ai, aidrivinglicense.ai, AI-Driving-Licence'],
-  ['AI Driving Licence', 'AI Driving License, AI Drivers Licence'],
-  ['AIDL', 'A.I.D.L., Aidl, AiDL'],
-  ['Authorised AIDL partner', 'AIDL agent, AIDL franchise, AIDL official office'],
-]
-
-const DOWNLOADS = [
-  { id: 'badge', name: 'Badge', use: 'Primary logo with drop shadow.', bg: '', px: 2048 },
-  { id: 'badge-flat', name: 'Badge, flat', use: 'No shadow. For sizes below 48 px.', bg: '', px: 1024 },
-  { id: 'lockup-dark', name: 'Header lockup, dark', use: 'Cream AIDL, for ink and dark backgrounds.', bg: '#14140F', px: 3000 },
-  { id: 'lockup-light', name: 'Header lockup, light', use: 'Ink AIDL, for cream and light backgrounds.', bg: '#FFFFFF', px: 3000 },
-]
 </script>
-
-<style scoped>
-.bk{--y:#ffcc00;--ink:#14140f;--cream:#f5ecd2;--cream2:#f0e3bd;--red:#e23a2e;--green:#2ec866;--mute:#5f5843;--card:#fff8e6;
-  background:var(--cream);color:var(--ink);font:16px/1.6 "Space Grotesk",system-ui,sans-serif;flex:1}
-.bk *{box-sizing:border-box;min-width:0}
-.bk h1,.bk h2,.bk h3{font-family:"Bungee","Space Grotesk",sans-serif;font-weight:400;line-height:1.05;margin:0 0 .5em;text-wrap:balance}
-.bk h1{font-size:clamp(34px,6vw,64px);text-shadow:5px 5px 0 var(--y)}
-.bk h2{font-size:clamp(26px,3.6vw,40px);text-shadow:3px 3px 0 var(--y)}
-.bk h3{font-size:18px;line-height:1.25}
-.bk p{margin:0 0 1em;max-width:68ch}
-.bk-mono{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:12px;letter-spacing:.06em}
-.bk-band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.bk-band+.bk-band{border-top:3px solid var(--ink)}
-.bk-wrap{max-width:1240px;margin:0 auto}
-.bk-lede{font-size:17px;color:var(--mute)}
-.bk-small{font-size:14px;color:var(--mute)}
-
-/* Hero */
-.bk-hero{position:relative;overflow:hidden;background:linear-gradient(#8fd3ff 0%,#cfeaff 46%,#f6d58a 72%,#e9a85a 100%);border-bottom:3px solid var(--ink);padding-bottom:clamp(90px,10vw,140px)}
-.bk-hero .bk-wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:center}
-.bk-chip{display:inline-block;background:var(--ink);color:var(--y);padding:6px 12px;border:2px solid var(--red);margin-bottom:18px}
-.bk-note{background:var(--cream);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:16px 18px;max-width:56ch}
-.bk-note p{margin:0}
-.bk-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.bk-meta span{background:var(--ink);color:var(--cream);padding:5px 10px}
-.bk-hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.bk-badge-big{justify-self:center;width:min(100%,340px);aspect-ratio:1;display:grid;place-items:center}
-.bk-badge-big img{width:100%;height:auto;animation:bk-bob 4s ease-in-out infinite}
-@keyframes bk-bob{50%{transform:translateY(-8px) rotate(-2deg)}}
-.bk-road{position:absolute;left:50%;bottom:-2px;width:min(1100px,140%);height:150px;transform:translateX(-50%);z-index:1}
-
-/* Cards, grids, rules */
-.bk-box{background:var(--card);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:22px}
-.bk-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
-.bk-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px;align-items:start}
-.bk-tile{border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:var(--card);display:flex;flex-direction:column}
-.bk-pv{min-height:180px;display:grid;place-items:center;padding:24px;border-bottom:3px solid var(--ink);position:relative;overflow:hidden}
-.bk-tx{padding:14px 16px 16px;font-size:14px;color:var(--mute);flex:1}
-.bk-tx b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
-.bk-rules{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-.bk-rules li{padding-left:34px;position:relative}
-.bk-rules li::before{content:"";position:absolute;left:0;top:3px;width:22px;height:22px;background:var(--green);border:2px solid var(--ink);border-radius:50%}
-.bk-rules li::after{content:"";position:absolute;left:7px;top:8px;width:6px;height:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-.bk-rules.bk-no li::before{background:var(--red);border-radius:0;transform:rotate(45deg) scale(.85)}
-.bk-rules.bk-no li::after{left:6px;top:13px;width:11px;height:0;border-width:2.5px 0 0;border-color:#fff;transform:none}
-.bk-fig{background:var(--card);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:24px;display:grid;place-items:center}
-.bk-fig svg{width:100%;max-width:520px;height:auto}
-
-/* Colour swatches */
-.bk-sw{border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:var(--card)}
-.bk-c{height:110px;border-bottom:3px solid var(--ink);display:flex;align-items:flex-end;padding:12px;font:400 17px "Bungee",sans-serif}
-.bk-sw dl{margin:0;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px}
-.bk-sw dt{color:var(--mute)}
-.bk-sw dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
-.bk-sw dd.bk-wrapdd{white-space:normal}
-.bk-copy{font:600 12px "Space Grotesk",sans-serif;border:2px solid var(--ink);background:var(--cream);color:var(--ink);padding:1px 8px;cursor:pointer;min-height:28px;margin-left:6px}
-
-/* Type */
-.bk-type .bk-s{border-bottom:2px dashed var(--ink);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline}
-.bk-type .bk-s small{color:var(--mute);font-size:13px;white-space:nowrap}
-
-/* Misuse examples: a red "no" sign in the corner */
-.bk-dont .bk-pv{background:var(--cream2)}
-.bk-dont .bk-pv::after{content:"";position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--red);border:2px solid var(--ink);z-index:2}
-.bk-dont .bk-pv::before{content:"";position:absolute;top:24px;right:16px;width:14px;height:3px;background:#fff;z-index:3}
-.bk-fill{position:absolute;inset:0}
-.bk-rel{position:relative}
-.bk-crop{width:90px;height:90px;overflow:hidden;border-radius:50%;position:relative}
-.bk-retype{display:flex;align-items:center;gap:10px;position:relative}
-.bk-retype span{font:italic 26px Georgia,serif;color:var(--ink)}
-
-/* Tables */
-.bk table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:3px solid var(--ink)}
-.bk th,.bk td{text-align:left;padding:11px 12px;border-bottom:2px solid var(--ink);vertical-align:top}
-.bk th{font:700 12px "JetBrains Mono",monospace;background:var(--ink);color:var(--y)}
-.bk td:first-child{font-weight:700;white-space:nowrap}
-
-/* Downloads band */
-.bk-dl{background:var(--ink);color:var(--cream)}
-.bk-dl h2{text-shadow:3px 3px 0 var(--red)}
-.bk-dl .bk-lede{color:#cfc39c}
-.bk-dl .bk-tile{background:#1f1f18;border-color:var(--cream);box-shadow:5px 5px 0 var(--y)}
-.bk-dl .bk-pv{border-color:var(--cream)}
-.bk-dl .bk-tx{color:#cfc39c}
-.bk-dl .bk-tx b{color:var(--cream)}
-.bk-kit{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;border:3px solid var(--y);padding:20px 22px;margin-bottom:26px}
-.bk-kit h3{margin:0 0 4px;text-shadow:none}
-.bk-kit p{margin:0;color:#cfc39c}
-.bk-chk{background:repeating-conic-gradient(#e7dcbc 0 25%,#fff8e6 0 50%) 0 0/18px 18px}
-
-/* Buttons */
-.bk-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.bk-btn{display:inline-flex;align-items:center;text-decoration:none;font:400 13px "Bungee",sans-serif;min-height:44px;padding:0 16px;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--y);cursor:pointer}
-.bk-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--y);color:var(--ink)}
-.bk-btn.bk-pri{background:var(--y);box-shadow:4px 4px 0 var(--ink)}
-.bk-dl .bk-btn.bk-pri{box-shadow:4px 4px 0 var(--cream)}
-.bk-btn:focus-visible,.bk-copy:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-
-@media (prefers-reduced-motion:reduce){.bk-badge-big img{animation:none}}
-@media (max-width:820px){.bk-hero{padding-bottom:170px}.bk-hero .bk-wrap{grid-template-columns:1fr}.bk-badge-big{width:min(70%,260px);order:-1}}
-@media (max-width:600px){
-  .bk table{font-size:13px}
-  .bk-stack thead{display:none}
-  .bk-stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--ink)}
-  .bk-stack td{display:flow-root;border:0;padding:3px 10px 3px 8.5em;white-space:normal}
-  .bk-stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mute);font-weight:600}
-}
-</style>

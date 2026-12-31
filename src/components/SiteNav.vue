@@ -1,26 +1,25 @@
 <template>
-<!-- Site header (design: AIDL-new-content/"aidl – AI Driving License v4 (3-in-1).html").
-     Row 1: brand · Companies / Hospitals / Schools · Brandkit, Team, Connect with our team, Sign up ▾  (Pricing moved to row 2 of each audience, Sir 2026-12-02)
-     Row 2: the open audience's sections, in its colour, with the one in view underlined.
-            A page can pass its own sections instead (`page`, e.g. the Brand kit page).
-     Used by HomeView, SchoolsView, HospitalsView and SitePageShell. -->
-<header ref="headerEl" class="sn-top" :style="{ '--sn-ac': current.color }">
-  <div class="sn-row1">
-    <RouterLink class="sn-brand" :to="current.path" aria-label="AIDL home" @click="onBrand"><img class="sn-bm" :src="aidlLogo" alt="" /><span class="sn-t">AIDL</span></RouterLink>
+<!-- Site header ("AIDL website redesign", Dec 2026).
+     Row 1: brand · Companies / Hospitals / Schools / Partners · language · Brandkit, Team, Contact · Sign up ▼. It scrolls away.
+     Row 2: the open audience's sections in yellow, with the one in view underlined; it stays at the top of the screen.
+            A page can pass its own sections (`page`, e.g. the Brand kit page) or have none (`bare`). -->
+<header ref="headerEl" class="sn-top">
+  <div ref="row1El" class="sn-row1">
+    <RouterLink class="sn-brand" :to="current.path" aria-label="AIDL home" @click="onBrand"><img class="sn-bm" :src="IMG.logo" alt="" /><span class="sn-t">AIDL</span></RouterLink>
 
     <nav class="sn-aud" aria-label="Who is AIDL for?">
       <RouterLink
         v-for="a in TABS"
         :key="a.id"
         :to="a.path"
-        :aria-current="!page && a.id === audience ? 'page' : undefined"
-        :class="{ 'sn-on': !page && a.id === audience }"
-        :style="{ '--sn-tc': a.color }"
-      ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true" v-html="a.icon"></svg>{{ a.label }}</RouterLink>
+        :aria-current="!page && !bare && a.id === audience ? 'page' : undefined"
+        :class="{ 'sn-on': !page && !bare && a.id === audience }"
+      ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true" v-html="a.icon"></svg>{{ ct(a.label) }}</RouterLink>
     </nav>
 
     <div ref="commonEl" class="sn-common">
-      <!-- Phones: Brandkit, Team and Connect with our team fold into the ☰ menu (sn-more); wider screens show them inline. -->
+      <LangMenu v-if="translatable" />
+      <!-- Phones: Brandkit, Team and Contact fold into the ☰ menu (sn-more); wider screens show them inline. -->
       <button
         type="button"
         class="sn-more"
@@ -30,17 +29,15 @@
         @click.stop="toggleMore"
       ><span aria-hidden="true">{{ moreOpen ? '✕' : '☰' }}</span></button>
       <div id="sn-extra" class="sn-extra" :class="{ 'sn-open': moreOpen }" @click="moreOpen = false">
-        <RouterLink class="sn-lnk" :class="{ 'sn-on': route.path === '/brand-kit' }" to="/brand-kit" :aria-current="route.path === '/brand-kit' ? 'page' : undefined">Brandkit</RouterLink>
-        <RouterLink class="sn-lnk" :class="{ 'sn-on': route.path === '/team' }" to="/team" :aria-current="route.path === '/team' ? 'page' : undefined">Team</RouterLink>
-        <a class="sn-lnk" :href="BOOK_MEETING_URL" target="_blank" rel="noopener noreferrer">Connect with our team</a>
+        <RouterLink v-for="l in LINKS" :key="l.to" :class="[l.box ? 'sn-box' : 'sn-lnk', { 'sn-on': route.path === l.to }]" :to="l.to" :aria-current="route.path === l.to ? 'page' : undefined">{{ ct(l.label) }}</RouterLink>
       </div>
       <SignUpMenu align="right" :kind="kind" @pick="pick" />
     </div>
   </div>
 
-  <div class="sn-row2">
-    <nav ref="subEl" class="sn-sub" :aria-label="bar.label + ' sections'">
-      <span class="sn-tag">{{ bar.tag }}</span>
+  <div v-if="!bare" class="sn-row2">
+    <nav ref="subEl" class="sn-sub" :aria-label="ct(bar.label) + ' sections'">
+      <span class="sn-tag">{{ ct(bar.tag) }}</span>
       <a
         v-for="s in bar.sections"
         :key="s.path + s.id"
@@ -48,7 +45,7 @@
         :class="{ 'sn-on': active === s.path + '#' + s.id }"
         :aria-current="active === s.path + '#' + s.id ? 'true' : undefined"
         @click="go($event, s)"
-      >{{ s.label }}</a>
+      >{{ ct(s.label) }}<i aria-hidden="true"></i></a>
     </nav>
   </div>
 </header>
@@ -57,15 +54,21 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import aidlLogo from '../assets/images/aidl-logo-licence.png'
+import { IMG } from '../site/images'
+import { ct } from '../site/chrome'
+import { translatable } from '../site/lang'
+import LangMenu from './LangMenu.vue'
 import SignUpMenu from './SignUpMenu.vue'
 import { addToPlatform, savePlatform, type PlatformId } from '../lib/platforms'
-import { AUDIENCES, AUDIENCE_KIND, getAudience, scrollToSpot, useSpotLinks, type AudienceId, type Spot } from '../lib/siteNav'
+import { AUDIENCES, AUDIENCE_KIND, getAudience, scrollToSpot, siteNavHeight, useSpotLinks, type AudienceId, type Spot } from '../lib/siteNav'
 
-// "Connect with our team" in the top bar: a meeting with the AIDL team (Microsoft Bookings).
-const BOOK_MEETING_URL = 'https://bookings.cloud.microsoft/book/ClientMeeting@secureitlabservices.com/?ismsaljsauthenabled'
+const LINKS = [
+  { to: '/brand-kit', label: 'BRANDKIT', box: true },
+  { to: '/team', label: 'TEAM' },
+  { to: '/contact', label: 'CONTACT' },
+]
 
-// Phones: the ☰ menu with Brandkit and Connect with our team. Closes on a click outside, Esc, or when Sign up opens.
+// Phones: the ☰ menu with Brandkit, Team and Contact. Closes on a click outside, Esc, or when Sign up opens.
 const commonEl = ref<HTMLElement | null>(null)
 const moreOpen = ref(false)
 function toggleMore() {
@@ -88,6 +91,8 @@ const props = withDefaults(defineProps<{
   onSignup?: (id: PlatformId) => unknown
   // A page's own row-2 sections (e.g. Brand kit). No audience tab is highlighted then.
   page?: { label: string; tag: string; sections: Spot[] }
+  // No sections row (Team, Contact, Rewards, Drive the car).
+  bare?: boolean
 }>(), { audience: 'companies' })
 
 const TABS = AUDIENCES
@@ -96,11 +101,12 @@ const route = useRoute()
 const { href, go, onPage } = useSpotLinks()
 const current = computed(() => getAudience(props.audience))
 // Sign up on this page is for a company, a hospital or a school. Pages for everyone (Brand kit, Privacy) handle it themselves.
-const kind = computed(() => (props.onSignup ? undefined : AUDIENCE_KIND[props.audience]))
+const kind = computed(() => (props.onSignup || props.bare ? undefined : AUDIENCE_KIND[props.audience]))
 // Row 2: the page's own sections if it has them, otherwise the audience's.
 const bar = computed(() => props.page ?? current.value)
 
 const headerEl = ref<HTMLElement | null>(null)
+const row1El = ref<HTMLElement | null>(null)
 const subEl = ref<HTMLElement | null>(null)
 // The underlined sub-menu link, as "path#id".
 const active = ref('')
@@ -128,7 +134,7 @@ function spy() {
       active.value = here[0] ? here[0].path + '#' + here[0].id : ''
       return
     }
-    const line = (headerEl.value?.offsetHeight ?? 0) + 30
+    const line = siteNavHeight() + 30
     let best = here[0]!
     for (const s of here) {
       if (s.id === 'top') continue
@@ -150,10 +156,14 @@ watch(active, async () => {
   }
 })
 
-// --sn-h = nav height; pages use it to stop sections hiding under the sticky nav.
+// --sn-h = the sticky sections row (sections stop just below it), --sn-r1 = the row above it,
+// --sn-full = both, as seen at the top of the page.
 let ro: ResizeObserver | null = null
 function setHeight() {
-  document.documentElement.style.setProperty('--sn-h', (headerEl.value?.offsetHeight ?? 0) + 'px')
+  const root = document.documentElement.style
+  root.setProperty('--sn-h', siteNavHeight() + 'px')
+  root.setProperty('--sn-r1', (row1El.value?.offsetHeight ?? 0) + 'px')
+  root.setProperty('--sn-full', (headerEl.value?.offsetHeight ?? 0) + 'px')
 }
 
 watch(() => route.fullPath, spy)
@@ -184,88 +194,97 @@ watch(() => route.fullPath, closeMore)
 </script>
 
 <style>
-.sn-top{--sn-ink:#14140f;--sn-cream:#f5ecd2;--sn-yellow:#ffcc00;--sn-red:#e23a2e;position:sticky;top:0;z-index:100;background:var(--sn-ink);color:var(--sn-cream);font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.sn-top *{box-sizing:border-box}
-/* Sizes fit four tabs, the language button, the links and Sign up in one row. */
-.sn-top .sn-row1{display:flex;align-items:center;gap:12px;max-width:1320px;margin:0 auto;padding:10px 22px}
-.sn-top .sn-brand{display:flex;align-items:center;gap:10px;font-family:"Bungee",sans-serif;font-size:20px;text-decoration:none;color:var(--sn-cream);flex:0 0 auto}
-.sn-top .sn-brand:hover{color:var(--sn-cream)}
-.sn-top .sn-bm{width:42px;height:42px;object-fit:contain;display:block}
-.sn-top .sn-brand:focus-visible{outline:3px solid var(--sn-yellow);outline-offset:3px}
+.sn-top{--ink:#14140f;--cream:#f6f0dc;--yellow:#ffd21f;--red:#e5402b;position:sticky;top:calc(-1 * var(--sn-r1, 90px));z-index:100;background:var(--ink);color:var(--cream);font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.sn-top.sn-top *{box-sizing:border-box}
+.sn-top .sn-row1{position:relative;z-index:2;display:flex;align-items:center;gap:18px;padding:10px 24px}
+.sn-top .sn-brand{display:flex;align-items:center;gap:12px;font-family:"Bungee",sans-serif;font-size:24px;text-decoration:none;color:var(--cream);flex:0 0 auto}
+.sn-top .sn-brand:hover{color:var(--cream)}
+.sn-top .sn-bm{width:54px;height:54px;border-radius:50%;display:block;box-shadow:0 0 0 2px var(--yellow),0 4px 0 2px #3a3a30;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.sn-top .sn-brand:hover .sn-bm{transform:rotate(-14deg) scale(1.05)}
+.sn-top .sn-brand:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 
-.sn-top .sn-aud{display:flex;gap:6px;margin:0 auto;background:#24231b;border:2px solid #3a382c;padding:5px;border-radius:999px}
-.sn-top .sn-aud a{display:flex;align-items:center;gap:8px;padding:8px 13px 8px 10px;border-radius:999px;font-family:"Bungee",sans-serif;font-size:13px;letter-spacing:.02em;color:#cfc49c;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
-.sn-top .sn-aud svg{width:18px;height:18px;flex:0 0 auto}
-.sn-top .sn-aud a:hover{color:var(--sn-cream);background:#33321f}
-.sn-top .sn-aud a.sn-on{background:var(--sn-tc);color:var(--sn-ink);box-shadow:0 3px 0 rgba(0,0,0,.4)}
-.sn-top .sn-aud a:focus-visible{outline:3px solid var(--sn-cream);outline-offset:2px}
+.sn-top .sn-aud{display:flex;gap:4px;background:#26261e;border:2px solid #3a3a30;padding:5px;border-radius:999px}
+.sn-top .sn-aud a{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-family:"Bungee",sans-serif;font-size:15px;line-height:1.2;color:#e6dcbc;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.sn-top .sn-aud svg{width:20px;height:20px;flex:0 0 auto}
+.sn-top .sn-aud a:hover svg{animation:sn-wig .5s ease}
+.sn-top .sn-aud a:not(.sn-on):hover{background:#3a3a30;color:var(--yellow)}
+.sn-top .sn-aud a.sn-on{background:var(--yellow);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.sn-top .sn-aud a:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+@keyframes sn-wig{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}60%{transform:rotate(10deg)}}
 
-.sn-top .sn-common{display:flex;align-items:center;gap:6px;flex:0 0 auto;position:relative}
+.sn-top .sn-common{display:flex;align-items:center;gap:14px;flex:0 0 auto;margin-left:auto}
 .sn-top .sn-extra{display:contents}
 .sn-top .sn-more{display:none}
-.sn-top .sn-lnk{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;letter-spacing:.06em;padding:8px;color:var(--sn-cream);text-transform:uppercase;text-decoration:none;border:2px solid transparent;white-space:nowrap}
-.sn-top .sn-lnk:hover,.sn-top .sn-lnk:focus-visible{border-color:var(--sn-yellow);color:var(--sn-cream);outline:none}
-.sn-top .sn-lnk.sn-on{border-color:var(--sn-yellow);color:var(--sn-yellow)}
+.sn-top .sn-box,.sn-top .sn-lnk{font:700 15px "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--cream);text-decoration:none;white-space:nowrap}
+.sn-top .sn-box{padding:8px 12px;border:3px solid var(--yellow);transition:background .2s,color .2s}
+.sn-top .sn-box:hover,.sn-top .sn-box.sn-on{background:var(--yellow);color:var(--ink)}
+.sn-top .sn-lnk{padding:8px 2px;background:linear-gradient(var(--yellow),var(--yellow)) 0 100%/0 3px no-repeat;transition:background-size .25s}
+.sn-top .sn-lnk:hover,.sn-top .sn-lnk.sn-on{color:var(--cream);background-size:100% 3px}
+.sn-top .sn-box:focus-visible,.sn-top .sn-lnk:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 
-/* Sign up ▾ (SignUpMenu) restyled for the dark bar */
-.sn-top .su .su-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;background:var(--sn-yellow);color:var(--sn-ink);border:3px solid var(--sn-cream);font-family:"Bungee",sans-serif;font-size:14px;white-space:nowrap;box-shadow:3px 3px 0 var(--sn-cream)}
-.sn-top .su .su-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--sn-cream);color:var(--sn-ink)}
-.sn-top .su .su-btn:focus-visible{outline:3px solid var(--sn-red);outline-offset:2px}
-.sn-top .su .su-panel{border-color:var(--sn-cream);z-index:120}
+/* Sign up ▼ (SignUpMenu) in the dark bar */
+.sn-top .su .su-btn{display:inline-flex;align-items:center;gap:8px;margin-right:5px;padding:10px 18px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);font-family:"Bungee",sans-serif;font-size:17px;line-height:1.2;white-space:nowrap;box-shadow:5px 5px 0 var(--cream)}
+.sn-top .su .su-btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--cream);color:var(--ink)}
+.sn-top .su .su-btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sn-top .su .su-panel{z-index:120}
 
-.sn-top .sn-row2{background:var(--sn-ac);color:var(--sn-ink);border-top:3px solid var(--sn-ink);border-bottom:3px solid var(--sn-ink);transition:background .2s}
-.sn-top .sn-sub{display:flex;align-items:center;gap:4px;max-width:1320px;margin:0 auto;padding:0 22px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sn-top .sn-row2{position:relative;z-index:1;background:var(--yellow);color:var(--ink);border-bottom:4px solid var(--ink)}
+.sn-top .sn-sub{display:flex;align-items:center;gap:4px;padding:0 24px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .sn-top .sn-sub::-webkit-scrollbar{display:none}
-.sn-top .sn-tag{flex:0 0 auto;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.12em;background:var(--sn-ink);color:var(--sn-ac);padding:4px 9px;margin-right:8px}
-.sn-top .sn-sub a{flex:0 0 auto;display:block;padding:12px 12px 10px;font-weight:700;font-size:14.5px;color:var(--sn-ink);text-decoration:none;border-bottom:4px solid transparent;white-space:nowrap}
-.sn-top .sn-sub a:hover{color:var(--sn-ink);border-bottom-color:rgba(20,20,15,.35)}
-.sn-top .sn-sub a.sn-on{border-bottom-color:var(--sn-ink)}
-.sn-top .sn-sub a:focus-visible{outline:3px solid var(--sn-ink);outline-offset:-3px}
+.sn-top .sn-tag{flex:0 0 auto;font:700 12px "JetBrains Mono",monospace;letter-spacing:.1em;background:var(--ink);color:var(--yellow);padding:6px 10px;margin-right:10px}
+.sn-top .sn-sub a{position:relative;flex:0 0 auto;display:block;padding:16px 10px;font-weight:600;font-size:15px;line-height:1.3;color:var(--ink);text-decoration:none;white-space:nowrap}
+.sn-top .sn-sub a:hover,.sn-top .sn-sub a.sn-on{color:var(--ink)}
+.sn-top .sn-sub i{position:absolute;left:10px;right:10px;bottom:8px;height:4px;overflow:hidden;transform:scaleX(0);transform-origin:0 50%;transition:transform .25s}
+.sn-top .sn-sub i::before{content:"";position:absolute;inset:0 -12px 0 0;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 12px);animation:sn-dash .6s linear infinite}
+.sn-top .sn-sub a:hover i,.sn-top .sn-sub a.sn-on i{transform:scaleX(1)}
+.sn-top .sn-sub a:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+@keyframes sn-dash{to{transform:translateX(-12px)}}
+@media(prefers-reduced-motion:reduce){.sn-top *,.sn-top *::before{animation:none!important;transition:none!important}}
 
-/* Sections land just below the nav, whatever its height on this screen. */
-html .lp-root [id],html .ln [id]{scroll-margin-top:calc(var(--sn-h, 130px) + 6px)}
+/* Sections land just below the sticky row, whatever its height on this screen. */
+html .lp-root [id],html .ln [id]{scroll-margin-top:calc(var(--sn-h, 60px) + 6px)}
 
-/* ---- tablet: tabs drop to their own full-width row ---- */
-@media(max-width:1260px){ /* the tabs get their own row when one row is too narrow for everything */
-  .sn-top .sn-row1{flex-wrap:wrap;gap:10px;padding:8px 16px}
-  .sn-top .sn-aud{order:3;width:100%;margin:0;justify-content:space-between}
-  .sn-top .sn-aud a{flex:1;justify-content:center;font-size:12.5px;padding:8px 6px}
-  .sn-top .sn-common{margin-left:auto}
-  .sn-top .sn-hide-s{display:none}
+@media(max-width:1500px){
+  .sn-top .sn-row1{gap:12px}
+  .sn-top .sn-aud a{padding:9px 12px;font-size:13.5px;gap:7px}
+  .sn-top .sn-aud svg{width:18px;height:18px}
+  .sn-top .sn-common{gap:11px}
+  .sn-top .sn-box,.sn-top .sn-lnk{font-size:13px;letter-spacing:.06em}
+  .sn-top .su .su-btn{font-size:15px;padding:9px 14px}
+}
+/* ---- the tabs drop to their own full-width row ---- */
+@media(max-width:1300px){
+  .sn-top .sn-row1{flex-wrap:wrap;gap:10px;padding:8px 16px 10px}
+  .sn-top .sn-aud{order:3;width:100%;justify-content:space-between}
+  .sn-top .sn-aud a{flex:1;justify-content:center;padding:9px 6px}
   .sn-top .sn-sub{padding:0 16px}
-  .sn-top .sn-sub a{padding:10px 10px 8px;font-size:14px}
+  .sn-top .sn-sub a{padding:13px 9px;font-size:14.5px}
 }
-/* ---- phones ---- */
-@media(max-width:640px){
-  .sn-top .su .su-panel{top:calc(var(--sn-h, 150px) + 8px);max-height:calc(100vh - var(--sn-h, 150px) - 20px)}
-}
-/* Phones: one clean row (logo · language · Sign up · ☰); Brandkit and Connect with our team in the ☰ panel. */
-@media(max-width:640px){
-  .sn-top .sn-row1{flex-wrap:wrap}
-  .sn-top .sn-common{margin-left:auto;gap:6px}
-  .sn-top .sn-common > .su{order:1} /* Sign up before ☰, so ☰ sits at the far right */
-  .sn-top .sn-more{order:2;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;background:transparent;color:var(--sn-cream);border:2px solid #3a382c;font-size:18px;line-height:1;cursor:pointer}
-  .sn-top .sn-more:hover,.sn-top .sn-more[aria-expanded="true"]{border-color:var(--sn-yellow);color:var(--sn-yellow)}
-  .sn-top .sn-more:focus-visible{outline:3px solid var(--sn-yellow);outline-offset:2px}
-  .sn-top .sn-extra{display:none;position:absolute;top:calc(100% + 10px);right:0;z-index:121;min-width:210px;flex-direction:column;gap:4px;padding:8px;background:var(--sn-ink);border:3px solid var(--sn-cream);box-shadow:4px 4px 0 var(--sn-yellow)}
+/* ---- phones: logo · language · Sign up · ☰; Brandkit, Team and Contact in the ☰ panel ---- */
+@media(max-width:700px){
+  .sn-top .sn-bm{width:42px;height:42px}
+  .sn-top .sn-common{gap:8px}
+  .sn-top .sn-common > .su{order:1;position:static}
+  .sn-top .sn-more{order:2;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;background:transparent;color:var(--cream);border:2px solid #3a3a30;font-size:18px;line-height:1;cursor:pointer}
+  .sn-top .sn-more:hover,.sn-top .sn-more[aria-expanded="true"]{border-color:var(--yellow);color:var(--yellow)}
+  .sn-top .sn-more:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+  .sn-top .sn-extra{display:none;position:absolute;top:62px;right:12px;z-index:121;min-width:210px;flex-direction:column;gap:6px;padding:10px;background:var(--ink);border:3px solid var(--yellow);border-radius:12px;box-shadow:6px 6px 0 var(--red)}
   .sn-top .sn-extra.sn-open{display:flex}
-  .sn-top .sn-extra .sn-lnk{display:block;padding:12px 14px;font-size:13px;text-align:left}
+  .sn-top .sn-extra .sn-lnk,.sn-top .sn-extra .sn-box{display:block;padding:12px 14px;border:0;font-size:14px;text-align:start}
+  .sn-top .sn-extra .sn-on{color:var(--yellow);background:none}
+  /* the Sign up menu fills the width, just below the logo row */
+  .sn-top .su .su-panel{left:12px;right:12px;top:66px;width:auto;max-width:none;max-height:calc(100vh - 90px);overflow:auto}
 }
 @media(max-width:480px){
-  .sn-top .sn-row1{padding:8px 12px;gap:8px}
-  .sn-top .sn-bm{width:36px;height:36px}
+  .sn-top .sn-row1{padding:8px 12px 10px;gap:8px}
   .sn-top .sn-t{display:none}
-  .sn-top .sn-aud{padding:4px;gap:4px}
-  .sn-top .sn-aud a{gap:5px;font-size:11.5px;padding:7px 4px}
+  .sn-top .sn-aud{padding:4px;gap:2px}
+  .sn-top .sn-aud a{font-size:11.5px;padding:8px 4px}
   .sn-top .sn-aud svg{display:none}
-  .sn-top .sn-lnk{font-size:11.5px;padding:7px 6px}
-  .sn-top .su .su-btn{padding:8px 12px;font-size:12.5px;border-width:2px;box-shadow:2px 2px 0 var(--sn-cream)}
+  .sn-top .su .su-btn{padding:8px 12px;font-size:13px;margin-right:3px;box-shadow:3px 3px 0 var(--cream)}
   .sn-top .sn-sub{padding:0 12px}
-  .sn-top .sn-tag{font-size:10px;padding:3px 7px;margin-right:4px}
-  .sn-top .sn-sub a{font-size:13px;padding:9px 8px 7px}
+  .sn-top .sn-tag{font-size:10px;padding:4px 7px;margin-right:4px}
+  .sn-top .sn-sub a{font-size:13.5px;padding:11px 8px}
 }
-@media(max-width:340px){
-  .sn-top .sn-aud a{font-size:10.5px}
-  .sn-top .su .su-btn{padding:7px 9px;font-size:11.5px}
-}
+@media(max-width:350px){.sn-top .sn-aud a{font-size:10px}}
 </style>

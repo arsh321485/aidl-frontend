@@ -198,7 +198,7 @@ const emit = defineEmits<{
 }>()
 
 const mode = ref<'presets' | 'custom'>('presets')
-// Someone who chose Arabic on the home page (public/i18n/aidl-i18n.js keeps it as aidl-lang) sees the
+// Someone who chose Arabic on the home page (kept as aidl-lang, src/site/lang.ts) sees the
 // Arabic-world presets first; everyone else finds them after the others.
 const arabicFirst = (() => { try { return localStorage.getItem('aidl-lang') === 'ar' } catch { return false } })()
 const presets = arabicFirst ? [...ARABIC_PRESETS, ...PRESETS] : [...PRESETS, ...ARABIC_PRESETS]

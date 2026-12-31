@@ -1,0 +1,53 @@
+/* Shared by the pages of the website design (root class .dp). Their markup was drawn with the
+   browser's default sizing, so the app's border-box and image rules are undone inside them. */
+.dp{overflow-x:clip;min-height:100vh}
+.dp.dp-wait{visibility:hidden}
+:where(.dp) *:not(button,input,select,textarea){box-sizing:content-box}
+.dp :where(img,svg){max-width:none}
+.dp :where([id]){scroll-margin-top:calc(var(--sn-h, 60px) + 6px)}
+/* Tickers, wide scenes and tables never push the page sideways on phones. */
+.dp :where(section){max-width:100%}
+
+/* Phones: blocks the design only drew for wide screens (inline styles, so !important) */
+@media(max-width:640px){
+  .dp .ph-hero{height:1060px!important}
+  .dp .ph-hide{display:none!important}
+  .dp .ph-one{grid-template-columns:minmax(0,1fr)!important}
+  .dp .ph-one>[aria-hidden="true"]{display:none!important}
+  .dp .ph-col{flex-direction:column;align-items:stretch!important;flex-basis:100%!important}
+  .dp .ph-col>[aria-hidden="true"]{flex:none!important}
+  .dp .ph-row{flex-wrap:wrap;gap:10px!important}
+  .dp .ph-row>span:nth-child(2){margin-inline-end:auto}
+  .dp .ph-row>span:nth-child(3){flex:1 0 100%!important;order:2}
+}
+@media(max-width:500px){
+  .dp .ph-fit{flex:none!important;max-width:none!important;zoom:.74}
+  .dp .ph-scene{flex:none!important;width:520px;max-width:none!important;zoom:.64}
+}
+@media(max-width:370px){.dp .ph-fit{zoom:.68}.dp .ph-scene{zoom:.57}}
+
+/* Forms on the design pages (policy request, partner application, waitlist) */
+.df{display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:20px;background:#f6f0dc;color:#14140f;border:4px solid #14140f;box-shadow:10px 10px 0 #14140f;font-family:"Space Grotesk",system-ui,sans-serif}
+.df.df *{box-sizing:border-box}
+.df-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.df-wide{grid-column:1/-1}
+.df-l{display:block;margin-bottom:5px;font:700 10px "JetBrains Mono",monospace;letter-spacing:.1em}
+.df-sec{font:700 11px "JetBrains Mono",monospace;letter-spacing:.12em;color:#b8321f}
+.df-in{display:block;width:100%;height:40px;padding:0 12px;border-radius:8px;border:2px solid #14140f;background:#fff;color:#14140f;font:500 15px "Space Grotesk",system-ui,sans-serif}
+textarea.df-in{height:84px;padding:10px 12px;resize:vertical}
+.df-in::placeholder{color:#8a8270}
+.df-in[aria-invalid="true"]{border-color:#e5402b}
+.df-in:focus-visible,.df-chip:focus-visible,.df-go:focus-visible,.df input[type="checkbox"]:focus-visible{outline:3px solid #2c6fd1;outline-offset:2px}
+.df-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0;min-width:0}
+.df-chip{padding:6px 10px;border-radius:999px;border:2px solid #14140f;background:#fff;color:#14140f;font:600 13px "Space Grotesk",system-ui,sans-serif;cursor:pointer;text-align:start}
+.df-chip[aria-pressed="true"]{background:#14140f;color:#ffd21f}
+.df-chip:disabled{cursor:default}
+.df-go{align-self:flex-start;margin-top:4px;padding:14px 22px;background:#e5402b;color:#fff;border:3px solid #14140f;box-shadow:5px 5px 0 #14140f;font:400 17px Bungee,sans-serif;cursor:pointer}
+.df-go:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:7px 7px 0 #14140f}
+.df-go:disabled{opacity:.6;cursor:default}
+.df-err{display:block;margin:4px 0 0;font-size:13px;font-weight:700;color:#b8321f}
+.df-ok{margin:0;padding:12px 14px;border:3px solid #14140f;border-radius:12px;background:#2fb45a;color:#14140f;font-size:15px;font-weight:700;line-height:1.4}
+.df-agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45}
+.df-agree input{flex:0 0 18px;width:18px;height:18px;margin:1px 0 0}
+.df-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:560px){.df{padding:20px 16px;box-shadow:6px 6px 0 #14140f}}
