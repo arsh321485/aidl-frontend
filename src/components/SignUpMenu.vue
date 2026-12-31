@@ -37,8 +37,10 @@
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { PLATFORM_GROUPS, SITE_PLATFORMS, type PlatformId } from '../lib/platforms'
 import { googleWorkspaceSignedIn } from '../lib/googleWorkspaceAuth'
+import type { SignupKind } from '../lib/orgKind'
 
-withDefaults(defineProps<{ align?: 'left' | 'right' | 'center'; up?: boolean }>(), { align: 'left', up: false })
+// `kind`: who the page is for, when it is one of them. A school's Google sign-up opens Google Classroom.
+const props = withDefaults(defineProps<{ align?: 'left' | 'right' | 'center'; up?: boolean; kind?: SignupKind }>(), { align: 'left', up: false })
 const emit = defineEmits<{ pick: [id: PlatformId] }>()
 
 const NOTES: Partial<Record<PlatformId, string>> = {
@@ -50,7 +52,10 @@ const NOTES: Partial<Record<PlatformId, string>> = {
 }
 // Someone who already has an AIDL account for Google Workspace signs in (same button, same Google step).
 const gwSignedIn = ref(false)
-const note = (id: PlatformId) => (id === 'gworkspace' && gwSignedIn.value ? 'Sign in with Google' : NOTES[id])
+const note = (id: PlatformId) => {
+  if (id === 'gworkspace' && props.kind === 'school') return 'For schools: opens Google Classroom'
+  return id === 'gworkspace' && gwSignedIn.value ? 'Sign in with Google' : NOTES[id]
+}
 const groups = PLATFORM_GROUPS
   .map((g) => ({ ...g, items: SITE_PLATFORMS.filter((p) => p.group === g.id) }))
   .filter((g) => g.items.length)

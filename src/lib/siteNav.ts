@@ -2,10 +2,16 @@
 // and sections, and how a link to one of them is followed.
 // Design: AIDL-new-content/"aidl – AI Driving License v4 (3-in-1).html".
 import { useRoute, useRouter } from 'vue-router'
+import type { SignupKind } from './orgKind'
 
 export type AudienceId = 'companies' | 'schools' | 'hospitals' | 'partners'
 // A place a link can send you: a section `id` on `path` ('top' = page top).
 export type Spot = { id: string; label: string; path: string }
+
+// What a sign-up started on an audience's page is for (Partners: the person is asked).
+export const AUDIENCE_KIND: Partial<Record<AudienceId, SignupKind>> = {
+  companies: 'company', hospitals: 'hospital', schools: 'school',
+}
 
 export type Audience = {
   id: AudienceId

@@ -7,7 +7,7 @@
   tag-short="For hospitals · Clinical & non-clinical"
   title="Hospital zone: drive AI safely"
   sub="One AI policy for everyone who works in your hospital, one rule for patient data, and a dated license that proves each person learned it."
-  primary-label="Get your staff licensed" primary-href="/home#start"
+  primary-label="Get your staff licensed" primary-href="/home?for=hospital#start"
   secondary-label="See plans" secondary-href="#pricing"
 />
 
@@ -226,7 +226,7 @@
 <span class="ln-eb">▼ PRICING FOR HOSPITALS</span>
 <h2 class="ln-h2">The more people you license, the less each one costs.</h2>
 <p class="ln-lede">One rate for everyone in your hospital, set by how many people use AIDL. From 10 to 10,000 users, the price per person drops at every step. Admins are always free.</p>
-<VolumePricing audience="hospitals" plan-href="/home#start" policy-href="#policy" />
+<VolumePricing audience="hospitals" plan-href="/home?for=hospital#start" policy-href="#policy" />
 </div>
 </section>
 

@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const fire = vi.hoisted(() => vi.fn())
-vi.mock('sweetalert2', () => ({ default: { fire, close: vi.fn(), showLoading: vi.fn() } }))
+vi.mock('sweetalert2', () => ({
+  default: { fire, close: vi.fn(), showLoading: vi.fn(), DismissReason: { cancel: 'cancel', close: 'close', esc: 'esc' } },
+}))
 import { addToPlatform, type PlatformId } from './platforms'
 
 const urls: string[] = []
@@ -33,7 +35,31 @@ describe('company or hospital, asked once at sign-up', () => {
     expect(urls).toEqual([])
   })
 
-  it('schools are not asked', async () => {
+  it.each([['company', 'gworkspace'], ['hospital', 'gworkspace'], ['company', 'slack'], ['hospital', 'teams']] as const)(
+    'a %s page opens %s for it without asking', async (kind, id) => {
+      await addToPlatform(id, kind)
+      expect(asked()).toBe(0)
+      expect(new URL(urls[0]!).searchParams.get('sector')).toBe(kind)
+    })
+
+  it.each(['gworkspace', 'gclassroom'] as PlatformId[])('the Schools page: %s opens Google Classroom', async (id) => {
+    await addToPlatform(id, 'school')
+    expect(asked()).toBe(0)
+    expect(urls).toHaveLength(1)
+    expect(urls[0]).toContain('/api/google-classroom/login/')
+  })
+
+  it('answering School for Google Workspace opens Google Classroom; ✕ starts nothing', async () => {
+    fire.mockResolvedValueOnce({ isDismissed: true, dismiss: 'close' })
+    await addToPlatform('gworkspace')
+    expect(urls).toEqual([])
+    fire.mockResolvedValueOnce({ isDismissed: true, dismiss: 'cancel' })
+    await addToPlatform('gworkspace')
+    expect(urls).toHaveLength(1)
+    expect(urls[0]).toContain('/api/google-classroom/login/')
+  })
+
+  it('Google Classroom is not asked', async () => {
     await addToPlatform('gclassroom')
     expect(asked()).toBe(0)
     expect(urls[0]).not.toContain('sector')

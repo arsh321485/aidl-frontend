@@ -254,7 +254,7 @@
 
 <script setup lang="ts">
 import { ref, computed, reactive, watch, onMounted, onBeforeUnmount } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
 import SignUpMenu from '../components/SignUpMenu.vue'
 import DriveHero from '../components/DriveHero.vue'
 import SiteNav from '../components/SiteNav.vue'
@@ -457,9 +457,12 @@ watch(target, (id) => {
 
 // "Add to …" — the navbar picker, the "Where it runs" cards and the bottom
 // CTA all use the same organization sign-in (lib/platforms.ts).
+// The Hospitals page's "Get your staff licensed" comes here with ?for=hospital; anyone else is a company.
+const route = useRoute()
+const signupKind = computed(() => (route.query.for === 'hospital' ? 'hospital' : 'company'))
 function addTo(p: PlatformId) {
   // 'gchat' is only the Google look of the page; the sign-up is Google Workspace's.
-  return addToPlatform(p === 'gchat' ? 'gworkspace' : p)
+  return addToPlatform(p === 'gchat' ? 'gworkspace' : p, signupKind.value)
 }
 
 // "Sign up ▾" in the navbar: remember the platform (the page previews it), then sign up there.

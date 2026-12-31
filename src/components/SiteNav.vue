@@ -1,7 +1,6 @@
 <template>
 <!-- Site header (design: AIDL-new-content/"aidl – AI Driving License v4 (3-in-1).html").
-     Row 1: brand · Companies / Hospitals · Brandkit, Team, Connect with our team, Sign up ▾  (Schools tab hidden for now;
-            Pricing moved to row 2 of each audience, Sir 2026-12-02)
+     Row 1: brand · Companies / Hospitals / Schools · Brandkit, Team, Connect with our team, Sign up ▾  (Pricing moved to row 2 of each audience, Sir 2026-12-02)
      Row 2: the open audience's sections, in its colour, with the one in view underlined.
             A page can pass its own sections instead (`page`, e.g. the Brand kit page).
      Used by HomeView, SchoolsView, HospitalsView and SitePageShell. -->
@@ -35,7 +34,7 @@
         <RouterLink class="sn-lnk" :class="{ 'sn-on': route.path === '/team' }" to="/team" :aria-current="route.path === '/team' ? 'page' : undefined">Team</RouterLink>
         <a class="sn-lnk" :href="BOOK_MEETING_URL" target="_blank" rel="noopener noreferrer">Connect with our team</a>
       </div>
-      <SignUpMenu align="right" @pick="pick" />
+      <SignUpMenu align="right" :kind="kind" @pick="pick" />
     </div>
   </div>
 
@@ -61,7 +60,7 @@ import { RouterLink, useRoute } from 'vue-router'
 import aidlLogo from '../assets/images/aidl-logo-licence.png'
 import SignUpMenu from './SignUpMenu.vue'
 import { addToPlatform, savePlatform, type PlatformId } from '../lib/platforms'
-import { AUDIENCES, getAudience, scrollToSpot, useSpotLinks, type AudienceId, type Spot } from '../lib/siteNav'
+import { AUDIENCES, AUDIENCE_KIND, getAudience, scrollToSpot, useSpotLinks, type AudienceId, type Spot } from '../lib/siteNav'
 
 // "Connect with our team" in the top bar: a meeting with the AIDL team (Microsoft Bookings).
 const BOOK_MEETING_URL = 'https://bookings.cloud.microsoft/book/ClientMeeting@secureitlabservices.com/?ismsaljsauthenabled'
@@ -91,12 +90,13 @@ const props = withDefaults(defineProps<{
   page?: { label: string; tag: string; sections: Spot[] }
 }>(), { audience: 'companies' })
 
-// Sir (2026-11-25, design v5 "Companies & Hospitals"): no Schools tab in the navbar for now.
-const TABS = AUDIENCES.filter((a) => a.id !== 'schools')
+const TABS = AUDIENCES
 
 const route = useRoute()
 const { href, go, onPage } = useSpotLinks()
 const current = computed(() => getAudience(props.audience))
+// Sign up on this page is for a company, a hospital or a school. Pages for everyone (Brand kit, Privacy) handle it themselves.
+const kind = computed(() => (props.onSignup ? undefined : AUDIENCE_KIND[props.audience]))
 // Row 2: the page's own sections if it has them, otherwise the audience's.
 const bar = computed(() => props.page ?? current.value)
 
@@ -115,7 +115,7 @@ function onBrand(e: MouseEvent) {
 function pick(id: PlatformId) {
   if (props.onSignup) return props.onSignup(id)
   savePlatform(id)
-  return addToPlatform(id)
+  return addToPlatform(id, kind.value)
 }
 
 // Scroll spy: the last section on this page whose top has passed under the nav.
@@ -232,7 +232,7 @@ html .lp-root [id],html .ln [id]{scroll-margin-top:calc(var(--sn-h, 130px) + 6px
   .sn-top .sn-lnk{padding:8px}
 }
 /* ---- tablet: tabs drop to their own full-width row ---- */
-@media(max-width:960px){ /* the tabs get their own row (960: room for "Connect with our team") */
+@media(max-width:1080px){ /* the tabs get their own row (1080: room for four tabs and "Connect with our team") */
   .sn-top .sn-row1{flex-wrap:wrap;gap:10px;padding:8px 16px}
   .sn-top .sn-aud{order:3;width:100%;margin:0;justify-content:space-between}
   .sn-top .sn-aud a{flex:1;justify-content:center;font-size:12.5px;padding:8px 6px}

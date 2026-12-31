@@ -15,7 +15,7 @@ import { startGoogleChatLogin } from './googleChatAuth'
 import { startMoodleLogin } from './moodleAuth'
 import { startGoogleClassroomLogin } from './googleClassroomAuth'
 import { startGoogleWorkspaceLogin } from './googleWorkspaceAuth'
-import { askOrgKind, type OrgKind } from './orgKind'
+import { askOrgKind, type OrgKind, type SignupKind } from './orgKind'
 import { notifyError, notifyInfo, notifyLoading, notifyClose } from './notify.js'
 
 // Platforms put on hold for a deployment: VITE_PLATFORMS_ON_HOLD="slack,teams" (comma-separated platform ids).
@@ -154,17 +154,21 @@ export function notifyComingSoon(id: PlatformId): void {
 
 // "Add to …" — organization sign-in for any platform, with the loading /
 // error popups. The backend redirects back to /auth/callback.
-export async function addToPlatform(id: PlatformId): Promise<void> {
+// `kind`: who the page is for (its Companies / Hospitals / Schools tab); without it the person is asked.
+// A school's Google sign-up is always Google Classroom: that is where AIDL's school version lives.
+export async function addToPlatform(id: PlatformId, kind?: SignupKind): Promise<void> {
+  if (id === 'gworkspace' && kind === 'school') id = 'gclassroom'
   const { name, start, soon, asksKind } = getPlatform(id)
   if (soon) {
     notifyComingSoon(id)
     return
   }
-  const kind = asksKind ? await askOrgKind() : undefined
-  if (kind === null) return
+  const answer = asksKind ? kind ?? await askOrgKind(id === 'gworkspace') : undefined
+  if (answer === null) return
+  if (answer === 'school' && id === 'gworkspace') return addToPlatform('gclassroom', 'school')
   notifyLoading(`Opening ${name}…`, 'One moment')
   try {
-    await start('organization', kind)
+    await start('organization', answer === 'school' ? undefined : answer)
   } catch (e) {
     notifyClose()
     notifyError(e instanceof Error ? e.message : `Could not start ${name} sign-in.`, `${name} Sign-In Failed`)
