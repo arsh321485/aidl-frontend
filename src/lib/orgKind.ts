@@ -1,7 +1,7 @@
 // "What kind of organization are you?": asked once, here at sign-up. The answer travels with the
 // login (?sector=) and the backend saves it, so Slack, Teams and Google never ask it again.
 // A page made for one of them (Companies, Hospitals, Schools) already knows the answer and doesn't ask.
-// A school's AIDL is Google Classroom, so 'school' is offered only for a Google sign-up and never sent as ?sector=.
+// 'school' is offered only for Google Workspace, the one of these with a school version.
 import Swal from 'sweetalert2'
 
 export type OrgKind = 'company' | 'hospital'
@@ -13,7 +13,7 @@ export function askOrgKind(withSchool: boolean): Promise<SignupKind | null>
 export async function askOrgKind(withSchool = false): Promise<SignupKind | null> {
   const answer = await Swal.fire({
     title: 'What kind of organization are you?',
-    text: 'Hospitals get their own policy and cards for each job. You choose this once.',
+    text: 'Hospitals and schools get their own policy and cards for each job. You choose this once.',
     background: '#f5ecd2',
     color: '#14140f',
     showCloseButton: true,

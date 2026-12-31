@@ -53,7 +53,6 @@ const NOTES: Partial<Record<PlatformId, string>> = {
 // Someone who already has an AIDL account for Google Workspace signs in (same button, same Google step).
 const gwSignedIn = ref(false)
 const note = (id: PlatformId) => {
-  if (id === 'gworkspace' && props.kind === 'school') return 'For schools: opens Google Classroom'
   return id === 'gworkspace' && gwSignedIn.value ? 'Sign in with Google' : NOTES[id]
 }
 const groups = PLATFORM_GROUPS

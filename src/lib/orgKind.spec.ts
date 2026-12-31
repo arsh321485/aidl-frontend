@@ -42,21 +42,23 @@ describe('company or hospital, asked once at sign-up', () => {
       expect(new URL(urls[0]!).searchParams.get('sector')).toBe(kind)
     })
 
-  it.each(['gworkspace', 'gclassroom'] as PlatformId[])('the Schools page: %s opens Google Classroom', async (id) => {
-    await addToPlatform(id, 'school')
+  it('the Schools page: Google Workspace opens its school version, Google Classroom opens Classroom', async () => {
+    await addToPlatform('gworkspace', 'school')
+    await addToPlatform('gclassroom', 'school')
     expect(asked()).toBe(0)
-    expect(urls).toHaveLength(1)
-    expect(urls[0]).toContain('/api/google-classroom/login/')
+    expect(urls).toHaveLength(2)
+    expect(urls[0]).toContain('/api/google-workspace/login/?sector=school')
+    expect(urls[1]).toContain('/api/google-classroom/login/')
   })
 
-  it('answering School for Google Workspace opens Google Classroom; ✕ starts nothing', async () => {
+  it('answering School for Google Workspace opens its school version; ✕ starts nothing', async () => {
     fire.mockResolvedValueOnce({ isDismissed: true, dismiss: 'close' })
     await addToPlatform('gworkspace')
     expect(urls).toEqual([])
     fire.mockResolvedValueOnce({ isDismissed: true, dismiss: 'cancel' })
     await addToPlatform('gworkspace')
     expect(urls).toHaveLength(1)
-    expect(urls[0]).toContain('/api/google-classroom/login/')
+    expect(urls[0]).toContain('/api/google-workspace/login/?sector=school')
   })
 
   it('Google Classroom is not asked', async () => {

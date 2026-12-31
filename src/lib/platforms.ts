@@ -48,6 +48,7 @@ export interface PlatformInfo {
   icon: string // inline 24×24 SVG (trusted constant, rendered with v-html)
   asksKind?: boolean // company or hospital? asked before the sign-in opens (lib/orgKind.ts)
   start: (enrollAs: EnrollAs, kind?: OrgKind) => Promise<void>
+  startSchool?: () => Promise<void> // platforms with a school version of their own
 }
 
 export const PLATFORM_GROUPS: { id: PlatformGroup; label: string }[] = [
@@ -119,6 +120,7 @@ export const PLATFORMS: PlatformInfo[] = [
     icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="aidl-gws-clip"><rect width="24" height="24" rx="3"/></clipPath></defs><g clip-path="url(#aidl-gws-clip)"><path fill="#4285f4" d="M0 0h17v7H0z"/><path fill="#ea4335" d="M17 0h7v17h-7z"/><path fill="#fbbc04" d="M7 17h17v7H7z"/><path fill="#34a853" d="M0 7h7v17H0z"/><path fill="#188038" d="M0 7h7l-7 7z"/><path fill="#f29900" d="M7 17v7l7-7z"/><path fill="#fff" d="M7 7h10v10H7z"/></g></svg>',
     asksKind: true,
     start: startGoogleWorkspaceLogin,
+    startSchool: () => startGoogleWorkspaceLogin('organization', 'school'),
   },
 ]
 
@@ -155,20 +157,19 @@ export function notifyComingSoon(id: PlatformId): void {
 // "Add to …" — organization sign-in for any platform, with the loading /
 // error popups. The backend redirects back to /auth/callback.
 // `kind`: who the page is for (its Companies / Hospitals / Schools tab); without it the person is asked.
-// A school's Google sign-up is always Google Classroom: that is where AIDL's school version lives.
+// A school's staff drive in Google Workspace (its own version there), its students in Google Classroom.
 export async function addToPlatform(id: PlatformId, kind?: SignupKind): Promise<void> {
-  if (id === 'gworkspace' && kind === 'school') id = 'gclassroom'
-  const { name, start, soon, asksKind } = getPlatform(id)
+  const { name, start, startSchool, soon, asksKind } = getPlatform(id)
   if (soon) {
     notifyComingSoon(id)
     return
   }
-  const answer = asksKind ? kind ?? await askOrgKind(id === 'gworkspace') : undefined
+  const answer = asksKind ? kind ?? await askOrgKind(!!startSchool) : undefined
   if (answer === null) return
-  if (answer === 'school' && id === 'gworkspace') return addToPlatform('gclassroom', 'school')
   notifyLoading(`Opening ${name}…`, 'One moment')
   try {
-    await start('organization', answer === 'school' ? undefined : answer)
+    if (answer === 'school' && startSchool) await startSchool()
+    else await start('organization', answer === 'school' ? undefined : answer)
   } catch (e) {
     notifyClose()
     notifyError(e instanceof Error ? e.message : `Could not start ${name} sign-in.`, `${name} Sign-In Failed`)

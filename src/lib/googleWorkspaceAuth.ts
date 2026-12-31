@@ -10,14 +10,14 @@
 // The first person of a company's Google domain becomes its AIDL admin.
 
 import type { EnrollAs } from './msTeamsAuth'
-import type { OrgKind } from './orgKind'
+import type { SignupKind } from './orgKind'
 
 const API_BASE = ((import.meta.env.VITE_API_BASE as string | undefined) || 'http://localhost:8000').replace(/\/$/, '')
 const LOGIN_PATH = '/api/google-workspace/login/'
 
 // Redirects the browser to Google's sign-in page, or throws an Error with a message to show.
-// Always an organization sign-up: AIDL for Google Workspace is for companies.
-export async function startGoogleWorkspaceLogin(_enrollAs: EnrollAs, kind?: OrgKind): Promise<void> {
+// Always an organization sign-up: AIDL for Google Workspace is for companies, hospitals and schools.
+export async function startGoogleWorkspaceLogin(_enrollAs: EnrollAs, kind?: SignupKind): Promise<void> {
   let res: Response
   try {
     res = await fetch(`${API_BASE}${LOGIN_PATH}${kind ? `?sector=${kind}` : ''}`, { headers: { Accept: 'application/json' } })
